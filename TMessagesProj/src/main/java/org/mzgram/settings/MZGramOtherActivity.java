@@ -121,10 +121,11 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
         contentCaptureRow = addRow("contentCapture");
         googleDividerRow = addRow();
 
-        mzgramHeaderRow = addRow("mzgramHeader");
+        // MZGram: the message archive moved to its own category on the MZGram root screen
+        mzgramHeaderRow = -1;
         mzgramSettingsRow = -1;
-        arcMomentsRow = addRow("arcMoments");
-        mzgramDividerRow = addRow();
+        arcMomentsRow = -1;
+        mzgramDividerRow = -1;
 
         experimentalHeaderRow = addRow("experimentalHeader");
         unlimitedPinnedDialogsRow = -1;
@@ -486,8 +487,9 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
                             cell.setTextAndCheck(getString(R.string.NoiseSuppressAndVoiceEnhance),
                                     ExtConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance().Bool(), true);
                         } else if (position == enhancedVideoBitrateRow) {
-                            cell.setTextAndCheck(getString(R.string.EnhancedVideoBitrate),
-                                    ExtConfig.INSTANCE.getEnhancedVideoBitrate().Bool(), true);
+                            cell.setTextAndValueAndCheck(getString(R.string.EnhancedVideoBitrate),
+                                    getString(R.string.MZChatsVideoBitrateInfo),
+                                    ExtConfig.INSTANCE.getEnhancedVideoBitrate().Bool(), true, true);
                         } else if (position == sensitiveContentRow) {
                             cell.setTextAndValueAndCheck(getString(R.string.SensitiveDisableFiltering),
                                     getString(R.string.SensitiveAbout), sensitiveEnabled, true, false);
@@ -523,7 +525,8 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
                     boolean bottom = position == bottomDividerRow;
                     if (position == googleDividerRow) {
-                        cell.setText(getString(R.string.MZGeneralCrashReportsInfo));
+                        // MZGram: the crash reports row is hidden, so its explanation is hidden too
+                        cell.setText(crashReportsRow != -1 ? getString(R.string.MZGeneralCrashReportsInfo) : null);
                     } else if (position == glyphDividerRow) {
                         cell.setText(getString(R.string.MZGlyphInfo));
                     } else {

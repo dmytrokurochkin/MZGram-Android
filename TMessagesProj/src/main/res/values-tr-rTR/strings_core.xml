@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="CoreSettings">Gelişmiş ayarlar</string>
-    <string name="IPv6">IPv6 Tercih Et</string>
+    <string name="IPv6">IPv6\'yı tercih et</string>
     <string name="MessageMenu">Mesaj Menüsü</string>
     <string name="HidePhone">Telefon Numarasını Gizle</string>
     <string name="DeleteAllFromSelf">Benim Mesajlarımı Sil</string>
@@ -12,9 +12,9 @@
     <string name="DeleteAllFromSelfDone">Tüm mesajlarınız silindi</string>
     <string name="IgnoreBlocked">Engellenen Kullanıcıların Mesajlarını Gizle</string>
     <string name="Connection">Bağlantılar</string>
-    <string name="NameOrder">İsim Sıralaması</string>
-    <string name="FirstLast">Ad Soyad</string>
-    <string name="LastFirst">Soyad Ad</string>
+    <string name="NameOrder">Ad ve soyad sırası</string>
+    <string name="FirstLast">Önce ad</string>
+    <string name="LastFirst">Önce soyadı</string>
     <string name="TypefaceUseDefault">Sistem Yazı Tipini Kullan</string>
     <string name="NoQuoteForward">Alıntısız ilet</string>
     <string name="Repeat">Yeniden Gönder</string>
@@ -50,8 +50,8 @@
     <string name="ProviderLingocloud">LingoCloud Çeviri</string>
     <string name="UndoTranslate">Çeviriyi Gizle</string>
     <string name="BotToken">Jeton (Token)</string>
-    <string name="UnlimitedPinnedDialogs">Sınırsız Sabitlenmiş Sohbet</string>
-    <string name="UnlimitedPinnedDialogsAbout">Senkronizasyonlarını kapatarak sınırsız sohbeti sabitleyin.</string>
+    <string name="UnlimitedPinnedDialogs">Daha fazla sabitlenmiş sohbet</string>
+    <string name="UnlimitedPinnedDialogsAbout">Telegram\'ın normalde izin verdiğinden fazla sohbet sabitleyin. Fazladan sabitlemeler bu cihazda kalır, diğer cihazlarla eşitlenmez.</string>
     <string name="OpenArchiveOnPull">Aşağı Çekildiğinde \"Arşivlenmiş Sohbetleri\" Aç</string>
     <string name="HideKeyboardOnChatScroll">Kaydırırken Klavyeyi Gizle</string>
     <string name="UserRestrictionsSendStickers2">Çıkartma Gönder</string>
@@ -75,15 +75,15 @@
     <string name="SourceCode">Kaynak Kod</string>
     <string name="ResetStickerSize">Çıkartma boyutunu sıfırla</string>
     <string name="RestartAppToTakeEffect">Değişikliklerin uygulanması için uygulamayı yeniden başlatın.</string>
-    <string name="MediaPreview">Sohbet Listesinde Medya Önizlemesi</string>
+    <string name="MediaPreview">Sohbet listesinde fotoğraf önizlemesi</string>
     <string name="AutoPauseVideo">Videoyu Otomatik Duraklat</string>
     <string name="AutoPauseVideoAbout">Ekran kilitlendiğinde/arka plana geçildiğinde.</string>
-    <string name="DisableProximityEvents">Yakınlık (Proximity) Sensörünü Devre Dışı Bırak</string>
+    <string name="DisableProximityEvents">Yakınlık sensörünü kapat</string>
     <string name="SelectBetween">Aralık Seç</string>
     <string name="ProviderDeepLTranslate">DeepL Çeviri</string>
     <string name="ProviderMicrosoftTranslator">Bing Çevirmen</string>
     <string name="DontSendGreetingSticker">Karşılama Çıkartması Gönderme</string>
-    <string name="TakeGIFasVideo">GIF\'i Video Olarak Algıla</string>
+    <string name="TakeGIFasVideo">GIF\'leri video gibi aç</string>
     <string name="HideTimeForSticker">Çıkartmalarda Saati Gizle</string>
     <string name="hideGroupSticker">Grup Çıkartmasını Gizle</string>
     <string name="customGroupVoipAudioBitrate">Grup VoIP Ses Bit Hızı</string>
@@ -91,7 +91,7 @@
     <string name="disableSwipeToNextChannel">Sonraki Kanala Kaydırmayı Devre Dışı Bırak</string>
     <string name="disableChoosingSticker">Çıkartma Seçmek Yerine Yazıyor Olarak Göster</string>
     <string name="hideSendAsChannel">Kanal Olarak Gönderi Gizle</string>
-    <string name="showSpoilersDirectly">Sürprizbozan (Spoiler) Mesajları Doğrudan Göster</string>
+    <string name="showSpoilersDirectly">Spoilerları dokunmadan göster</string>
     <string name="SaveToDownloadCount_zero">%1$d dosya indirilenlere kaydediliyor</string>
     <string name="SaveToDownloadCount_one">%1$d dosya indirilenlere kaydediliyor</string>
     <string name="SaveToDownloadCount_two">%1$d dosya indirilenlere kaydediliyor</string>
@@ -212,7 +212,7 @@
     <string name="DeveloperSettings">Geliştirici Ayarları</string>
     <string name="ShareMessages">Paylaş</string>
     <string name="DisableVibration">Titreşimi Devre Dışı Bırak</string>
-    <string name="SendCommentAfterForward">İlettikten Sonra Yorum Gönder</string>
+    <string name="SendCommentAfterForward">Yorum iletilen mesajların altında</string>
     <string name="ImportLogin">QR ile Giriş</string>
     <string name="UserRestrictionsSendGames">Oyun Gönder</string>
     <string name="UserRestrictionsSendInline">Satır İçi (Inline) Botlar Aracılığıyla Gönder</string>
@@ -222,7 +222,7 @@
     <string name="TextOrigin">Orijinal</string>
     <string name="TextReplace">Değiştir</string>
     <string name="ReplaceRegex">Regex Kullan</string>
-    <string name="DisableTrending">Trendleri Devre Dışı Bırak</string>
+    <string name="DisableTrending">Popüler çıkartmaları gizle</string>
     <string name="AutoDownload">Otomatik İndirmeyi Devre Dışı Bırak</string>
     <string name="Win32ExecutableFiles">Win32 çalıştırılabilir dosyaları</string>
     <string name="ArchiveFiles">Arşiv dosyaları</string>
@@ -231,7 +231,7 @@
     <string name="ImportSettings">Ayarları İçe Aktar</string>
     <string name="ImportSettingsAlert">Ayarların üzerine yazılsın mı\? Bilinmeyen kaynaklardan ayarları içe aktarmak şifrenin üzerine yazılmasına ve uygulamanın kilitlenmesine neden olabilir.</string>
     <string name="coreXPaymentRemovedToast">Ödeme özellikleri kaldırıldı.</string>
-    <string name="unreadBadgeOnBackButton">Geri Butonunda Okunmamış Sayacı</string>
+    <string name="unreadBadgeOnBackButton">Geri düğmesinde okunmamış sayısı</string>
     <string name="DeleteDownloadedFileConfirm">Bu dosya yerel önbellekten silinsin mi?</string>
     <string name="DeleteDownloadedFileSucceed">Silindi</string>
     <string name="DeleteDownloadedFileExternal">Harici dosya atlandı.</string>
@@ -239,8 +239,8 @@
     <string name="useCustomEmojiInvalid">Geçerli bir emoji paketi değil.</string>
     <string name="repeatConfirm">Yeniden Göndermeden Önce Sor</string>
     <string name="repeatConfirmText">Yeniden Göndermek (Repost) istediğinizden emin misiniz?</string>
-    <string name="rememberAllBackMessages">Tıklanan Tüm Yanıtları Hatırla</string>
-    <string name="DisableInstantCamera">Anında Kamerayı Devre Dışı Bırak</string>
+    <string name="rememberAllBackMessages">Tüm yanıtlardan geri dön</string>
+    <string name="DisableInstantCamera">Ek menüsünde kamera önizlemesini gizle</string>
     <string name="showSeconds">Zaman Damgasını Saniyelerle Göster</string>
     <string name="Name">İsim</string>
     <string name="StickerSettings">Çıkartmalar</string>

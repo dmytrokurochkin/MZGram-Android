@@ -66,8 +66,8 @@
     <string name="MZAppearanceGlassMessageMenu">Стеклянное меню сообщения</string>
     <string name="MZAppearanceIconPacks">Наборы иконок</string>
     <string name="MZAppearanceIconPacksInfo">Заменить иконки приложения на свой набор.</string>
-    <string name="MZAppearancePillStack">Плашки</string>
-    <string name="MZAppearancePillStackInfo">Настройка информационных плашек в списке чатов.</string>
+    <string name="MZAppearancePillStack">Быстрая информация в строке поиска</string>
+    <string name="MZAppearancePillStackInfo">Маленькие кнопки в строке поиска показывают погоду, скорость сети, режим «Призрака» и другое</string>
     <string name="MZAppearanceNavigationSub">Меню в правом верхнем углу и боковое меню</string>
     <string name="MZAppNavigation">Навигация в приложении</string>
     <string name="MZGeneral">Основные</string>

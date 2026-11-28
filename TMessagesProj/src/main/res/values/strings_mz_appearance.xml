@@ -86,8 +86,8 @@
     <string name="MZAppearancePowerSaverSettings">Power saving</string>
     <string name="MZAppearanceIconPacks">Icon Packs</string>
     <string name="MZAppearanceIconPacksInfo">Customize icons across the app</string>
-    <string name="MZAppearancePillStack">Pill Stack</string>
-    <string name="MZAppearancePillStackInfo">Display interactive pills in the search field</string>
+    <string name="MZAppearancePillStack">Quick Info in Search Bar</string>
+    <string name="MZAppearancePillStackInfo">Small buttons in the search bar show the weather, network speed, ghost mode and more</string>
     <string name="MZAppearanceNavigationSub">Top-right menu and drawer settings</string>
     <string name="MZAppNavigation">App Navigation</string>
     <string name="MZGeneral">General</string>

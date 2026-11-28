@@ -18,14 +18,14 @@
 
     <!-- General -->
     <string name="MZGeneralSectionHeader">General</string>
-    <string name="MZGeneralDisableNumberRounding">Disable Number Rounding</string>
+    <string name="MZGeneralDisableNumberRounding">Show Exact Numbers</string>
     <string name="MZGeneralDisableNumberRoundingValue">1.23K → 1,234</string>
     <string name="MZGeneralFormatTimeWithSeconds">Format Time with Seconds</string>
     <string name="MZGeneralFormatTimeWithSecondsValue">12:34 → 12:34:56</string>
     <string name="MZGeneralRelativeLastSeen">Relative Last Seen</string>
     <string name="MZGeneralInAppVibration">In-App Vibration</string>
-    <string name="MZGeneralFilterZalgo">Filter \"Zalgo\"</string>
-    <string name="MZGeneralFilterZalgoInfo">Removes stacked combining marks that break text layout. Example: %1$s</string>
+    <string name="MZGeneralFilterZalgo">Clean Up Glitchy Text</string>
+    <string name="MZGeneralFilterZalgoInfo">Removes the piles of extra marks that make some text look broken. Example: %1$s</string>
 
 
     <!-- Download Speed Boost -->
@@ -36,7 +36,7 @@
     <string name="MZGeneralSpeedFast">Fast</string>
     <string name="MZGeneralSpeedUltra">Ultra</string>
     <string name="MZGeneralUploadBoost">Upload Speed Boost</string>
-    <string name="MZGeneralSpeedBoostInfo">Ultra Boost can cause problems with your network or battery. Upload Speed Boost uploads files in bigger chunks and increases traffic usage.</string>
+    <string name="MZGeneralSpeedBoostInfo">“Ultra” loads files fastest but can drain the battery or upset some networks. Upload Speed Boost sends files in bigger pieces and uses more data.</string>
 
     <!-- Storage -->
     <string name="MZGeneralStorageHeader">Storage</string>
@@ -49,7 +49,7 @@
     <!-- Profile -->
     <string name="MZGeneralProfileHeader">Profile</string>
     <string name="MZGeneralHidePhone">Hide Phone Number</string>
-    <string name="MZGeneralShowIdAndDc">Show ID and DC</string>
+    <string name="MZGeneralShowIdAndDc">Show ID and Data Center</string>
     <string name="MZGeneralShowIdAndDcInfo">Shows the user or chat ID and the data center number on the profile page.</string>
 
     <!-- Archive -->
@@ -75,22 +75,22 @@
     <string name="MZGeneralMZGramHeader">Extras</string>
     <string name="MZGeneralMZGramSettings">Advanced settings</string>
     <string name="MZGeneralArcMoments">Message archive</string>
-    <string name="MZGeneralArcMomentsInfo">Saving deleted and edited messages, ghost mode and regex filters. The features keep working while they are on, whether or not you open this screen.</string>
+    <string name="MZGeneralArcMomentsInfo">Saving deleted and edited messages, ghost mode and message filters. The features keep working while they are on, whether or not you open this screen.</string>
     <string name="MZGeneralArcMomentsDisableAll">Turn off all message archive features</string>
     <string name="MZLastActivityFormatted">last activity %1$s</string>
     <string name="MZLastActivityDateFormatted">last activity %1$s</string>
     <string name="MZGeneralNotificationsHeader">Notifications</string>
-    <string name="MZGeneralPushStatus">Push status</string>
+    <string name="MZGeneralPushStatus">Notification Status</string>
     <string name="MZGeneralPushStatusBlocked">blocked by system</string>
-    <string name="MZGeneralPushStatusNoToken">no token</string>
+    <string name="MZGeneralPushStatusNoToken">not connected yet</string>
     <string name="MZGeneralPushStatusNotRegistered">not registered</string>
     <string name="MZGeneralPushStatusNothing">nothing received</string>
     <string name="MZGeneralBatteryOptimization">Battery optimization</string>
-    <string name="MZGeneralBatteryOptimizationOn">Enabled — pushes may be delayed</string>
+    <string name="MZGeneralBatteryOptimizationOn">On — notifications may be late</string>
     <string name="MZGeneralBatteryOptimizationOff">Disabled</string>
     <string name="MZGeneralBatteryOptimizationUnavailable">Battery settings are unavailable on this device</string>
-    <string name="MZGeneralNotificationsInfo">Tap the push status to copy diagnostics to the clipboard — attach it when reporting a notification problem. If battery optimization is enabled, Android may delay or drop pushes while the app is in the background.</string>
-    <string name="MZGeneralGoogleHeader">Google</string>
+    <string name="MZGeneralNotificationsInfo">Tap Notification Status to copy a report, and attach it when you tell us about a notification problem. If battery optimization is on, Android may delay or drop notifications while the app is in the background.</string>
+    <string name="MZGeneralGoogleHeader">System</string>
     <string name="MZGeneralCrashReports">Crash reports</string>
     <string name="MZGeneralCrashReportsInfo">Sends crash stack traces to Firebase Crashlytics so failures can be fixed without a manual report. Off by default; nothing leaves the device while it is off.</string>
     <string name="MZGeneralContentCapture">Share screen content with Android</string>
@@ -190,4 +190,21 @@
     <string name="MZLiteFollowSystemSaver">Follow system battery saver</string>
     <string name="MZLiteFollowSystemSaverInfo">Power saving turns on together with the system battery saver.</string>
     <string name="MZUnknownSettingsOption">There is no such option in MZGram settings.</string>
+    <string name="MZGramGhostArchive">Ghost Mode and Archive</string>
+    <string name="MZPrefsGhostArchiveSummary">Stay invisible, keep deleted messages</string>
+    <string name="MZChatsShowMessageIdInfo">Each message shows its number next to the time.</string>
+    <string name="MZChatsCommentAfterForwardInfo">When you forward with a comment, the comment is sent after the messages, not before them.</string>
+    <string name="MZChatsUnreadBadgeOnBackInfo">Inside a chat, the back arrow shows how many unread messages wait in other chats.</string>
+    <string name="MZChatsTakeGifAsVideoInfo">A GIF opened full screen gets a play bar, so you can pause and rewind it.</string>
+    <string name="MZGeneralMediaPreviewInfo">A small picture of the last photo or video appears next to the message.</string>
+    <string name="MZGeneralIPv6Info">Connect using the newer kind of internet address when your network has it. Turn it off if chats stop loading.</string>
+    <string name="MZChatsDeleteForEveryoneInfo">When you delete a chat or messages, the “Also delete for” box is already ticked.</string>
+    <string name="MZChatsDisableGlobalSearchInfo">Public channels, groups and bots you haven\'t joined don\'t appear in search.</string>
+    <string name="MZChatsRememberRepliesInfo">After you jump through several replies, the arrow button takes you back step by step to where you were.</string>
+    <string name="MZChatsShowOnlineStatusInfo">A dot on people\'s photos: green — online now, yellow — online in the last 15 minutes.</string>
+    <string name="MZChatsProximityInfo">Holding the phone to your ear won\'t play voice messages through the earpiece or turn off the screen in calls.</string>
+    <string name="MZChatsVideoBitrateInfo">Videos you send are squeezed less: they look sharper but are bigger and take longer to send.</string>
+    <string name="MZChatsInstantCameraInfo">The camera tile shows no live picture and turns the camera on only when you tap it.</string>
+    <string name="MZChatsAdminShortcutsInfo">In groups and channels you manage, the ⋮ menu gets Members, Admins, Permissions, Recent Actions and Statistics.</string>
+    <string name="MZAppearanceSenderMiniAvatarsInfo">In groups in the chat list, a small photo of the sender appears before their name.</string>
 </resources>

@@ -16,7 +16,7 @@
     <string name="PhotoCopied">Фото скопировано в буфер обмена</string>
     <string name="ToTheBeginning">К началу</string>
     <string name="DateOfForwardedMsg">Показывать дату пересылки сообщений</string>
-    <string name="ShowMessageID">Показывать ID сообщения</string>
+    <string name="ShowMessageID">Показывать номер сообщения</string>
     <string name="ShowRPCError">Показывать ошибки RPC</string>
     <string name="ShowPremiumStickersAnimation">Показывать анимацию Premium-стикеров</string>
     <string name="AppIconColorful">Красочная</string>
@@ -42,9 +42,9 @@
     <string name="ShowOnlineStatus">Показывать онлайн-статус</string>
     <string name="ShowOnlineStatusNotice">Отображать онлайн-статус других людей рядом с фотографией их профиля в группах.</string>
     <string name="DoActionsInCommonGroups">Применить в общих группах</string>
-    <string name="ShowFullAbout">Всегда разворачивать описание чатов</string>
+    <string name="ShowFullAbout">Всегда показывать описание целиком</string>
     <string name="TypeMessageHintUseGroupName">Название группы как текст подсказки в поле ввода</string>
-    <string name="HideBotButtonInInputField">Скрыть кнопку бота в поле ввода</string>
+    <string name="HideBotButtonInInputField">Скрыть кнопку команд бота</string>
     <string name="ShowSendAsUnderMessageHint">Показывать отправителя под подсказкой в поле ввода</string>
     <string name="CheckAllForum">Добавить форум</string>
     <string name="DecorationNone">Не выбрано</string>
@@ -62,7 +62,7 @@
     <string name="DisableDialogsFloatingButton">Скрыть плавающую кнопку</string>
     <string name="CenterActionBarTitleType">Заголовок по центру</string>
     <string name="ShowQuickReplyInBotCommands">Показывать кнопку быстрого ответа в поле ввода</string>
-    <string name="PushServiceType">Тип сервиса уведомлений</string>
+    <string name="PushServiceType">Как приходят уведомления</string>
     <string name="PushServiceTypeInApp">В приложении</string>
     <string name="PushServiceTypeInAppDialog">Показывать постоянное уведомление</string>
     <string name="PushServiceTypeUnifiedGateway">Шлюз UnifiedPush</string>
@@ -96,9 +96,9 @@
     <string name="SendWithPangu">Отправить с Pangu</string>
     <string name="SendWithoutPangu">Отправить без Pangu</string>
     <string name="DefaultHlsVideoQuality">Качество видео HLS по умолчанию</string>
-    <string name="DisableBotOpenButton">Отключить кнопку открытия бота</string>
+    <string name="DisableBotOpenButton">Скрыть кнопку «Открыть» у ботов</string>
     <string name="CustomTitleUserName">Имя пользователя в качестве заголовка</string>
-    <string name="EnhancedVideoBitrate">Улучшить общий битрейт видео</string>
+    <string name="EnhancedVideoBitrate">Выше качество отправленных видео</string>
     <string name="ActionBarButtons">Кнопки панели действий</string>
     <string name="VideoPlayerDecoder">Видео декодер</string>
     <string name="VideoPlayerDecoderPreferSW">Предпочтение SW</string>

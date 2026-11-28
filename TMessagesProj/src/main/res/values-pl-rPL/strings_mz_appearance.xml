@@ -66,8 +66,8 @@
     <string name="MZAppearanceGlassMessageMenuBlurOff">Szklane menu wymaga rozmycia, które jest obecnie wyłączone.</string>
     <string name="MZAppearanceIconPacks">Paczki ikon</string>
     <string name="MZAppearanceIconPacksInfo">Dostosuj ikony w całej aplikacji</string>
-    <string name="MZAppearancePillStack">Pigułki</string>
-    <string name="MZAppearancePillStackInfo">Pokazuj interaktywne pigułki w polu wyszukiwania</string>
+    <string name="MZAppearancePillStack">Szybkie informacje w pasku wyszukiwania</string>
+    <string name="MZAppearancePillStackInfo">Małe przyciski w pasku wyszukiwania pokazują pogodę, szybkość sieci, tryb ducha i więcej</string>
     <string name="MZAppearanceNavigationSub">Menu w prawym górnym rogu i ustawienia szuflady</string>
     <string name="MZAppNavigation">Nawigacja aplikacji</string>
     <string name="MZGeneral">Ogólne</string>

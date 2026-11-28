@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Haz el cliente a tu medida</string>
+    <string name="MZGramInfo">Modo fantasma, archivo, apariencia, plugins</string>
     <string name="MZGramChats">Chats</string>
     <string name="AddCommaAfterMention">Añadir coma tras la mención</string>
     <string name="MZGramCategories">Categorías</string>

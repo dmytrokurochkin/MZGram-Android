@@ -262,7 +262,7 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
 
     @Override
     protected String getActionBarTitle() {
-        return getString(R.string.MZGeneralArcMoments);
+        return getString(R.string.MZGramGhostArchive);
     }
 
     @Override

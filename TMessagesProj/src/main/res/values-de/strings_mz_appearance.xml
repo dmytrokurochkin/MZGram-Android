@@ -67,8 +67,8 @@
     <string name="MZAppearancePowerSaverSettings">Energiesparen</string>
     <string name="MZAppearanceIconPacks">Symbolpakete</string>
     <string name="MZAppearanceIconPacksInfo">Symbole in der ganzen App</string>
-    <string name="MZAppearancePillStack">Pill-Stapel</string>
-    <string name="MZAppearancePillStackInfo">Interaktive Pills im Suchfeld</string>
+    <string name="MZAppearancePillStack">Schnellinfos in der Suchleiste</string>
+    <string name="MZAppearancePillStackInfo">Kleine Tasten in der Suchleiste zeigen Wetter, Netzgeschwindigkeit, Geistermodus und mehr</string>
     <string name="MZAppearanceNavigationSub">Menü oben rechts und Seitenleiste</string>
     <string name="MZAppNavigation">App-Navigation</string>
     <string name="MZGeneral">Allgemein</string>

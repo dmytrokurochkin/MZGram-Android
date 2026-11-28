@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">اجعل التطبيق خاصًا بك حقًا</string>
+    <string name="MZGramInfo">وضع الشبح، الأرشيف، المظهر، الإضافات</string>
     <string name="MZGramChats">المحادثات</string>
     <string name="AddCommaAfterMention">إضافة فاصلة بعد الإشارة</string>
     <string name="MZGramCategories">الفئات</string>

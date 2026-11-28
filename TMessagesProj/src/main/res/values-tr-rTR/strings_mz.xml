@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">İstemciyi gerçekten kendine göre yap</string>
+    <string name="MZGramInfo">Hayalet modu, arşiv, görünüm, eklentiler</string>
     <string name="MZGramChats">Sohbetler</string>
     <string name="AddCommaAfterMention">Bahsetmeden sonra virgül</string>
     <string name="MZGramCategories">Kategoriler</string>

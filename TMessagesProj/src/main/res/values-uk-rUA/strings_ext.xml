@@ -15,7 +15,7 @@
     <string name="PhotoCopied">Фото скопійовано до буфера обміну</string>
     <string name="ToTheBeginning">На початок</string>
     <string name="DateOfForwardedMsg">Показувати дату на пересланих повідомленнях</string>
-    <string name="ShowMessageID">Показати ID повідомлення</string>
+    <string name="ShowMessageID">Показувати номер повідомлення</string>
     <string name="ShowRPCError">Показувати помилки RPC</string>
     <string name="ShowPremiumStickersAnimation">Показувати анімацію Premium наліпок</string>
     <string name="AppIconColorful">Барвистість</string>
@@ -41,9 +41,9 @@
     <string name="ShowOnlineStatus">Показувати онлайн-статус</string>
     <string name="ShowOnlineStatusNotice">Показує онлайн-статус інших людей поруч із зображенням профілю в групах.</string>
     <string name="DoActionsInCommonGroups">Застосувати у спільних групах</string>
-    <string name="ShowFullAbout">Завжди розгортати опис чату</string>
+    <string name="ShowFullAbout">Завжди показувати весь опис</string>
     <string name="TypeMessageHintUseGroupName">Назва групи як текст підказки у полі введення</string>
-    <string name="HideBotButtonInInputField">Сховати кнопку бота в полі вводу</string>
+    <string name="HideBotButtonInInputField">Сховати кнопку команд бота</string>
     <string name="ShowSendAsUnderMessageHint">Показувати відправника у полі введення</string>
     <string name="CheckAllForum">Додати форум</string>
     <string name="DecorationNone">Не обрано</string>
@@ -61,7 +61,7 @@
     <string name="DisableDialogsFloatingButton">Сховати плаваючу кнопку</string>
     <string name="CenterActionBarTitleType">Заголовок по центру</string>
     <string name="ShowQuickReplyInBotCommands">Показувати швидку відповідь у командах бота</string>
-    <string name="PushServiceType">Служба Push-сповіщень</string>
+    <string name="PushServiceType">Як надходять сповіщення</string>
     <string name="PushServiceTypeInApp">У застосунку</string>
     <string name="PushServiceTypeInAppDialog">Показувати постійне сповіщення</string>
     <string name="SendMp4DocumentAsVideo">Надіслати MP4 «без стиснення» як відео</string>
@@ -94,9 +94,9 @@
     <string name="SendWithPangu">Надіслати з Pangu</string>
     <string name="SendWithoutPangu">Надіслати без Pangu</string>
     <string name="DefaultHlsVideoQuality">Якість відео HLS за замовчуванням</string>
-    <string name="DisableBotOpenButton">Вимкнути кнопку відкриття бота</string>
+    <string name="DisableBotOpenButton">Сховати кнопку «Відкрити» біля ботів</string>
     <string name="CustomTitleUserName">Використовувати ім\'я користувача як заголовок</string>
-    <string name="EnhancedVideoBitrate">Покращений бітрейт відео</string>
+    <string name="EnhancedVideoBitrate">Вища якість надісланих відео</string>
     <string name="ActionBarButtons">Кнопки панелі дій</string>
     <string name="VideoPlayerDecoder">Декодер відео</string>
     <string name="VideoPlayerDecoderPreferSW">Перевага програмному</string>

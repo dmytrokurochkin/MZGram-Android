@@ -56,7 +56,7 @@
     <string name="ClearDeleted">Limpar apagadas</string>
     <string name="ClearDeletedAlertMessage">Tem certeza de que deseja limpar todas as mensagens apagadas deste chat?</string>
     <string name="ForwardsRestrictedInfoArcDeleted">O encaminhamento não é permitido.</string>
-    <string name="RegexFiltersNotice">Toque para editar.</string>
+    <string name="RegexFiltersNotice">Oculta mensagens com as palavras que você escolher. Toque para defini-las.</string>
     <string name="RegexFiltersImport">Importar</string>
     <string name="RegexFiltersExport">Exportar</string>
     <string name="RegexFiltersImportSuccess">Filtros importados.</string>
@@ -199,8 +199,8 @@
     <string name="CreateCodeLanguage">Linguagem</string>
     <string name="NoCaptionForward">Encaminhar sem legenda</string>
     <string name="NoCaptionForwardShort">Sem legenda</string>
-    <string name="PreferCommonGroupsTab">Preferir aba Grupos</string>
-    <string name="PreferCommonGroupsTabNotice">Seleciona automaticamente a aba \"Grupos\" em vez de \"Presentes\" sempre que possível.</string>
+    <string name="PreferCommonGroupsTab">Abrir primeiro os grupos em comum</string>
+    <string name="PreferCommonGroupsTabNotice">No perfil, abre a aba Grupos em vez de Presentes, quando houver.</string>
     <string name="GroupedMessageMenu">Menu de mensagem agrupado</string>
     <string name="GroupedMessageMenuNotice">Move as ações principais para a parte inferior do menu.</string>
     <string name="CopySticker">Copiar Sticker</string>
@@ -235,7 +235,7 @@
     <string name="TestBackendOff">Esta conta se conectará ao servidor de produção.</string>
     <string name="DidNotGetTheCodeBlameDurov">Se você não recebeu o código em outro dispositivo ou não tem o Telegram conectado em outro aparelho, use o aplicativo oficial do Telegram para receber o código.\n\nO Telegram **desativou o login por SMS** em aplicativos de terceiros. Usuários que entram em aplicativos de terceiros só podem receber códigos de login via Telegram.\n\nNão podemos ajudar com isso. Se tiver problemas para entrar, entre em contato com o suporte do Telegram.</string>
     <string name="QRLoginMessage">Escaneie o código QR com outro dispositivo para entrar.</string>
-    <string name="DnsType">Resolução DNS</string>
+    <string name="DnsType">Busca de endereços (DNS)</string>
     <string name="DnsTypeSystem">Sistema</string>
     <string name="CustomDoH">DoH personalizado</string>
     <string name="PinnedReactions">Reações Fixadas</string>
@@ -297,7 +297,7 @@
     <string name="SaveLocalLastSeen">Salvar data do visto por último</string>
     <string name="CopyVideoFrame">Copiar quadro</string>
     <string name="SetLocalName">Definir nome local</string>
-    <string name="DeleteChatForBothSides">Marcar \"Apagar também para\" por padrão</string>
+    <string name="DeleteChatForBothSides">Apagar para todos por padrão</string>
     <string name="BackAnimationStyle">Animação de navegação</string>
     <string name="BackAnimationClassic">Clássica</string>
     <string name="BackAnimationSpring">Mola</string>

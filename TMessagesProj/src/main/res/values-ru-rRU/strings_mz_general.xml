@@ -15,14 +15,14 @@
 
     <!-- General -->
     <string name="MZGeneralSectionHeader">Основные</string>
-    <string name="MZGeneralDisableNumberRounding">Не округлять числа</string>
+    <string name="MZGeneralDisableNumberRounding">Показывать точные числа</string>
     <string name="MZGeneralDisableNumberRoundingValue">1,23 тыс. → 1 234</string>
     <string name="MZGeneralFormatTimeWithSeconds">Показывать секунды</string>
     <string name="MZGeneralFormatTimeWithSecondsValue">12:34 → 12:34:56</string>
     <string name="MZGeneralRelativeLastSeen">Относительное время в сети</string>
     <string name="MZGeneralInAppVibration">Вибрация в приложении</string>
-    <string name="MZGeneralFilterZalgo">Фильтровать «Zalgo»</string>
-    <string name="MZGeneralFilterZalgoInfo">Убирает комбинируемые символы, ломающие вёрстку текста: Z̷͍͌ā̸̜l̸̞̂g̷͍̝o̶̩̓ превращается в Zalgo.</string>
+    <string name="MZGeneralFilterZalgo">Исправлять испорченный текст</string>
+    <string name="MZGeneralFilterZalgoInfo">Убирает нагромождения лишних знаков, из-за которых текст выглядит испорченным. Пример: %1$s</string>
 
 
     <!-- Download Speed Boost -->
@@ -33,7 +33,7 @@
     <string name="MZGeneralSpeedFast">Быстро</string>
     <string name="MZGeneralSpeedUltra">Ультра</string>
     <string name="MZGeneralUploadBoost">Ускорение выгрузки</string>
-    <string name="MZGeneralSpeedBoostInfo">Режим «Ультра» может вызвать проблемы с сетью или аккумулятором. Ускорение выгрузки отправляет файлы более крупными частями и увеличивает расход трафика.</string>
+    <string name="MZGeneralSpeedBoostInfo">«Ультра» загружает файлы быстрее всего, но может сажать батарею или мешать некоторым сетям. Ускорение выгрузки отправляет файлы более крупными частями и тратит больше трафика.</string>
 
     <!-- Storage -->
     <string name="MZGeneralStorageHeader">Хранилище</string>
@@ -45,7 +45,7 @@
     <!-- Profile -->
     <string name="MZGeneralProfileHeader">Профиль</string>
     <string name="MZGeneralHidePhone">Скрыть номер телефона</string>
-    <string name="MZGeneralShowIdAndDc">Показывать ID и DC</string>
+    <string name="MZGeneralShowIdAndDc">Показывать ID и дата-центр</string>
     <string name="MZGeneralShowIdAndDcInfo">Показывает ID пользователя или чата и номер дата-центра в профиле.</string>
 
     <!-- Archive -->
@@ -71,23 +71,23 @@
     <string name="MZGeneralSavePathInfoFolder">Файлы сохраняются в Downloads/%1$s. Только буквы, цифры, пробел, точка, дефис и подчёркивание.</string>
     <string name="MZGeneralMZGramHeader">Дополнительно</string>
     <string name="MZGeneralArcMoments">Архив сообщений</string>
-    <string name="MZGeneralArcMomentsInfo">Сохранение удалённых и изменённых сообщений, режим призрака и regex-фильтры. Функции работают, пока включены, — даже если не открывать этот экран.</string>
+    <string name="MZGeneralArcMomentsInfo">Сохранение удалённых и изменённых сообщений, режим «Призрака» и фильтры сообщений. Функции работают, пока включены, независимо от того, открываете ли вы этот экран.</string>
     <string name="MZGeneralArcMomentsDisableAll">Отключить все функции архива сообщений</string>
     <string name="MZLastActivityFormatted">последняя активность %1$s</string>
     <string name="MZLastActivityDateFormatted">последняя активность %1$s</string>
     <string name="MZBottomNavigationModeFloating">Плавающая</string>
     <string name="MZGeneralNotificationsHeader">Уведомления</string>
-    <string name="MZGeneralPushStatus">Состояние пушей</string>
+    <string name="MZGeneralPushStatus">Состояние уведомлений</string>
     <string name="MZGeneralPushStatusBlocked">заблокированы системой</string>
-    <string name="MZGeneralPushStatusNoToken">нет токена</string>
+    <string name="MZGeneralPushStatusNoToken">ещё не подключено</string>
     <string name="MZGeneralPushStatusNotRegistered">не зарегистрирован</string>
     <string name="MZGeneralPushStatusNothing">ничего не приходило</string>
     <string name="MZGeneralBatteryOptimization">Оптимизация батареи</string>
-    <string name="MZGeneralBatteryOptimizationOn">Включена — пуши могут опаздывать</string>
+    <string name="MZGeneralBatteryOptimizationOn">Включена — уведомления могут опаздывать</string>
     <string name="MZGeneralBatteryOptimizationOff">Отключена</string>
     <string name="MZGeneralBatteryOptimizationUnavailable">Настройки батареи недоступны на этом устройстве</string>
-    <string name="MZGeneralNotificationsInfo">Нажмите на состояние пушей, чтобы скопировать диагностику в буфер — прикладывайте её к сообщению о проблеме с уведомлениями. Если оптимизация батареи включена, Android может задерживать или терять пуши, пока приложение в фоне.</string>
-    <string name="MZGeneralGoogleHeader">Google</string>
+    <string name="MZGeneralNotificationsInfo">Нажмите «Состояние уведомлений», чтобы скопировать отчёт, и приложите его, когда сообщаете о проблеме с уведомлениями. Если оптимизация батареи включена, Android может задерживать или терять уведомления, пока приложение в фоне.</string>
+    <string name="MZGeneralGoogleHeader">Система</string>
     <string name="MZGeneralCrashReports">Отчёты о сбоях</string>
     <string name="MZGeneralCrashReportsInfo">Отправляет стек падений в Firebase Crashlytics, чтобы их чинили без ручных баг-репортов. По умолчанию выключено, и пока выключено, с устройства ничего не уходит.</string>
     <string name="MZGeneralContentCapture">Доступ системы к тексту на экране</string>
@@ -187,4 +187,22 @@
     <string name="MZUnknownSettingsOption">В настройках MZGram нет такой опции.</string>
     <string name="MZGeneralMZGramSettings">Расширенные настройки</string>
     <string name="MZArcDatabaseImportInfo">Удалённые и изменённые сообщения из этого файла добавятся к уже сохранённым. Поддерживаются экспорты из MZGram и других клиентов. Медиа из другого приложения могут быть недоступны.</string>
+    <string name="MZGramGhostArchive">Режим «Призрака» и архив</string>
+    <string name="MZPrefsGhostArchiveSummary">Быть невидимым, сохранять удалённые сообщения</string>
+    <string name="MZChatsShowMessageIdInfo">Рядом со временем каждого сообщения виден его номер.</string>
+    <string name="MZChatsCommentAfterForwardInfo">Когда вы пересылаете с комментарием, комментарий приходит после сообщений, а не перед ними.</string>
+    <string name="MZChatsUnreadBadgeOnBackInfo">В чате стрелка «Назад» показывает, сколько непрочитанных сообщений ждёт в других чатах.</string>
+    <string name="MZChatsTakeGifAsVideoInfo">У GIF на весь экран появляется полоса воспроизведения: можно поставить на паузу и перемотать.</string>
+    <string name="MZGeneralMediaPreviewInfo">Рядом с последним сообщением видно маленькое фото или кадр видео.</string>
+    <string name="MZGeneralIPv6Info">Подключаться через новый тип интернет-адресов, если сеть его поддерживает. Выключите, если чаты перестали загружаться.</string>
+    <string name="PushServiceTypeFCM">Сервисы Google Play</string>
+    <string name="MZChatsDeleteForEveryoneInfo">Когда вы удаляете чат или сообщения, пункт «Также удалить для» уже отмечен.</string>
+    <string name="MZChatsDisableGlobalSearchInfo">Публичные каналы, группы и боты, к которым вы не присоединились, не появляются в поиске.</string>
+    <string name="MZChatsRememberRepliesInfo">Когда вы переходите между несколькими ответами, кнопка-стрелка возвращает вас шаг за шагом туда, где вы были.</string>
+    <string name="MZChatsShowOnlineStatusInfo">Точка на фото людей: зелёная — сейчас в сети, жёлтая — была в сети в последние 15 минут.</string>
+    <string name="MZChatsProximityInfo">Когда вы подносите телефон к уху, голосовые не переключаются на разговорный динамик, а экран в звонках не гаснет.</string>
+    <string name="MZChatsVideoBitrateInfo">Отправленные видео сжимаются меньше: они чётче, но больше и дольше отправляются.</string>
+    <string name="MZChatsInstantCameraInfo">Плитка камеры не показывает живую картинку и включает камеру только после нажатия.</string>
+    <string name="MZChatsAdminShortcutsInfo">В группах и каналах, которыми вы управляете, в меню ⋮ появляются «Участники», «Администраторы», «Разрешения», «Недавние действия» и «Статистика».</string>
+    <string name="MZAppearanceSenderMiniAvatarsInfo">В группах в списке чатов перед именем отправителя видно его маленькое фото.</string>
 </resources>

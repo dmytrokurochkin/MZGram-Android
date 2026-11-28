@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Faites vraiment de ce client le vôtre</string>
+    <string name="MZGramInfo">Mode fantôme, archive, apparence, plugins</string>
     <string name="MZGramChats">Discussions</string>
     <string name="AddCommaAfterMention">Virgule après une mention</string>
     <string name="MZGramCategories">Catégories</string>

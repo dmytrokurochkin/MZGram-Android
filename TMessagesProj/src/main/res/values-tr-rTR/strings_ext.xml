@@ -15,7 +15,7 @@
     <string name="PhotoCopied">Fotoğraf panoya kopyalandı</string>
     <string name="ToTheBeginning">Başa Dön</string>
     <string name="DateOfForwardedMsg">İletilen Mesajlarda Tarihi Göster</string>
-    <string name="ShowMessageID">Mesaj Kimliğini (ID) Göster</string>
+    <string name="ShowMessageID">Mesaj numarasını göster</string>
     <string name="ShowRPCError">RPC Hatalarını Ekranda Bildir (Toast)</string>
     <string name="ShowPremiumStickersAnimation">Premium Çıkartma Animasyonlarını Göster</string>
     <string name="AppIconColorful">Renkli</string>
@@ -41,9 +41,9 @@
     <string name="ShowOnlineStatus">Çevrimiçi Durumu Göster</string>
     <string name="ShowOnlineStatusNotice">Gruplarda diğer kişilerin çevrimiçi durumunu profil fotoğraflarının yanında gösterin.</string>
     <string name="DoActionsInCommonGroups">Ortak gruplarda uygulandı</string>
-    <string name="ShowFullAbout">Sohbet Açıklamasını Her Zaman Genişlet</string>
+    <string name="ShowFullAbout">Açıklamayı her zaman tam göster</string>
     <string name="TypeMessageHintUseGroupName">Grup Adını İpucu Metni Olarak Kullan</string>
-    <string name="HideBotButtonInInputField">Giriş Alanında Bot Butonunu Gizle</string>
+    <string name="HideBotButtonInInputField">Bot komutları düğmesini gizle</string>
     <string name="ShowSendAsUnderMessageHint">Mesaj İpucunun Altında Göndereni Göster</string>
     <string name="CheckAllForum">Forum ekle</string>
     <string name="DecorationNone">Yok</string>
@@ -60,7 +60,7 @@
     <string name="DisableDialogsFloatingButton">Yüzen Butonu Gizle</string>
     <string name="CenterActionBarTitleType">Ortalanmış Başlık Kullan</string>
     <string name="ShowQuickReplyInBotCommands">Bot Komutlarında Hızlı Yanıtı Göster</string>
-    <string name="PushServiceType">Bildirim (Push) Servisi Türü</string>
+    <string name="PushServiceType">Bildirimler nasıl gelir</string>
     <string name="PushServiceTypeInApp">Uygulama İçi</string>
     <string name="PushServiceTypeInAppDialog">Kalıcı Bildirimleri Göster</string>
     <string name="SendMp4DocumentAsVideo">MP4 Belgesini Video Olarak Gönder</string>
@@ -93,9 +93,9 @@
     <string name="SendWithPangu">Pangu ile gönder</string>
     <string name="SendWithoutPangu">Pangu olmadan gönder</string>
     <string name="DefaultHlsVideoQuality">Varsayılan HLS Video Kalitesi</string>
-    <string name="DisableBotOpenButton">Bot Açma Butonunu Devre Dışı Bırak</string>
+    <string name="DisableBotOpenButton">Botlarda “Aç” düğmesini gizle</string>
     <string name="CustomTitleUserName">Kullanıcı Adını Başlık Olarak Kullan</string>
-    <string name="EnhancedVideoBitrate">Geliştirilmiş Paylaşılan Video Bit Hızı</string>
+    <string name="EnhancedVideoBitrate">Gönderilen videolarda daha yüksek kalite</string>
     <string name="ActionBarButtons">Eylem Çubuğu Butonları</string>
     <string name="VideoPlayerDecoder">Video Çözücü</string>
     <string name="VideoPlayerDecoderPreferSW">Yazılım (SW) Tercih Et</string>

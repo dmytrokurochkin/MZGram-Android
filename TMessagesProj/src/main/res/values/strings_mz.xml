@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGram" translatable="false">MZGram</string>
-    <string name="MZGramInfo">Make the client truly yours</string>
+    <string name="MZGramInfo">Ghost mode, archive, appearance, plugins</string>
 
 
     <string name="MZGramChats">Chats</string>
@@ -71,8 +71,8 @@
     <string name="ProxyDisableOnVpn" translatable="false">VPN</string>
     <string name="ProxyDisableOnMobileData">Mobile data</string>
     <string name="ProxyDisableOnWiFi" translatable="false">Wi-Fi</string>
-    <string name="MainTabsHideCallsSettings">Hide Calls tab</string>
-    <string name="MainTabsHideProfile">Hide Profile tab</string>
+    <string name="MainTabsHideCallsSettings">Hide Calls Tab</string>
+    <string name="MainTabsHideProfile">Hide Profile Tab</string>
     <string name="MZBotWebViewUpdate">Update WebView</string>
     <string name="MZProfilerStart">Start jank profiler</string>
     <string name="MZProfilerStop">Stop profiler and share report</string>

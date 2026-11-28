@@ -15,7 +15,7 @@
     <string name="PhotoCopied">Foto copiada para a área de transferência</string>
     <string name="ToTheBeginning">Ir para o início</string>
     <string name="DateOfForwardedMsg">Mostrar data nas mensagens encaminhadas</string>
-    <string name="ShowMessageID">Mostrar ID da mensagem</string>
+    <string name="ShowMessageID">Mostrar número da mensagem</string>
     <string name="ShowRPCError">Erros de RPC em toast</string>
     <string name="ShowPremiumStickersAnimation">Mostrar animação de stickers premium</string>
     <string name="AppIconColorful">Colorido</string>
@@ -41,9 +41,9 @@
     <string name="ShowOnlineStatus">Mostrar status online</string>
     <string name="ShowOnlineStatusNotice">Exibe o status online dos usuários ao lado da foto de perfil nos grupos.</string>
     <string name="DoActionsInCommonGroups">Aplicar em grupos comuns</string>
-    <string name="ShowFullAbout">Sempre expandir descrição do chat</string>
+    <string name="ShowFullAbout">Sempre mostrar a descrição completa</string>
     <string name="TypeMessageHintUseGroupName">Usar o nome do grupo como dica de preenchimento</string>
-    <string name="HideBotButtonInInputField">Ocultar botão do bot no campo de entrada</string>
+    <string name="HideBotButtonInInputField">Ocultar botão de comandos do bot</string>
     <string name="ShowSendAsUnderMessageHint">Mostrar o remetente abaixo da dica da mensagem</string>
     <string name="CheckAllForum">Adicionar fórum</string>
     <string name="DecorationNone">Nenhum</string>
@@ -60,7 +60,7 @@
     <string name="DisableDialogsFloatingButton">Ocultar botão flutuante</string>
     <string name="CenterActionBarTitleType">Usar título centralizado</string>
     <string name="ShowQuickReplyInBotCommands">Mostrar resposta rápida nos comandos do bot</string>
-    <string name="PushServiceType">Tipo de serviço push</string>
+    <string name="PushServiceType">Como as notificações chegam</string>
     <string name="PushServiceTypeInApp">No aplicativo</string>
     <string name="PushServiceTypeInAppDialog">Mostrar notificações residentes</string>
     <string name="SendMp4DocumentAsVideo">Enviar documento MP4 como vídeo</string>
@@ -93,9 +93,9 @@
     <string name="SendWithPangu">Enviar com Pangu</string>
     <string name="SendWithoutPangu">Enviar sem Pangu</string>
     <string name="DefaultHlsVideoQuality">Qualidade padrão de vídeo HLS</string>
-    <string name="DisableBotOpenButton">Desativar botão de abrir do bot</string>
+    <string name="DisableBotOpenButton">Ocultar o botão “Abrir” dos bots</string>
     <string name="CustomTitleUserName">Usar nome de usuário como título</string>
-    <string name="EnhancedVideoBitrate">Taxa de bits de vídeo aprimorada</string>
+    <string name="EnhancedVideoBitrate">Mais qualidade nos vídeos enviados</string>
     <string name="ActionBarButtons">Botões da barra de ação</string>
     <string name="VideoPlayerDecoder">Decodificador de vídeo</string>
     <string name="VideoPlayerDecoderPreferSW">Preferir SW</string>

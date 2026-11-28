@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Deixe o app realmente do seu jeito</string>
+    <string name="MZGramInfo">Modo fantasma, arquivo, aparência, plugins</string>
     <string name="MZGramChats">Conversas</string>
     <string name="AddCommaAfterMention">Vírgula após menção</string>
     <string name="MZGramCategories">Categorias</string>

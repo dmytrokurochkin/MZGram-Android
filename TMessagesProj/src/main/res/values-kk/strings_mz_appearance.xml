@@ -67,8 +67,8 @@
     <string name="MZAppearancePowerSaverSettings">Қуат үнемдеу</string>
     <string name="MZAppearanceIconPacks">Белгішелер жинақтары</string>
     <string name="MZAppearanceIconPacksInfo">Бүкіл қолданбадағы белгішелер</string>
-    <string name="MZAppearancePillStack">Белгілер тізбегі</string>
-    <string name="MZAppearancePillStackInfo">Іздеу өрісіндегі интерактивті белгілер</string>
+    <string name="MZAppearancePillStack">Іздеу жолағындағы жылдам ақпарат</string>
+    <string name="MZAppearancePillStackInfo">Іздеу жолағындағы кішкентай түймелер ауа райын, желі жылдамдығын, елес режимін және т.б. көрсетеді</string>
     <string name="MZAppearanceNavigationSub">Жоғары оң жақ мәзір және бүйір панелі</string>
     <string name="MZAppNavigation">Қолданба навигациясы</string>
     <string name="MZGeneral">Жалпы</string>

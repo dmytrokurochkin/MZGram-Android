@@ -114,6 +114,11 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
     private int relativeLastSeenRow;
     private int hidePhoneRow;
     private int showIdAndDcRow;
+    // MZGram: these were only in the hidden advanced screen, so nobody could change them
+    private int nameOrderRow = -1;
+    private int mediaPreviewRow = -1;
+    private int showFullAboutRow = -1;
+    private int preferGroupsTabRow = -1;
     private int profileDividerRow;
 
     private int archiveHeaderRow;
@@ -165,6 +170,7 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
         generalHeaderRow = addRow("generalHeader");
         disableNumberRoundingRow = addRow("disableNumberRounding");
         formatTimeWithSecondsRow = addRow("formatTimeWithSeconds");
+        nameOrderRow = addRow("nameOrder", "NameOrder");
         inAppVibrationRow = addRow("inAppVibration");
         filterZalgoRow = addRow("filterZalgo");
         generalDividerRow = addRow();
@@ -191,11 +197,14 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
         profileHeaderRow = addRow("profileHeader");
         relativeLastSeenRow = addRow("relativeLastSeen");
         hidePhoneRow = addRow("hidePhone");
+        showFullAboutRow = addRow("showFullAbout", "ShowFullAbout");
+        preferGroupsTabRow = addRow("preferCommonGroupsTab", "PreferCommonGroupsTab");
         showIdAndDcRow = addRow("showIdAndDc");
         profileDividerRow = addRow();
 
         archiveHeaderRow = addRow("archiveHeader");
         sortByUnreadRow = addRow("sortByUnread", "SortByUnread");
+        mediaPreviewRow = addRow("mediaPreview", "MediaPreview");
         unlimitedPinnedRow = addRow("unlimitedPinnedDialogs", "UnlimitedPinnedDialogs");
         hideArchiveRow = addRow("hideArchive");
         archiveOnPullRow = ExtConfig.INSTANCE.getHideArchive().Bool() ? -1 : addRow("archiveOnPull");
@@ -462,6 +471,11 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
             return;
         }
 
+        if (position == nameOrderRow) {
+            showNameOrderSelector();
+            return;
+        }
+
         if (position == customDoHRow) {
             showCustomDoHDialog();
             return;
@@ -507,6 +521,12 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
             item = ExtConfig.INSTANCE.getSaveToChatSubfolder();
         } else if (position == sortByUnreadRow) {
             item = ExtConfig.INSTANCE.getSortByUnread();
+        } else if (position == mediaPreviewRow) {
+            item = CoreConfig.mediaPreview;
+        } else if (position == showFullAboutRow) {
+            item = ExtConfig.INSTANCE.getShowFullAbout();
+        } else if (position == preferGroupsTabRow) {
+            item = ExtConfig.INSTANCE.getPreferCommonGroupsTab();
         } else if (position == residentNotificationRow) {
             item = ExtConfig.INSTANCE.getPushServiceTypeInAppDialog();
         } else if (position == notificationBubblesRow) {
@@ -546,6 +566,9 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
         if (position == hidePhoneRow) {
             getNotificationCenter().postNotificationName(NotificationCenter.mainUserInfoChanged);
             rebuildAll();
+        }
+        if (position == mediaPreviewRow) {
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
         }
         if (position == sortByUnreadRow) {
             getMessagesController().sortDialogs(null);
@@ -714,6 +737,28 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
                 getString(R.string.CustomDoH)};
     }
 
+    private CharSequence[] nameOrderOptions() {
+        return new CharSequence[]{getString(R.string.LastFirst), getString(R.string.FirstLast)};
+    }
+
+    private void showNameOrderSelector() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        showDialog(org.mzgram.settings.utils.MZChoice.create(getParentActivity(), getString(R.string.NameOrder), nameOrderOptions(),
+                CoreConfig.nameOrder.Int(), (dialog, which) -> {
+            if (CoreConfig.nameOrder.Int() == which) {
+                return;
+            }
+            CoreConfig.nameOrder.setConfigInt(which);
+            if (listAdapter != null) {
+                listAdapter.notifyItemChanged(nameOrderRow);
+            }
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+            showRestartHint();
+        }));
+    }
+
     private void showDnsTypeSelector() {
         if (getParentActivity() == null) {
             return;
@@ -840,7 +885,9 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
 
     private String formatPushStatus() {
         final int type = ExtConfig.INSTANCE.getPushServiceType().Int();
-        final String name = type == 0 ? "In-App" : type == 2 ? "UnifiedPush" : "FCM";
+        // MZGram: name the service the same way the chooser above does, in the app's language
+        final CharSequence[] services = pushServiceTypeOptions();
+        final CharSequence name = services[type < 0 || type >= services.length ? 1 : type];
         if (!osNotificationsEnabled()) {
             return name + " \u00b7 " + getString(R.string.MZGeneralPushStatusBlocked);
         }
@@ -1027,6 +1074,13 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
                     } else if (position == hidePhoneRow) {
                         cell.setTextAndCheck(getString(R.string.MZGeneralHidePhone),
                                 CoreConfig.hidePhone.Bool(), true);
+                    } else if (position == showFullAboutRow) {
+                        cell.setTextAndCheck(getString(R.string.ShowFullAbout),
+                                ExtConfig.INSTANCE.getShowFullAbout().Bool(), true);
+                    } else if (position == preferGroupsTabRow) {
+                        cell.setTextAndValueAndCheck(getString(R.string.PreferCommonGroupsTab),
+                                getString(R.string.PreferCommonGroupsTabNotice),
+                                ExtConfig.INSTANCE.getPreferCommonGroupsTab().Bool(), true, true);
                     } else if (position == hideArchiveRow) {
                         cell.setTextAndCheck(getString(R.string.MZGeneralHideArchive),
                                 ExtConfig.INSTANCE.getHideArchive().Bool(), true);
@@ -1037,14 +1091,17 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
                         cell.setTextAndCheck(getString(R.string.MZGeneralDisableUnarchiveSwipe),
                                 ExtConfig.INSTANCE.getDoNotUnarchiveBySwipe().Bool(), false);
                     } else if (position == useIPv6Row) {
-                        cell.setTextAndCheck(getString(R.string.IPv6),
-                                CoreConfig.useIPv6.Bool(), true);
+                        cell.setTextAndValueAndCheck(getString(R.string.IPv6), getString(R.string.MZGeneralIPv6Info),
+                                CoreConfig.useIPv6.Bool(), true, true);
                     } else if (position == saveToChatSubfolderRow) {
                         cell.setTextAndCheck(getString(R.string.SaveToChatSubfolder),
                                 ExtConfig.INSTANCE.getSaveToChatSubfolder().Bool(), true);
                     } else if (position == sortByUnreadRow) {
                         cell.setTextAndCheck(getString(R.string.SortByUnread),
                                 ExtConfig.INSTANCE.getSortByUnread().Bool(), true);
+                    } else if (position == mediaPreviewRow) {
+                        cell.setTextAndValueAndCheck(getString(R.string.MediaPreview),
+                                getString(R.string.MZGeneralMediaPreviewInfo), CoreConfig.mediaPreview.Bool(), true, true);
                     } else if (position == residentNotificationRow) {
                         cell.setTextAndCheck(getString(R.string.PushServiceTypeInAppDialog),
                                 ExtConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(), true);
@@ -1090,6 +1147,11 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
                                 options[type < 0 || type >= options.length ? 0 : type], false);
                     } else if (position == botPrivacyAccountRow) {
                         cell.setTextAndValue(getString(R.string.MZBotPrivacyAccount), botPrivacyValue(), false);
+                    } else if (position == nameOrderRow) {
+                        CharSequence[] options = nameOrderOptions();
+                        int order = CoreConfig.nameOrder.Int();
+                        cell.setTextAndValue(getString(R.string.NameOrder),
+                                options[order < 0 || order >= options.length ? 1 : order], true);
                     } else if (position == dnsTypeRow) {
                         CharSequence[] options = dnsTypeOptions();
                         int type = CoreConfig.dnsType.Int();
@@ -1163,6 +1225,7 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
             } else if (position == downloadSpeedRow) {
                 return TYPE_SLIDE;
             } else if (position == botPrivacyAccountRow || position == dnsTypeRow || position == customDoHRow
+                    || position == nameOrderRow
                     || position == pushServiceTypeRow || position == pushGatewayRow) {
                 return TYPE_SETTINGS;
             } else if (position == mapProviderRow || position == mapPreviewRow

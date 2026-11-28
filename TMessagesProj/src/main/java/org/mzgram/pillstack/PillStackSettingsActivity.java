@@ -62,7 +62,8 @@ public class PillStackSettingsActivity extends BaseCoreSettingsActivity {
 
     @Override
     protected String getActionBarTitle() {
-        return getString(R.string.PillStackTitle);
+        // MZGram: the screen has the same name as the row that opens it
+        return getString(R.string.MZAppearancePillStack);
     }
 
     @Override

@@ -12,7 +12,7 @@
     <string name="DeleteAllFromSelfDone">Усі ваші повідомлення видалені</string>
     <string name="IgnoreBlocked">Сховати повідомлення від заблокованих користувачів</string>
     <string name="Connection">Мережа</string>
-    <string name="NameOrder">Сортування контактів</string>
+    <string name="NameOrder">Порядок імені й прізвища</string>
     <string name="FirstLast">Спочатку ім\'я</string>
     <string name="LastFirst">Спочатку прізвище</string>
     <string name="TypefaceUseDefault">Використовувати системний шрифт</string>
@@ -50,8 +50,8 @@
     <string name="ProviderLingocloud">LingoCloud</string>
     <string name="UndoTranslate">Сховати переклад</string>
     <string name="BotToken">Токен</string>
-    <string name="UnlimitedPinnedDialogs">Необмежені закріплені діалоги</string>
-    <string name="UnlimitedPinnedDialogsAbout">Закріплення необмеженої кількості діалогів відбудеться у разі відключення їхньої синхронізації.</string>
+    <string name="UnlimitedPinnedDialogs">Більше закріплених чатів</string>
+    <string name="UnlimitedPinnedDialogsAbout">Закріплюйте більше чатів, ніж зазвичай дозволяє Telegram. Додаткові закріплення лишаються на цьому пристрої й не синхронізуються з іншими.</string>
     <string name="OpenArchiveOnPull">Відкривати \"Архівні чати\" при витягуванні вниз</string>
     <string name="HideKeyboardOnChatScroll">Ховати клавіатуру під час прокрутки</string>
     <string name="UserRestrictionsSendStickers2">Надсилання наліпок</string>
@@ -75,7 +75,7 @@
     <string name="SourceCode">Вихідний код</string>
     <string name="ResetStickerSize">Скинути розмір наліпки</string>
     <string name="RestartAppToTakeEffect">Перезапустити додаток для застосування змін.</string>
-    <string name="MediaPreview">Попередній перегляд медіа в списку чатів</string>
+    <string name="MediaPreview">Мініатюри фото в списку чатів</string>
     <string name="AutoPauseVideo">Призупиняти відео</string>
     <string name="AutoPauseVideoAbout">Під час блокування екрана або згортання програми.</string>
     <string name="DisableProximityEvents">Вимкнути датчик наближення</string>
@@ -83,7 +83,7 @@
     <string name="ProviderDeepLTranslate">DeepL</string>
     <string name="ProviderMicrosoftTranslator">Bing</string>
     <string name="DontSendGreetingSticker">Вимкнути вітальну наліпку</string>
-    <string name="TakeGIFasVideo">Сприймати GIF як відео</string>
+    <string name="TakeGIFasVideo">Відкривати GIF як відео</string>
     <string name="HideTimeForSticker">Сховати час на наліпках</string>
     <string name="hideGroupSticker">Сховати наліпку групи</string>
     <string name="customGroupVoipAudioBitrate">Бітрейт аудіо групових дзвінків</string>
@@ -91,7 +91,7 @@
     <string name="disableSwipeToNextChannel">Вимкнути перехід гортанням на наступний канал</string>
     <string name="disableChoosingSticker">Відправляти \"друкує\" замість \"вибирає наліпку\"</string>
     <string name="hideSendAsChannel">Сховати \"Надіслати як канал\"</string>
-    <string name="showSpoilersDirectly">Відразу розкривати спойлер</string>
+    <string name="showSpoilersDirectly">Показувати спойлери без натискання</string>
     <string name="SaveToDownloadCount_zero">Збереження %1$d файлів у завантаження</string>
     <string name="SaveToDownloadCount_one">Збереження %1$d файлу в завантаження</string>
     <string name="SaveToDownloadCount_two">Збереження %1$d файлів у завантаження</string>
@@ -216,7 +216,7 @@
     <string name="DeveloperSettings">Налаштування розробника</string>
     <string name="ShareMessages">Поділитися</string>
     <string name="DisableVibration">Вимкнути вібрацію</string>
-    <string name="SendCommentAfterForward">Надіслати коментар після пересилання</string>
+    <string name="SendCommentAfterForward">Коментар під пересланими повідомленнями</string>
     <string name="ImportLogin">Вхід за QR-кодом</string>
     <string name="UserRestrictionsSendGames">Надіслати ігри</string>
     <string name="UserRestrictionsSendInline">Надіслати через вбудованих ботів</string>
@@ -226,7 +226,7 @@
     <string name="TextOrigin">Оригінал</string>
     <string name="TextReplace">Замінити</string>
     <string name="ReplaceRegex">Використовувати регулярні вирази</string>
-    <string name="DisableTrending">Вимкнути Тренди</string>
+    <string name="DisableTrending">Сховати популярні наліпки</string>
     <string name="AutoDownload">Вимкнути автоматичне завантаження</string>
     <string name="Win32ExecutableFiles">Виконавчі файли Win32</string>
     <string name="ArchiveFiles">Архіви</string>
@@ -235,7 +235,7 @@
     <string name="ImportSettings">Імпорт налаштувань</string>
     <string name="ImportSettingsAlert">Перезаписати налаштування? Імпорт налаштувань з невідомих джерел може призвести до перезапису Pin-коду та блокування додатка.</string>
     <string name="coreXPaymentRemovedToast">Функції оплати були видалені.</string>
-    <string name="unreadBadgeOnBackButton">Кількість непрочитаних на кнопці Назад</string>
+    <string name="unreadBadgeOnBackButton">Лічильник непрочитаних на кнопці «Назад»</string>
     <string name="DeleteDownloadedFileConfirm">Видалити завантажений файл?</string>
     <string name="DeleteDownloadedFileSucceed">Видалено</string>
     <string name="DeleteDownloadedFileExternal">Зовнішній файл пропущено.</string>
@@ -243,7 +243,7 @@
     <string name="useCustomEmojiInvalid">Недійсний набір емоджі.</string>
     <string name="repeatConfirm">Запитувати перед повтором</string>
     <string name="repeatConfirmText">Ви хочете повторити повідомлення?</string>
-    <string name="rememberAllBackMessages">Запам’ятати всі натиснуті відповіді</string>
+    <string name="rememberAllBackMessages">Повертатися через усі відповіді</string>
     <string name="DisableInstantCamera">Сховати прев\'ю з камери на панелі «Прикріпити»</string>
     <string name="showSeconds">Показувати час у секундах</string>
     <string name="Name">Ім’я</string>

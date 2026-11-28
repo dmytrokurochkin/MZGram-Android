@@ -13,8 +13,8 @@
     <string name="IgnoreBlocked">Hide Messages from Blocked Users</string>
     <string name="Connection">Connections</string>
     <string name="NameOrder">Name Order</string>
-    <string name="FirstLast">First Last</string>
-    <string name="LastFirst">Last First</string>
+    <string name="FirstLast">First Name First</string>
+    <string name="LastFirst">Last Name First</string>
     <string name="TypefaceUseDefault">Use System Font</string>
     <string name="NoQuoteForward">NoQuote forward</string>
     <string name="Repeat">Repost</string>
@@ -50,8 +50,8 @@
     <string name="ProviderLingocloud">LingoCloud Translate</string>
     <string name="UndoTranslate">Hide Translation</string>
     <string name="BotToken">Token</string>
-    <string name="UnlimitedPinnedDialogs">Unlimited Pinned Dialogs</string>
-    <string name="UnlimitedPinnedDialogsAbout">Pin unlimited dialogs by turn their sync off.</string>
+    <string name="UnlimitedPinnedDialogs">More Pinned Chats</string>
+    <string name="UnlimitedPinnedDialogsAbout">Pin more chats than Telegram usually allows. The extra pins stay on this device and don\'t sync to your other devices.</string>
     <string name="OpenArchiveOnPull">Open \"Archived Chats\" on Pull-Down</string>
     <string name="HideKeyboardOnChatScroll">Hide Keyboard on Scroll</string>
     <string name="UserRestrictionsSendStickers2">Send Stickers</string>
@@ -75,15 +75,15 @@
     <string name="SourceCode">Source Code</string>
     <string name="ResetStickerSize">Reset sticker size</string>
     <string name="RestartAppToTakeEffect">Restart app to apply changes.</string>
-    <string name="MediaPreview">Media Preview in Chat List</string>
+    <string name="MediaPreview">Photo Previews in Chat List</string>
     <string name="AutoPauseVideo">Auto Pause Video</string>
     <string name="AutoPauseVideoAbout">When lock screen/switch to background.</string>
-    <string name="DisableProximityEvents">Disable Proximity Events</string>
+    <string name="DisableProximityEvents">Turn Off Proximity Sensor</string>
     <string name="SelectBetween">Select Range</string>
     <string name="ProviderDeepLTranslate">DeepL Translate</string>
     <string name="ProviderMicrosoftTranslator">Bing Translator</string>
     <string name="DontSendGreetingSticker">Disable Greeting Sticker</string>
-    <string name="TakeGIFasVideo">Take GIF as Video</string>
+    <string name="TakeGIFasVideo">Open GIFs as Videos</string>
     <string name="HideTimeForSticker">Hide Time on Stickers</string>
     <string name="hideGroupSticker">Hide Group Sticker</string>
     <string name="customGroupVoipAudioBitrate">Group VoIP Audio Bitrate</string>
@@ -91,7 +91,7 @@
     <string name="disableSwipeToNextChannel">Disable Swipe to Next Channel</string>
     <string name="disableChoosingSticker">Send Typing Instead of Choosing Sticker</string>
     <string name="hideSendAsChannel">Hide Send as Channel</string>
-    <string name="showSpoilersDirectly">Show Spoiler Messages Directly</string>
+    <string name="showSpoilersDirectly">Show Spoilers Without Tapping</string>
     <string name="SaveToDownloadCount_zero">Saving %1$d files to downloads</string>
     <string name="SaveToDownloadCount_one">Saving %1$d file to downloads</string>
     <string name="SaveToDownloadCount_two">Saving %1$d files to downloads</string>
@@ -219,7 +219,7 @@
     <string name="DeveloperSettings">Developer Settings</string>
     <string name="ShareMessages">Share</string>
     <string name="DisableVibration">Disable Vibration</string>
-    <string name="SendCommentAfterForward">Send Comment After Forwarding</string>
+    <string name="SendCommentAfterForward">Comment Below Forwarded Messages</string>
     <string name="ImportLogin">QR Login</string>
     <string name="UserRestrictionsSendGames">Send Games</string>
     <string name="UserRestrictionsSendInline">Send via Inline Bots</string>
@@ -229,7 +229,7 @@
     <string name="TextOrigin">Original</string>
     <string name="TextReplace">Replace</string>
     <string name="ReplaceRegex">Use Regex</string>
-    <string name="DisableTrending">Disable Trending</string>
+    <string name="DisableTrending">Hide Trending Stickers</string>
     <string name="AutoDownload">Disable Auto Download</string>
     <string name="Win32ExecutableFiles">Win32 executable files</string>
     <string name="ArchiveFiles">Archive files</string>
@@ -238,7 +238,7 @@
     <string name="ImportSettings">Import Settings</string>
     <string name="ImportSettingsAlert">Overwrite the settings\? Importing settings from unknown sources may cause the pin to be overwritten and the app to be locked.</string>
     <string name="coreXPaymentRemovedToast">Payment features have been removed.</string>
-    <string name="unreadBadgeOnBackButton">Unread Badge on Back Button</string>
+    <string name="unreadBadgeOnBackButton">Unread Count on Back Button</string>
     <string name="DeleteDownloadedFileConfirm">Delete this file from local cache?</string>
     <string name="DeleteDownloadedFileSucceed">Deleted</string>
     <string name="DeleteDownloadedFileExternal">External file is skipped.</string>
@@ -246,8 +246,8 @@
     <string name="useCustomEmojiInvalid">Not a valid emoji pack.</string>
     <string name="repeatConfirm">Ask Before Repost</string>
     <string name="repeatConfirmText">Are you sure you want to Repost?</string>
-    <string name="rememberAllBackMessages">Remember All Clicked Replies</string>
-    <string name="DisableInstantCamera">Disable Instant Camera</string>
+    <string name="rememberAllBackMessages">Go Back Through All Replies</string>
+    <string name="DisableInstantCamera">Hide Camera Preview in Attach Menu</string>
     <string name="showSeconds">Show Timestamp in Seconds</string>
     <string name="Name">Name</string>
     <string name="StickerSettings">Stickers</string>

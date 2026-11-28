@@ -67,8 +67,8 @@
     <string name="MZAppearancePowerSaverSettings">Economia de energia</string>
     <string name="MZAppearanceIconPacks">Pacotes de ícones</string>
     <string name="MZAppearanceIconPacksInfo">Ícones em todo o app</string>
-    <string name="MZAppearancePillStack">Pilha de pílulas</string>
-    <string name="MZAppearancePillStackInfo">Pílulas interativas no campo de pesquisa</string>
+    <string name="MZAppearancePillStack">Informações rápidas na busca</string>
+    <string name="MZAppearancePillStackInfo">Botões pequenos na busca mostram o clima, a velocidade da rede, o modo fantasma e mais</string>
     <string name="MZAppearanceNavigationSub">Menu no canto superior direito e gaveta</string>
     <string name="MZAppNavigation">Navegação do app</string>
     <string name="MZGeneral">Geral</string>

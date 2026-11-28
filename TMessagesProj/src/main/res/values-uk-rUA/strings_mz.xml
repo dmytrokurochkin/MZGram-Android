@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Зробіть клієнт по-справжньому своїм</string>
+    <string name="MZGramInfo">Режим привида, архів, вигляд, плагіни</string>
     <string name="MZGramChats">Чати</string>
     <string name="AddCommaAfterMention">Кома після згадки</string>
     <string name="MZGramCategories">Категорії</string>

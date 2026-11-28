@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Настройте клиент под себя</string>
+    <string name="MZGramInfo">Режим «Призрака», архив, внешний вид, плагины</string>
 
 
     <string name="MZGramChats">Чаты</string>

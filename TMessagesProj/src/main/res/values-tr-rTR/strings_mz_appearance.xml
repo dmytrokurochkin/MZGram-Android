@@ -67,8 +67,8 @@
     <string name="MZAppearancePowerSaverSettings">Güç tasarrufu</string>
     <string name="MZAppearanceIconPacks">Simge paketleri</string>
     <string name="MZAppearanceIconPacksInfo">Uygulama genelindeki simgeler</string>
-    <string name="MZAppearancePillStack">Hap yığını</string>
-    <string name="MZAppearancePillStackInfo">Arama alanında etkileşimli haplar</string>
+    <string name="MZAppearancePillStack">Arama çubuğunda hızlı bilgi</string>
+    <string name="MZAppearancePillStackInfo">Arama çubuğundaki küçük düğmeler hava durumunu, ağ hızını, hayalet modunu ve fazlasını gösterir</string>
     <string name="MZAppearanceNavigationSub">Sağ üst menü ve çekmece</string>
     <string name="MZAppNavigation">Uygulama gezinmesi</string>
     <string name="MZGeneral">Genel</string>

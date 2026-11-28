@@ -56,7 +56,7 @@
     <string name="ClearDeleted">Очистити видалені</string>
     <string name="ClearDeletedAlertMessage">Ви дійсно хочете очистити всі видалені повідомлення в цьому чаті?</string>
     <string name="ForwardsRestrictedInfoArcDeleted">Пересилка заборона.</string>
-    <string name="RegexFiltersNotice">Натисніть, щоб редагувати.</string>
+    <string name="RegexFiltersNotice">Ховає повідомлення зі словами, які ви оберете. Торкніться, щоб їх задати.</string>
     <string name="RegexFiltersImport">Імпорт</string>
     <string name="RegexFiltersExport">Експорт</string>
     <string name="RegexFiltersImportSuccess">Фільтри імпортовано.</string>
@@ -202,8 +202,8 @@
     <string name="CreateCodeLanguage">Мова</string>
     <string name="NoCaptionForward">Переслати без підпису</string>
     <string name="NoCaptionForwardShort">Без підпису</string>
-    <string name="PreferCommonGroupsTab">Перевага вкладці \"Групи”</string>
-    <string name="PreferCommonGroupsTabNotice">Автоматично вибирати вкладку «Групи» замість «Подарунки», коли це можливо.</string>
+    <string name="PreferCommonGroupsTab">Спершу відкривати спільні групи</string>
+    <string name="PreferCommonGroupsTabNotice">У профілі людини відкривається вкладка «Групи», а не «Подарунки», якщо вона є.</string>
     <string name="GroupedMessageMenu">Згрупувати меню повідомлення</string>
     <string name="GroupedMessageMenuNotice">Групування переміщує основні дії в нижню частину меню повідомлення.</string>
     <string name="CopySticker">Копіювати наліпку</string>
@@ -238,7 +238,7 @@
     <string name="TestBackendOff">Цей акаунт буде під\'єднано до робочого сервера.</string>
     <string name="DidNotGetTheCodeBlameDurov">Якщо ви не отримали код на інший пристрій або ви не входили у Telegram на інших пристроях, будь ласка, скористайтеся офіційним клієнтом Telegram для отримання коду.\n\nTelegram **заблокував можливість входу через СМС** для сторонніх додатків. При вході через сторонні додатки користувачі можуть отримувати коди лише безпосередньо у Telegram.\n\nМи не можемо з цим нічого зробити, якщо у вас виникли будь-які складнощі зі входом, будь ласка, зверніться до служби підтримки Telegram.</string>
     <string name="QRLoginMessage">Для входу проскануйте QR-код з іншого пристрою.</string>
-    <string name="DnsType">DNS-резолвер</string>
+    <string name="DnsType">Пошук адрес (DNS)</string>
     <string name="DnsTypeSystem">Системний</string>
     <string name="CustomDoH">Власний DoH</string>
     <string name="PinnedReactions">Закріплені реакції</string>
@@ -300,7 +300,7 @@
     <string name="SaveLocalLastSeen">Зберігати час «був у мережі»</string>
     <string name="CopyVideoFrame">Копіювати кадр</string>
     <string name="SetLocalName">Встановити локальне ім\'я</string>
-    <string name="DeleteChatForBothSides">Використовувати «Також видалити для» за замовчуванням</string>
+    <string name="DeleteChatForBothSides">Видаляти для всіх за замовчуванням</string>
     <string name="BackAnimationStyle">Анімація навігації</string>
     <string name="BackAnimationClassic">Класична</string>
     <string name="BackAnimationSpring">Пружна</string>

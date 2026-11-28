@@ -67,8 +67,8 @@
     <string name="MZAppearancePowerSaverSettings">Эканомія энергіі</string>
     <string name="MZAppearanceIconPacks">Наборы значкоў</string>
     <string name="MZAppearanceIconPacksInfo">Значкі ва ўсёй праграме</string>
-    <string name="MZAppearancePillStack">Стос плашак</string>
-    <string name="MZAppearancePillStackInfo">Інтэрактыўныя плашкі ў полі пошуку</string>
+    <string name="MZAppearancePillStack">Хуткая інфармацыя ў радку пошуку</string>
+    <string name="MZAppearancePillStackInfo">Маленькія кнопкі ў радку пошуку паказваюць надвор’е, хуткасць сеткі, рэжым прывіда і іншае</string>
     <string name="MZAppearanceNavigationSub">Меню ўверсе справа і бакавая панэль</string>
     <string name="MZAppNavigation">Навігацыя праграмы</string>
     <string name="MZGeneral">Агульныя</string>

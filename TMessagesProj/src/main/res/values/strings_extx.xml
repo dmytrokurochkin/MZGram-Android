@@ -70,7 +70,7 @@
     <string name="ClearDeleted">Clear Deleted</string>
     <string name="ClearDeletedAlertMessage">Are you sure you want to clear all deleted messages in this chat?</string>
     <string name="ForwardsRestrictedInfoArcDeleted">Forwarding is not allowed.</string>
-    <string name="RegexFiltersNotice">Tap to edit.</string>
+    <string name="RegexFiltersNotice">Hide messages that contain words you choose. Tap to set them.</string>
     <string name="RegexFiltersImport">Import</string>
     <string name="RegexFiltersExport">Export</string>
     <string name="RegexFiltersImportSuccess">Filters imported.</string>
@@ -217,8 +217,8 @@
     <string name="CreateCodeLanguage">Language</string>
     <string name="NoCaptionForward">NoCaption forward</string>
     <string name="NoCaptionForwardShort">NoCaption</string>
-    <string name="PreferCommonGroupsTab">Prefer Groups Tab</string>
-    <string name="PreferCommonGroupsTabNotice">Auto-select \"Groups\" tab instead of \"Gifts\" when possible.</string>
+    <string name="PreferCommonGroupsTab">Open Groups in Common First</string>
+    <string name="PreferCommonGroupsTabNotice">In someone\'s profile, the Groups tab opens instead of Gifts, when there is one.</string>
     <string name="GroupedMessageMenu">Group Message Menu</string>
     <string name="GroupedMessageMenuNotice">Grouping moves the main actions to the bottom of the message menu.</string>
     <string name="CopySticker">Copy Sticker</string>
@@ -260,7 +260,7 @@
     <string name="TestBackendOff">This account will connect to the production backend.</string>
     <string name="DidNotGetTheCodeBlameDurov">If you didn\'t get the code on another device or you don\'t have Telegram logged in on another device, please use the official Telegram app to receive the code.\n\nTelegram has **disabled the ability to log in with SMS** on third-party apps. Users logging into third-party apps are only able to receive login codes via Telegram.\n\nWe cannot help you with this, if you have any issues with logging in, please contact Telegram Support.</string>
     <string name="QRLoginMessage">Scan QRCode with another device to login.</string>
-    <string name="DnsType">DNS Resolver</string>
+    <string name="DnsType">Address Lookup (DNS)</string>
     <string name="DnsTypeSystem">System</string>
     <string name="CustomDoH">Custom DoH</string>
     <string name="PinnedReactions">Pinned Reactions</string>
@@ -322,7 +322,7 @@
     <string name="SaveLocalLastSeen">Save Last Seen Date</string>
     <string name="CopyVideoFrame">Copy Frame</string>
     <string name="SetLocalName">Set Local Name</string>
-    <string name="DeleteChatForBothSides">Use \"Also delete for\" by Default</string>
+    <string name="DeleteChatForBothSides">Delete for Everyone by Default</string>
     <string name="BackAnimationStyle">Navigation Animation</string>
     <string name="BackAnimationClassic">Classic</string>
     <string name="BackAnimationSpring">Spring</string>

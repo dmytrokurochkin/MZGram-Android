@@ -197,6 +197,14 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private int showResultsBeforeVotingRow = -1;
     private int dateOfForwardedMsgRow = -1;
     private int showTimeHintRow = -1;
+    // MZGram: these were only in the hidden advanced screen, so nobody could change them
+    private int showSpoilersRow = -1;
+    private int showMessageIdRow = -1;
+    private int sendCommentAfterForwardRow = -1;
+    private int unreadBadgeOnBackRow = -1;
+    private int takeGifAsVideoRow = -1;
+    private int hideBotButtonRow = -1;
+    private int hideBotOpenButtonRow = -1;
     private int rememberAllRepliesRow = -1;
     private int chatMenuGroupRow = -1;
     private int chatMenuAdminsRow = -1;
@@ -468,6 +476,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             quickTransitionChannelsRow = quickTransitionTopicsRow = -1;
         }
         deleteChatForBothSidesRow = addRow("deleteChatForBothSides", "DeleteChatForBothSides");
+        sendCommentAfterForwardRow = addRow("sendCommentAfterForward", "SendCommentAfterForward");
+        unreadBadgeOnBackRow = addRow("unreadBadgeOnBackButton", "unreadBadgeOnBackButton");
         hideKeyboardOnScrollRow = addRow("hideKeyboardOnScroll");
         chatsDividerRow = addRow();
 
@@ -493,6 +503,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         showResultsBeforeVotingRow = addRow("showResultsBeforeVoting");
         dateOfForwardedMsgRow = addRow("dateOfForwardedMsg", "DateOfForwardedMsg");
         showTimeHintRow = addRow("showTimeHint", "ShowTimeHint");
+        showSpoilersRow = addRow("showSpoilersDirectly", "showSpoilersDirectly");
+        showMessageIdRow = addRow("showMessageID", "ShowMessageID");
         rememberAllRepliesRow = addRow("rememberAllBackMessages", "rememberAllBackMessages");
         messagesDividerRow = addRow();
 
@@ -671,6 +683,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         preferOriginalQualityRow = addRow("preferOriginalQuality");
         enhancedVideoBitrateRow = addRow("enhancedVideoBitrate", "EnhancedVideoBitrate");
         videoPlayerDecoderRow = addRow("videoPlayerDecoder", "VideoPlayerDecoder");
+        takeGifAsVideoRow = addRow("takeGIFasVideo", "TakeGIFasVideo");
         showSmallGifRow = addRow("showSmallGIF", "ShowSmallGIF");
         videosDividerRow = addRow();
 
@@ -711,12 +724,14 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         hideActionBarStatusRow = getUserConfig().isPremium() ? addRow("hideActionBarStatus") : -1;
         hideStoriesRow = addRow("hideStories", "HideStoriesFromHeader", "DisableStories");
         hideFloatingButtonRow = addRow("hideFloatingButton");
+        hideBotOpenButtonRow = addRow("disableBotOpenButton", "DisableBotOpenButton");
         hideSearchBarRow = addRow("hideSearchBar");
         hideAllChatsRow = addRow("hideAllChats");
         hidingChatListDividerRow = addRow();
 
         hidingChatsHeaderRow = addRow("hidingChatsHeader");
         hideSendAsPeerRow = addRow("hideSendAsPeer");
+        hideBotButtonRow = addRow("hideBotButtonInInputField", "HideBotButtonInInputField");
         hideShareButtonRow = addRow("hideShareButton");
         hideGiftButtonRow = addRow("hideGiftButton");
         hideSearchButtonRow = addRow("hideSearchButton");
@@ -1931,7 +1946,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             rebuildChats();
         } else if (position == wideFeedPostsRow) {
             rebuildChats();
-        } else if (position == showSmallGifRow || position == dateOfForwardedMsgRow) {
+        } else if (position == showSmallGifRow || position == dateOfForwardedMsgRow
+                || position == showSpoilersRow || position == showMessageIdRow || position == hideBotOpenButtonRow) {
             rebuildChats();
         } else if (position == disableProximityEventsRow) {
             MediaController.getInstance().recreateProximityWakeLock();
@@ -2179,6 +2195,13 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         if (position == deleteChatForBothSidesRow) return ExtConfig.INSTANCE.getDeleteChatForBothSides();
         if (position == dateOfForwardedMsgRow) return ExtConfig.INSTANCE.getDateOfForwardedMsg();
         if (position == showTimeHintRow) return ExtConfig.INSTANCE.getShowTimeHint();
+        if (position == showSpoilersRow) return CoreConfig.showSpoilersDirectly;
+        if (position == showMessageIdRow) return ExtConfig.INSTANCE.getShowMessageID();
+        if (position == sendCommentAfterForwardRow) return CoreConfig.sendCommentAfterForward;
+        if (position == unreadBadgeOnBackRow) return CoreConfig.unreadBadgeOnBackButton;
+        if (position == takeGifAsVideoRow) return CoreConfig.takeGIFasVideo;
+        if (position == hideBotButtonRow) return ExtConfig.INSTANCE.getHideBotButtonInInputField();
+        if (position == hideBotOpenButtonRow) return ExtConfig.INSTANCE.getDisableBotOpenButton();
         if (position == rememberAllRepliesRow) return CoreConfig.rememberAllBackMessages;
         if (position == premiumEmojiStatusRow) return ExtConfig.INSTANCE.getPremiumItemEmojiStatus();
         if (position == premiumEmojiInRepliesRow) return ExtConfig.INSTANCE.getPremiumItemEmojiInReplies();
@@ -2781,13 +2804,15 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
 
         private void bindCheck(TextCheckCell cell, int position) {
             if (position == adminShortcutsRow) {
-                cell.setTextAndCheck(getString(R.string.MZChatsAdminShortcuts), isQuickAdminShortcuts(), false);
+                cell.setTextAndValueAndCheck(getString(R.string.MZChatsAdminShortcuts), getString(R.string.MZChatsAdminShortcutsInfo),
+                        isQuickAdminShortcuts(), true, false);
             } else if (position == disableGreetingRow) {
                 cell.setTextAndCheck(getString(R.string.MZChatsDisableGreetingSticker), CoreConfig.dontSendGreetingSticker.Bool(), false);
             } else if (position == hideKeyboardOnScrollRow) {
                 cell.setTextAndCheck(getString(R.string.HideKeyboardOnChatScroll), CoreConfig.hideKeyboardOnChatScroll.Bool(), false);
             } else if (position == disableGlobalSearchRow) {
-                cell.setTextAndCheck(getString(R.string.MZChatsDisableGlobalSearch), ExtConfig.INSTANCE.getDisableGlobalSearch().Bool(), true);
+                cell.setTextAndValueAndCheck(getString(R.string.MZChatsDisableGlobalSearch), getString(R.string.MZChatsDisableGlobalSearchInfo),
+                        ExtConfig.INSTANCE.getDisableGlobalSearch().Bool(), true, true);
             } else if (position == addCommaRow) {
                 cell.setTextAndCheck(getString(R.string.AddCommaAfterMention), MZGramConfig.addCommaAfterMention.Bool(), true);
             } else if (position == inlineMathRow) {
@@ -2808,7 +2833,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 cell.setTextAndCheck(LocaleController.formatString(R.string.MZChatsReplaceEditedWithIcon,
                         getString(R.string.EditedMessage)), ExtConfig.INSTANCE.getUseEditedIcon().Bool(), true);
             } else if (position == showOnlineStatusRow) {
-                cell.setTextAndCheck(getString(R.string.MZChatsShowOnlineStatus), ExtConfig.INSTANCE.getShowOnlineStatus().Bool(), true);
+                cell.setTextAndValueAndCheck(getString(R.string.MZChatsShowOnlineStatus), getString(R.string.MZChatsShowOnlineStatusInfo),
+                        ExtConfig.INSTANCE.getShowOnlineStatus().Bool(), true, true);
             } else if (position == hideShareButtonRow) {
                 cell.setTextAndCheck(LocaleController.formatString(R.string.MZChatsHideShareButton,
                         getString(R.string.ShareFile)), ExtConfig.INSTANCE.getHideShareButtonInChannel().Bool(), true);
@@ -2875,28 +2901,51 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                         getString(R.string.SendLockedCustomEmojiAsStickerInfo),
                         ExtConfig.INSTANCE.getSendLockedCustomEmojiAsSticker().Bool(), true, true);
             } else if (position == deleteChatForBothSidesRow) {
-                cell.setTextAndCheck(getString(R.string.DeleteChatForBothSides), ExtConfig.INSTANCE.getDeleteChatForBothSides().Bool(), true);
+                cell.setTextAndValueAndCheck(getString(R.string.DeleteChatForBothSides), getString(R.string.MZChatsDeleteForEveryoneInfo),
+                        ExtConfig.INSTANCE.getDeleteChatForBothSides().Bool(), true, true);
             } else if (position == dateOfForwardedMsgRow) {
                 cell.setTextAndCheck(getString(R.string.DateOfForwardedMsg), ExtConfig.INSTANCE.getDateOfForwardedMsg().Bool(), true);
             } else if (position == showTimeHintRow) {
                 cell.setTextAndCheck(getString(R.string.ShowTimeHint), ExtConfig.INSTANCE.getShowTimeHint().Bool(), true);
+            } else if (position == showSpoilersRow) {
+                cell.setTextAndCheck(getString(R.string.showSpoilersDirectly), CoreConfig.showSpoilersDirectly.Bool(), true);
+            } else if (position == showMessageIdRow) {
+                cell.setTextAndValueAndCheck(getString(R.string.ShowMessageID), getString(R.string.MZChatsShowMessageIdInfo),
+                        ExtConfig.INSTANCE.getShowMessageID().Bool(), true, true);
+            } else if (position == sendCommentAfterForwardRow) {
+                cell.setTextAndValueAndCheck(getString(R.string.SendCommentAfterForward), getString(R.string.MZChatsCommentAfterForwardInfo),
+                        CoreConfig.sendCommentAfterForward.Bool(), true, true);
+            } else if (position == unreadBadgeOnBackRow) {
+                cell.setTextAndValueAndCheck(getString(R.string.unreadBadgeOnBackButton), getString(R.string.MZChatsUnreadBadgeOnBackInfo),
+                        CoreConfig.unreadBadgeOnBackButton.Bool(), true, true);
+            } else if (position == takeGifAsVideoRow) {
+                cell.setTextAndValueAndCheck(getString(R.string.TakeGIFasVideo), getString(R.string.MZChatsTakeGifAsVideoInfo),
+                        CoreConfig.takeGIFasVideo.Bool(), true, true);
+            } else if (position == hideBotButtonRow) {
+                cell.setTextAndCheck(getString(R.string.HideBotButtonInInputField), ExtConfig.INSTANCE.getHideBotButtonInInputField().Bool(), true);
+            } else if (position == hideBotOpenButtonRow) {
+                cell.setTextAndCheck(getString(R.string.DisableBotOpenButton), ExtConfig.INSTANCE.getDisableBotOpenButton().Bool(), true);
             } else if (position == rememberAllRepliesRow) {
-                cell.setTextAndCheck(getString(R.string.rememberAllBackMessages), CoreConfig.rememberAllBackMessages.Bool(), false);
+                cell.setTextAndValueAndCheck(getString(R.string.rememberAllBackMessages), getString(R.string.MZChatsRememberRepliesInfo),
+                        CoreConfig.rememberAllBackMessages.Bool(), true, false);
             } else if (position == fixLinkPreviewRow) {
                 cell.setTextAndValueAndCheck(getString(R.string.FixLinkPreview), "x.com → fixupx.com",
                         ExtConfig.INSTANCE.getFixLinkPreview().Bool(), false, true);
             } else if (position == disableLinkPreviewRow) {
                 cell.setTextAndCheck(getString(R.string.DisableLinkPreviewByDefault), CoreConfig.disableLinkPreviewByDefault.Bool(), true);
             } else if (position == disableInstantCameraRow) {
-                cell.setTextAndCheck(getString(R.string.DisableInstantCamera), CoreConfig.disableInstantCamera.Bool(), false);
+                cell.setTextAndValueAndCheck(getString(R.string.DisableInstantCamera), getString(R.string.MZChatsInstantCameraInfo),
+                        CoreConfig.disableInstantCamera.Bool(), true, false);
             } else if (position == showSmallGifRow) {
                 cell.setTextAndCheck(getString(R.string.ShowSmallGIF), ExtConfig.INSTANCE.getShowSmallGIF().Bool(), false);
             } else if (position == dontAutoPlayNextVoiceRow) {
                 cell.setTextAndCheck(getString(R.string.DontAutoPlayNextVoice), ExtConfig.INSTANCE.getDontAutoPlayNextVoice().Bool(), true);
             } else if (position == disableProximityEventsRow) {
-                cell.setTextAndCheck(getString(R.string.DisableProximityEvents), CoreConfig.disableProximityEvents.Bool(), false);
+                cell.setTextAndValueAndCheck(getString(R.string.DisableProximityEvents), getString(R.string.MZChatsProximityInfo),
+                        CoreConfig.disableProximityEvents.Bool(), true, false);
             } else if (position == enhancedVideoBitrateRow) {
-                cell.setTextAndCheck(getString(R.string.EnhancedVideoBitrate), ExtConfig.INSTANCE.getEnhancedVideoBitrate().Bool(), true);
+                cell.setTextAndValueAndCheck(getString(R.string.EnhancedVideoBitrate), getString(R.string.MZChatsVideoBitrateInfo),
+                        ExtConfig.INSTANCE.getEnhancedVideoBitrate().Bool(), true, true);
             } else if (position == voiceEnhancementsRow) {
                 cell.setTextAndCheck(getString(R.string.NoiseSuppressAndVoiceEnhance),
                         ExtConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance().Bool(), true);

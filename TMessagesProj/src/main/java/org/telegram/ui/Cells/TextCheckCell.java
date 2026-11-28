@@ -558,7 +558,8 @@ public class TextCheckCell extends FrameLayout {
         info.setChecked(isChecked());
         StringBuilder sb = new StringBuilder();
         sb.append(textView.getText());
-        if (!TextUtils.isEmpty(valueTextView.getText())) {
+        // MZGram: a recycled row keeps the old description text while hiding it, so read it only when it is shown
+        if (valueTextView.getVisibility() == VISIBLE && !TextUtils.isEmpty(valueTextView.getText())) {
             sb.append('\n');
             sb.append(valueTextView.getText());
         }

@@ -56,7 +56,7 @@
     <string name="ClearDeleted">Silinenleri Temizle</string>
     <string name="ClearDeletedAlertMessage">Bu sohbetteki silinmiş tüm mesajları temizlemek istediğinizden emin misiniz?</string>
     <string name="ForwardsRestrictedInfoArcDeleted">İletmeye izin verilmiyor.</string>
-    <string name="RegexFiltersNotice">Düzenlemek için dokunun.</string>
+    <string name="RegexFiltersNotice">Seçtiğiniz kelimeleri içeren mesajları gizler. Ayarlamak için dokunun.</string>
     <string name="RegexFiltersImport">İçe Aktar</string>
     <string name="RegexFiltersExport">Dışa Aktar</string>
     <string name="RegexFiltersImportSuccess">Filtreler içe aktarıldı.</string>
@@ -199,8 +199,8 @@
     <string name="CreateCode">Kod Oluştur</string>
     <string name="CreateCodeLanguage">Dil</string>
     <string name="NoCaptionForward">Açıklamasız ilet</string>
-    <string name="PreferCommonGroupsTab">Gruplar Sekmesini Tercih Et</string>
-    <string name="PreferCommonGroupsTabNotice">Mümkün olduğunda \"Hediyeler\" yerine \"Gruplar\" sekmesini otomatik seçer.</string>
+    <string name="PreferCommonGroupsTab">Önce ortak grupları aç</string>
+    <string name="PreferCommonGroupsTabNotice">Profilde, varsa Hediyeler yerine Gruplar sekmesi açılır.</string>
     <string name="GroupedMessageMenu">Gruplanmış Mesaj Menüsü</string>
     <string name="GroupedMessageMenuNotice">Gruplama, ana eylemleri mesaj menüsünün altına taşır.</string>
     <string name="CopySticker">Çıkartmayı Kopyala</string>
@@ -235,7 +235,7 @@
     <string name="TestBackendOff">Bu hesap üretim (production) sunucusuna bağlanacaktır.</string>
     <string name="DidNotGetTheCodeBlameDurov">Kodu başka bir cihazda almadıysanız veya başka bir cihazda açık Telegram oturumunuz yoksa, lütfen kodu almak için resmi Telegram uygulamasını kullanın.\n\nTelegram, üçüncü taraf uygulamalarda **SMS ile giriş yapma özelliğini devre dışı bırakmıştır**. Üçüncü taraf uygulamalara giriş yapan kullanıcılar, giriş kodlarını yalnızca Telegram üzerinden alabilirler.\n\nBu konuda size yardımcı olamayız, giriş yapmayla ilgili herhangi bir sorun yaşarsanız lütfen Telegram Destek ile iletişime geçin.</string>
     <string name="QRLoginMessage">Giriş yapmak için başka bir cihazla QR Kodunu tarayın.</string>
-    <string name="DnsType">DNS Çözümleyici</string>
+    <string name="DnsType">Adres arama (DNS)</string>
     <string name="DnsTypeSystem">Sistem</string>
     <string name="CustomDoH">Özel DoH</string>
     <string name="PinnedReactions">Sabitlenmiş Tepkiler</string>
@@ -297,7 +297,7 @@
     <string name="SaveLocalLastSeen">Son Görülme Tarihini Kaydet</string>
     <string name="CopyVideoFrame">Kareyi Kopyala</string>
     <string name="SetLocalName">Yerel İsim Belirle</string>
-    <string name="DeleteChatForBothSides">Varsayılan Olarak \"Karşı taraf için de sil\" Kullan</string>
+    <string name="DeleteChatForBothSides">Varsayılan olarak herkes için sil</string>
     <string name="BackAnimationStyle">Gezinme Animasyonu</string>
     <string name="BackAnimationClassic">Klasik</string>
     <string name="BackAnimationSpring">Yay (Spring)</string>

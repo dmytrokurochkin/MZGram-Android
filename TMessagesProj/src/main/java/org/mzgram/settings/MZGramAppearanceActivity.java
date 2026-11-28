@@ -1096,7 +1096,8 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                     } else if (position == forceSnowRow) {
                         cell.setTextAndValueAndCheck(getString(R.string.MZAppearanceForceSnow), getString(R.string.MZAppearanceForceSnowInfo), CoreConfig.actionBarDecoration.Int() == 1, true, true);
                     } else if (position == senderMiniAvatarsRow) {
-                        cell.setTextAndCheck(getString(R.string.MZAppearanceSenderMiniAvatars), AppearanceConfig.senderMiniAvatars.Bool(), false);
+                        cell.setTextAndValueAndCheck(getString(R.string.MZAppearanceSenderMiniAvatars),
+                                getString(R.string.MZAppearanceSenderMiniAvatarsInfo), AppearanceConfig.senderMiniAvatars.Bool(), true, false);
                     }
                     break;
                 }

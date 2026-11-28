@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Mach den Client wirklich zu deinem</string>
+    <string name="MZGramInfo">Geistermodus, Archiv, Darstellung, Plugins</string>
     <string name="MZGramChats">Chats</string>
     <string name="AddCommaAfterMention">Komma nach Erwähnung</string>
     <string name="MZGramCategories">Kategorien</string>

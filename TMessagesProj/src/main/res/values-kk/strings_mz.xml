@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Клиентті шынымен өзіңізге бейімдеңіз</string>
+    <string name="MZGramInfo">Елес режимі, мұрағат, көрініс, плагиндер</string>
     <string name="MZGramChats">Чаттар</string>
     <string name="AddCommaAfterMention">Атаудан кейін үтір</string>
     <string name="MZGramCategories">Санаттар</string>

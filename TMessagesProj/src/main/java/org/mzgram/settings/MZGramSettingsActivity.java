@@ -31,6 +31,7 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
     private int generalRow;
     private int appearanceRow;
     private int chatsRow;
+    private int ghostArchiveRow;
     private int pluginsRow;
     private int otherRow;
     private int categoriesDividerRow;
@@ -54,6 +55,7 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
         generalRow = addRow("general");
         appearanceRow = addRow("appearance");
         chatsRow = addRow("chats");
+        ghostArchiveRow = addRow("ghostArchive");
         pluginsRow = addRow("plugins");
         otherRow = addRow("other");
         categoriesDividerRow = addRow();
@@ -155,6 +157,8 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
             presentFragment(new MZGramAppearanceActivity());
         } else if (position == chatsRow) {
             presentFragment(new MZGramChatsActivity());
+        } else if (position == ghostArchiveRow) {
+            presentFragment(new MZGramArcMomentsActivity());
         } else if (position == pluginsRow) {
             presentFragment(new org.mzgram.plugins.ui.PluginsActivity());
         } else if (position == otherRow) {
@@ -217,6 +221,10 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
                     } else if (position == chatsRow) {
                         cell.setTextAndIcon(getString(R.string.MZGramChats), R.drawable.msg_discussion, true);
                         mzSummary(cell, R.string.MZPrefsChatsSummary);
+                    } else if (position == ghostArchiveRow) {
+                        // MZGram: ghost mode and the message archive are what people look for most, so they get their own category
+                        cell.setTextAndIcon(getString(R.string.MZGramGhostArchive), R.drawable.arc_ghost, true);
+                        mzSummary(cell, R.string.MZPrefsGhostArchiveSummary);
                     } else if (position == pluginsRow) {
                         cell.setTextAndIcon(getString(R.string.MZGramPlugins), R.drawable.msg_plugins, true);
                         mzSummary(cell, R.string.MZPrefsPluginsSummary);

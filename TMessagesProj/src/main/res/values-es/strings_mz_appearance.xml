@@ -66,8 +66,8 @@
     <string name="MZAppearanceGlassMessageMenuBlurOff">Los menús de cristal necesitan el desenfoque, que ahora está desactivado.</string>
     <string name="MZAppearanceIconPacks">Paquetes de iconos</string>
     <string name="MZAppearanceIconPacksInfo">Personaliza los iconos de toda la app</string>
-    <string name="MZAppearancePillStack">Píldoras</string>
-    <string name="MZAppearancePillStackInfo">Muestra píldoras interactivas en el campo de búsqueda</string>
+    <string name="MZAppearancePillStack">Información rápida en la búsqueda</string>
+    <string name="MZAppearancePillStackInfo">Botones pequeños en la búsqueda muestran el tiempo, la velocidad de red, el modo fantasma y más</string>
     <string name="MZAppearanceNavigationSub">Menú superior derecho y ajustes del panel lateral</string>
     <string name="MZAppNavigation">Navegación de la app</string>
     <string name="MZGeneral">General</string>

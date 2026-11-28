@@ -58,7 +58,7 @@
     <string name="ClearDeleted">Очистить удалённые</string>
     <string name="ClearDeletedAlertMessage">Вы уверены, что хотите очистить все удалённые сообщения в этом чате?</string>
     <string name="ForwardsRestrictedInfoArcDeleted">Пересылка запрещена.</string>
-    <string name="RegexFiltersNotice">Нажмите, чтобы изменить.</string>
+    <string name="RegexFiltersNotice">Скрывает сообщения со словами, которые вы выберете. Нажмите, чтобы их задать.</string>
     <string name="RegexFiltersImport">Импорт</string>
     <string name="RegexFiltersExport">Экспорт</string>
     <string name="RegexFiltersImportSuccess">Фильтры импортированы.</string>
@@ -204,8 +204,8 @@
     <string name="CreateCodeLanguage">Язык</string>
     <string name="NoCaptionForward">Переслать без подписи</string>
     <string name="NoCaptionForwardShort">Без подписи</string>
-    <string name="PreferCommonGroupsTab">Предпочитать вкладку «Группы»</string>
-    <string name="PreferCommonGroupsTabNotice">Автоматически выбирать вкладку «Группы» вместо «Подарки», когда это возможно.</string>
+    <string name="PreferCommonGroupsTab">Сначала открывать общие группы</string>
+    <string name="PreferCommonGroupsTabNotice">В профиле человека открывается вкладка «Группы», а не «Подарки», если она есть.</string>
     <string name="GroupedMessageMenu">Группировать меню сообщений</string>
     <string name="GroupedMessageMenuNotice">Группировка перемещает основные действия в нижнюю часть меню сообщений.</string>
     <string name="CopySticker">Копировать стикер</string>
@@ -246,7 +246,7 @@
     <string name="TestBackendOff">Этот аккаунт будет подключаться к основному серверу.</string>
     <string name="DidNotGetTheCodeBlameDurov">Если вы не получили код на другом устройстве или у вас не выполнен вход в Telegram на другом устройстве, воспользуйтесь официальным приложением Telegram для получения кода.\n\nTelegram **отключил возможность входа с помощью SMS** в сторонних приложениях. Пользователи, входящие в сторонние приложения, могут получать коды для входа только через Telegram.\n\nМы не можем вам в этом помочь. Если у вас возникли проблемы со входом, обратитесь в службу поддержки Telegram.</string>
     <string name="QRLoginMessage">Отсканируйте QR-код с помощью другого устройства для входа.</string>
-    <string name="DnsType">DNS-резолвер</string>
+    <string name="DnsType">Поиск адресов (DNS)</string>
     <string name="DnsTypeSystem">Системный</string>
     <string name="CustomDoH">Пользовательский DoH</string>
     <string name="PinnedReactions">Закреплённые реакции</string>
@@ -308,7 +308,7 @@
     <string name="SaveLocalLastSeen">Сохранять дату последнего посещения</string>
     <string name="CopyVideoFrame">Копировать кадр</string>
     <string name="SetLocalName">Установить локальное имя</string>
-    <string name="DeleteChatForBothSides">Использовать «Также удалить для» по умолчанию</string>
+    <string name="DeleteChatForBothSides">Удалять для всех по умолчанию</string>
     <string name="BackAnimationStyle">Анимация навигации</string>
     <string name="BackAnimationClassic">Классическая</string>
     <string name="BackAnimationSpring">Spring</string>

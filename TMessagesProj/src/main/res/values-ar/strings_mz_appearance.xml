@@ -65,8 +65,8 @@
     <string name="MZAppearanceGlassMessageMenuBlurOff">تحتاج القوائم الزجاجية إلى التمويه، وهو معطّل حاليًا.</string>
     <string name="MZAppearanceIconPacks">حزم الأيقونات</string>
     <string name="MZAppearanceIconPacksInfo">تخصيص الأيقونات في جميع أنحاء التطبيق</string>
-    <string name="MZAppearancePillStack">شريط الكبسولات</string>
-    <string name="MZAppearancePillStackInfo">عرض كبسولات تفاعلية في حقل البحث</string>
+    <string name="MZAppearancePillStack">معلومات سريعة في شريط البحث</string>
+    <string name="MZAppearancePillStackInfo">تعرض أزرار صغيرة في شريط البحث الطقس وسرعة الشبكة ووضع الشبح والمزيد</string>
     <string name="MZAppearanceNavigationSub">إعدادات القائمة العلوية اليمنى والدرج</string>
     <string name="MZAppNavigation">التنقل في التطبيق</string>
     <string name="MZGeneral">عام</string>

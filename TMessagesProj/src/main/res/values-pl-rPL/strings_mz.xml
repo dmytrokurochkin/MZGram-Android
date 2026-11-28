@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZGramInfo">Dopasuj klienta do siebie</string>
+    <string name="MZGramInfo">Tryb ducha, archiwum, wygląd, wtyczki</string>
     <string name="MZGramChats">Czaty</string>
     <string name="AddCommaAfterMention">Dodaj przecinek po wzmiance</string>
     <string name="MZGramCategories">Kategorie</string>

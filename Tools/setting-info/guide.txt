@@ -4,3 +4,8 @@
 scene: settings|shdr|srow(i=bell,sw=1,+info)|srow(i=theme,+info)|srow(i=language,sub,+info)|sgap|srow(i=folders,+info)
 en: Puts a small “i” after the names of settings. Tap it to see a picture of what the setting changes and a short explanation. When this is off, the explanations are hidden everywhere.
 uk: Додає маленьке «і» після назв налаштувань. Натисніть на нього, щоб побачити на картинці, що змінює налаштування, і коротке пояснення. Коли це вимкнено, пояснення сховані всюди.
+
+## tour
+scene: cap|cap(i=help)
+en: Starts the tour again: step by step it lights up the chat list, Settings and the MZGram sections and tells what each part is for. Next goes to the following step, Skip ends the tour at any moment.
+uk: Знову запускає екскурсію: крок за кроком вона підсвічує список чатів, налаштування й розділи MZGram і розповідає, для чого кожна частина. «Далі» переходить до наступного кроку, «Пропустити» завершує екскурсію будь-коли.

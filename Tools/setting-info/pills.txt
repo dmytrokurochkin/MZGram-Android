@@ -1,0 +1,56 @@
+# MZGram > Appearance > Quick Info in Search Bar, and its Weather screen
+
+## infiniteScrolling
+scene: cap|cap(i=repeat,-x)
+en: You switch between the items in the search bar by swiping up or down. With this on, the last item is followed by the first one again, round and round. While it is off, swiping stops at the first and at the last item.
+uk: Між пунктами в рядку пошуку ви перемикаєтеся гортанням угору чи вниз. Коли це ввімкнено, за останнім пунктом знову йде перший, по колу. Поки вимкнено, гортання зупиняється на першому й на останньому пункті.
+
+## activePills
+scene: cap|cap(i=list)
+en: The items the search bar shows, in this order. Tap an item to hide it; hold and drag it to change the order.
+uk: Пункти, які показує рядок пошуку, у такому порядку. Торкніться пункту, щоб сховати його; утримуйте й перетягуйте, щоб змінити порядок.
+
+## hiddenPills
+scene: cap|cap(i=hide)
+en: Items the search bar does not show. Tap one to show it again.
+uk: Пункти, яких рядок пошуку не показує. Торкніться пункту, щоб знову його показати.
+
+## addRate
+scene: cap|cap(i=stats,t=USD · EUR · BTC · XAU)
+en: Adds one more exchange rate item to the search bar: a currency, a cryptocurrency or gold. Tap the item in the search bar to choose the currencies; hold it here in the list to delete it. The rates come from Coinbase and gold-api.com, at most once every 15 minutes while the chat list is open.
+uk: Додає в рядок пошуку ще один пункт із курсом: валюти, криптовалюти або золота. Торкніться пункту в рядку пошуку, щоб вибрати валюти; утримуйте його тут у списку, щоб видалити. Курси беруться з Coinbase та gold-api.com, не частіше ніж раз на 15 хвилин, поки відкритий список чатів.
+
+## weather
+scene: cap|cap(i=location)
+en: Opens the settings of the weather item: for which place it shows the weather.
+uk: Відкриває налаштування пункту погоди: для якого місця він показує погоду.
+
+## reset
+scene: cap|cap(i=retry)
+en: Puts the search bar items back as they were at first: the default items in the default order. Exchange rate items you added are removed.
+uk: Повертає пункти рядка пошуку такими, якими вони були спочатку: типові пункти в типовому порядку. Додані вами пункти з курсами прибираються.
+
+## pills
+scene: cap|cap(i=list)
+en: Opens the list of items in the search bar, where you can show, hide or move the weather item.
+uk: Відкриває список пунктів рядка пошуку, де пункт погоди можна показати, сховати або пересунути.
+
+## weatherCurrentLocation
+scene: cap|cap(i=location)
+en: The weather is shown for the place where your phone is now. MZGram needs access to your location for it. The place is sent to Telegram's weather service, the same one that serves the weather sticker in stories.
+uk: Погода показується для місця, де зараз ваш телефон. Для цього MZGram потрібен доступ до місцезнаходження. Місце надсилається погодному сервісу Telegram, тому самому, що й для наліпки погоди в історіях.
+
+## weatherCustomLocation
+scene: cap|cap(i=location,t=Kyiv)
+en: The weather is shown for a point you choose on the map. MZGram then does not need your location. The point is sent to Telegram's weather service, the same one that serves the weather sticker in stories.
+uk: Погода показується для точки, яку ви вибрали на карті. Тоді MZGram не потрібне ваше місцезнаходження. Точка надсилається погодному сервісу Telegram, тому самому, що й для наліпки погоди в історіях.
+
+## weatherPermission
+scene: cap|cap(i=location)
+en: Lets MZGram see your location, so the weather item can show the weather where you are.
+uk: Дозволяє MZGram бачити ваше місцезнаходження, щоб пункт погоди показував погоду там, де ви.
+
+## weatherLocationServices
+scene: cap|cap(i=location,+x)
+en: Location is turned off on your phone, so your current place is not known. Opens the phone's settings, where you can turn it on.
+uk: На телефоні вимкнено визначення місцезнаходження, тому ваше поточне місце невідоме. Відкриває налаштування телефона, де його можна ввімкнути.

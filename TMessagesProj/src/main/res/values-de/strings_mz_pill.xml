@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">US-Dollar</string>
     <string name="PillStackWeatherLocationHeader">Wetterstandort</string>
     <string name="PillStackWeatherSelectLocation">Auf der Karte wählen</string>
-    <string name="PillStackWeatherSettingsInfo">Die Pill zeigt das Wetter am gewählten Punkt. Daten werden höchstens alle 15 Minuten aktualisiert.</string>
+    <string name="PillStackWeatherSettingsInfo">Die Suchleiste zeigt das Wetter an diesem Ort. Es wird höchstens alle 15 Minuten aktualisiert.</string>
     <string name="PillStackWeatherPermissionGrant">Standortzugriff erlauben</string>
-    <string name="PillStackWeatherPermissionInfo">Ohne Zugriff auf deinen Standort kann die Wetter-Pill nicht bestimmen, wo du bist. Du kannst stattdessen einen Punkt auf der Karte wählen.</string>
+    <string name="PillStackWeatherPermissionInfo">Ohne Zugriff auf deinen Standort weiß MZGram nicht, wo du bist. Du kannst stattdessen einen Ort auf der Karte wählen.</string>
     <string name="PillStackWeatherServicesEnable">Standortdienste aktivieren</string>
     <string name="PillStackRateFrom">Von</string>
     <string name="PillStackRateTo">Nach</string>
     <string name="PillStackAddRate">Kurs hinzufügen</string>
-    <string name="PillStackRemoveRate">Diese Kurs-Pill entfernen?</string>
+    <string name="PillStackRemoveRate">Diesen Kurs aus der Suchleiste entfernen?</string>
     <string name="PillStackLastSeen">Mein Status</string>
 </resources>

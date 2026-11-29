@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Набори іконок</string>
-    <string name="IconPacksInfo">Замінює іконки застосунку іконками зі встановленого набору. Набори — це архіви .icons з metadata.json і файлами зображень.</string>
-    <string name="IconPacksHint">Торкніться набору, щоб увімкнути чи вимкнути його. Утримуйте, щоб видалити. Набори вище в списку мають пріоритет.</string>
+    <string name="IconPacksInfo">Замінює іконки застосунку іконками з набору, який ви встановили чи створили самі.</string>
+    <string name="IconPacksHint">Торкніться набору, щоб увімкнути чи вимкнути його. Утримуйте для інших дій. Коли два набори змінюють ту саму іконку, перемагає вищий.</string>
     <string name="IconPackEnable">Увімкнути набори іконок</string>
     <string name="IconPackInstalledHeader">Встановлені набори</string>
     <string name="IconPackInstall">Встановити набір</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">حزم الأيقونات</string>
-    <string name="IconPacksInfo">استبدل أيقونات التطبيق بأيقونات من حزمة مثبتة. الحزم هي أرشيفات ‎.icons تحتوي على metadata.json وملفات صور.</string>
-    <string name="IconPacksHint">اضغط على حزمة لتفعيلها أو تعطيلها. اضغط مطولًا للحذف. الحزم الأعلى في القائمة لها الأولوية.</string>
+    <string name="IconPacksInfo">يستبدل أيقونات التطبيق بأيقونات من حزمة ثبّتها أو أنشأتها بنفسك.</string>
+    <string name="IconPacksHint">اضغط على حزمة لتفعيلها أو تعطيلها. اضغط مطولًا لمزيد من الإجراءات. إذا غيّرت حزمتان الأيقونة نفسها، تُعتمد الحزمة الأعلى.</string>
     <string name="IconPackEnable">تفعيل حزم الأيقونات</string>
     <string name="IconPackInstalledHeader">الحزم المثبتة</string>
     <string name="IconPackInstall">تثبيت حزمة</string>

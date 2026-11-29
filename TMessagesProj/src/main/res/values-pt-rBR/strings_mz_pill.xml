@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">Dólar americano</string>
     <string name="PillStackWeatherLocationHeader">Local do clima</string>
     <string name="PillStackWeatherSelectLocation">Escolher no mapa</string>
-    <string name="PillStackWeatherSettingsInfo">A pílula mostra o clima no ponto escolhido. Os dados atualizam no máximo a cada 15 minutos.</string>
+    <string name="PillStackWeatherSettingsInfo">A barra de busca mostra o clima neste lugar. Ele é atualizado no máximo a cada 15 minutos.</string>
     <string name="PillStackWeatherPermissionGrant">Permitir localização</string>
-    <string name="PillStackWeatherPermissionInfo">Sem acesso à sua localização, a pílula do clima não sabe onde você está. Você pode escolher um ponto no mapa.</string>
+    <string name="PillStackWeatherPermissionInfo">Sem acesso à sua localização, o MZGram não sabe onde você está. Você pode escolher um lugar no mapa.</string>
     <string name="PillStackWeatherServicesEnable">Ativar serviços de localização</string>
     <string name="PillStackRateFrom">De</string>
     <string name="PillStackRateTo">Para</string>
     <string name="PillStackAddRate">Adicionar cotação</string>
-    <string name="PillStackRemoveRate">Remover esta pílula de cotação?</string>
+    <string name="PillStackRemoveRate">Remover esta cotação da barra de busca?</string>
     <string name="PillStackLastSeen">Meu status</string>
 </resources>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Packs d’icônes</string>
-    <string name="IconPacksInfo">Remplace les icônes de l’app par celles d’un pack installé. Les packs sont des archives .icons avec metadata.json et des images.</string>
-    <string name="IconPacksHint">Touchez un pack pour l’activer ou le désactiver. Maintenez pour le supprimer. Les packs plus haut sont prioritaires.</string>
+    <string name="IconPacksInfo">Remplace les icônes de l’app par celles d’un pack que vous avez installé ou créé.</string>
+    <string name="IconPacksHint">Touchez un pack pour l’activer ou le désactiver. Maintenez-le pour plus d’actions. Si deux packs changent la même icône, celui du haut l’emporte.</string>
     <string name="IconPackEnable">Activer les packs d’icônes</string>
     <string name="IconPackInstalledHeader">Packs installés</string>
     <string name="IconPackInstall">Installer un pack</string>

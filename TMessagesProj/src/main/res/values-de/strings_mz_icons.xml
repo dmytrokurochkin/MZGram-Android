@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Symbolpakete</string>
-    <string name="IconPacksInfo">Ersetzt App-Symbole durch Symbole aus einem installierten Paket. Pakete sind .icons-Archive mit metadata.json und Bilddateien.</string>
-    <string name="IconPacksHint">Tippe auf ein Paket, um es ein- oder auszuschalten. Halten zum Löschen. Pakete weiter oben haben Vorrang.</string>
+    <string name="IconPacksInfo">Ersetzt die App-Symbole durch Symbole aus einem Paket, das du installiert oder selbst erstellt hast.</string>
+    <string name="IconPacksHint">Tippe auf ein Paket, um es ein- oder auszuschalten. Halte es gedrückt für weitere Aktionen. Ändern zwei Pakete dasselbe Symbol, gewinnt das obere.</string>
     <string name="IconPackEnable">Symbolpakete aktivieren</string>
     <string name="IconPackInstalledHeader">Installierte Pakete</string>
     <string name="IconPackInstall">Paket installieren</string>

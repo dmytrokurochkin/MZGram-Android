@@ -642,3 +642,53 @@ uk: Виберіть, які Premium-прикраси інших людей ви
 scene: settings|shdr|srow(i=settings)|-srow(i=premium)|-srow(i=gift)|srow(i=help)
 en: Hides rows of Telegram’s Settings that you don’t use, such as Wallet, Premium, Stars, Business, Gifts or Telegram FAQ.
 uk: Ховає рядки налаштувань Telegram, якими ви не користуєтеся, як-от «Гаманець», «Premium», «Зірки», «Бізнес», «Подарунки» чи «Часті питання».
+
+## HideRowWallet
+scene: settings|shdr|srow(i=settings)|-srow(i=wallet)|srow(i=bell)
+en: The “Money” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Гроші» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowPremium
+scene: settings|shdr|srow(i=settings)|-srow(i=premium)|srow(i=bell)
+en: The “Telegram Premium” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Telegram Premium» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowStars
+scene: settings|shdr|srow(i=settings)|-srow(i=premium)|srow(i=bell)
+en: The “Telegram Stars” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Зірки Telegram» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowEarnings
+scene: settings|shdr|srow(i=settings)|-srow(i=stats)|srow(i=bell)
+en: The “Gram Earnings” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Дохід у Gram» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowBusiness
+scene: settings|shdr|srow(i=settings)|-srow(i=channel)|srow(i=bell)
+en: The “Telegram Business” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Telegram Business» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowGift
+scene: settings|shdr|srow(i=settings)|-srow(i=gift)|srow(i=bell)
+en: The “Send a Gift” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Надіслати подарунок» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowAsk
+scene: settings|shdr|srow(i=settings)|-srow(i=message)|srow(i=bell)
+en: The “Ask a Question” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Поставити питання» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowFaq
+scene: settings|shdr|srow(i=settings)|-srow(i=help)|srow(i=bell)
+en: The “Telegram FAQ” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Часті питання» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowFeatures
+scene: settings|shdr|srow(i=settings)|-srow(i=info)|srow(i=bell)
+en: The “Telegram Features” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Можливості Telegram» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.
+
+## HideRowPolicy
+scene: settings|shdr|srow(i=settings)|-srow(i=policy)|srow(i=bell)
+en: The “Privacy Policy” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.
+uk: Рядок «Політика конфіденційності» зникає з головної сторінки налаштувань. Більше нічого не змінюється, і рядок можна повернути тут будь-коли.

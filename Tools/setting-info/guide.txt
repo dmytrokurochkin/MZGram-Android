@@ -1,0 +1,6 @@
+# MZGram > Guide
+
+## settingInfo
+scene: settings|shdr|srow(i=bell,sw=1,+info)|srow(i=theme,+info)|srow(i=language,sub,+info)|sgap|srow(i=folders,+info)
+en: Puts a small “i” after the names of settings. Tap it to see a picture of what the setting changes and a short explanation. When this is off, the explanations are hidden everywhere.
+uk: Додає маленьке «і» після назв налаштувань. Натисніть на нього, щоб побачити на картинці, що змінює налаштування, і коротке пояснення. Коли це вимкнено, пояснення сховані всюди.

@@ -3,7 +3,14 @@ package org.mzgram.guide;
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 
 import androidx.annotation.NonNull;
@@ -26,7 +33,10 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.TextCell;
+import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.LanguageSelectActivity;
 
 /**
@@ -34,6 +44,9 @@ import org.telegram.ui.LanguageSelectActivity;
  * the right screen and lighting up the setting.
  */
 public class GuideActivity extends BaseCoreSettingsActivity {
+
+    /** A "How do I…" row: like a TextCell, but long answers wrap instead of being cut. */
+    private static final int TYPE_HOW = 100;
 
     /** One "How do I…" answer: its words, its icon and where it leads. */
     private static final class How {
@@ -65,6 +78,7 @@ public class GuideActivity extends BaseCoreSettingsActivity {
     };
 
     private int tourRow;
+    private int infoButtonsRow;
     private int tourDividerRow;
     private int howHeaderRow;
     private int howStartRow;
@@ -75,6 +89,7 @@ public class GuideActivity extends BaseCoreSettingsActivity {
     protected void updateRows() {
         super.updateRows();
         tourRow = addRow("tour");
+        infoButtonsRow = addRow("settingInfo");
         tourDividerRow = addRow();
         howHeaderRow = addRow("howHeader");
         howStartRow = -1;
@@ -107,6 +122,13 @@ public class GuideActivity extends BaseCoreSettingsActivity {
     protected void onItemClick(View view, int position, float x, float y) {
         if (position == tourRow) {
             GuideController.startFromGuideScreen();
+        } else if (position == infoButtonsRow) {
+            boolean value = !org.mzgram.settings.info.SettingInfoRows.enabled();
+            org.mzgram.settings.info.SettingInfoRows.setEnabled(value);
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(value);
+            }
+            listAdapter.notifyItemChanged(infoButtonsRow);
         } else if (position >= howStartRow && position < howEndRow) {
             openHow(HOWS[position - howStartRow].key);
         }
@@ -188,17 +210,27 @@ public class GuideActivity extends BaseCoreSettingsActivity {
                     cell.setSubtitle(null);
                     cell.heightDp = 50;
                     if (position == tourRow) {
-                        cell.setTextAndIcon(getString(R.string.MZGuideStart), R.drawable.msg_help, false);
+                        cell.setTextAndIcon(getString(R.string.MZGuideStart), R.drawable.msg_help, true);
                         cell.setSubtitle(getString(R.string.MZGuideTourSummary));
                         cell.heightDp = 64;
                         cell.setColors(Theme.key_windowBackgroundWhiteBlueIcon, Theme.key_windowBackgroundWhiteBlueText4);
-                    } else if (position >= howStartRow && position < howEndRow) {
-                        How how = HOWS[position - howStartRow];
-                        cell.setColors(Theme.key_windowBackgroundWhiteGrayIcon, Theme.key_windowBackgroundWhiteBlackText);
-                        cell.setTextAndIcon(getString(how.textRes), how.iconRes, position + 1 < howEndRow);
                     }
                     cell.setImageLeft(21);
                     cell.setOffsetFromImage(71);
+                    break;
+                }
+                case TYPE_CHECK: {
+                    if (position == infoButtonsRow) {
+                        ((TextCheckCell) holder.itemView).setTextAndValueAndCheck(getString(R.string.MZInfoShowButtons),
+                                getString(R.string.MZInfoShowButtonsInfo), org.mzgram.settings.info.SettingInfoRows.enabled(), true, false);
+                    }
+                    break;
+                }
+                case TYPE_HOW: {
+                    if (position >= howStartRow && position < howEndRow) {
+                        How how = HOWS[position - howStartRow];
+                        ((HowCell) holder.itemView).set(getString(how.textRes), how.iconRes, position + 1 < howEndRow);
+                    }
                     break;
                 }
                 case TYPE_INFO_PRIVACY: {
@@ -215,12 +247,33 @@ public class GuideActivity extends BaseCoreSettingsActivity {
 
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
-            return holder.getItemViewType() == TYPE_TEXT;
+            return holder.getItemViewType() == TYPE_TEXT || holder.getItemViewType() == TYPE_HOW || holder.getItemViewType() == TYPE_CHECK;
+        }
+
+        @Override
+        protected boolean isSectionContent(int viewType) {
+            return viewType == TYPE_HOW || super.isSectionContent(viewType);
+        }
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            if (viewType == TYPE_HOW) {
+                HowCell cell = new HowCell(mContext);
+                cell.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundWhite));
+                cell.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT));
+                return new RecyclerListView.Holder(cell);
+            }
+            return super.onCreateViewHolder(parent, viewType);
         }
 
         @Override
         public int getItemViewType(int position) {
-            if (position == howHeaderRow) {
+            if (position >= howStartRow && position < howEndRow) {
+                return TYPE_HOW;
+            } else if (position == infoButtonsRow) {
+                return TYPE_CHECK;
+            } else if (position == howHeaderRow) {
                 return TYPE_HEADER;
             } else if (position == tourDividerRow) {
                 return TYPE_SHADOW;
@@ -228,6 +281,52 @@ public class GuideActivity extends BaseCoreSettingsActivity {
                 return TYPE_INFO_PRIVACY;
             }
             return TYPE_TEXT;
+        }
+    }
+
+    /** Icon and text that wraps to more lines when a language needs it. */
+    private final class HowCell extends FrameLayout {
+        private final ImageView icon;
+        private final TextView text;
+        private boolean divider;
+
+        HowCell(Context context) {
+            super(context);
+            setWillNotDraw(false);
+            boolean rtl = org.telegram.messenger.LocaleController.isRTL;
+            icon = new ImageView(context);
+            icon.setScaleType(ImageView.ScaleType.CENTER);
+            icon.setColorFilter(new android.graphics.PorterDuffColorFilter(
+                    getThemedColor(Theme.key_windowBackgroundWhiteGrayIcon), android.graphics.PorterDuff.Mode.SRC_IN));
+            addView(icon, LayoutHelper.createFrame(24, 24,
+                    (rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL, rtl ? 0 : 21, 0, rtl ? 21 : 0, 0));
+            // Same text start as a TextCell with an icon (60 with Material rows, 71 without).
+            int start = org.mzgram.appearance.M3ListItems.enabled() ? 60 : 71;
+            text = new TextView(context);
+            text.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+            text.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
+            text.setGravity((rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+            text.setLineSpacing(AndroidUtilities.dp(2), 1f);
+            addView(text, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT,
+                    (rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL, rtl ? 21 : start, 12, rtl ? start : 21, 12));
+            setMinimumHeight(AndroidUtilities.dp(org.mzgram.appearance.M3ListItems.rowHeight(50)));
+        }
+
+        void set(CharSequence value, int iconRes, boolean needDivider) {
+            text.setText(value);
+            icon.setImageResource(iconRes);
+            divider = needDivider;
+            setContentDescription(value);
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            if (divider) {
+                boolean rtl = org.telegram.messenger.LocaleController.isRTL;
+                int left = AndroidUtilities.dp(68);
+                canvas.drawLine(rtl ? 0 : left, getHeight() - 1, getWidth() - (rtl ? left : 0), getHeight() - 1, Theme.dividerPaint);
+            }
         }
     }
 }

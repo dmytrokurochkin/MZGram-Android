@@ -441,6 +441,11 @@ public class TextCheckCell extends FrameLayout {
         }
     }
 
+    /** The title, so MZGram can put its "i" next to it. */
+    public TextView getTextView() {
+        return textView;
+    }
+
     public boolean isChecked() {
         return checkBox != null ? checkBox.isChecked() : checkBoxSquare.isChecked();
     }

@@ -626,7 +626,8 @@ final class GuideOverlayView extends FrameLayout {
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            int width = (total - 1) * dp(6 + 6) + dp(18);
+            // Same sums as onDraw, so rounding of dp() never cuts the last dot.
+            int width = (total - 1) * (dp(6) + dp(6)) + dp(18);
             setMeasuredDimension(width, dp(12));
         }
 

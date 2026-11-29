@@ -62,7 +62,7 @@ import org.mzgram.core.config.cell.WithKey;
 import org.mzgram.core.config.cell.WithOnClick;
 import org.mzgram.core.ui.cells.HeaderCell;
 
-public class BaseCoreXSettingsActivity extends BaseFragment {
+public class BaseCoreXSettingsActivity extends BaseFragment implements org.mzgram.settings.info.SettingInfoRows.Host {
     protected BlurredRecyclerView listView;
     protected LinearLayoutManager layoutManager;
     protected UndoView tooltip;
@@ -235,9 +235,41 @@ public class BaseCoreXSettingsActivity extends BaseFragment {
         return options.setScrimViewBackground(background);
     }
 
+    // ---- the "i" next to a setting ----
+
+    /** The key the row's explanation is filed under: the key of its setting. */
+    protected String mzInfoKey(int position) {
+        return rowMapReverse.get(position);
+    }
+
+    @Override
+    public View infoRowView(String key) {
+        Integer position = key == null ? null : rowMap.get(key);
+        if (position == null || listView == null) {
+            return null;
+        }
+        RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(position);
+        return holder == null ? null : holder.itemView;
+    }
+
+    @Override
+    public void infoToggle(String key) {
+        Integer position = key == null ? null : rowMap.get(key);
+        View row = infoRowView(key);
+        if (position == null || row == null) {
+            return;
+        }
+        handleCellClick(row, position, org.mzgram.settings.info.SettingInfoRows.switchX(row), row.getHeight() / 2f);
+    }
+
     protected void addDefaultLongClickOptions(ItemOptions options, String prefix, int position) {
         String key = getRowKey(position);
         String value = getRowValue(position);
+        String infoKey = mzInfoKey(position);
+        if (org.mzgram.settings.info.SettingInfoRows.has(infoKey)) {
+            options.add(R.drawable.msg_info, getString(R.string.MZInfoWhatIsThis),
+                    () -> org.mzgram.settings.info.SettingInfoRows.open(this, this, infoKey));
+        }
         options.add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> {
             AndroidUtilities.addToClipboard(String.format(Locale.getDefault(), "https://%s/%s?r=%s", getMessagesController().linkPrefix, org.mzgram.core.helpers.SettingsHelper.linkPathFor(prefix), key));
             BulletinFactory.of(this).createCopyLinkBulletin().show();
@@ -295,7 +327,14 @@ public class BaseCoreXSettingsActivity extends BaseFragment {
         if (cellGroup != null && listAdapter != null) {
             cellGroup.setListAdapter(listView, listAdapter);
         }
-        listView.setOnItemClickListener(this::handleCellClick);
+        listView.setOnItemClickListener((view, position, x, y) -> {
+            String infoKey = mzInfoKey(position);
+            if (org.mzgram.settings.info.SettingInfoRows.has(infoKey) && org.mzgram.settings.info.SettingInfoRows.hit(view, x, y)) {
+                org.mzgram.settings.info.SettingInfoRows.open(this, this, infoKey);
+                return;
+            }
+            handleCellClick(view, position, x, y);
+        });
 
         listView.setOnItemLongClickListener((view, position, x, y) -> {
             if (onItemLongClick(view, position, x, y)) {
@@ -470,6 +509,7 @@ public class BaseCoreXSettingsActivity extends BaseFragment {
                     a.onBindViewHolder(holder);
                     onBindDefaultViewHolder(holder, position);
                 }
+                org.mzgram.settings.info.SettingInfoRows.bind(BaseCoreXSettingsActivity.this, BaseCoreXSettingsActivity.this, holder.itemView, mzInfoKey(position));
             }
         }
 

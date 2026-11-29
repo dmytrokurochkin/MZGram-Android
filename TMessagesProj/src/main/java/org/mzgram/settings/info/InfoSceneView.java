@@ -125,6 +125,8 @@ final class InfoSceneView extends View {
         float bottom = H;
         InfoScene.Element input = null;
         InfoScene.Element menu = null;
+        InfoScene.Element panel = null;
+        InfoScene.Element attach = null;
         for (InfoScene.Element e : scene.elements) {
             switch (e.name()) {
                 case "hdr":
@@ -141,7 +143,18 @@ final class InfoSceneView extends View {
                 case "menu":
                     menu = e;
                     break;
+                case "pnl":
+                    panel = e;
+                    break;
+                case "att":
+                    attach = e;
+                    break;
             }
+        }
+        inputBottom = H;
+        if (panel != null) {
+            inputBottom = H - PANEL_HEIGHT;
+            bottom = input != null ? inputBottom - 26 : inputBottom;
         }
         float y = top + 5;
         for (InfoScene.Element e : scene.elements) {
@@ -162,6 +175,9 @@ final class InfoSceneView extends View {
                 case "round":
                     y = drawRound(canvas, e, y) + 5;
                     break;
+                case "greet":
+                    y = drawGreeting(canvas, e, y) + 5;
+                    break;
                 case "gap":
                     y += e.number("h", on, 10);
                     break;
@@ -173,8 +189,128 @@ final class InfoSceneView extends View {
         if (input != null) {
             drawInput(canvas, input);
         }
+        if (panel != null) {
+            drawStickerPanel(canvas, panel);
+        }
         if (menu != null) {
             drawPopupMenu(canvas, menu, top + 8, bottom);
+        }
+        if (attach != null) {
+            drawAttachSheet(canvas, attach);
+        }
+    }
+
+    private static final float PANEL_HEIGHT = 74;
+    private static final String[] STICKERS = {"\uD83D\uDC31", "\uD83D\uDC36", "\uD83E\uDD8A", "\uD83D\uDC38", "\uD83D\uDC3C",
+            "\uD83D\uDC35", "\uD83D\uDC30", "\uD83D\uDC3B", "\uD83D\uDC28", "\uD83D\uDC2F"};
+    private float inputBottom = H;
+
+    /** A card in an empty chat: a title, a line of text and a sticker to say hello with. */
+    private float drawGreeting(Canvas canvas, InfoScene.Element e, float y) {
+        float width = W * 0.62f;
+        float left = (W - width) / 2;
+        float height = 66;
+        if (e.self.shown(on)) {
+            fillRect(canvas, left, y, left + width, y + height, 10, color(Theme.key_chat_serviceBackground));
+            int serviceText = color(Theme.key_chat_serviceText);
+            bar(canvas, W / 2 - 26, y + 6, 52, 3.8f, serviceText);
+            bar(canvas, W / 2 - 34, y + 13, 68, 3f, ColorUtils.setAlphaComponent(serviceText, 0xB0));
+            if (e.option("s") == null || e.has("s", on)) {
+                text(canvas, "\uD83D\uDC4B", W / 2, y + 52, 30, 0xFF000000, false, Paint.Align.CENTER);
+            }
+        }
+        markIf(e, "s", W / 2 - 22, y + 20, W / 2 + 22, y + 62);
+        markIf(e.self, left, y, left + width, y + height);
+        return y + height;
+    }
+
+    /** The sticker panel under the input field: set tabs, trending sets and your stickers. */
+    private void drawStickerPanel(Canvas canvas, InfoScene.Element e) {
+        float top = H - PANEL_HEIGHT;
+        if (!e.self.shown(on)) {
+            markIf(e.self, 0, top, W, H);
+            return;
+        }
+        fillRect(canvas, 0, top, W, H, 0, color(Theme.key_chat_emojiPanelBackground));
+        int iconColor = color(Theme.key_chat_emojiPanelIcon);
+        float x = 10;
+        icon(canvas, R.drawable.msg_recent, x, top + 8, 9, iconColor);
+        x += 16;
+        if (e.option("grp") != null) {
+            // The sticker set of this group.
+            if (e.has("grp", on)) {
+                circle(canvas, x, top + 8, 5, avatarColor(2));
+            }
+            markIf(e, "grp", x - 7, top + 1, x + 7, top + 15);
+            x += 16;
+        }
+        for (int i = 0; x < W - 6; i++) {
+            text(canvas, STICKERS[i % STICKERS.length], x, top + 11, 8, 0xFF000000, false, Paint.Align.CENTER);
+            x += 16;
+        }
+        float y = top + 18;
+        if (e.option("trend") != null) {
+            // New popular sticker sets with an "add" button.
+            if (e.has("trend", on)) {
+                bar(canvas, 8, y + 1, 40, 3.4f, accent);
+                fillRect(canvas, W - 28, y - 0.5f, W - 8, y + 5.5f, 3, accent);
+                for (int i = 0; i < 5; i++) {
+                    text(canvas, STICKERS[(i + 5) % STICKERS.length], 18 + i * 31, y + 24, 17, 0xFF000000, false, Paint.Align.CENTER);
+                }
+            }
+            markIf(e, "trend", 4, y - 3, W - 4, y + 28);
+            y += 30;
+        }
+        bar(canvas, 8, y + 1, 30, 3.4f, ColorUtils.setAlphaComponent(iconColor, 0xAA));
+        for (int i = 0; y + 26 < H; i++) {
+            for (int j = 0; j < 5; j++) {
+                text(canvas, STICKERS[(i * 5 + j) % STICKERS.length], 18 + j * 31, y + 24, 17, 0xFF000000, false, Paint.Align.CENTER);
+            }
+            y += 26;
+        }
+    }
+
+    /** The attach menu: the camera tile, recent photos and the tabs along the bottom. */
+    private void drawAttachSheet(Canvas canvas, InfoScene.Element e) {
+        float top = H - 116;
+        fillRect(canvas, 0, 0, W, top + 10, 0, 0x55000000);
+        fillRect(canvas, 0, top, W, H, 10, color(Theme.key_dialogBackground));
+        bar(canvas, W / 2 - 10, top + 4, 20, 2.4f, ColorUtils.setAlphaComponent(color(Theme.key_dialogTextGray2), 0x66));
+        float cell = (W - 16) / 3f;
+        boolean camera = e.option("cam") == null || e.has("cam", on);
+        for (int i = 0; i < 6; i++) {
+            float l = 4 + (i % 3) * (cell + 4);
+            float t = top + 12 + (i / 3) * (cell * 0.8f + 4);
+            if (i == 0 && camera) {
+                fillRect(canvas, l, t, l + cell, t + cell * 0.8f, 3, 0xFF2B2B2B);
+                icon(canvas, R.drawable.msg_camera, l + cell / 2, t + cell * 0.4f, 13, 0xFFFFFFFF);
+            } else {
+                int photo = i == 0 ? 5 : i;
+                fillRect(canvas, l, t, l + cell, t + cell * 0.8f, 3, ColorUtils.setAlphaComponent(avatarColor(photo), 0xAA));
+            }
+        }
+        markIf(e, "cam", 4, top + 12, 4 + cell, top + 12 + cell * 0.8f);
+        float y = H - 14;
+        ArrayList<Integer> tabs = new ArrayList<>();
+        tabs.add(R.drawable.msg_photos);
+        tabs.add(R.drawable.msg_filled_data_files);
+        tabs.add(R.drawable.msg_location);
+        boolean money = e.option("money") != null;
+        int count = tabs.size() + (money ? 1 : 0);
+        float step = (W - 8) / count;
+        for (int i = 0; i < count; i++) {
+            float cx = 4 + step * i + step / 2;
+            if (money && i == count - 1) {
+                // The tab that sends money from the wallet.
+                if (e.has("money", on)) {
+                    circle(canvas, cx, y, 7.5f, color(Theme.key_chat_attachLocationBackground));
+                    text(canvas, "$", cx, y + 3, 9, 0xFFFFFFFF, true, Paint.Align.CENTER);
+                }
+                markIf(e, "money", cx - 10, y - 10, cx + 10, y + 10);
+            } else {
+                circle(canvas, cx, y, 7.5f, i == 0 ? color(Theme.key_chat_attachGalleryBackground) : avatarColor(i + 2));
+                icon(canvas, tabs.get(i), cx, y, 9, 0xFFFFFFFF);
+            }
         }
     }
 
@@ -182,6 +318,12 @@ final class InfoSceneView extends View {
         fillRect(canvas, 0, 0, W, 28, 0, color(Theme.key_actionBarDefault));
         int iconColor = color(Theme.key_actionBarDefaultIcon);
         icon(canvas, R.drawable.ic_ab_back, 11, 14, 12, iconColor);
+        if (e.has("bk", on)) {
+            // How many messages wait in other chats.
+            fillRect(canvas, 12, 15, 22, 22, 3.5f, ColorUtils.setAlphaComponent(iconColor, 0x40));
+            text(canvas, "3", 17, 20.8f, 5.2f, iconColor, true, Paint.Align.CENTER);
+        }
+        markIf(e, "bk", 3, 5, 24, 24);
         boolean avatar = !e.has("noav", on);
         float nameX = 24;
         if (avatar) {
@@ -246,11 +388,33 @@ final class InfoSceneView extends View {
         float height = bubbleContent(null, e, left, y, width, out, bare);
         if (visible) {
             float radius = e.number("rad", on, 9);
-            fillRect(canvas, left, y, left + width, y + height, radius,
-                    color(out ? Theme.key_chat_outBubble : Theme.key_chat_inBubble));
+            int bubbleColor = color(out ? Theme.key_chat_outBubble : Theme.key_chat_inBubble);
+            fillRect(canvas, left, y, left + width, y + height, radius, bubbleColor);
+            if (e.has("tail", on)) {
+                // The little corner that points at the sender.
+                float bottomY = y + height;
+                path.reset();
+                if (out) {
+                    path.moveTo(u(left + width - 6), u(bottomY - 9));
+                    path.lineTo(u(left + width + 4), u(bottomY));
+                    path.lineTo(u(left + width - 8), u(bottomY));
+                } else {
+                    path.moveTo(u(left + 6), u(bottomY - 9));
+                    path.lineTo(u(left - 4), u(bottomY));
+                    path.lineTo(u(left + 8), u(bottomY));
+                }
+                path.close();
+                fill.setColor(bubbleColor);
+                canvas.drawPath(path, fill);
+            }
             bubbleContent(canvas, e, left, y, width, out, bare);
             if (avatarSpace && e.has("av", on)) {
                 circle(canvas, 6 + 7, y + height - 7, 6.5f, avatarColor(1));
+            }
+            if (!out && e.has("share", on)) {
+                // The round share button beside a channel post.
+                circle(canvas, left + width + 10, y + height - 8, 7, color(Theme.key_chat_serviceBackground));
+                icon(canvas, R.drawable.share_arrow, left + width + 10, y + height - 8, 9, color(Theme.key_chat_serviceText));
             }
             if (select) {
                 boolean checked = e.has("sel", on);
@@ -271,6 +435,14 @@ final class InfoSceneView extends View {
             markIf(e, "sel", cx - 7, y + height / 2 - 7, cx + 7, y + height / 2 + 7);
         }
         markIf(e.self, left, y, left + width, y + height);
+        if (!out) {
+            markIf(e, "share", left + width + 1, y + height - 17, left + width + 19, y + height + 1);
+        }
+        if (out) {
+            markIf(e, "tail", left + width - 10, y + height - 11, left + width + 6, y + height + 2);
+        } else {
+            markIf(e, "tail", left - 6, y + height - 11, left + 10, y + height + 2);
+        }
         if (e.option("tip") != null) {
             // A hint that pops up over the message's time.
             float tipRight = left + width - 2;
@@ -348,14 +520,28 @@ final class InfoSceneView extends View {
         }
         if (e.option("rp") != null) {
             if (draw && e.has("rp", on)) {
-                int replyLine = color(out ? Theme.key_chat_outReplyLine : Theme.key_chat_inReplyLine);
-                fillRect(canvas, x, y, x + inner, y + 16, 4, ColorUtils.setAlphaComponent(replyLine, 0x26));
+                // rpc: in the colour the sender picked; rpb: with a tinted background; rpe: with the sender's emoji pattern.
+                boolean senderColour = e.has("rpc", on);
+                int replyLine = senderColour ? avatarColor(3) : color(out ? Theme.key_chat_outReplyLine : Theme.key_chat_inReplyLine);
+                int replyName = senderColour ? avatarColor(3) : color(out ? Theme.key_chat_outReplyNameText : Theme.key_chat_inReplyNameText);
+                if (e.option("rpb") == null || e.has("rpb", on)) {
+                    fillRect(canvas, x, y, x + inner, y + 16, 4, ColorUtils.setAlphaComponent(replyLine, 0x26));
+                }
                 fillRect(canvas, x, y, x + 2, y + 16, 1, replyLine);
-                bar(canvas, x + 5, y + 3.5f, inner * 0.4f, 3.4f, color(out ? Theme.key_chat_outReplyNameText : Theme.key_chat_inReplyNameText));
+                bar(canvas, x + 5, y + 3.5f, inner * 0.4f, 3.4f, replyName);
                 bar(canvas, x + 5, y + 9.5f, inner * 0.65f, 3f, textBar);
+                if (e.has("rpe", on)) {
+                    int pattern = ColorUtils.setAlphaComponent(replyLine, 0x80);
+                    text(canvas, "✦", x + inner - 4, y + 7, 5f, pattern, false, Paint.Align.CENTER);
+                    text(canvas, "✦", x + inner - 11, y + 13.5f, 4f, pattern, false, Paint.Align.CENTER);
+                    text(canvas, "✦", x + inner - 16, y + 6, 3.4f, pattern, false, Paint.Align.CENTER);
+                }
             }
             if (draw) {
                 markIf(e, "rp", x - 2, y - 2, x + inner + 2, y + 18);
+                markIf(e, "rpc", x - 2, y - 2, x + inner + 2, y + 18);
+                markIf(e, "rpb", x - 2, y - 2, x + inner + 2, y + 18);
+                markIf(e, "rpe", x + inner - 20, y - 1, x + inner + 1, y + 17);
             }
             y += 19;
         }
@@ -621,16 +807,24 @@ final class InfoSceneView extends View {
     }
 
     private void drawInput(Canvas canvas, InfoScene.Element e) {
-        float top = H - 26;
+        float top = inputBottom - 26;
         if (!e.self.shown(on)) {
-            markIf(e.self, 0, top, W, H);
+            markIf(e.self, 0, top, W, inputBottom);
             return;
         }
-        fillRect(canvas, 0, top, W, H, 0, color(Theme.key_chat_messagePanelBackground));
+        fillRect(canvas, 0, top, W, inputBottom, 0, color(Theme.key_chat_messagePanelBackground));
         int iconColor = color(Theme.key_chat_messagePanelIcons);
         float y = top + 13;
         boolean bare = e.bare;
         float left = 6;
+        if (e.option("sendas") != null) {
+            // The photo of the channel or account the message is sent as.
+            if (e.has("sendas", on)) {
+                circle(canvas, left + 6, y, 6.5f, avatarColor(4));
+            }
+            markIf(e, "sendas", left - 2, y - 8, left + 14, y + 8);
+            left += 17;
+        }
         if (bare || e.option("emo") != null) {
             boolean shown = bare || e.has("emo", on);
             if (shown) {
@@ -672,7 +866,7 @@ final class InfoSceneView extends View {
         bar(canvas, left, y - 1.8f, Math.max(10, (right - left) * (typed ? 0.7f : 0.45f)), 3.6f,
                 typed ? ColorUtils.setAlphaComponent(color(Theme.key_chat_messagePanelText), 0xB0) : color(Theme.key_chat_messagePanelHint));
         markIf(e, "txt", left - 2, y - 6, right, y + 6);
-        markIf(e.self, 0, top, W, H);
+        markIf(e.self, 0, top, W, inputBottom);
     }
 
     private void drawPopupMenu(Canvas canvas, InfoScene.Element e, float top, float bottom) {
@@ -853,6 +1047,14 @@ final class InfoSceneView extends View {
         String title = e.value("t", on, "MZGram");
         text(canvas, title, x, 17.2f, 8.5f, color(Theme.key_actionBarDefaultTitle), true, Paint.Align.LEFT);
         markIf(e, "t", x - 2, 7, x + textWidth(title, 8.5f) + 2, 21);
+        if (e.option("es") != null) {
+            // Your emoji status after the title.
+            float sx = x + textWidth(title, 8.5f) + 7;
+            if (e.has("es", on)) {
+                text(canvas, "⭐", sx, 17.4f, 7f, iconColor, false, Paint.Align.CENTER);
+            }
+            markIf(e, "es", sx - 6, 7, sx + 6, 21);
+        }
         float right = W - 10;
         boolean any = false;
         for (InfoScene.Part part : e.options) {
@@ -882,13 +1084,23 @@ final class InfoSceneView extends View {
         int count = Math.round(e.number("n", on, 3));
         boolean bottomTabs = e.has("bottom", on);
         fillRect(canvas, 0, y, W, y + 15, 0, bottomTabs ? color(Theme.key_windowBackgroundWhite) : color(Theme.key_actionBarDefault));
-        float chip = (W - 8) / count;
+        // The "All chats" tab takes the first place; when it is hidden the place stays empty.
+        boolean allOption = e.option("all") != null;
+        boolean allShown = allOption && e.has("all", on);
+        int slots = count + (allOption ? 1 : 0);
+        float chip = (W - 8) / slots;
         int active = color(bottomTabs ? Theme.key_windowBackgroundWhiteBlackText : Theme.key_actionBarDefaultTitle);
         int inactive = color(bottomTabs ? Theme.key_windowBackgroundWhiteGrayText2 : Theme.key_actionBarDefaultSubtitle);
-        for (int i = 0; i < count; i++) {
+        int first = allOption && !allShown ? 1 : 0;
+        if (allOption) {
+            markIf(e, "all", 4, y, 4 + chip, y + 15);
+        }
+        for (int i = first; i < slots; i++) {
             float cx = 4 + chip * i + chip / 2;
-            int c = i == 0 ? active : inactive;
-            if (e.has("ic", on)) {
+            int c = i == first ? active : inactive;
+            if (allOption && i == 0) {
+                icon(canvas, R.drawable.tabs_chats_24, cx, y + 7, 8, c);
+            } else if (e.has("ic", on)) {
                 icon(canvas, R.drawable.msg_folders, cx, y + 7, 8, c);
             } else {
                 bar(canvas, cx - chip * 0.28f, y + 5.5f, chip * 0.56f, 3.4f, c);
@@ -896,7 +1108,7 @@ final class InfoSceneView extends View {
             if (e.has("cnt", on) && i < 2) {
                 circle(canvas, cx + chip * 0.28f + 4, y + 7.2f, 3.4f, i == 0 ? accent : inactive);
             }
-            if (i == 0) {
+            if (i == first) {
                 fillRect(canvas, cx - chip * 0.32f, y + 12.6f, cx + chip * 0.32f, y + 15, 1.2f, color(Theme.key_actionBarTabLine));
             }
         }
@@ -982,6 +1194,11 @@ final class InfoSceneView extends View {
             } else if (e.has("pin", on)) {
                 icon(canvas, R.drawable.msg_pin, W - 11, y + 18.5f, 7.5f, color(Theme.key_chats_pinnedIcon));
             }
+            if (e.has("open", on)) {
+                // The button that opens the bot's mini app.
+                fillRect(canvas, W - 30, y + 14, W - 6, y + 23, 4.5f, accent);
+                bar(canvas, W - 25, y + 17, 14, 3f, 0xFFFFFFFF);
+            }
             if (e.has("mention", on)) {
                 circle(canvas, W - 22, y + 18.5f, 4.8f, color(Theme.key_chats_unreadCounter));
                 text(canvas, "@", W - 22, y + 20.5f, 5.4f, color(Theme.key_chats_unreadCounterText), true, Paint.Align.CENTER);
@@ -1004,6 +1221,7 @@ final class InfoSceneView extends View {
             markIf(e, "badge", W - 18, y + 12, W - 4, y + 25);
             markIf(e, "pin", W - 18, y + 12, W - 4, y + 25);
             markIf(e, "mention", W - 29, y + 12, W - 15, y + 25);
+            markIf(e, "open", W - 32, y + 12, W - 4, y + 25);
             markIf(e, "pinbg", 0, y, W, y + 27);
             markIf(e, "l", 31, y + 14, W - 20, y + 26);
         }
@@ -1450,20 +1668,27 @@ final class InfoSceneView extends View {
         ringShown.add(shown);
     }
 
+    /** The colour of the circles around what a setting changes. */
+    private static final int MARKER = 0xFFFF9F0A;
+
     private void drawRings(Canvas canvas) {
         for (int i = 0; i < rings.size(); i++) {
             RectF box = rings.get(i);
             boolean shown = ringShown.get(i);
             rect.set(u(box.left - 2.5f), u(box.top - 2.5f), u(box.right + 2.5f), u(box.bottom + 2.5f));
             if (shown) {
-                ringFill.setColor(ColorUtils.setAlphaComponent(accent, 0x22));
+                ringFill.setColor(ColorUtils.setAlphaComponent(MARKER, 0x26));
                 canvas.drawRoundRect(rect, u(5), u(5), ringFill);
                 ringLine.setPathEffect(null);
             } else {
                 ringLine.setPathEffect(new DashPathEffect(new float[]{u(3), u(2.5f)}, 0));
             }
-            ringLine.setColor(accent);
-            ringLine.setStrokeWidth(u(1.4f));
+            // A dark outline under the orange line keeps the circle visible on any colour, also on blue bubbles.
+            ringLine.setColor(0x99000000);
+            ringLine.setStrokeWidth(u(2.8f));
+            canvas.drawRoundRect(rect, u(5), u(5), ringLine);
+            ringLine.setColor(MARKER);
+            ringLine.setStrokeWidth(u(1.5f));
             canvas.drawRoundRect(rect, u(5), u(5), ringLine);
         }
     }

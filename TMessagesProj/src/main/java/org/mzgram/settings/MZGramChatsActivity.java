@@ -792,6 +792,39 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         hidingSettingsDividerRow = addRow();
     }
 
+    // ---- MZGram: the "i" button of rows that open under a group switch ----
+
+    /** Rows inside a group have no search key of their own, so they get one here for their explanation. */
+    @Override
+    protected String mzInfoKey(int position) {
+        if (position < 0) return null;
+        if (position == replyColorsRow) return "replyColors";
+        if (position == replyEmojiRow) return "replyEmoji";
+        if (position == replyBackgroundRow) return "replyBackground";
+        if (position == unlimitedStickersRow) return "unlimitedStickers";
+        if (position == unlimitedGifsRow) return "unlimitedGifs";
+        if (position == quickTransitionChannelsRow) return "quickTransitionChannels";
+        if (position == quickTransitionTopicsRow) return "quickTransitionTopics";
+        if (position == confirmAVMessageRow) return "confirmAVMessage";
+        if (position == askBeforeCallRow) return "askBeforeCalling";
+        if (position == repeatConfirmRow) return "repeatConfirm";
+        if (position == disableClickCommandToSendRow) return "disableClickCommandToSend";
+        if (position == stripTrackingOpenRow) return "stripTrackingOpen";
+        if (position == stripTrackingPasteRow) return "stripTrackingPaste";
+        if (position == seamlessSwitchingRow) return "seamlessSwitching";
+        if (position == extendedFpsRow) return "extendedFps";
+        if (position == cameraStabilizationRow) return "cameraStabilization";
+        if (position == cameraMirrorModeRow) return "cameraMirrorMode";
+        if (position == startWithWideAngleRow) return "startWithWideAngle";
+        if (position == pauseVideoRow) return "pauseVideo";
+        if (position == pauseVoiceRow) return "pauseVoice";
+        if (position == pauseRoundRow) return "pauseRound";
+        if (position == hideReactionsChannelsRow) return "hideReactionsChannels";
+        if (position == hideReactionsGroupsRow) return "hideReactionsGroups";
+        if (position == hideReactionsPrivateRow) return "hideReactionsPrivate";
+        return super.mzInfoKey(position);
+    }
+
     // ---- MZGram: the main chats screen opens as a list of its sections ----
 
     @Override

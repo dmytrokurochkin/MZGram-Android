@@ -43,3 +43,602 @@ labels.en: Show|Hide from header
 labels.uk: Показувати|Сховати з шапки
 en: “Hide from header” removes the row of stories above the chat list. “Disable” turns stories off in the whole app and needs a restart.
 uk: «Сховати з шапки» прибирає ряд історій над списком чатів. «Вимкнути» вимикає історії в усьому застосунку, потрібен перезапуск.
+
+## stickerSize
+scene: chat|hdr|stk(*s=38,+s=58)|gap(h=4)|stk(out,*s=38,+s=58)
+en: Sets how big stickers are in chats. Move the slider; the example above it shows the result straight away.
+uk: Задає розмір стікерів у чатах. Посуньте повзунок — приклад над ним одразу покаже результат.
+
+## replies
+scene: chat|hdr|in(rp,+rpc,+rpb,+rpe,l=1,t)|out(l=1,t,k)
+en: How the quoted message looks inside a reply: in the colour its author chose, on a tinted background and with the author’s emoji pattern. Each part can be turned on or off separately.
+uk: Як виглядає цитоване повідомлення всередині відповіді: у кольорі, який обрав автор, на підфарбованому тлі й з візерунком з емодзі автора. Кожну частину можна ввімкнути чи вимкнути окремо.
+
+## replyColors
+scene: chat|hdr|in(rp,+rpc,l=1,t)|out(l=1,t,k)
+en: The quote in a reply is drawn in the colour its author picked for their name. When this is off, all quotes use the colour of the theme.
+uk: Цитата у відповіді має колір, який її автор обрав для свого імені. Коли це вимкнено, усі цитати мають колір теми.
+
+## replyEmoji
+scene: chat|hdr|in(rp,+rpe,l=1,t)|out(l=1,t,k)
+en: Shows the small emoji pattern that the author of the quoted message chose for their replies.
+uk: Показує візерунок з маленьких емодзі, який автор цитованого повідомлення обрав для своїх відповідей.
+
+## replyBackground
+scene: chat|hdr|in(rp,+rpb,l=1,t)|out(l=1,t,k)
+en: Fills the quote in a reply with a light shade of its colour. When this is off, only the line on the left is coloured.
+uk: Заливає цитату у відповіді світлим відтінком її кольору. Коли це вимкнено, кольорова лише смужка зліва.
+
+## stickerShape
+scene: cap|cap(i=sticker)
+en: The corners of stickers that have a background: square as sent (Default), slightly rounded (Rounded) or rounded like message bubbles (Message). Stickers without a background look the same.
+uk: Кути стікерів, у яких є фон: прямі, як надіслано («Звичайна»), трохи заокруглені («Заокруглена») або як у бульбашок повідомлень («Як повідомлення»). Стікери без фону виглядають так само.
+
+## SendLockedCustomEmojiAsSticker
+scene: chat|hdr|in(l=1,t)|stk(out,s=46,e=⭐)|inp(emo,txt,att,send)
+en: Without Premium, tapping a Premium emoji sends it as a normal sticker instead of showing “Premium only”. Only still and video emoji (WebP and WebM) can be sent this way.
+uk: Без Premium натискання на емодзі Premium надсилає його як звичайний стікер, а не показує «лише для Premium». Так можна надіслати лише статичні й відеоемодзі (WebP і WebM).
+
+## unlimited
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,mic)|pnl
+en: Telegram keeps only your last 20 used stickers and a limited number of saved GIFs; older ones disappear. With these on, MZGram keeps them all (up to 200 recent stickers).
+uk: Telegram зберігає лише 20 останніх використаних стікерів і обмежену кількість збережених GIF, старіші зникають. З цими перемикачами MZGram зберігає їх усі (до 200 недавніх стікерів).
+
+## unlimitedStickers
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,mic)|pnl
+en: Keeps up to 200 recently used stickers instead of 20, and lets you add any number of stickers to Favourites.
+uk: Зберігає до 200 недавно використаних стікерів замість 20 і дає додати до улюблених будь-яку кількість стікерів.
+
+## unlimitedGifs
+scene: cap|cap(i=gif)
+en: Your saved GIFs are never removed when you save new ones. Normally Telegram deletes the oldest after the limit.
+uk: Збережені GIF ніколи не видаляються, коли ви зберігаєте нові. Зазвичай Telegram прибирає найстаріші після ліміту.
+
+## menus
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(react,reply,copy,forward,pin,delete)
+en: Opens the settings of chat, message and media viewer menus: which items they show and which buttons appear when you select messages.
+uk: Відкриває налаштування меню чату, повідомлень і перегляду медіа: які пункти в них є і які кнопки з’являються, коли ви вибираєте повідомлення.
+
+## media
+scene: cap|cap(i=camera)
+en: Opens the settings of the camera, photos, videos, playback and voice messages.
+uk: Відкриває налаштування камери, фото, відео, відтворення й голосових повідомлень.
+
+## aiChat
+scene: cap|cap(i=aichat)
+en: Opens the settings of AI Chat: the services it uses, roles and the saved history.
+uk: Відкриває налаштування AI-чату: сервіси, які він використовує, ролі та збережену історію.
+
+## chatSettings
+scene: cap|cap(i=settings)
+en: Opens Telegram’s own chat settings: text size, wallpaper, night mode, app icon and others.
+uk: Відкриває власні налаштування чатів Telegram: розмір тексту, шпалери, нічний режим, іконку застосунку та інші.
+
+## doubleTapIncoming
+scene: chat|hdr|in(l=2,t,+r)|out(l=1,t,k)
+en: What happens when you double-tap someone else’s message: a reaction, the reactions menu, reply, translate, save, forward, repeat, or nothing.
+uk: Що станеться, коли ви двічі торкнетеся чужого повідомлення: реакція, меню реакцій, відповідь, переклад, збереження, пересилання, повтор або нічого.
+
+## doubleTapOutgoing
+scene: chat|hdr|in(l=1,t)|out(l=2,t,k,+r)
+en: What happens when you double-tap your own message: a reaction, edit, delete, reply, translate, save, forward, repeat, or nothing.
+uk: Що станеться, коли ви двічі торкнетеся свого повідомлення: реакція, редагування, видалення, відповідь, переклад, збереження, пересилання, повтор або нічого.
+
+## doubleTapReaction
+scene: chat|hdr|in(l=2,t,+r)|out(l=1,t,k)
+en: Which reaction a double tap puts on a message. It is used when double tap is set to send a reaction.
+uk: Яку реакцію ставить подвійний дотик. Діє, коли подвійний дотик налаштовано на реакцію.
+
+## quickTransition
+scene: list|hdr|search|row(+badge)|row(+badge)|row|row
+en: When you scroll to the end of a channel or topic, pulling further opens the next unread one. Choose where this works.
+uk: Коли ви догортали канал чи тему до кінця, потягнувши далі, ви перейдете до наступного непрочитаного. Виберіть, де це працює.
+
+## quickTransitionChannels
+scene: chat|hdr|in(l=2,t)|in(l=1,t)|svc(+t=↓)
+en: At the end of a channel, pull up to go to the next channel with unread posts.
+uk: Наприкінці каналу потягніть угору, щоб перейти до наступного каналу з непрочитаними дописами.
+
+## quickTransitionTopics
+scene: chat|hdr|in(l=2,t)|in(l=1,t)|svc(+t=↓)
+en: At the end of a topic in a group, pull up to go to the next topic with unread messages.
+uk: Наприкінці теми в групі потягніть угору, щоб перейти до наступної теми з непрочитаними повідомленнями.
+
+## deleteChatForBothSides DeleteChatForBothSides
+scene: cap|cap(i=delete)
+en: When you delete a chat or messages, the “Also delete for” box is already ticked, so they disappear for the other person too.
+uk: Коли ви видаляєте чат чи повідомлення, позначка «Також видалити для» вже стоїть, тож вони зникнуть і в співрозмовника.
+
+## sendCommentAfterForward SendCommentAfterForward
+scene: chat|hdr|in(l=1,t)|-out(l=1,t,k)|out(fw,l=2,t,k)|+out(l=1,t,k)
+en: When you forward with a comment, the comment is sent after the forwarded messages, not before them.
+uk: Коли ви пересилаєте з коментарем, коментар надсилається після пересланих повідомлень, а не перед ними.
+
+## unreadBadgeOnBackButton
+scene: chat|hdr(+bk)|in(l=2,t)|out(l=1,t,k)
+en: Inside a chat, the back arrow shows how many unread messages wait in your other chats.
+uk: Усередині чату стрілка «назад» показує, скільки непрочитаних повідомлень чекає в інших чатах.
+
+## hideKeyboardOnScroll
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|in(l=1,t)|inp(emo,txt,att,mic)
+en: Scrolling through messages closes the keyboard, so you see more of the chat.
+uk: Гортання повідомлень закриває клавіатуру, щоб було видно більше чату.
+
+## addCommaAfterMention
+scene: chat|hdr|in(nm,l=1,t)|inp(emo,txt,att,send)
+en: When you pick a person from the @ list, a comma is added after their name, so you can keep typing.
+uk: Коли ви вибираєте людину зі списку @, після її імені додається кома, і можна одразу писати далі.
+
+## inlineMathResult
+scene: chat|hdr|in(l=1,t)|svc(+t=2+2*3 = 8)|inp(emo,txt,att,send)
+en: Type an expression and “=” in the message field to see the result; press Space to put it in the text. It also converts common currencies.
+uk: Наберіть вираз і «=» у полі повідомлення, щоб побачити результат; натисніть пробіл, щоб вставити його в текст. Також перераховує поширені валюти.
+
+## inlineMathSettings
+scene: cap|cap(i=settings)
+en: Opens the settings of inline results: which kinds of results are shown and how currencies are converted.
+uk: Відкриває налаштування результатів у полі введення: які види результатів показувати і як перераховувати валюти.
+
+## tapToSwitchRecord UseChatAttachEnterMenu
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,*mic)
+en: A tap on the microphone button switches between voice and video messages; hold it to record. When this is off, a tap opens a menu where you choose what to record.
+uk: Дотик до кнопки мікрофона перемикає голосові й відеоповідомлення, утримання — записує. Коли це вимкнено, дотик відкриває меню, де ви вибираєте, що записати.
+
+## keepAttachButton
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,+att,send)
+en: The paperclip button stays next to the message field while you type, so you can attach files without deleting the text.
+uk: Кнопка зі скріпкою лишається біля поля повідомлення, поки ви пишете, тож можна прикріпити файл, не стираючи текст.
+
+## disableGlobalSearch
+scene: list|hdr|search|row|row|-row(ver)|-row(ver)
+en: Public channels, groups and bots you haven’t joined don’t appear in search. Only your own chats and contacts are searched.
+uk: Публічні канали, групи й боти, до яких ви не приєднані, не з’являються в пошуку. Шукається лише у ваших чатах і контактах.
+
+## searchHashtagChat SearchHashtagDefaultPageChat
+scene: cap|cap(i=search,t=#)
+en: Which results open first when you tap a hashtag in a chat: in this chat, in all your chats, or in public posts.
+uk: Які результати відкриваються першими, коли ви торкаєтеся хештегу в чаті: у цьому чаті, у всіх ваших чатах чи в публічних дописах.
+
+## searchHashtagChannel SearchHashtagDefaultPageChannel
+scene: cap|cap(i=search,t=#)
+en: Which results open first when you tap a hashtag in a channel: in this channel, in all your chats, or in public posts.
+uk: Які результати відкриваються першими, коли ви торкаєтеся хештегу в каналі: у цьому каналі, у всіх ваших чатах чи в публічних дописах.
+
+## removeMessageTail
+scene: chat|hdr|in(l=2,t,-tail)|out(l=1,t,k,-tail)
+en: Removes the little corner at the bottom of message bubbles, so all their corners are rounded.
+uk: Прибирає маленький куточок унизу бульбашок повідомлень, тож усі їхні кути заокруглені.
+
+## unreadCapsule
+scene: chat|hdr|in(l=1,t)|svc(*w=1,+w=0.42)|in(l=2,t)
+en: The “Unread messages” label is a small rounded capsule instead of a strip across the whole chat.
+uk: Мітка «Непрочитані повідомлення» — маленька заокруглена капсула замість смуги на всю ширину чату.
+
+## showResultsBeforeVoting
+scene: cap|cap(i=list)
+en: In public polls you see how many people chose each answer before you vote yourself.
+uk: У публічних опитуваннях видно, скільки людей вибрало кожну відповідь, ще до того, як ви проголосуєте.
+
+## showSpoilersDirectly
+scene: chat|hdr|in(l=2,t,-spoil)|out(l=1,t,k)
+en: Text and images hidden as spoilers are shown at once, without the moving dots and without tapping.
+uk: Текст і зображення, сховані як спойлер, показуються одразу, без рухомих крапок і без дотику.
+
+## rememberAllBackMessages
+scene: chat|hdr|in(rp,l=1,t)|out(l=1,t,k)|down
+en: After you jump through several replies, the arrow button takes you back step by step to where you were.
+uk: Коли ви перейшли через кілька відповідей, кнопка зі стрілкою повертає вас назад крок за кроком туди, де ви були.
+
+## fixLinkPreview FixLinkPreview
+scene: chat|hdr|in(l=1,t)|out(link,+lnk,l=1,t,k)
+en: Links to sites whose previews are often broken (for example X, Instagram, TikTok) are swapped for mirror sites before the preview is made, so a picture and text appear. The list of such sites is downloaded and updated by MZGram.
+uk: Посилання на сайти, де прев’ю часто не працює (наприклад X, Instagram, TikTok), перед створенням прев’ю замінюються на сайти-дзеркала, тож з’являються картинка й текст. Список таких сайтів MZGram завантажує й оновлює.
+
+## disableLinkPreviewByDefault DisableLinkPreviewByDefault
+scene: chat|hdr|in(l=1,t)|out(link,-lnk,l=1,t,k)
+en: Messages with links are sent without the preview card. You can still turn the preview on for one message before sending.
+uk: Повідомлення з посиланнями надсилаються без картки прев’ю. Для окремого повідомлення прев’ю можна ввімкнути перед надсиланням.
+
+## openLinkConfirmation SkipOpenLinkConfirm ConfirmAllLinks
+scene: chat|hdr|in(link,l=2,t)|svc(+w=0.8)
+labels.en: Hidden Links|All Links
+labels.uk: Приховані посилання|Усі посилання
+en: When MZGram asks before opening a link: only when the text of the link differs from its address (Hidden Links), for every link (All Links), or never.
+uk: Коли MZGram питає перед відкриттям посилання: лише коли текст посилання відрізняється від адреси («Приховані посилання»), для кожного посилання («Усі посилання») або ніколи.
+
+## askWhen
+scene: cap|cap(i=help)
+en: Choose actions MZGram confirms before doing them: sending a voice or video message, calling, repeating a message and sending a bot command by tapping it.
+uk: Виберіть дії, які MZGram підтверджує перед виконанням: надсилання голосового чи відеоповідомлення, дзвінок, повтор повідомлення й надсилання команди бота дотиком.
+
+## confirmAVMessage
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,*mic)
+en: After you record a voice or video message, MZGram asks whether to send it, so a slip of the finger doesn’t send it.
+uk: Після запису голосового чи відеоповідомлення MZGram питає, чи надсилати його, щоб випадковий рух пальця його не надіслав.
+
+## askBeforeCalling
+scene: chat|hdr(*calls)|in(l=1,t)|out(l=1,t,k)
+en: Tapping the call button first asks whether you really want to call.
+uk: Дотик до кнопки дзвінка спершу питає, чи ви справді хочете подзвонити.
+
+## repeatConfirm
+scene: chat|hdr|in(l=1,t)|menu(repeat,reply,copy)
+en: Repeat in the message menu first asks whether to send the message again.
+uk: «Повторити» в меню повідомлення спершу питає, чи надіслати повідомлення ще раз.
+
+## disableClickCommandToSend
+scene: chat|hdr|in(l=2,link,t)|out(l=1,t,k)
+en: Tapping a /command in a bot’s message asks before sending it to the bot.
+uk: Дотик до /команди в повідомленні бота спершу питає, чи надсилати її боту.
+
+## stripTracking
+scene: chat|hdr|in(link,l=2,t)|out(l=1,t,k)
+en: Removes tracking parts such as utm_source and fbclid from links, using the AdGuard URL Tracking filter. The page opens the same, but the site learns less about where you came from.
+uk: Прибирає з посилань частини для стеження, як-от utm_source і fbclid, за фільтром AdGuard URL Tracking. Сторінка відкривається так само, але сайт менше дізнається, звідки ви прийшли.
+
+## stripTrackingOpen
+scene: chat|hdr|in(link,l=2,t)|out(l=1,t,k)
+en: Cleans a link at the moment you open it.
+uk: Очищує посилання в момент, коли ви його відкриваєте.
+
+## stripTrackingPaste
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,send)
+en: Cleans a link when you paste it into the message field, so the clean link is what you send.
+uk: Очищує посилання, коли ви вставляєте його в поле повідомлення, тож надсилаєте ви вже чисте посилання.
+
+## trackingFilter
+scene: cap|cap(i=download)
+en: The list of tracking parts that are removed from links. A copy comes with the app; “Update filter” downloads the newest list from AdGuard on GitHub.
+uk: Перелік частин для стеження, які прибираються з посилань. Копія є в застосунку; «Оновити фільтр» завантажує найновіший перелік від AdGuard з GitHub.
+
+## wideChannelPosts
+scene: chat|hdr|in(*w=0.66,+w=1.3,img,l=1,t,views)|in(*w=0.66,+w=1.3,l=2,t,views)
+en: Posts in channels and posts forwarded from channels use the whole width of the screen.
+uk: Дописи в каналах і переслані з каналів дописи займають усю ширину екрана.
+
+## wideFeedPosts
+scene: chat|hdr|in(*w=0.66,+w=1.3,img,l=1,t,views)|in(*w=0.66,+w=1.3,l=2,t,views)
+en: Posts in the Feed use the whole width of the screen.
+uk: Дописи у Стрічці займають усю ширину екрана.
+
+## bottomButton
+scene: cap|cap(*i=mute,+i=discussion)
+labels.en: Mute|Discuss
+labels.uk: Вимкнути звук|Обговорити
+en: The button at the bottom of a channel you have joined: Mute (as in Telegram), Discuss, which opens the channel’s discussion group, or Hide.
+uk: Кнопка внизу каналу, на який ви підписані: «Вимкнути звук» (як у Telegram), «Обговорити», що відкриває групу обговорення каналу, або «Сховати».
+
+## adminShortcuts
+scene: chat|hdr|in(l=2,t)|menu(+admins,+stats,mute,search)
+en: In groups and channels you manage, the ⋮ menu gets Members, Admins, Permissions, Recent Actions and Statistics.
+uk: У групах і каналах, якими ви керуєте, у меню ⋮ з’являються «Учасники», «Адміністратори», «Дозволи», «Останні дії» і «Статистика».
+
+## chatMenu
+scene: chat|hdr|in(l=2,t)|menu(admins,stats,search,mute)
+en: Choose which items the ⋮ menu of a chat shows: admin shortcuts, boost, linked chat, go to the first message, go to a message by number, hide the title, deleted messages and deleting your own messages.
+uk: Виберіть, які пункти показує меню ⋮ чату: швидкі дії адміністратора, буст, пов’язаний чат, перехід до першого повідомлення, перехід до повідомлення за номером, приховування назви, видалені повідомлення та видалення власних повідомлень.
+
+## groupedMessageMenu
+scene: chat|hdr|in(l=2,t)|menu(react,reply,copy,forward,+sep,delete)
+en: The main actions of the message menu (reply, copy, forward, delete) become a row of buttons at the bottom of the menu.
+uk: Головні дії меню повідомлення (відповісти, копіювати, переслати, видалити) стають рядом кнопок унизу меню.
+
+## messageMenu
+scene: chat|hdr|in(l=2,t)|menu(react,reply,copy,forward,translate,repeat,delete)
+en: Choose which items the menu of a message shows when you tap it, for example Repeat, Translate, Copy Photo, Save, Details or Report.
+uk: Виберіть, які пункти показує меню повідомлення, коли ви на нього натискаєте, наприклад «Повторити», «Перекласти», «Копіювати фото», «Зберегти», «Деталі» чи «Поскаржитися».
+
+## textStyle TextStyle
+scene: chat|hdr|in(l=1,t)|menu(copy,translate,+sep,edit)
+en: Choose which items the menu shows when you select text in the message field: bold, italic, monospace, strikethrough, link, translate and others.
+uk: Виберіть, які пункти показує меню, коли ви виділяєте текст у полі повідомлення: жирний, курсив, моноширинний, закреслений, посилання, переклад та інші.
+
+## mediaViewerMenu
+scene: media|mtop(more)|photo|ctrl
+en: Choose which items the ⋮ menu shows when you view a photo or video: forward, forward without author, copy frame, copy photo, set as profile photo, scan QR code.
+uk: Виберіть, які пункти показує меню ⋮ під час перегляду фото чи відео: переслати, переслати без автора, копіювати кадр, копіювати фото, зробити фото профілю, сканувати QR-код.
+
+## actionBarButtons
+scene: chat|hdr(reply,edit,copy,forward)|in(l=2,t,sel)|out(l=1,t,k,sel)
+en: Choose which buttons appear at the top when you select messages: reply, edit, select everything between two messages, copy and forward.
+uk: Виберіть, які кнопки з’являються вгорі, коли ви вибираєте повідомлення: відповісти, редагувати, вибрати все між двома повідомленнями, копіювати й переслати.
+
+## defaultDeleteMenu DefaultDeleteMenu
+scene: cap|cap(i=delete)
+en: Which boxes are already ticked when you delete a member’s message in a group you manage: ban the user, report spam, delete all their messages, and do the same in common groups.
+uk: Які позначки вже стоять, коли ви видаляєте повідомлення учасника в групі, якою керуєте: заблокувати користувача, поскаржитися на спам, видалити всі його повідомлення і зробити те саме в спільних групах.
+
+## cameraType
+scene: cap|cap(i=camera)
+en: Which way of working with the camera the app uses. Try another one if the camera is slow, dark or doesn’t open on your phone.
+uk: Який спосіб роботи з камерою використовує застосунок. Спробуйте інший, якщо камера на вашому телефоні повільна, темна чи не відкривається.
+
+## extendedSettings
+scene: cap|cap(i=camera)
+en: Extra camera options for CameraX: switching cameras while recording, a wider frame rate range, stabilization, mirror mode and starting with the wide-angle lens.
+uk: Додаткові параметри камери для CameraX: перемикання камер під час запису, ширший діапазон частоти кадрів, стабілізація, дзеркальний режим і старт з ширококутного об’єктива.
+
+## seamlessSwitching
+scene: chat|hdr|in(l=1,t)|round(out,s=70)
+en: You can switch between the front and back camera while recording a video message without stopping the recording.
+uk: Під час запису відеоповідомлення можна перемикати передню й задню камеру, не зупиняючи запис.
+
+## extendedFps
+scene: cap|cap(i=camera)
+en: Lets the camera lower the frame rate in the dark, so the picture is brighter but less smooth.
+uk: Дозволяє камері знижувати частоту кадрів у темряві, тож зображення світліше, але менш плавне.
+
+## cameraStabilization
+scene: cap|cap(i=camera)
+en: Turns on the phone’s video stabilization, so shaking of the hand is smoothed out.
+uk: Вмикає стабілізацію відео телефона, тож тремтіння руки згладжується.
+
+## cameraMirrorMode
+scene: cap|cap(i=camera)
+en: Whether the picture from the front camera is mirrored, as in a mirror, or saved as others see you.
+uk: Чи віддзеркалюється зображення з передньої камери, як у дзеркалі, чи зберігається так, як вас бачать інші.
+
+## startWithWideAngle
+scene: cap|cap(i=camera)
+en: The back camera starts with the wide-angle lens, if the phone has one.
+uk: Задня камера стартує з ширококутним об’єктивом, якщо він є в телефоні.
+
+## videoMessagesCamera
+scene: chat|hdr|in(l=1,t)|round(out,s=70)
+en: Which camera starts when you record a video message: front or back.
+uk: Яка камера вмикається, коли ви записуєте відеоповідомлення: передня чи задня.
+
+## rememberLastUsedCamera
+scene: chat|hdr|in(l=1,t)|round(out,s=70)
+en: The next video message starts with the camera you used last time, front or back.
+uk: Наступне відеоповідомлення вмикається з камерою, якою ви користувалися минулого разу: передньою чи задньою.
+
+## staticZoom
+scene: chat|hdr|in(l=1,t)|round(out,s=70)
+en: When you record a video message and let go of the screen, the zoom stays where you left it instead of going back.
+uk: Коли ви записуєте відеоповідомлення й відпускаєте екран, наближення лишається таким, як ви його зробили, а не скидається.
+
+## zoomSlider
+scene: chat|hdr|in(l=1,t)|round(out,s=70)
+en: Shows a zoom control under the camera while you record a video message.
+uk: Показує повзунок наближення під камерою, коли ви записуєте відеоповідомлення.
+
+## alwaysSendInHD
+scene: chat|hdr|in(l=1,t)|out(img,l=0,t,k)
+en: Photos are always sent in HD, the best quality. Normally the app sends a smaller copy unless you pick HD.
+uk: Фото завжди надсилаються в HD, найкращій якості. Зазвичай застосунок надсилає меншу копію, якщо ви не вибрали HD.
+
+## hdrPhotos
+scene: chat|hdr|in(img,l=0,t)|out(l=1,t,k)
+en: HDR photos are shown at full brightness on screens that support it. Turn this off if such photos look too dark or too bright.
+uk: HDR-фото показуються з повною яскравістю на екранах, що це підтримують. Вимкніть, якщо такі фото здаються надто темними чи надто яскравими.
+
+## disableInstantCamera DisableInstantCamera
+scene: chat|hdr|in(l=1,t)|att
+en: The camera tile in the attach menu shows no live picture and turns the camera on only when you tap it. This saves battery and keeps the camera off until you need it.
+uk: Плитка камери в меню вкладень не показує живе зображення і вмикає камеру лише після дотику. Це економить батарею і тримає камеру вимкненою, доки вона не потрібна.
+
+## preferOriginalQuality
+scene: media|mtop|photo(video)|ctrl
+en: Videos that come in several qualities start in the original one, the best, instead of the one picked for your connection.
+uk: Відео, які мають кілька якостей, вмикаються в оригінальній, найкращій, а не в тій, що підібрана під ваше з’єднання.
+
+## enhancedVideoBitrate EnhancedVideoBitrate
+scene: chat|hdr|in(l=1,t)|out(img,l=0,t,k)
+en: Videos you send are squeezed less: they look sharper but are bigger and take longer to send.
+uk: Відео, які ви надсилаєте, стискаються менше: вони чіткіші, але більші й надсилаються довше.
+
+## videoPlayerDecoder VideoPlayerDecoder
+scene: cap|cap(i=video)
+en: How videos are decoded: by the phone’s video chip (faster, saves battery) or by the processor (works with more formats). Change it if videos stutter, show green squares or don’t play.
+uk: Як розкодовуються відео: відеочипом телефона (швидше, економить батарею) чи процесором (працює з більшою кількістю форматів). Змініть, якщо відео заїкаються, показують зелені квадрати чи не відтворюються.
+
+## takeGIFasVideo TakeGIFasVideo
+scene: media|mtop|photo(video)|+ctrl
+en: A GIF opened full screen gets a play bar, so you can pause and rewind it like a video.
+uk: GIF, відкритий на весь екран, отримує панель відтворення, тож його можна ставити на паузу й перемотувати, як відео.
+
+## showSmallGIF ShowSmallGIF
+scene: chat|hdr|in(img,*ih=70,+ih=46,*w=0.66,+w=0.45,l=0,t)|out(l=1,t,k)
+en: GIFs in chats are shown smaller, so they take less space.
+uk: GIF у чатах показуються меншими й займають менше місця.
+
+## doubleTapSeekDuration
+scene: media|mtop|photo(video)|ctrl
+en: How many seconds a double tap on the left or right side of a video skips back or forward.
+uk: На скільки секунд подвійний дотик ліворуч чи праворуч на відео перемотує назад чи вперед.
+
+## swipeToPip
+scene: media|mtop|photo(video)|ctrl
+en: Swipe a playing video up or down to keep watching it in a small window over other apps instead of closing it.
+uk: Змахніть відео, що грає, угору чи вниз, щоб дивитися його далі в маленькому вікні поверх інших застосунків, а не закривати.
+
+## unmuteWithVolumeButtons
+scene: media|mtop|photo(video)|ctrl
+en: The volume buttons unmute a muted video instead of changing the volume.
+uk: Кнопки гучності вмикають звук вимкненого відео, а не змінюють гучність.
+
+## dontAutoplayWidgets
+scene: chat|hdr|in(img,blur,l=1,t)|out(l=1,t,k)
+en: Interactive widgets in messages only start after you tap them, so they don’t load or play by themselves.
+uk: Інтерактивні віджети в повідомленнях запускаються лише після дотику, тож самі не завантажуються й не грають.
+
+## pauseOnMinimize
+scene: cap|cap(i=video)
+en: Playback pauses when you lock the phone or leave the app. Choose for which kinds of media this works.
+uk: Відтворення стає на паузу, коли ви блокуєте телефон чи виходите із застосунку. Виберіть, для яких медіа це працює.
+
+## pauseVideo
+scene: media|mtop|photo(video)|ctrl
+en: Videos pause when you lock the phone or leave the app.
+uk: Відео стають на паузу, коли ви блокуєте телефон чи виходите із застосунку.
+
+## pauseVoice
+scene: chat|hdr|in(voice,l=0,t)|out(l=1,t,k)
+en: Voice messages pause when you lock the phone or leave the app.
+uk: Голосові повідомлення стають на паузу, коли ви блокуєте телефон чи виходите із застосунку.
+
+## pauseRound
+scene: chat|hdr|in(l=1,t)|round(s=70)
+en: Video messages in a circle pause when you lock the phone or leave the app.
+uk: Відеоповідомлення в кружечку стають на паузу, коли ви блокуєте телефон чи виходите із застосунку.
+
+## noiseSuppressAndVoiceEnhance NoiseSuppressAndVoiceEnhance
+scene: chat|hdr|in(l=1,t)|out(voice,l=0,t,k)
+en: When you record a voice message, background noise is reduced and your voice is made clearer by the phone.
+uk: Коли ви записуєте голосове повідомлення, телефон приглушує фоновий шум і робить голос чіткішим.
+
+## dontAutoPlayNextVoice DontAutoPlayNextVoice
+scene: chat|hdr|in(voice,l=0,t)|in(voice,l=0,t)|out(l=1,t,k)
+en: After one voice message ends, the next one doesn’t start by itself.
+uk: Після закінчення одного голосового повідомлення наступне не вмикається саме.
+
+## disableProximityEvents DisableProximityEvents
+scene: cap|cap(i=phone,+x)
+en: Holding the phone to your ear won’t play voice messages through the earpiece or turn off the screen in calls.
+uk: Якщо піднести телефон до вуха, голосові не гратимуть через динамік для розмов, а екран під час дзвінка не вимикатиметься.
+
+## transcribeProvider TranscribeProviderShort
+scene: chat|hdr|in(voice,tr,l=0,t)|out(l=1,t,k)
+en: Who turns voice messages into text: Whisper on Cloudflare Workers AI, Google Gemini or any OpenAI-compatible service with your key, or Vosk right on the phone without internet. Auto-select uses Telegram if you have Premium, otherwise the service you gave a key for. Except Vosk and Telegram, the recording is sent to the chosen service.
+uk: Хто перетворює голосові на текст: Whisper на Cloudflare Workers AI, Google Gemini чи будь-який OpenAI-сумісний сервіс з вашим ключем або Vosk просто на телефоні без інтернету. «Автовибір» бере Telegram, якщо у вас є Premium, інакше сервіс, для якого ви дали ключ. Крім Vosk і Telegram, запис надсилається вибраному сервісу.
+
+## cloudflareCredentials CloudflareCredentials
+scene: cap|cap(i=settings)
+en: Your Cloudflare account ID and API token for turning voice into text with Workers AI. They are stored only on this phone.
+uk: Ваш ID облікового запису Cloudflare і токен API для перетворення голосу на текст через Workers AI. Вони зберігаються лише на цьому телефоні.
+
+## transcribeProviderOpenAI TranscribeProviderOpenAI
+scene: cap|cap(i=settings)
+en: The address, model and key of an OpenAI-compatible service for turning voice into text. They are stored only on this phone.
+uk: Адреса, модель і ключ OpenAI-сумісного сервісу для перетворення голосу на текст. Вони зберігаються лише на цьому телефоні.
+
+## voskModels VoskModelsShort
+scene: cap|cap(i=download)
+en: Download speech models for Vosk, one for each language. After that voice messages are turned into text on the phone, without the internet.
+uk: Завантажте мовні моделі для Vosk, по одній для кожної мови. Після цього голосові перетворюються на текст на телефоні, без інтернету.
+
+## llmProviderGeminiKey LlmProviderGeminiKey
+scene: cap|cap(i=settings)
+en: Your Google Gemini API key for turning voice into text. It is stored only on this phone.
+uk: Ваш ключ API Google Gemini для перетворення голосу на текст. Він зберігається лише на цьому телефоні.
+
+## disableBotOpenButton DisableBotOpenButton
+scene: list|hdr|search|row(-open)|row|row(-open)|row
+en: Hides the “Open” button that bots with a mini app have in the chat list and in search.
+uk: Ховає кнопку «Відкрити», яку боти з міні-застосунком мають у списку чатів і в пошуку.
+
+## hideSearchBar
+scene: list|hdr|-search|row|row|row|row
+en: Hides the search field above the chat list. Search stays available from the magnifier button at the top.
+uk: Ховає поле пошуку над списком чатів. Пошук лишається доступним через кнопку з лупою вгорі.
+
+## hideAllChats
+scene: list|hdr|tabs(n=2,-all)|row|row|row|row
+en: Hides the “All chats” tab when you have folders, so only your folders are shown.
+uk: Ховає вкладку «Усі чати», коли у вас є папки, тож показуються лише ваші папки.
+
+## hideSendAsPeer
+scene: chat|hdr|in(l=1,t)|inp(-sendas,emo,txt,att,mic)
+en: Hides the round photo in front of the message field that chooses whether you write as yourself or as a channel. You can still open this choice by holding the emoji button.
+uk: Ховає кругле фото перед полем повідомлення, яким вибирають, від кого писати: від себе чи від каналу. Цей вибір усе ще можна відкрити, утримуючи кнопку емодзі.
+
+## hideBotButtonInInputField HideBotButtonInInputField
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,-bot,att,mic)
+en: Hides the bot commands button in the message field of chats with bots.
+uk: Ховає кнопку команд бота в полі повідомлення в чатах з ботами.
+
+## hideShareButton
+scene: chat|hdr|in(l=2,t,views,-share)|in(l=1,t,views,-share)
+en: Hides the round share button next to posts in channels.
+uk: Ховає круглу кнопку «Поділитися» біля дописів у каналах.
+
+## hideGiftButton
+scene: chat|hdr(-gift)|in(l=2,t,views)|in(l=1,t,views)
+en: Hides the gift button at the top of channels.
+uk: Ховає кнопку подарунка вгорі каналів.
+
+## hideSearchButton
+scene: chat|hdr(-search)|in(l=2,t,views)|in(l=1,t,views)
+en: Hides the search button at the top of channels. Search stays in the ⋮ menu.
+uk: Ховає кнопку пошуку вгорі каналів. Пошук лишається в меню ⋮.
+
+## hideCallButton
+scene: chat|hdr(-calls)|in(l=2,t)|out(l=1,t,k)
+en: Hides the call button at the top of private chats. You can still call from the profile.
+uk: Ховає кнопку дзвінка вгорі особистих чатів. Подзвонити все ще можна з профілю.
+
+## hideMoneyButton
+scene: chat|hdr|in(l=1,t)|att(-money)
+en: Hides the tab for sending money from the wallet in the attach menu.
+uk: Ховає вкладку надсилання грошей з гаманця в меню вкладень.
+
+## hideReactions
+scene: chat|hdr|in(l=2,t,-r)|out(l=1,t,k,-r)
+en: Hides reactions under messages. Choose where: in channels, in groups or in private chats.
+uk: Ховає реакції під повідомленнями. Виберіть, де саме: у каналах, групах чи особистих чатах.
+
+## hideReactionsChannels
+scene: chat|hdr|in(l=2,t,views,-r)|in(l=1,t,views,-r)
+en: Reactions under posts in channels are hidden.
+uk: Реакції під дописами в каналах сховані.
+
+## hideReactionsGroups
+scene: chat|hdr|in(nm,l=2,t,-r)|out(l=1,t,k,-r)
+en: Reactions under messages in groups are hidden.
+uk: Реакції під повідомленнями в групах сховані.
+
+## hideReactionsPrivate
+scene: chat|hdr|in(l=2,t,-r)|out(l=1,t,k,-r)
+en: Reactions under messages in private chats are hidden.
+uk: Реакції під повідомленнями в особистих чатах сховані.
+
+## hideCameraTile
+scene: chat|hdr|in(l=1,t)|att(-cam)
+en: Removes the camera tile from the attach menu, so it shows only your photos. The camera turns on only when you need it.
+uk: Прибирає плитку камери з меню вкладень, тож там лише ваші фото. Камера вмикається лише тоді, коли вона потрібна.
+
+## disableTrending DisableTrending
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,mic)|pnl(-trend)
+en: Hides trending sticker and emoji sets that Telegram suggests in the sticker and emoji panels.
+uk: Ховає популярні набори стікерів та емодзі, які Telegram пропонує в панелях стікерів і емодзі.
+
+## hideGroupSticker
+scene: chat|hdr|in(nm,l=1,t)|inp(emo,txt,att,mic)|pnl(-grp)
+en: Hides the sticker set of a group from the sticker panel in that group.
+uk: Ховає набір стікерів групи з панелі стікерів у цій групі.
+
+## disableGreeting
+scene: chat|hdr|gap(h=24)|greet(-s)|inp(emo,txt,att,mic)
+en: In an empty private chat, the card “No messages here yet” shows no sticker to send as a greeting.
+uk: У порожньому особистому чаті картка «Тут ще немає повідомлень» не показує стікер для привітання.
+
+## hideAi
+scene: chat|hdr|in(l=4,t)|inp(emo,txt,-ai,att,mic)
+en: Hides AI features of Telegram: the AI editor button, the summary of long messages and the summary in Instant View.
+uk: Ховає AI-функції Telegram: кнопку AI-редактора, підсумок довгих повідомлень і підсумок у миттєвому перегляді.
+
+## hideAiEditor
+scene: chat|hdr|in(l=1,t)|inp(emo,txt,-ai,att,send)
+en: Hides the AI button in the message field and in photo captions that rewrites your text.
+uk: Ховає AI-кнопку в полі повідомлення й у підписах до фото, яка переписує ваш текст.
+
+## hideAiSummary
+scene: chat|hdr|in(l=4,t)|out(l=1,t,k)
+en: Hides the button that makes a short summary of a long message.
+uk: Ховає кнопку, яка робить короткий підсумок довгого повідомлення.
+
+## hideAiIv
+scene: cap|cap(i=openin)
+en: Hides the AI summary block at the top of articles opened in Instant View.
+uk: Ховає блок AI-підсумку на початку статей, відкритих у миттєвому перегляді.
+
+## premiumElements PremiumElements
+scene: chat|hdr|in(nm,rp,rpe,rpc,l=1,t)|out(l=1,t,k)
+en: Choose which Premium extras of other people you see: emoji statuses, emoji and colours in replies, custom wallpapers, animated profile photos, the star reaction, sticker effects and the boost counter.
+uk: Виберіть, які Premium-прикраси інших людей ви бачите: емодзі-статуси, емодзі й кольори у відповідях, власні шпалери, анімовані фото профілю, зіркову реакцію, ефекти стікерів і лічильник бустів.
+
+## hideSettingsSections
+scene: settings|shdr|srow(i=settings)|-srow(i=premium)|-srow(i=gift)|srow(i=help)
+en: Hides rows of Telegram’s Settings that you don’t use, such as Wallet, Premium, Stars, Business, Gifts or Telegram FAQ.
+uk: Ховає рядки налаштувань Telegram, якими ви не користуєтеся, як-от «Гаманець», «Premium», «Зірки», «Бізнес», «Подарунки» чи «Часті питання».

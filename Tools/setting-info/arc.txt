@@ -1,0 +1,176 @@
+# MZGram > Message archive
+
+## arcGhost
+scene: cap|cap(i=ghost)
+en: Opens ghost mode: others do not see that you read their messages, watched their stories, are online or typing.
+uk: Відкриває режим привида: інші не бачать, що ви прочитали їхні повідомлення, переглянули історії, що ви в мережі чи пишете.
+
+## AskBeforeOpeningStory
+scene: cap|cap(i=story)
+en: Before a story opens, MZGram asks how to watch it: in ghost mode (the author does not see you watched it), normally, or not at all.
+uk: Перед тим як відкрити історію, MZGram питає, як її переглянути: як привид (автор не побачить перегляду), звичайно або не відкривати зовсім.
+
+## EnableSaveDeletedMessages
+scene: chat|hdr|in(l=2,t)|+in(l=1,t,dm,fade)|out(l=1,t,k)
+en: When someone deletes a message, it stays on your phone with a 🧹 mark instead of disappearing. Your own messages are never kept.
+uk: Коли хтось видаляє повідомлення, воно лишається на вашому телефоні з позначкою 🧹, а не зникає. Ваші власні повідомлення ніколи не зберігаються.
+
+## SaveDeletedExceptionsMode
+scene: cap|cap(i=list)
+en: In which chats deleted messages are kept: in all chats except the ones you mark, or only in the ones you mark. You mark a chat in the ⋮ menu of its profile.
+uk: У яких чатах зберігаються видалені повідомлення: в усіх, крім позначених вами, або лише в позначених. Чат позначається в меню ⋮ його профілю.
+
+## EnableSaveEditsHistory
+scene: chat|hdr|in(l=2,t,+em)|out(l=1,t,k)
+en: When someone edits a message, MZGram keeps the earlier versions. The message gets a ✏️ mark, and “Edits History” in its menu shows what it said before.
+uk: Коли хтось змінює повідомлення, MZGram зберігає попередні версії. Повідомлення отримує позначку ✏️, а «Історія редагувань» у його меню показує, що там було раніше.
+
+## SaveEditedExceptionsMode
+scene: cap|cap(i=list)
+en: In which chats edit history is kept: in all chats except the ones you mark, or only in the ones you mark. You mark a chat in the ⋮ menu of its profile.
+uk: У яких чатах зберігається історія редагувань: в усіх, крім позначених вами, або лише в позначених. Чат позначається в меню ⋮ його профілю.
+
+## saveInArchived
+scene: cap|cap(i=archive)
+en: Deleted and edited messages from chats in the archive are kept too. When this is off, archived chats are skipped.
+uk: Видалені й змінені повідомлення з чатів в архіві теж зберігаються. Коли це вимкнено, архівні чати пропускаються.
+
+## MessageSavingSaveMedia
+scene: chat|hdr|in(img,t,*dm,fade)|out(l=1,t,k)
+en: Photos, videos and files of deleted messages are kept too, so they still open. Tap the row to choose in which kinds of chats.
+uk: Фото, відео й файли видалених повідомлень теж зберігаються, тож і далі відкриваються. Торкніться рядка, щоб вибрати, у яких типах чатів.
+
+## SaveLocalLastSeen
+scene: cap|cap(i=seen)
+en: When someone hides their last seen time, MZGram remembers when they last wrote or reacted and shows it as “last activity”. This is kept for 7 days.
+uk: Коли хтось ховає час «був у мережі», MZGram запам’ятовує, коли людина востаннє писала чи ставила реакцію, і показує це як «остання активність». Зберігається 7 днів.
+
+## MZArcSaveReadDate
+scene: chat|hdr|in(l=1,t)|out(l=2,t,k)|menu(react,*seen,reply,copy)
+en: Remembers when your messages were read and listened to. The time shows in the message menu when Telegram does not give it.
+uk: Запам’ятовує, коли ваші повідомлення прочитали й прослухали. Час показується в меню повідомлення, коли Telegram його не надає.
+
+## keepPrivateChats
+scene: cap|cap(i=message)
+en: Deleted and edited messages are kept in private chats with people. Turning it off stops new saves; what is already kept stays.
+uk: Видалені й змінені повідомлення зберігаються в особистих чатах з людьми. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+
+## keepPrivateGroups
+scene: cap|cap(i=groups)
+en: Deleted and edited messages are kept in private groups, the ones without a public link. Turning it off stops new saves; what is already kept stays.
+uk: Видалені й змінені повідомлення зберігаються в приватних групах, тобто без публічного посилання. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+
+## keepPublicGroups
+scene: cap|cap(i=groups)
+en: Deleted and edited messages are kept in public groups, the ones with a public link. Turning it off stops new saves; what is already kept stays.
+uk: Видалені й змінені повідомлення зберігаються в публічних групах, тобто з публічним посиланням. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+
+## keepPrivateChannels
+scene: cap|cap(i=channel)
+en: Deleted and edited posts are kept in private channels, the ones without a public link. Turning it off stops new saves; what is already kept stays.
+uk: Видалені й змінені дописи зберігаються в приватних каналах, тобто без публічного посилання. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+
+## keepPublicChannels
+scene: cap|cap(i=channel)
+en: Deleted and edited posts are kept in public channels, the ones with a public link. Turning it off stops new saves; what is already kept stays.
+uk: Видалені й змінені дописи зберігаються в публічних каналах, тобто з публічним посиланням. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+
+## keepBots
+scene: cap|cap(i=bot)
+en: Deleted and edited messages from bots are kept, in any chat. Turning it off stops new saves; what is already kept stays.
+uk: Видалені й змінені повідомлення ботів зберігаються в будь-якому чаті. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+
+## limitUsers
+scene: cap|cap(i=download)
+en: Files from people up to this size are downloaded as soon as a message comes, so they stay if it is deleted. When a message is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
+uk: Файли від людей до цього розміру завантажуються одразу, щойно приходить повідомлення, тож лишаються, якщо його видалять. Коли повідомлення видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+
+## limitBots
+scene: cap|cap(i=download)
+en: Files from bots up to this size are downloaded as soon as a message comes, so they stay if it is deleted. When a message is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
+uk: Файли від ботів до цього розміру завантажуються одразу, щойно приходить повідомлення, тож лишаються, якщо його видалять. Коли повідомлення видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+
+## limitGroups
+scene: cap|cap(i=download)
+en: Files in groups up to this size are downloaded as soon as a message comes, so they stay if it is deleted. When a message is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
+uk: Файли в групах до цього розміру завантажуються одразу, щойно приходить повідомлення, тож лишаються, якщо його видалять. Коли повідомлення видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+
+## limitChannels
+scene: cap|cap(i=download)
+en: Files in channels up to this size are downloaded as soon as a post comes, so they stay if it is deleted. When a post is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
+uk: Файли в каналах до цього розміру завантажуються одразу, щойно приходить допис, тож лишаються, якщо його видалять. Коли допис видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+
+## counters
+scene: cap|cap(i=stats)
+en: How many files were saved in advance and when a message was deleted, and how many could not be downloaded, had an expired link or were deleted without content.
+uk: Скільки файлів збережено наперед і під час видалення повідомлення, а скільки не завантажилося, мало застаріле посилання чи було видалено без вмісту.
+
+## countersReset
+scene: cap|cap(i=retry)
+en: Sets these numbers back to zero. Saved files stay.
+uk: Повертає ці числа до нуля. Збережені файли лишаються.
+
+## ReplyToDeletedAsQuote
+scene: cap|cap(i=reply)
+en: When the message you reply to is already deleted, its text goes into your message as a quote. Otherwise the server would drop the reply.
+uk: Якщо повідомлення, на яке ви відповідаєте, вже видалено, його текст піде у ваше повідомлення цитатою. Інакше сервер відкине відповідь.
+
+## TranslucentDeletedMessages
+scene: chat|hdr|in(l=2,t)|in(l=1,t,dm,+fade)|out(l=1,t,k)
+en: Deleted messages that MZGram kept are see-through, so you can tell them apart from the others at a glance.
+uk: Видалені повідомлення, які зберіг MZGram, напівпрозорі, тож їх одразу видно серед інших.
+
+## UseDeletedIcon
+scene: chat|hdr|in(l=2,t)|in(l=1,t,-ew,+dm,fade)|out(l=1,t,k)
+en: Kept deleted messages show a small 🧹 icon instead of the word “deleted”.
+uk: Збережені видалені повідомлення показують маленький значок 🧹 замість слова «видалено».
+
+## CustomDeletedMark
+scene: chat|hdr|in(l=2,t)|in(l=1,t,*ew,fade)|out(l=1,t,k)
+en: Your own word instead of “deleted” on kept deleted messages. Leave it empty for the usual word.
+uk: Ваше власне слово замість «видалено» на збережених видалених повідомленнях. Залиште порожнім для звичайного слова.
+
+## DeletedMarkColor
+scene: chat|hdr|in(l=2,t)|in(l=1,t,*dm,fade)|out(l=1,t,k)
+en: The colour of the mark on kept deleted messages.
+uk: Колір позначки на збережених видалених повідомленнях.
+
+## RegexFilters
+scene: chat|hdr|in(l=2,t)|-in(l=1,t)|out(l=1,t,k)
+en: Hides messages that contain words you choose. Tap the text of the row to set the words; the switch turns filters on and off. A filter can also be reversed: then it hides messages without these words.
+uk: Ховає повідомлення зі словами, які ви оберете. Торкніться тексту рядка, щоб задати слова; перемикач вмикає й вимикає фільтри. Фільтр можна обернути: тоді він ховає повідомлення без цих слів.
+
+## ForwardProtectedAsCopy
+scene: cap|cap(i=forward)
+en: In chats where forwarding is not allowed, Forward sends a copy instead. Media must already be downloaded, and the copy does not show the author.
+uk: У чатах, де пересилання заборонене, «Переслати» надсилає копію. Медіа мають бути вже завантажені, а копія не показує автора.
+
+## SaveProtectedContent
+scene: cap|cap(i=download)
+en: In chats and channels whose owner forbade saving, you can forward, save and copy messages and media and take screenshots, as anywhere else. Forwarded messages are sent as new ones, without the original sender.
+uk: У чатах і каналах, де власник заборонив збереження, можна пересилати, зберігати й копіювати повідомлення і медіа та робити знімки екрана, як і деінде. Переслані повідомлення надсилаються як нові, без початкового автора.
+
+## databaseExport
+scene: cap|cap(i=shareout)
+en: Saves all kept deleted and edited messages to a file, so you can keep it or move it to another phone.
+uk: Зберігає всі збережені видалені й змінені повідомлення у файл, щоб тримати його в себе чи перенести на інший телефон.
+
+## databaseImport
+scene: cap|cap(i=download)
+en: Adds deleted and edited messages from a file to the ones already kept. Files from MZGram and other apps work; media from another app may be missing.
+uk: Додає видалені й змінені повідомлення з файлу до вже збережених. Підходять файли з MZGram та інших застосунків; медіа з іншого застосунку можуть бути недоступні.
+
+## sizeBar
+scene: cap|cap(i=storage)
+en: How much space the kept messages and their saved attachments take on this phone.
+uk: Скільки місця займають на цьому телефоні збережені повідомлення та їхні вкладення.
+
+## arcDisableAll
+scene: cap|cap(i=cancel)
+en: Turns off at once: saving deleted and edited messages and their files, last activity, read time, message filters, the look of deleted messages, protected content options, asking before stories and ghost mode. What is already kept stays.
+uk: Одним натиском вимикає: збереження видалених і змінених повідомлень та їхніх файлів, останню активність, час прочитання, фільтри повідомлень, вигляд видалених повідомлень, налаштування захищеного вмісту, питання перед історіями і режим привида. Уже збережене лишається.
+
+## arcClearDatabase
+scene: cap|cap(i=delete)
+en: Deletes from this phone all kept deleted and edited messages and their saved attachments. This cannot be undone.
+uk: Видаляє з цього телефона всі збережені видалені й змінені повідомлення та їхні збережені вкладення. Це не можна скасувати.

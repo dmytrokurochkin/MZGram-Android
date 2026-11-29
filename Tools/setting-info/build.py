@@ -89,7 +89,7 @@ ELEMENTS = {
         "menu": {"react", "sep", "glass", ICON_OPTIONS},
         "pinbar": set(),
         "in": {"w", "l", "rad", "fs", "nm", "fw", "rp", "img", "ih", "blur", "voice", "speed", "file", "tr", "lnk",
-               "t", "k", "e", "em", "dm", "id", "pin", "views", "r", "kb", "av", "sel", "spoil", "link", "fwd", "tip", "ew", "rpc", "rpb", "rpe", "tail", "share"},
+               "t", "k", "e", "em", "dm", "id", "pin", "views", "r", "kb", "av", "sel", "spoil", "link", "fwd", "tip", "ew", "rpc", "rpb", "rpe", "tail", "share", "fade"},
         "svc": {"w", "t"},
         "stk": {"out", "s", "e", "t"},
         "round": {"s", "out"},

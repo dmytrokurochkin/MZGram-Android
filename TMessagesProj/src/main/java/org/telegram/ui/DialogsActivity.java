@@ -7287,6 +7287,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        org.mzgram.guide.GuideController.maybeOffer(this);
         if (dialogStoriesCell != null) {
             dialogStoriesCell.onResume();
         }
@@ -7661,6 +7662,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
+        org.mzgram.guide.GuideController.maybeOffer(this);
         if (isArchive()) {
             SharedPreferences preferences = MessagesController.getGlobalMainSettings();
             boolean showArchiveHint = preferences.getBoolean("archivehint", true);

@@ -36,6 +36,10 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
     private int otherRow;
     private int categoriesDividerRow;
 
+    private int helpHeaderRow;
+    private int guideRow;
+    private int helpDividerRow;
+
     private int linksHeaderRow;
     private int sourceRow;
     private int linksDividerRow;
@@ -59,6 +63,11 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
         pluginsRow = addRow("plugins");
         otherRow = addRow("other");
         categoriesDividerRow = addRow();
+
+        // MZGram: the tour and "How do I…" answers, for people who don't know where things are
+        helpHeaderRow = addRow("helpHeader");
+        guideRow = addRow("guide");
+        helpDividerRow = addRow();
 
         linksHeaderRow = addRow("linksHeader");
         sourceRow = addRow("source");
@@ -163,6 +172,8 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
             presentFragment(new org.mzgram.plugins.ui.PluginsActivity());
         } else if (position == otherRow) {
             presentFragment(new MZGramOtherActivity());
+        } else if (position == guideRow) {
+            presentFragment(new org.mzgram.guide.GuideActivity());
         } else if (position == sourceRow) {
             org.telegram.messenger.browser.Browser.openUrl(getParentActivity(),
                     "https://github.com/dmytrokurochkin/MZGram-Android");
@@ -202,6 +213,8 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
                         cell.setText(getString(R.string.MZGramDesignSection));
                     } else if (position == categoriesHeaderRow) {
                         cell.setText(getString(R.string.MZGramCategories));
+                    } else if (position == helpHeaderRow) {
+                        cell.setText(getString(R.string.MZGramHelp));
                     } else if (position == linksHeaderRow) {
                         cell.setText(getString(R.string.MZGramLinks));
                     }
@@ -231,6 +244,9 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
                     } else if (position == otherRow) {
                         cell.setTextAndIcon(getString(R.string.MZGramOther), R.drawable.msg_customize, false);
                         mzSummary(cell, R.string.MZPrefsOtherSummary);
+                    } else if (position == guideRow) {
+                        cell.setTextAndIcon(getString(R.string.MZGramGuide), R.drawable.msg_help, false);
+                        mzSummary(cell, R.string.MZGramGuideSummary);
                     } else if (position == sourceRow) {
                         cell.setTextAndValueAndIcon(getString(R.string.MZGramSource),
                                 "GitHub", R.drawable.msg_language, false);
@@ -261,9 +277,9 @@ public class MZGramSettingsActivity extends BaseCoreSettingsActivity {
             if (position == aboutRow) {
                 return TYPE_ABOUT;
             } else if (position == categoriesHeaderRow || position == linksHeaderRow
-                    || position == designHeaderRow) {
+                    || position == designHeaderRow || position == helpHeaderRow) {
                 return TYPE_HEADER;
-            } else if (position == categoriesDividerRow || position == linksDividerRow) {
+            } else if (position == categoriesDividerRow || position == linksDividerRow || position == helpDividerRow) {
                 return TYPE_SHADOW;
             } else if (position == designDividerRow) {
                 return TYPE_INFO_PRIVACY;

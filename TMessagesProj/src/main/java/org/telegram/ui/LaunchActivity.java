@@ -7358,6 +7358,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     @Override
     protected void onDestroy() {
         org.mzgram.icons.picker.IconPickerController.onDestroy();
+        org.mzgram.guide.GuideController.onDestroy();
         org.mzgram.plugins.PluginsController.getInstance().executeOnAppEvent(org.mzgram.plugins.PluginsConstants.EVENT_APP_STOP);
         GramWalletStorageAuth.onActivityDestroyed(this);
         PipCoordinator.getInstance().onActivityDestroy(this);
@@ -8890,6 +8891,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public boolean onBackPressed(boolean invoked) {
+        if (org.mzgram.guide.GuideController.onBackPressed(invoked)) {
+            return false;
+        }
         if (org.mzgram.icons.picker.IconPickerController.onBackPressed(invoked)) {
             return false;
         }

@@ -1,0 +1,240 @@
+# MZGram > Appearance
+
+## avatarCorners
+scene: list|hdr|row(*rad=10,+rad=3)|row(*rad=10,+rad=3)|row(*rad=10,+rad=3)|row(*rad=10,+rad=3)
+labels.en: Circle|Square
+labels.uk: Коло|Квадрат
+en: The shape of profile photos in the whole app, from a circle to a square with rounded corners. Move the slider; the example above it changes straight away.
+uk: Форма фото профілю в усьому застосунку — від кола до квадрата із заокругленими кутами. Посуньте повзунок, і приклад над ним одразу зміниться.
+
+## singleCornerRadius
+scene: list|hdr|row(rad=4)|*row(*rad=9,+rad=4,l=2)|row(rad=4)
+en: Forums with topics normally have a slightly different photo shape. With this on, they have the same shape as all other chats.
+uk: Форуми з темами зазвичай мають трохи іншу форму фото. Коли це ввімкнено, у них така сама форма, як у всіх інших чатів.
+
+## forceSnow
+scene: list|hdr(+snow)|search|row|row|row
+en: Falling snowflakes appear in the top bar, the side menu and chat backgrounds, at any time of the year.
+uk: Сніжинки падають у верхній панелі, бічному меню й на тлі чатів у будь-яку пору року.
+
+## centerTitle
+scene: list|hdr(+c)|search|row|row|row
+en: The title at the top of the chat list is in the middle instead of on the left.
+uk: Заголовок над списком чатів стоїть посередині, а не зліва.
+
+## senderMiniAvatars
+scene: list|hdr|search|row(+mini)|row(+mini)|row|row
+en: In groups in the chat list, a small photo of who wrote the last message appears before the message.
+uk: У групах у списку чатів перед останнім повідомленням з’являється маленьке фото того, хто його написав.
+
+## titleText
+scene: list|hdr(*t=MZGram)|search|row|row|row
+en: What the title above the chat list shows: the app name, your username, your first name or your own text.
+uk: Що показує заголовок над списком чатів: назву застосунку, ваше ім’я користувача, ваше ім’я чи ваш власний текст.
+
+## MZHeaderStyle
+scene: list|hdr(+compact)|-search|-tabs|row|row|row
+labels.en: Standard|Compact
+labels.uk: Звичайна|Компактна
+en: Standard: the title on top, then the search bar and folder tabs. Compact: the menu button, folder tabs and the search button share one top bar, so more chats fit on the screen.
+uk: «Звичайна»: зверху заголовок, під ним рядок пошуку й вкладки папок. «Компактна»: кнопка меню, вкладки папок і кнопка пошуку в одній верхній панелі, тож на екран вміщується більше чатів.
+
+## MZSearchStyle
+scene: list|hdr(+search)|-search|tabs|row|row|row
+labels.en: Search bar|Button
+labels.uk: Рядок пошуку|Кнопка
+en: How search looks above the chat list: a wide search bar, a magnifier button in the top bar, or nothing (Hidden).
+uk: Як виглядає пошук над списком чатів: широкий рядок пошуку, кнопка з лупою у верхній панелі або нічого («Сховано»).
+
+## MZShowFolderTabs
+scene: list|hdr|search|+tabs|row|row|row
+en: Shows your chat folders as tabs at the top of the chat list. When this is off, the list shows all chats and folders are not shown.
+uk: Показує ваші папки чатів як вкладки над списком чатів. Коли це вимкнено, у списку всі чати, а папки не показуються.
+
+## tabTitleStyle
+scene: list|hdr|search|tabs(-ic,+ic)|row|row|row
+labels.en: Names only|Names with Icons
+labels.uk: Лише назви|Назви з іконками
+en: What folder tabs show: names, icons, or both. With icons only, the title at the top shows the name of the open folder.
+uk: Що показують вкладки папок: назви, іконки чи і те, і те. Коли лише іконки, заголовок угорі показує назву відкритої папки.
+
+## startupFolder
+scene: list|hdr|search|tabs|row|row|row
+en: Which folder opens when you start the app: the first one or the one you had open last. You can also hold a folder tab and pick “Open at Startup”.
+uk: Яка папка відкривається під час запуску застосунку: перша чи та, що була відкрита останньою. Також можна утримати вкладку папки й вибрати «Відкривати під час запуску».
+
+## tabCounter
+scene: list|hdr|search|tabs(+cnt)|row|row|row
+en: The number of unread chats next to the folder names: counting all chats, all except muted ones, or not shown (Off).
+uk: Кількість непрочитаних чатів біля назв папок: з усіма чатами, з усіма, крім вимкнених, або без числа («Вимк.»).
+
+## appNavigation
+scene: drawer|drawer(settings,saved,contacts,calls)
+en: Opens the settings of the side menu and the ⋮ menu at the top right: which items they show and in which order.
+uk: Відкриває налаштування бічного меню й меню ⋮ угорі праворуч: які пункти в них є і в якому порядку.
+
+## iconPacks
+scene: cap|cap(i=palette)
+en: Opens icon packs: choose how icons look in the whole app.
+uk: Відкриває набори іконок: виберіть, як виглядають іконки в усьому застосунку.
+
+## emojiSets EmojiSets
+scene: cap|cap(i=emo)
+en: Opens emoji sets: choose the style of emoji in the whole app, or use the emoji of your phone.
+uk: Відкриває набори емодзі: виберіть стиль емодзі в усьому застосунку або використовуйте емодзі вашого телефона.
+
+## pillStack
+scene: list|hdr|search|tabs|row|row
+en: Opens the settings of the small buttons in the search bar that show the weather, network speed, ghost mode and more.
+uk: Відкриває налаштування маленьких кнопок у рядку пошуку, які показують погоду, швидкість мережі, режим привида та інше.
+
+## playerStyle
+scene: cap|cap(i=music)
+en: Opens the settings of the music player: the cover, the layout and the colours.
+uk: Відкриває налаштування музичного плеєра: обкладинку, розташування і кольори.
+
+## hiding
+scene: cap|cap(i=customize)
+en: Opens the list of things you can hide: stories, buttons, tabs, AI and Premium features.
+uk: Відкриває перелік того, що можна сховати: історії, кнопки, вкладки, AI- і Premium-функції.
+
+## fabShape
+scene: list|hdr|search|row|row|row|fab(+sq)
+labels.en: Round|Square
+labels.uk: Кругла|Квадратна
+en: The shape of the round button for a new message in the bottom corner of the chat list: a circle or a square with the same corners as photos.
+uk: Форма кнопки нового повідомлення в нижньому куті списку чатів: коло чи квадрат з такими самими кутами, як у фото.
+
+## useSystemFonts
+scene: cap|cap(i=edit,t=Aa)
+en: The app uses the font of your phone instead of its own. The app restarts to apply it.
+uk: Застосунок використовує шрифт вашого телефона замість власного. Щоб це застосувати, застосунок перезапуститься.
+
+## md3Styles
+scene: chat|hdr(-pill)|in(l=2,t)|out(l=1,t,k)|inp(-pill,emo,txt,att,mic)
+en: Material 3 is the look of modern Android apps. Here you can turn each part of it on or off: panels, dialogs, bars, input field, loading, sliders, switches, headers, the bottom bar, lists and players.
+uk: Material 3 — це вигляд сучасних застосунків Android. Тут кожну його частину можна ввімкнути чи вимкнути: панелі, діалоги, панелі зверху, поле введення, завантаження, повзунки, перемикачі, шапки, нижню панель, списки й плеєри.
+
+## MZMaterialSurfaces
+scene: list|hdr|search|tabs|row|row|row|nav(*ios=1,+ios=0)
+en: Panels that are see-through glass or blur, such as the search bar, folder tabs, the bottom bar, the chat header and menus, become solid. Glass options are hidden while this is on.
+uk: Прозорі панелі зі склом чи розмиттям — рядок пошуку, вкладки папок, нижня панель, шапка чату й меню — стають суцільними. Поки це ввімкнено, налаштування скла сховані.
+
+## MZMaterialDialogs
+scene: cap|cap(i=info)
+en: Dialogs and pop-up windows have big rounded corners and the Material 3 look.
+uk: Діалоги й спливні вікна мають великі заокруглені кути і вигляд Material 3.
+
+## MZMaterialBars
+scene: chat|hdr(-pill,calls)|in(l=2,t)|out(l=1,t,k)|inp(emo,txt,att,mic)
+en: The top of chats and screens is a full-width bar with plain icons. When this is off, the name is in a floating pill and buttons are round.
+uk: Верх чатів і екранів — панель на всю ширину з простими іконками. Коли це вимкнено, ім’я в плаваючій «пігулці», а кнопки круглі.
+
+## MZMaterialInput
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|inp(-pill,emo,txt,att,mic)
+en: The message field sits on a full-width bar at the bottom, with the channel and selection buttons on it. When this is off, the field is a floating pill.
+uk: Поле повідомлення стоїть на панелі на всю ширину внизу, разом з кнопками каналу й вибору. Коли це вимкнено, поле — плаваюча «пігулка».
+
+## md3Loading
+scene: cap|cap(i=retry)
+en: Loading circles look like in Material 3: a thick arc on a light track.
+uk: Кружечки завантаження виглядають як у Material 3: товста дуга на світлій доріжці.
+
+## md3Slider
+scene: cap|cap(i=customize)
+en: Sliders, for example for text size or sticker size, look like in Material 3: a thick track and a tall handle.
+uk: Повзунки, наприклад розміру тексту чи стікерів, виглядають як у Material 3: товста доріжка й висока ручка.
+
+## md3Switch
+scene: settings|srow(i=settings,sw)|srow(i=bell,sw=0)|srow(i=data,sw)
+en: Switches look like in Material 3: a wide track with a round knob and a tick inside.
+uk: Перемикачі виглядають як у Material 3: широка доріжка з круглим повзунком і галочкою всередині.
+
+## md3ChatHeader
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)
+en: The top of a chat looks like in Material 3: bigger name and photo and plain icons.
+uk: Верх чату виглядає як у Material 3: більші ім’я й фото та прості іконки.
+
+## md3NavBar
+scene: list|hdr|search|row|row|row|nav(-ios)
+en: The bottom bar of the app looks like in Material 3: the open tab is marked with a coloured pill. It turns off the iOS bottom bar.
+uk: Нижня панель застосунку виглядає як у Material 3: відкрита вкладка позначена кольоровою «пігулкою». Вимикає нижню панель у стилі iOS.
+
+## md3ListItems
+scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(*div=1,+div=2,sep)
+en: Rows in settings lists are separate rounded pieces with small gaps, and section titles are above them.
+uk: Рядки в списках налаштувань — окремі заокруглені частинки з невеликими проміжками, а назви розділів стоять над ними.
+
+## md3Player
+scene: cap|cap(i=music)
+en: The full music player looks like in Material 3: a big cover, a wide progress bar and round buttons.
+uk: Повний музичний плеєр виглядає як у Material 3: велика обкладинка, широка смуга прогресу й круглі кнопки.
+
+## md3MiniPlayer
+scene: chat|hdr|pinbar|in(l=2,t)|out(l=1,t,k)
+en: The small player at the top of the screen while music plays looks like in Material 3.
+uk: Маленький плеєр угорі екрана, коли грає музика, виглядає як у Material 3.
+
+## iosStyles
+scene: list|hdr|search|row|row|row|nav(+ios)
+en: Parts of the app in the style of iPhone: the bottom bar and the chat header.
+uk: Частини застосунку в стилі iPhone: нижня панель і шапка чату.
+
+## iosNavBar
+scene: list|hdr|search|row|row|row|nav(+ios)
+en: The bottom bar is see-through, like on iPhone, and the open tab is shown only by colour. It turns off the Material 3 bottom bar.
+uk: Нижня панель прозора, як на iPhone, а відкрита вкладка позначена лише кольором. Вимикає нижню панель Material 3.
+
+## iosChatHeader
+scene: chat|hdr(+c)|in(l=2,t)|out(l=1,t,k)
+en: In the top of a chat the name is in the middle and the photo is on the right, like on iPhone.
+uk: У шапці чату ім’я посередині, а фото праворуч, як на iPhone.
+
+## gooeyAvatar
+scene: profile|phdr|pbtn(message,mute,calls)|prow(i=phone)|prow(i=info)
+en: When you scroll a profile up, the photo shrinks and flows into the top of the screen like a drop.
+uk: Коли ви гортаєте профіль угору, фото зменшується і перетікає у верх екрана, як крапля.
+
+## customThemes
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)
+en: Chats show the colour theme that was chosen for that chat. When this is off, all chats use your app theme.
+uk: Чати показують колірну тему, яку вибрали для цього чату. Коли це вимкнено, усі чати мають тему вашого застосунку.
+
+## sectionRadius
+scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(*r=0,+r=9)
+labels.en: Off|Max
+labels.uk: Вимк.|Макс.
+en: How rounded the corners of sections in settings are. Move the slider to the left for square corners.
+uk: Наскільки заокруглені кути розділів у налаштуваннях. Посуньте повзунок ліворуч для прямих кутів.
+
+## separateHeaders
+scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(r=6,+sep)
+en: Section titles in settings stand above their section instead of inside it.
+uk: Назви розділів у налаштуваннях стоять над розділом, а не всередині нього.
+
+## dividerStyle
+scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(r=6,sep,*div=1,+div=2)
+labels.en: Line|Segments
+labels.uk: Лінія|Сегменти
+en: What separates rows in settings: nothing (Hidden), a thin line (Line), or a small gap, so each row is its own rounded piece (Segments).
+uk: Що розділяє рядки в налаштуваннях: нічого («Приховані»), тонка лінія («Лінія») чи невеликий проміжок, тож кожен рядок — окрема заокруглена частинка («Сегменти»).
+
+## glassOutline
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(react,glass,reply,copy,forward)
+en: The edge of glass panels and menus: a light glare, a solid line, or no edge (Hidden).
+uk: Край скляних панелей і меню: світлий відблиск, суцільна лінія або без краю («Приховане»).
+
+## glassMessageMenu
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(react,+glass,reply,copy,forward,delete)
+en: The message menu and the reactions bar become frosted glass, so the chat shows through them. It needs blur to be on.
+uk: Меню повідомлення й панель реакцій стають матовим склом, крізь яке видно чат. Потрібне ввімкнене розмиття.
+
+## forceBlur
+scene: list|hdr|search|tabs|row|row|row|nav(+ios)
+en: Panels are blurred in every theme, even in themes that are made without blur.
+uk: Панелі розмиваються в кожній темі, навіть у темах, зроблених без розмиття.
+
+## disableAvatarBlur
+scene: profile|phdr|pbtn(message,mute,calls)|prow(i=phone)
+en: Removes the blurred copy of the photo behind the top of a profile. This makes profiles open faster on slow phones.
+uk: Прибирає розмиту копію фото за верхом профілю. Так профілі відкриваються швидше на повільних телефонах.

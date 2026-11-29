@@ -1,0 +1,156 @@
+# Core screens: Chats, General, Experimental, Emoji (rows not covered by the MZGram screens)
+
+## CustomEditedMessage
+scene: chat|hdr|in(l=2,t)|out(l=1,t,*ew,k)
+en: Your own word instead of “edited” next to the time of a changed message, for example ✎ or “changed”. Leave the field empty to keep “edited”.
+uk: Ваше власне слово замість «відредаговано» біля часу зміненого повідомлення, наприклад ✎ або «змінено». Залиште поле порожнім, щоб лишилося «відредаговано».
+
+## LeftBottomButtonAction
+scene: cap|cap(i=forward)
+en: When you select messages, the bar at the bottom has a button on the left. Choose what it does: forward without the author's name (the default), reply, save to Saved Messages, share, select all messages between the first and the last selected one, or forward without the caption.
+uk: Коли ви виділяєте повідомлення, на панелі внизу ліворуч є кнопка. Виберіть, що вона робить: пересилає без імені автора (так за замовчуванням), відповідає, зберігає в «Обране», ділиться, виділяє всі повідомлення між першим і останнім виділеним або пересилає без підпису.
+
+## maxRecentStickerCount
+scene: cap|cap(i=sticker,t=20)
+en: How many recently used stickers the Recent row keeps. Telegram keeps 20. A bigger number keeps more, up to the limit Telegram allows.
+uk: Скільки недавно використаних стікерів тримає ряд «Недавні». Telegram тримає 20. Більше число зберігає більше, до межі, яку дозволяє Telegram.
+
+## DisableMarkdown
+scene: cap|cap(i=edit,t=**bold** · __italic__,+x)
+en: Marks like **bold**, __italic__ or `code` in your text stay as plain characters and are not turned into formatting when you send. For one message you can do it the other way: hold the Send button.
+uk: Позначки на кшталт **жирний**, __курсив__ чи `код` у вашому тексті лишаються звичайними символами й не перетворюються на форматування під час надсилання. Для одного повідомлення можна зробити навпаки: утримуйте кнопку «Надіслати».
+
+## TypeMessageHintUseGroupName
+scene: chat|hdr|in(l=2,t)|inp(emo,*ph,att,mic)
+en: The empty message field shows the name of the group, or the name of the person in a private chat, instead of “Message”.
+uk: Порожнє поле повідомлення показує назву групи, а в особистому чаті — ім’я співрозмовника, замість «Повідомлення».
+
+## ShowSendAsUnderMessageHint
+scene: chat|hdr|in(l=2,t)|inp(*sendas,emo,*ph,mic)
+en: In groups where you can write as a channel, the empty message field shows a second line with the name you are writing as.
+uk: У групах, де можна писати від імені каналу, порожнє поле повідомлення показує другий рядок з ім’ям, від якого ви пишете.
+
+## ShowQuickReplyInBotCommands
+scene: chat|hdr|in(l=2,t)|inp(emo,txt,+quickreply,mic)
+en: In private chats with people, a button next to the message field opens your quick replies, the same way bot commands open in chats with bots. The button appears only if you have quick replies.
+uk: В особистих чатах з людьми біля поля повідомлення з’являється кнопка, що відкриває ваші швидкі відповіді, так само як команди в чатах із ботами. Кнопка є лише тоді, коли у вас є швидкі відповіді.
+
+## UnlimitedFavoredStickers
+scene: cap|cap(i=sticker,*t=5,+t=∞)
+en: Telegram lets you keep 5 favourite stickers (10 with Premium). With this on, you can add any number. The extra ones are kept on this phone and may not appear on your other devices.
+uk: Telegram дозволяє мати 5 улюблених стікерів (10 з Premium). Коли це ввімкнено, можна додати скільки завгодно. Зайві зберігаються на цьому телефоні й можуть не з’явитися на інших ваших пристроях.
+
+## SpringAnimationCrossfade
+scene: cap|cap(i=back,-x)
+en: Works with the Spring back animation. When you open or leave a screen, the top bar smoothly fades from one screen into the other instead of moving with the page. Takes effect after MZGram restarts.
+uk: Працює з анімацією повернення «Пружина». Коли ви відкриваєте чи закриваєте екран, верхня панель плавно перетікає з одного екрана в інший, а не їде разом зі сторінкою. Діє після перезапуску MZGram.
+
+## SendMp4DocumentAsVideo
+scene: chat|hdr|in(l=2,t)|out(-file,+img,t,k)
+en: A video you send as a file, without compression, arrives as a video that plays right in the chat instead of a file to download.
+uk: Відео, яке ви надсилаєте файлом, без стиснення, приходить як відео, що грає просто в чаті, а не як файл для завантаження.
+
+## customGroupVoipAudioBitrate
+scene: cap|cap(i=mic,t=32 – 320 kbps)
+en: The sound quality of your voice in group calls, from 32 to 320 kbps. Telegram uses 32. Higher sounds better but uses more traffic.
+uk: Якість звуку вашого голосу в групових дзвінках, від 32 до 320 кбіт/с. Telegram використовує 32. Вище — краще звучить, але витрачає більше трафіку.
+
+## ShowRPCError
+scene: cap|cap(i=info,t=400 · FLOOD_WAIT)
+en: When Telegram's server refuses a request, a short pop-up shows the server's error, for example FLOOD_WAIT. Helps to find out why something did not work.
+uk: Коли сервер Telegram відхиляє запит, коротке спливне повідомлення показує помилку сервера, наприклад FLOOD_WAIT. Допомагає зрозуміти, чому щось не спрацювало.
+
+## disableChoosingSticker
+scene: chat|hdr(*typing)|in(l=2,t)|out(l=1,t,k)
+en: While you pick a sticker, the other person sees “typing…” instead of “choosing a sticker…”.
+uk: Поки ви вибираєте стікер, співрозмовник бачить «друкує…», а не «вибирає стікер…».
+
+## PerformanceClass
+scene: cap|cap(i=speedicon)
+en: MZGram turns animations, blur and other effects on or off by how powerful your phone is. Auto measures your phone, its class is in brackets. High, Average or Low sets it yourself: Low makes MZGram lighter on a weak phone, High turns every effect on. Takes effect after MZGram restarts.
+uk: MZGram вмикає чи вимикає анімації, розмиття та інші ефекти залежно від того, наскільки потужний ваш телефон. «Авто» вимірює телефон, його клас указано в дужках. «Високий», «Середній» чи «Низький» задають клас вручну: «Низький» полегшує MZGram на слабкому телефоні, «Високий» вмикає всі ефекти. Діє після перезапуску MZGram.
+
+## DisableStories
+scene: list|hdr|-stories|row|row|row
+en: Turns stories off in the whole app: no stories row above the chats, no story rings around photos and no stories in profiles. Stories are not loaded at all. Takes full effect after MZGram restarts.
+uk: Вимикає історії в усьому застосунку: немає ряду історій над чатами, кілець історій навколо фото й історій у профілях. Історії взагалі не завантажуються. Повністю діє після перезапуску MZGram.
+
+## EnablePanguOnSending
+scene: cap|cap(i=edit,*t=MZGram很好,+t=MZGram 很好)
+en: Before sending, adds a space between Chinese, Japanese or Korean characters and Latin letters or digits, for example “MZGram很好” becomes “MZGram 很好”. Forwarded messages are not changed. For one message you can do it the other way: hold the Send button.
+uk: Перед надсиланням додає пробіл між китайськими, японськими чи корейськими символами та латинськими літерами або цифрами, наприклад «MZGram很好» стає «MZGram 很好». Переслані повідомлення не змінюються. Для одного повідомлення можна зробити навпаки: утримуйте кнопку «Надіслати».
+
+## SwitchStyle
+scene: settings|srow(i=settings,sw)|srow(i=bell,sw=0)|srow(i=data,sw)
+en: The look of switches in the whole app: Default as in Telegram, Ring, or Material Design 3 with a wide track and a tick inside, the same as the Material 3 switch in MZGram › Appearance. Modern turns into Ring the next time MZGram starts.
+uk: Вигляд перемикачів у всьому застосунку: «За замовчуванням», як у Telegram, «Кільце» або Material Design 3 із широкою доріжкою й галочкою всередині, як перемикач Material 3 у MZGram › Вигляд. «Сучасний» стає «Кільцем» під час наступного запуску MZGram.
+
+## AlwaysShowDownloadIcon
+scene: list|hdr(+download)|search|row|row|row
+en: The download icon at the top of the chat list is always there, not only while files are downloading. Tap it to see your downloads.
+uk: Значок завантажень угорі списку чатів є завжди, а не лише поки щось завантажується. Натисніть його, щоб побачити свої завантаження.
+
+## ShowStickersRowToplevel
+scene: settings|shdr|srow(i=settings)|+srow(i=sticker)|srow(i=policy)|srow(i=bell)
+en: The main Settings page gets a Stickers row right under Chat Settings, so stickers and emoji are one tap away.
+uk: На головній сторінці налаштувань з’являється рядок «Стікери» одразу під «Налаштуваннями чатів», тож стікери й емодзі на відстані одного дотику.
+
+## NotificationIcon
+scene: cap|cap(i=bell)
+en: The small icon of MZGram notifications in the status bar: Telegram's paper plane or the MZGram icon.
+uk: Маленький значок сповіщень MZGram у рядку стану: паперовий літачок Telegram або значок MZGram.
+
+## MainTabsHideTitles
+scene: list|hdr|search|row|row|row|nav(+nolbl)
+en: The bottom tab bar shows only icons, without their names, and becomes lower.
+uk: Нижня панель вкладок показує лише значки без назв і стає нижчою.
+
+## MainTabsHideContacts
+scene: cap|cap(i=contacts,+x)
+en: Removes the Contacts tab from the bottom tab bar. Your contacts are not touched.
+uk: Прибирає вкладку «Контакти» з нижньої панелі. Ваші контакти не зачіпаються.
+
+## MainTabsHideCallsSettings
+scene: cap|cap(i=calls,+x)
+en: Removes the Calls tab from the bottom tab bar. Your calls are not touched.
+uk: Прибирає вкладку «Дзвінки» з нижньої панелі. Ваші дзвінки не зачіпаються.
+
+## MainTabsHideProfile
+scene: cap|cap(i=settings,+x)
+en: Removes the Profile tab from the bottom tab bar.
+uk: Прибирає вкладку «Профіль» з нижньої панелі.
+
+## DisableSystemAccount
+scene: cap|cap(i=contacts,+x)
+en: MZGram does not add its account to the phone's list of accounts (Android Settings › Accounts) and removes the one it added before. Through that account the phone's Contacts app shows MZGram for your contacts; with this on, it does not.
+uk: MZGram не додає свій акаунт до списку акаунтів телефона (Налаштування Android › Акаунти) і видаляє той, що додав раніше. Через цей акаунт застосунок «Контакти» показує MZGram у ваших контактах; коли це ввімкнено, не показує.
+
+## Win32ExecutableFiles
+scene: cap|cap(i=download,t=.exe · .bat · .msi,+x)
+en: Windows programs and scripts (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk and similar) are never downloaded by themselves, even where auto-download is on. Tap such a file to download it on purpose.
+uk: Програми й скрипти Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk тощо) ніколи не завантажуються самі, навіть там, де ввімкнено автозавантаження. Щоб завантажити такий файл, натисніть на нього.
+
+## ArchiveFiles
+scene: cap|cap(i=download,t=.zip · .7z · .apk,+x)
+en: Archives and app packages (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk and similar) are never downloaded by themselves, even where auto-download is on. Tap such a file to download it on purpose.
+uk: Архіви та пакети застосунків (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk тощо) ніколи не завантажуються самі, навіть там, де ввімкнено автозавантаження. Щоб завантажити такий файл, натисніть на нього.
+
+## DefaultHlsVideoQuality
+scene: media|mtop|photo(video)|ctrl(*hd)
+en: The quality in which streamed videos start: long videos, mostly in channels, that Telegram keeps in several qualities. Auto lets the player choose by your connection, Original plays the video as it was uploaded. If a video does not have the chosen quality, a lower one is used. A quality you pick in the player for one video is kept for that video, and “Prefer original quality” in MZGram › Chats comes first.
+uk: Якість, у якій починаються потокові відео: довгі відео, здебільшого в каналах, які Telegram зберігає в кількох якостях. «Авто» дає програвачу вибрати за вашим з’єднанням, «Оригінал» вмикає відео таким, яким його завантажили. Якщо відео не має вибраної якості, береться нижча. Якість, яку ви вибрали в програвачі для одного відео, зберігається для нього, а «Оригінальна якість» у MZGram › Чати має перевагу.
+
+## useSystemEmoji
+scene: chat|hdr|in(l=2,t,e)|out(l=1,t,e,k)
+en: Emoji in the whole app are drawn with your phone's own emoji instead of MZGram's set. The emoji sets below then cannot be chosen.
+uk: Емодзі в усьому застосунку малюються власними емодзі вашого телефона, а не набором MZGram. Тоді набори емодзі нижче вибрати не можна.
+
+## customEmojiAdd
+scene: cap|cap(i=emo)
+en: Add your own emoji set from a font file (.ttf) on your phone. It then appears in the list and can be chosen like the others.
+uk: Додайте власний набір емодзі з файла шрифту (.ttf) на телефоні. Після цього він з’явиться в списку, і його можна вибрати, як інші.
+
+## downloadEmojiPacks
+scene: cap|cap(i=download,-x)
+en: Shows extra emoji sets you can download. Their list comes from MZGram's Telegram channel, and a set is downloaded through Telegram when you choose it. While it is off, the list is hidden and nothing is loaded.
+uk: Показує додаткові набори емодзі, які можна завантажити. Їхній список береться з Telegram-каналу MZGram, а набір завантажується через Telegram, коли ви його вибираєте. Поки вимкнено, список схований і нічого не завантажується.

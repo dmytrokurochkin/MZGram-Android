@@ -308,7 +308,7 @@ labels.uk: Вимкнути звук|Обговорити
 en: The button at the bottom of a channel you have joined: Mute (as in Telegram), Discuss, which opens the channel’s discussion group, or Hide.
 uk: Кнопка внизу каналу, на який ви підписані: «Вимкнути звук» (як у Telegram), «Обговорити», що відкриває групу обговорення каналу, або «Сховати».
 
-## adminShortcuts
+## adminShortcuts ChatMenu
 scene: chat|hdr|in(l=2,t)|menu(+admins,+stats,mute,search)
 en: In groups and channels you manage, the ⋮ menu gets Members, Admins, Permissions, Recent Actions and Statistics.
 uk: У групах і каналах, якими ви керуєте, у меню ⋮ з’являються «Учасники», «Адміністратори», «Дозволи», «Останні дії» і «Статистика».

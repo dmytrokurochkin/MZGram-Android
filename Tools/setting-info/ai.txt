@@ -1,0 +1,101 @@
+# MZGram > AI (the screen keys its rows "ai" + row key, see AiSettingsActivity.mzInfoKey)
+
+## aiProvider
+scene: cap|cap(i=ai)
+en: The AI service that answers MZGram's AI features: AI Editor, Summaries, the AI review of plugins and plugins that ask AI. Gemini, OpenAI, OpenRouter and DeepSeek are ready to use; Custom works with any other service that speaks the OpenAI API.
+uk: AI-сервіс, який відповідає на AI-функції MZGram: AI-редактор, підсумки, AI-перевірку плагінів і плагіни, що звертаються до AI. Gemini, OpenAI, OpenRouter і DeepSeek готові до роботи; «Власний» підходить для будь-якого іншого сервісу з API як в OpenAI.
+
+## aiUrl
+scene: cap|cap(i=link,t=URL)
+en: The address MZGram sends AI requests to. A ready-made service fills it in by itself; change it only for Custom or your own server.
+uk: Адреса, на яку MZGram надсилає запити до AI. Для готового сервісу вона заповнюється сама; змінюйте її лише для «Власного» або свого сервера.
+
+## aiModel
+scene: cap|cap(i=ai)
+en: Which model of the service answers. Pick it from the list or type its name. Bigger models usually answer better, but more slowly and at a higher price.
+uk: Яка модель сервісу відповідає. Виберіть її зі списку або введіть назву. Більші моделі зазвичай відповідають краще, але повільніше й дорожче.
+
+## aiKey
+scene: cap|cap(i=ai,t=API)
+en: Your key from the AI service. Without it, MZGram's AI features do not work. Requests are paid from your account at that service, if it charges.
+uk: Ваш ключ від AI-сервісу. Без нього AI-функції MZGram не працюють. Запити оплачуються з вашого рахунку в цьому сервісі, якщо він бере плату.
+
+## aiGetKey
+scene: cap|cap(i=openin)
+en: Opens the page of the chosen service where you can create an API key. Then copy the key into the API key row.
+uk: Відкриває сторінку вибраного сервісу, де можна створити API-ключ. Потім скопіюйте ключ у рядок «API-ключ».
+
+## aiReasoning
+scene: cap|cap(i=ai)
+en: The model thinks before it answers: Off, Low, Medium or High. More thinking gives better answers to hard questions, but they come later and use more tokens. Not every model supports it.
+uk: Модель думає, перш ніж відповісти: «Вимк.», «Низьке», «Середнє» або «Високе». Більше міркувань — кращі відповіді на складні питання, але вони приходять пізніше й витрачають більше токенів. Не кожна модель це підтримує.
+
+## aiPresets
+scene: cap|cap(i=list)
+en: Saved pairs of an address and a model. Save the current pair under a name, and later switch to it with one tap instead of typing both again.
+uk: Збережені пари «адреса + модель». Збережіть поточну пару під назвою, а потім перемикайтеся на неї одним дотиком, а не вводьте обидва поля знову.
+
+## aiTest
+scene: cap|cap(i=check)
+en: Sends one short request to the service. The row then says “works”, or “Request failed” with the error code of the service, for example 401 for a wrong key.
+uk: Надсилає сервісу один короткий запит. Потім у рядку видно «працює» або «Запит не вдався» з кодом помилки сервісу, наприклад 401 для неправильного ключа.
+
+## aiRole
+scene: cap|cap(i=aichat)
+en: How the AI behaves: Assistant, Proofreader, Summarizer, or a role of your own with your instruction for the model.
+uk: Як поводиться AI: «Асистент», «Коректор», «Підсумки» або ваша власна роль із вашою інструкцією для моделі.
+
+## aiTemperature
+scene: cap|cap(i=ai,t=0.0 – 2.0)
+en: How free the AI is with words, from 0.0 to 2.0. Low values give exact and steady answers, high values freer ones that change from time to time.
+uk: Наскільки вільно AI добирає слова, від 0.0 до 2.0. Низькі значення дають точні й сталі відповіді, високі — вільніші, які щоразу трохи відрізняються.
+
+## aiStreaming
+scene: cap|cap(i=aichat,-x)
+en: The answer appears word by word while the AI writes it. While it is off, you wait and then see the whole answer at once.
+uk: Відповідь з’являється слово за словом, поки AI її пише. Поки вимкнено, ви чекаєте й бачите всю відповідь одразу.
+
+## aiSaveHistory
+scene: cap|cap(i=chats,-x)
+en: The AI remembers your earlier questions and its answers and gets them with every new request, so you can ask follow-up questions. This uses more tokens. While it is off, every question starts from scratch.
+uk: AI пам’ятає ваші попередні питання та свої відповіді й отримує їх із кожним новим запитом, тож можна ставити уточнювальні питання. Це витрачає більше токенів. Поки вимкнено, кожне питання починається з нуля.
+
+## aiDisableTools
+scene: cap|cap(i=customize,-x)
+en: For the AI review of plugins. While it is off, the AI reads the plugin file in parts with its tools and decodes the data embedded in it. While it is on, the code goes in one request, as before: only the first 48 KB, and embedded data is not decoded. Turn it on if your model cannot use tools.
+uk: Для AI-перевірки плагінів. Поки вимкнено, AI читає файл плагіна частинами за допомогою інструментів і розшифровує вбудовані в нього дані. Поки увімкнено, код іде одним запитом, як раніше: лише перші 48 КБ, а вбудовані дані не розшифровуються. Увімкніть, якщо ваша модель не вміє користуватися інструментами.
+
+## aiClearHistory
+scene: cap|cap(i=delete)
+en: Deletes the saved conversation with the AI, so the next question starts from scratch.
+uk: Видаляє збережену розмову з AI, тож наступне питання почнеться з нуля.
+
+## aiReplaceEditor
+scene: cap|cap(i=edit,-x)
+en: Telegram's AI editor, which translates, restyles and proofreads your drafts, works through your AI service and key instead of Telegram's servers.
+uk: AI-редактор Telegram, який перекладає, змінює стиль і вичитує ваші чернетки, працює через ваш AI-сервіс і ключ, а не через сервери Telegram.
+
+## aiReplaceSummaries
+scene: cap|cap(i=list,-x)
+en: Telegram's short summaries of long messages and posts are made by your AI service and key instead of Telegram's servers.
+uk: Короткий зміст довгих повідомлень і дописів, як у Telegram, робить ваш AI-сервіс за вашим ключем, а не сервери Telegram.
+
+## aiSitesShow
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(reply,copy,+bot)
+en: Adds Ask AI to the menu of a message. It opens the AI site you choose with the message text already in its input field; photos and files are added with the site's own button. You press Send on the site yourself. No API key is needed: you use the site with your own account.
+uk: Додає «Запитати ШІ» в меню повідомлення. Воно відкриває вибраний AI-сайт, де текст повідомлення вже стоїть у полі вводу; фото й файли додаються власною кнопкою сайту. «Надіслати» на сайті ви натискаєте самі. API-ключ не потрібен: ви користуєтеся сайтом через свій акаунт.
+
+## aiSitesDefault
+scene: cap|cap(i=bot)
+en: The AI site Ask AI opens first: Gemini, Claude, ChatGPT, DeepSeek or Grok. You can still pick another one in the Ask AI window.
+uk: AI-сайт, який «Запитати ШІ» відкриває першим: Gemini, Claude, ChatGPT, DeepSeek або Grok. В окні «Запитати ШІ» можна вибрати й інший.
+
+## aiSitesSignOut
+scene: cap|cap(i=delete)
+en: Signs you out of all AI sites opened in MZGram by deleting their cookies. Your Telegram sign-in is not touched: AI sites keep their sign-ins apart from Telegram.
+uk: Виходить з усіх AI-сайтів, відкритих у MZGram, видаляючи їхні cookies. Вхід у Telegram не зачіпається: AI-сайти зберігають свої входи окремо від Telegram.
+
+## aiSitesButton
+scene: cap|cap(i=bot,-x)
+en: Puts a button for this AI site into the ⋮ menu of the chat list, so you can open the site without picking a message first.
+uk: Додає кнопку цього AI-сайту в меню ⋮ списку чатів, щоб відкрити сайт, не вибираючи спершу повідомлення.

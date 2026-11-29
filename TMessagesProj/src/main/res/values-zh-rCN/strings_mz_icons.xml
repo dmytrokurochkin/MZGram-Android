@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">图标包</string>
-    <string name="IconPacksInfo">使用已安装图标包中的图标替换应用图标。图标包是包含 metadata.json 和图片文件的 .icons 压缩包。</string>
-    <string name="IconPacksHint">点按图标包可启用或禁用，长按可删除。列表中越靠上的图标包优先级越高。</string>
+    <string name="IconPacksInfo">用你安装或自己创建的图标包替换应用图标。</string>
+    <string name="IconPacksHint">点按图标包可启用或停用，长按可查看更多操作。两个图标包更改同一图标时，以靠上的为准。</string>
     <string name="IconPackEnable">启用图标包</string>
     <string name="IconPackInstalledHeader">已安装的图标包</string>
     <string name="IconPackInstall">安装图标包</string>

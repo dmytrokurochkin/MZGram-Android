@@ -43,13 +43,13 @@
     <string name="CryptoCurrencyUsd">US Dollar</string>
     <string name="PillStackWeatherLocationHeader">Weather Location</string>
     <string name="PillStackWeatherSelectLocation">Select on Map</string>
-    <string name="PillStackWeatherSettingsInfo">The pill shows the weather at the selected point. Data is refreshed no more than once every 15 minutes.</string>
+    <string name="PillStackWeatherSettingsInfo">The search bar shows the weather at this place. It is updated at most once every 15 minutes.</string>
     <string name="PillStackWeatherPermissionGrant">Grant Location Permission</string>
-    <string name="PillStackWeatherPermissionInfo">Without access to your location, the weather pill can\'t determine where you are. You can pick a point on the map instead.</string>
+    <string name="PillStackWeatherPermissionInfo">Without access to your location, MZGram can\'t tell where you are. You can pick a place on the map instead.</string>
     <string name="PillStackWeatherServicesEnable">Enable Location Services</string>
     <string name="PillStackRateFrom">From</string>
     <string name="PillStackRateTo">To</string>
     <string name="PillStackAddRate">Add a rate</string>
-    <string name="PillStackRemoveRate">Remove this rate pill?</string>
+    <string name="PillStackRemoveRate">Remove this rate from the search bar?</string>
     <string name="PillStackLastSeen">My Status</string>
 </resources>

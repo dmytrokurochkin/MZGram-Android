@@ -185,7 +185,8 @@ public final class SettingInfoRows {
      * their "i". Such a row listens for that tap itself; a tap anywhere else goes on as before.
      */
     private static void listenOwnTaps(BaseFragment fragment, Host host, View row, String key) {
-        if (!(row instanceof HeaderCell) && !(row instanceof Titled)) {
+        if (!(row instanceof HeaderCell) && !(row instanceof org.mzgram.core.ui.cells.HeaderCell)
+                && !(row instanceof Titled)) {
             return;
         }
         if (key == null) {
@@ -217,6 +218,9 @@ public final class SettingInfoRows {
         }
         if (row instanceof HeaderCell) {
             return ((HeaderCell) row).getTextView();
+        }
+        if (row instanceof org.mzgram.core.ui.cells.HeaderCell) {
+            return ((org.mzgram.core.ui.cells.HeaderCell) row).getTextView();
         }
         if (row instanceof TextCheckCell) {
             return ((TextCheckCell) row).getTextView();

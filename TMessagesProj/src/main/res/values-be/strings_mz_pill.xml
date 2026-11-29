@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">Долар ЗША</string>
     <string name="PillStackWeatherLocationHeader">Месца для надвор\'я</string>
     <string name="PillStackWeatherSelectLocation">Выбраць на карце</string>
-    <string name="PillStackWeatherSettingsInfo">Плашка паказвае надвор\'е ў выбраным пункце. Даныя абнаўляюцца не часцей за раз на 15 хвілін.</string>
+    <string name="PillStackWeatherSettingsInfo">Радок пошуку паказвае надвор\'е ў гэтым месцы. Яно абнаўляецца не часцей за раз на 15 хвілін.</string>
     <string name="PillStackWeatherPermissionGrant">Дазволіць доступ да месцазнаходжання</string>
-    <string name="PillStackWeatherPermissionInfo">Без доступу да вашага месцазнаходжання плашка надвор\'я не вызначыць, дзе вы. Замест гэтага можна выбраць пункт на карце.</string>
+    <string name="PillStackWeatherPermissionInfo">Без доступу да вашага месцазнаходжання MZGram не ведае, дзе вы. Замест гэтага можна выбраць месца на карце.</string>
     <string name="PillStackWeatherServicesEnable">Уключыць службы месцазнаходжання</string>
     <string name="PillStackRateFrom">З</string>
     <string name="PillStackRateTo">У</string>
     <string name="PillStackAddRate">Дадаць курс</string>
-    <string name="PillStackRemoveRate">Выдаліць гэту плашку курсу?</string>
+    <string name="PillStackRemoveRate">Прыбраць гэты курс з радка пошуку?</string>
     <string name="PillStackLastSeen">Мой статус</string>
 </resources>

@@ -164,6 +164,14 @@ public class TextSettingsCell extends FrameLayout {
             if (betterLayout) width -= valueBackupImageView.getMeasuredWidth() + AndroidUtilities.dp(8);
         }
         if (valueTextView.getVisibility() == VISIBLE) {
+            if (!betterLayout && !wrapText) {
+                // MZGram: the title (and its "i") comes first. The value takes what the title leaves,
+                // but never less than a third of the row; a longer value ends with "…".
+                CharSequence title = textView.getText();
+                int titleWanted = title == null ? 0
+                        : (int) Math.ceil(android.text.Layout.getDesiredWidth(title, textView.getPaint()));
+                width = Math.max(availableWidth / 3, availableWidth - titleWanted - AndroidUtilities.dp(8));
+            }
             valueTextView.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(getMeasuredHeight(), MeasureSpec.EXACTLY));
             if (betterLayout) {
                 width -= valueTextView.getMeasuredWidth() + AndroidUtilities.dp(8);

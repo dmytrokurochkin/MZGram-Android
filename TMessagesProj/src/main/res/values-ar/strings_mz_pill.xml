@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">دولار أمريكي</string>
     <string name="PillStackWeatherLocationHeader">موقع الطقس</string>
     <string name="PillStackWeatherSelectLocation">الاختيار على الخريطة</string>
-    <string name="PillStackWeatherSettingsInfo">تعرض الكبسولة الطقس في النقطة المحددة. يتم تحديث البيانات مرة واحدة كل 15 دقيقة على الأكثر.</string>
+    <string name="PillStackWeatherSettingsInfo">يعرض شريط البحث الطقس في هذا المكان. يُحدَّث مرة كل 15 دقيقة على الأكثر.</string>
     <string name="PillStackWeatherPermissionGrant">منح إذن الموقع</string>
-    <string name="PillStackWeatherPermissionInfo">بدون الوصول إلى موقعك، لا تستطيع كبسولة الطقس تحديد مكانك. يمكنك اختيار نقطة على الخريطة بدلًا من ذلك.</string>
+    <string name="PillStackWeatherPermissionInfo">بدون الوصول إلى موقعك لا يعرف MZGram مكانك. يمكنك اختيار مكان على الخريطة بدلًا من ذلك.</string>
     <string name="PillStackWeatherServicesEnable">تفعيل خدمات الموقع</string>
     <string name="PillStackRateFrom">من</string>
     <string name="PillStackRateTo">إلى</string>
     <string name="PillStackAddRate">إضافة سعر صرف</string>
-    <string name="PillStackRemoveRate">إزالة كبسولة سعر الصرف هذه؟</string>
+    <string name="PillStackRemoveRate">إزالة سعر الصرف هذا من شريط البحث؟</string>
     <string name="PillStackLastSeen">حالتي</string>
 </resources>

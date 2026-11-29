@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">ABD doları</string>
     <string name="PillStackWeatherLocationHeader">Hava durumu konumu</string>
     <string name="PillStackWeatherSelectLocation">Haritada seç</string>
-    <string name="PillStackWeatherSettingsInfo">Hap seçilen noktadaki hava durumunu gösterir. Veriler en fazla 15 dakikada bir yenilenir.</string>
+    <string name="PillStackWeatherSettingsInfo">Arama çubuğu bu yerdeki hava durumunu gösterir. En fazla 15 dakikada bir güncellenir.</string>
     <string name="PillStackWeatherPermissionGrant">Konum iznini ver</string>
-    <string name="PillStackWeatherPermissionInfo">Konumunuza erişim olmadan hava durumu hapı nerede olduğunuzu belirleyemez. Bunun yerine haritada bir nokta seçebilirsiniz.</string>
+    <string name="PillStackWeatherPermissionInfo">Konumunuza erişim olmadan MZGram nerede olduğunuzu bilemez. Bunun yerine haritada bir yer seçebilirsiniz.</string>
     <string name="PillStackWeatherServicesEnable">Konum hizmetlerini aç</string>
     <string name="PillStackRateFrom">Kaynak</string>
     <string name="PillStackRateTo">Hedef</string>
     <string name="PillStackAddRate">Kur ekle</string>
-    <string name="PillStackRemoveRate">Bu kur hapı kaldırılsın mı?</string>
+    <string name="PillStackRemoveRate">Bu kur arama çubuğundan kaldırılsın mı?</string>
     <string name="PillStackLastSeen">Durumum</string>
 </resources>

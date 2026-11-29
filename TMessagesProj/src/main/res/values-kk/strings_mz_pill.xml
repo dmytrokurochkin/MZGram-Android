@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">АҚШ доллары</string>
     <string name="PillStackWeatherLocationHeader">Ауа райы орны</string>
     <string name="PillStackWeatherSelectLocation">Картадан таңдау</string>
-    <string name="PillStackWeatherSettingsInfo">Белгі таңдалған нүктедегі ауа райын көрсетеді. Деректер 15 минутта бір реттен жиі жаңармайды.</string>
+    <string name="PillStackWeatherSettingsInfo">Іздеу жолы осы жердегі ауа райын көрсетеді. Ол 15 минутта бір реттен жиі жаңармайды.</string>
     <string name="PillStackWeatherPermissionGrant">Орынға рұқсат беру</string>
-    <string name="PillStackWeatherPermissionInfo">Орныңызға рұқсат болмаса, ауа райы белгісі қайда екеніңізді анықтай алмайды. Оның орнына картадан нүкте таңдауға болады.</string>
+    <string name="PillStackWeatherPermissionInfo">Орныңызға рұқсат болмаса, MZGram қайда екеніңізді біле алмайды. Оның орнына картадан жер таңдауға болады.</string>
     <string name="PillStackWeatherServicesEnable">Орын қызметтерін қосу</string>
     <string name="PillStackRateFrom">Қайдан</string>
     <string name="PillStackRateTo">Қайда</string>
     <string name="PillStackAddRate">Бағам қосу</string>
-    <string name="PillStackRemoveRate">Бұл бағам белгісін жою керек пе?</string>
+    <string name="PillStackRemoveRate">Бұл бағамды іздеу жолынан алып тастау керек пе?</string>
     <string name="PillStackLastSeen">Менің күйім</string>
 </resources>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Белгішелер жинақтары</string>
-    <string name="IconPacksInfo">Қолданба белгішелерін орнатылған жинақтағы белгішелермен ауыстырады. Жинақтар — metadata.json және сурет файлдары бар .icons мұрағаттары.</string>
-    <string name="IconPacksHint">Жинақты қосу не өшіру үшін түртіңіз. Жою үшін басып тұрыңыз. Тізімде жоғарыдағы жинақтардың басымдығы бар.</string>
+    <string name="IconPacksInfo">Қолданба белгішелерін өзіңіз орнатқан не жасаған жинақтағы белгішелермен ауыстырады.</string>
+    <string name="IconPacksHint">Жинақты қосу не өшіру үшін түртіңіз. Басқа әрекеттер үшін басып тұрыңыз. Екі жинақ бір белгішені өзгертсе, жоғарғысы қолданылады.</string>
     <string name="IconPackEnable">Белгішелер жинақтарын қосу</string>
     <string name="IconPackInstalledHeader">Орнатылған жинақтар</string>
     <string name="IconPackInstall">Жинақ орнату</string>

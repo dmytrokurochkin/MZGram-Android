@@ -39,13 +39,13 @@
     <string name="CryptoCurrencyUsd">Dollar américain</string>
     <string name="PillStackWeatherLocationHeader">Lieu de la météo</string>
     <string name="PillStackWeatherSelectLocation">Choisir sur la carte</string>
-    <string name="PillStackWeatherSettingsInfo">La pastille affiche la météo au point choisi. Les données sont rafraîchies au plus toutes les 15 minutes.</string>
+    <string name="PillStackWeatherSettingsInfo">La barre de recherche affiche la météo à cet endroit. Elle est mise à jour au plus toutes les 15 minutes.</string>
     <string name="PillStackWeatherPermissionGrant">Autoriser la localisation</string>
-    <string name="PillStackWeatherPermissionInfo">Sans accès à votre position, la pastille météo ne peut pas savoir où vous êtes. Vous pouvez choisir un point sur la carte.</string>
+    <string name="PillStackWeatherPermissionInfo">Sans accès à votre position, MZGram ne sait pas où vous êtes. Vous pouvez choisir un lieu sur la carte.</string>
     <string name="PillStackWeatherServicesEnable">Activer les services de localisation</string>
     <string name="PillStackRateFrom">De</string>
     <string name="PillStackRateTo">Vers</string>
     <string name="PillStackAddRate">Ajouter un taux</string>
-    <string name="PillStackRemoveRate">Retirer cette pastille de taux ?</string>
+    <string name="PillStackRemoveRate">Retirer ce taux de la barre de recherche ?</string>
     <string name="PillStackLastSeen">Mon statut</string>
 </resources>

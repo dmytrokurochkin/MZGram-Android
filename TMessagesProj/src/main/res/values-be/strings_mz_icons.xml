@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Наборы значкоў</string>
-    <string name="IconPacksInfo">Замяняе значкі праграмы значкамі з усталяванага набору. Наборы — архівы .icons з metadata.json і файламі выяў.</string>
-    <string name="IconPacksHint">Націсніце набор, каб уключыць ці выключыць яго. Утрымлівайце, каб выдаліць. Наборы вышэй у спісе маюць прыярытэт.</string>
+    <string name="IconPacksInfo">Замяняе значкі праграмы значкамі з набору, які вы ўсталявалі ці стварылі самі.</string>
+    <string name="IconPacksHint">Націсніце набор, каб уключыць ці выключыць яго. Утрымлівайце для іншых дзеянняў. Калі два наборы мяняюць адзін значок, перамагае верхні.</string>
     <string name="IconPackEnable">Уключыць наборы значкоў</string>
     <string name="IconPackInstalledHeader">Усталяваныя наборы</string>
     <string name="IconPackInstall">Усталяваць набор</string>

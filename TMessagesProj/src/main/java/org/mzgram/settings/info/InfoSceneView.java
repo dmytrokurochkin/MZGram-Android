@@ -411,6 +411,10 @@ final class InfoSceneView extends View {
         boolean select = e.option("sel") != null;
         float left = out ? W - 6 - width : 6 + (avatarSpace ? 16 : 0) + (select ? 12 : 0);
         float height = bubbleContent(null, e, left, y, width, out, bare);
+        int fadeLayer = -1;
+        if (visible && e.has("fade", on)) {
+            fadeLayer = canvas.saveLayerAlpha(u(left - 6), u(y - 2), u(left + width + 20), u(y + height + 2), 0x73);
+        }
         if (visible) {
             float radius = e.number("rad", on, 9);
             int bubbleColor = color(out ? Theme.key_chat_outBubble : Theme.key_chat_inBubble);
@@ -452,6 +456,10 @@ final class InfoSceneView extends View {
                 }
             }
         }
+        if (fadeLayer >= 0) {
+            canvas.restoreToCount(fadeLayer);
+        }
+        markIf(e, "fade", left - 1, y - 1, left + width + 1, y + height + 1);
         if (avatarSpace) {
             markIf(e, "av", 4, y + height - 16, 22, y + height + 2);
         }

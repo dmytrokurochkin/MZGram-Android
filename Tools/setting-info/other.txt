@@ -1,0 +1,86 @@
+# MZGram > Other, Cloud and Nothing Glyph
+
+## contentCapture
+scene: cap|cap(i=translate,-x)
+en: Lets the system read the text on screen: Pixel Live Translate and on-screen suggestions need it. While it is off, the system does not see chat text, and lists scroll more smoothly.
+uk: Дозволяє системі читати текст на екрані: це потрібно для Live Translate на Pixel і системних підказок. Поки вимкнено, система не бачить тексту чатів, а списки прокручуються плавніше.
+
+## sensitiveDisableFiltering SensitiveDisableFiltering
+scene: chat|hdr|in(img,-blur,t)|out(l=1,t,k)
+en: Shows media that Telegram marks as sensitive (18+) without blurring it. This is a setting of your Telegram account, so it applies on all your devices. If Telegram does not let your account change it, the switch does not react.
+uk: Показує медіа, які Telegram позначає як чутливі (18+), без розмиття. Це налаштування вашого акаунта Telegram, тож воно діє на всіх ваших пристроях. Якщо Telegram не дозволяє вашому акаунту його змінювати, перемикач не реагує.
+
+## exportBackupSettings
+scene: cap|cap(i=shareout)
+en: Saves all MZGram settings into one .mzgram-settings.json file and opens the share menu, so you can keep it anywhere. Tick “Include API keys” if the AI and translation keys should go into the file too.
+uk: Зберігає всі налаштування MZGram в один файл .mzgram-settings.json і відкриває меню «Поділитися», щоб ви поклали його куди завгодно. Позначте «Включити ключі API», якщо в файл мають потрапити й ключі AI та перекладу.
+
+## importBackupSettings
+scene: cap|cap(i=download)
+en: Opens a settings file saved earlier and replaces your current settings with it, then the app restarts. MZGram asks first. Open only files you made yourself: a file from someone else can change your passcode and lock the app.
+uk: Відкриває збережений раніше файл налаштувань і замінює ним поточні налаштування, після чого застосунок перезапускається. MZGram спершу перепитує. Відкривайте лише власні файли: чужий файл може змінити ваш код-пароль і заблокувати застосунок.
+
+## resetSettings
+scene: cap|cap(i=retry)
+en: All MZGram settings return to their default values, and the app restarts. Your chats, messages and account are not touched. MZGram asks first.
+uk: Усі налаштування MZGram повертаються до типових значень, а застосунок перезапускається. Чати, повідомлення й акаунт не зачіпаються. MZGram спершу перепитує.
+
+## deleteAccount
+scene: cap|cap(i=delete)
+en: Deletes your Telegram account for good, with all the data stored in the Telegram cloud. This cannot be undone. The Delete button in the warning becomes active only after 30 seconds, so you have time to change your mind.
+uk: Назавжди видаляє ваш акаунт Telegram разом з усіма даними в хмарі Telegram. Це не можна скасувати. Кнопка видалення в попередженні стає активною лише через 30 секунд, щоб ви встигли передумати.
+
+## cloudUpload
+scene: cap|cap(i=shareout)
+en: Uploads your MZGram settings to the cloud of this Telegram account. Then you can restore them on any device where you sign in to the same account.
+uk: Вивантажує налаштування MZGram у хмару цього акаунта Telegram. Потім їх можна відновити на будь-якому пристрої, де ви входите в той самий акаунт.
+
+## cloudRestore
+scene: cap|cap(i=download)
+en: Replaces the settings on this device with the copy from the cloud, then the app restarts. MZGram asks first.
+uk: Замінює налаштування на цьому пристрої копією з хмари, після чого застосунок перезапускається. MZGram спершу перепитує.
+
+## cloudClear
+scene: cap|cap(i=clear)
+en: Deletes the copy of your settings from the cloud. The settings on this device stay as they are. MZGram asks first.
+uk: Видаляє копію налаштувань із хмари. Налаштування на цьому пристрої лишаються як є. MZGram спершу перепитує.
+
+## cloudAutoSync
+scene: cap|cap(i=repeat,-x)
+en: After every change of a setting, MZGram uploads the new settings to the cloud by itself, so you do not need to tap “Upload to cloud”.
+uk: Після кожної зміни налаштування MZGram сам вивантажує нові налаштування в хмару, тож не треба натискати «Вивантажити в хмару».
+
+## cloudApiKeys
+scene: cap|cap(i=ai,-x)
+en: The API keys of AI and translation services go to the cloud together with the settings. While it is off, the keys stay only on this device.
+uk: API-ключі сервісів AI і перекладу потрапляють у хмару разом із налаштуваннями. Поки вимкнено, ключі лишаються лише на цьому пристрої.
+
+## MZGlyphEnabled
+scene: cap|cap(i=brightness,-x)
+en: Lights up the Glyph Interface on the back of a Nothing phone for MZGram events. The settings below choose which events. On other phones it does nothing.
+uk: Вмикає Glyph Interface на задній панелі телефону Nothing для подій MZGram. Які саме події, вибирається нижче. На інших телефонах нічого не робить.
+
+## MZGlyphNewMessage
+scene: cap|cap(i=message,-x)
+en: The Glyph lights flash when a new message arrives. On the Phone (3), the Glyph Matrix also shows the MZGram logo.
+uk: Світлодіоди Glyph блимають, коли приходить нове повідомлення. На Phone (3) матриця Glyph Matrix також показує логотип MZGram.
+
+## MZGlyphCalls
+scene: cap|cap(i=phone,-x)
+en: The Glyph lights glow slowly, like breathing, while an MZGram call is ringing.
+uk: Світлодіоди Glyph повільно світяться, наче дихають, поки дзвонить вхідний дзвінок MZGram.
+
+## MZGlyphRecording
+scene: cap|cap(i=mic,-x)
+en: The Glyph lights glow slowly, like breathing, while you record a message.
+uk: Світлодіоди Glyph повільно світяться, наче дихають, поки ви записуєте повідомлення.
+
+## MZGlyphScreenOff
+scene: cap|cap(i=bell)
+en: The flash for new messages works only while the screen is off. When you are looking at the phone, the lights stay dark.
+uk: Спалах на нові повідомлення працює лише при вимкненому екрані. Коли ви дивитеся на телефон, світлодіоди не світяться.
+
+## glyphPreview
+scene: cap|cap(i=brightness)
+en: Plays the Glyph lights once, so you can see how they look. Glyph Interface must be on.
+uk: Один раз вмикає світлодіоди Glyph, щоб ви побачили, як це виглядає. Glyph Interface має бути увімкнено.

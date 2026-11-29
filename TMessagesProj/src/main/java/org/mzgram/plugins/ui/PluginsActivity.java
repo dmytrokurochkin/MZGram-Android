@@ -60,6 +60,7 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
     private static final int MENU_CLEAR_LOGS = 4;
     private static final int MENU_EXPORT_PLUGINS = 5;
     private static final int MENU_IMPORT_PLUGINS = 6;
+    private static final int MENU_GUIDE = 7;
 
     private static final int ID_ENGINE_TOGGLE = -1;
     private static final int ID_INSTALL_FILE_ROW = -3;
@@ -84,6 +85,8 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
                     finishFragment();
                 } else if (id == MENU_INFO) {
                     presentFragment(new PluginsInfoActivity());
+                } else if (id == MENU_GUIDE) {
+                    org.mzgram.guide.GuideController.startSection(org.mzgram.guide.SectionGuides.PLUGINS, PluginsActivity.this);
                 } else if (id == MENU_EXPORT_LOGS) {
                     exportPluginLogs();
                 } else if (id == MENU_EXPORT_PLUGINS) {
@@ -124,6 +127,7 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
         other.addSubItem(MENU_IMPORT_PLUGINS, R.drawable.msg_download, getString(R.string.PluginsImportAll));
         other.addSubItem(MENU_EXPORT_LOGS, R.drawable.msg_share, getString(R.string.PluginsExportLogs));
         other.addSubItem(MENU_CLEAR_LOGS, R.drawable.msg_delete, getString(R.string.PluginsClearLogs));
+        other.addSubItem(MENU_GUIDE, R.drawable.msg_help, getString(R.string.MZGuideScreenGuide));
 
         FrameLayout contentView = new FrameLayout(context);
         contentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
@@ -170,6 +174,73 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
             }
             return String.CASE_INSENSITIVE_ORDER.compare(a.getDisplayName(), b.getDisplayName());
         });
+    }
+
+    @Override
+    public void onTransitionAnimationEnd(boolean isOpen, boolean backward) {
+        super.onTransitionAnimationEnd(isOpen, backward);
+        if (isOpen && !backward) {
+            org.mzgram.guide.GuideController.maybeHintSection(this, org.mzgram.guide.SectionGuides.PLUGINS);
+        }
+    }
+
+    /** Whether the guide to this screen has a part of this kind to point at. */
+    public boolean mzGuideHas(String what) {
+        PluginsController controller = PluginsController.getInstance();
+        if ("install".equals(what)) {
+            return controller.isEngineEnabled() && TextUtils.isEmpty(searchQuery);
+        } else if ("plugin".equals(what)) {
+            return controller.isEngineEnabled() && !visiblePlugins().isEmpty();
+        }
+        return true;
+    }
+
+    /**
+     * The view the guide to this screen points at, once it is fully on screen. A plugin card
+     * that is cut off at the bottom is scrolled up first.
+     */
+    public View mzGuideView(String what) {
+        if (actionBar == null || listView == null) {
+            return null;
+        }
+        if ("search".equals(what)) {
+            return actionBar.createMenu().getItem(MENU_SEARCH);
+        } else if ("info".equals(what)) {
+            return actionBar.createMenu().getItem(MENU_INFO);
+        } else if ("more".equals(what)) {
+            return actionBar.createMenu().getItem(MENU_OTHER);
+        }
+        int bottom = listView.getHeight() - listView.getPaddingBottom();
+        for (int i = 0; i < listView.getChildCount(); i++) {
+            View child = listView.getChildAt(i);
+            int position = listView.getChildAdapterPosition(child);
+            if (position < 0) {
+                continue;
+            }
+            UItem item = listView.adapter.getItem(position);
+            boolean match;
+            if ("plugin".equals(what)) {
+                match = child instanceof PluginCell;
+            } else if ("engine".equals(what)) {
+                match = item != null && item.id == ID_ENGINE_TOGGLE;
+            } else if ("install".equals(what)) {
+                match = item != null && item.id == ID_INSTALL_FILE_ROW;
+            } else {
+                match = false;
+            }
+            if (!match) {
+                continue;
+            }
+            if (child.getTop() >= 0 && child.getBottom() <= bottom) {
+                return child;
+            }
+            if (listView.getScrollState() == androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE) {
+                int dy = child.getTop() < 0 ? child.getTop() - dp(8) : Math.min(child.getTop() - dp(8), child.getBottom() - bottom + dp(16));
+                listView.smoothScrollBy(0, dy);
+            }
+            return null;
+        }
+        return null;
     }
 
     private List<Plugin> visiblePlugins() {

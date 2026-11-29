@@ -55,14 +55,14 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
     protected void updateRows() {
         super.updateRows();
 
-        ghostEssentialsHeaderRow = addRow();
-        ghostModeToggleRow = addRow();
+        ghostEssentialsHeaderRow = addRow("ghostEssentialsHeader");
+        ghostModeToggleRow = addRow("ghostMode");
         if (ghostModeMenuExpanded) {
-            sendReadMessagePacketsRow = addRow();
-            sendReadStoriesPacketsRow = addRow();
-            sendOnlinePacketsRow = addRow();
-            sendUploadProgressRow = addRow();
-            sendOfflinePacketAfterOnlineRow = addRow();
+            sendReadMessagePacketsRow = addRow("ghostReadMessages");
+            sendReadStoriesPacketsRow = addRow("ghostReadStories");
+            sendOnlinePacketsRow = addRow("ghostOnline");
+            sendUploadProgressRow = addRow("ghostTyping");
+            sendOfflinePacketAfterOnlineRow = addRow("ghostGoOffline");
             ghostModeNoticeRow = addRow();
         } else {
             sendReadMessagePacketsRow = -1;
@@ -72,14 +72,14 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
             sendOfflinePacketAfterOnlineRow = -1;
             ghostModeNoticeRow = -1;
         }
-        markReadAfterSendRow = addRow();
+        markReadAfterSendRow = addRow("markReadAfterSend");
         markReadAfterSendNoticeRow = addRow();
-        sendWithoutSoundRow = addRow();
+        sendWithoutSoundRow = addRow("sendWithoutSound");
         sendWithoutSoundNoticeRow = addRow();
-        scheduledSendRow = addRow();
+        scheduledSendRow = addRow("ghostScheduledSend");
         scheduledSendNoticeRow = addRow();
-        showGhostInDrawerRow = addRow();
-        showGhostModeStatusRow = addRow();
+        showGhostInDrawerRow = addRow("ghostShortcuts");
+        showGhostModeStatusRow = addRow("ghostIndicator");
     }
 
     @Override
@@ -199,6 +199,21 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
             return true;
         }
         return super.onItemLongClick(view, position, x, y);
+    }
+
+    /** The guide opens the list of the five options so it can point at them. */
+    public void mzGuideExpand() {
+        if (!ghostModeMenuExpanded && listAdapter != null) {
+            ghostModeMenuExpanded = true;
+            updateRows();
+            listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
+            listAdapter.notifyItemRangeInserted(ghostModeToggleRow + 1, 6);
+        }
+    }
+
+    @Override
+    public String mzGuideId() {
+        return "ghost";
     }
 
     @Override

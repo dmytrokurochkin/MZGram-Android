@@ -15,6 +15,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.LaunchActivity;
@@ -30,6 +31,11 @@ import java.util.List;
 public final class GuideController {
 
     private static final String PREF_OFFERED = "mz_guide_offered";
+    /** A guide to one screen was finished: its row on the Guide screen gets a check. */
+    private static final String PREF_DONE = "mz_guide_done_";
+    /** The one-time "a short guide is here" note of a screen was shown or its guide was run. */
+    private static final String PREF_HINTED = "mz_guide_hinted_";
+    private static final long HINT_DELAY_MS = 700;
     private static final long OFFER_DELAY_MS = 1500;
     private static final long POLL_MS = 80;
     private static final long WAIT_LIMIT_MS = 2000;
@@ -38,6 +44,8 @@ public final class GuideController {
     private static List<GuideStep> steps;
     private static int index = -1;
     private static boolean offerPending;
+    /** The guide to one screen that is running, or null for the main tour. */
+    private static String sectionId;
 
     private static final RectF lastRect = new RectF();
     private static boolean lastRectValid;
@@ -68,7 +76,7 @@ public final class GuideController {
         AndroidUtilities.runOnUIThread(() -> {
             offerPending = false;
             if (canOfferNow(fragment)) {
-                start(0);
+                start(GuideTour.build(), 0, null);
             }
         }, OFFER_DELAY_MS);
     }
@@ -92,7 +100,94 @@ public final class GuideController {
                 ((MainTabsActivity) stack.get(0)).mzShowChats();
             }
         }
-        start(1);
+        start(GuideTour.build(), 1, null);
+    }
+
+    // ---- guides to one screen ----
+
+    /** The "?" of a screen, or "Show" on its note: the guide to the screen that is open. */
+    public static void startSection(String id, BaseFragment screen) {
+        if (id == null || screen == null || overlay != null) {
+            return;
+        }
+        List<GuideStep> list;
+        try {
+            list = SectionGuides.steps(id, screen);
+        } catch (Throwable t) {
+            FileLog.e("mzGram: failed to build the guide " + id, t);
+            return;
+        }
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        markHinted(id);
+        start(list, 0, id);
+    }
+
+    /** A row on the Guide screen: opens the screen of the guide and runs it once the screen is in place. */
+    public static void openSection(BaseFragment from, String id) {
+        if (from == null || overlay != null) {
+            return;
+        }
+        BaseFragment screen = SectionGuides.create(id);
+        if (screen == null || !from.presentFragment(screen)) {
+            return;
+        }
+        final long started = SystemClock.elapsedRealtime();
+        AndroidUtilities.runOnUIThread(new Runnable() {
+            @Override
+            public void run() {
+                View root = screen.getFragmentView();
+                boolean ready = LaunchActivity.getLastFragment() == screen && !navigationBusy()
+                        && root != null && root.getHeight() > 0;
+                if (ready) {
+                    startSection(id, screen);
+                } else if (SystemClock.elapsedRealtime() - started < 3000 && !screen.isRemovingFromStack()) {
+                    AndroidUtilities.runOnUIThread(this, POLL_MS);
+                }
+            }
+        }, POLL_MS);
+    }
+
+    /**
+     * The first time a screen with a guide opens, a short note offers the guide. Only after the
+     * main tour was offered, so a new user never gets two offers at once.
+     */
+    public static void maybeHintSection(BaseFragment screen, String id) {
+        if (screen == null || id == null || overlay != null || !wasOffered() || wasHinted(id) || isDone(id)) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            if (overlay != null || wasHinted(id) || screen.isRemovingFromStack() || screen.isPaused()
+                    || LaunchActivity.getLastFragment() != screen || screen.getVisibleDialog() != null) {
+                return;
+            }
+            markHinted(id);
+            try {
+                BulletinFactory.of(screen).createSimpleBulletin(R.raw.info,
+                        LocaleController.getString(R.string.MZGuideScreenHint),
+                        LocaleController.getString(R.string.MZGuideScreenHintShow),
+                        () -> startSection(id, screen)).setDuration(Bulletin.DURATION_PROLONG).show();
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        }, HINT_DELAY_MS);
+    }
+
+    public static boolean isDone(String id) {
+        return MessagesController.getGlobalMainSettings().getBoolean(PREF_DONE + id, false);
+    }
+
+    private static void markDone(String id) {
+        MessagesController.getGlobalMainSettings().edit().putBoolean(PREF_DONE + id, true).apply();
+    }
+
+    private static boolean wasHinted(String id) {
+        return MessagesController.getGlobalMainSettings().getBoolean(PREF_HINTED + id, false);
+    }
+
+    private static void markHinted(String id) {
+        MessagesController.getGlobalMainSettings().edit().putBoolean(PREF_HINTED + id, true).apply();
     }
 
     public static boolean onBackPressed(boolean invoked) {
@@ -110,6 +205,7 @@ public final class GuideController {
         GuideOverlayView view = overlay;
         overlay = null;
         index = -1;
+        sectionId = null;
         restoreAccessibility();
         if (view != null && view.getParent() instanceof ViewGroup) {
             ((ViewGroup) view.getParent()).removeView(view);
@@ -156,7 +252,7 @@ public final class GuideController {
 
     // ---- running ----
 
-    private static void start(int from) {
+    private static void start(List<GuideStep> list, int from, String section) {
         LaunchActivity activity = LaunchActivity.instance;
         if (activity == null || overlay != null) {
             return;
@@ -166,7 +262,8 @@ public final class GuideController {
             return;
         }
         try {
-            steps = GuideTour.build();
+            steps = list;
+            sectionId = section;
             overlay = new GuideOverlayView(activity, new GuideOverlayView.Callback() {
                 @Override
                 public void onNext() {
@@ -175,7 +272,7 @@ public final class GuideController {
 
                 @Override
                 public void onBack() {
-                    if (index == 0) {
+                    if (index == 0 && sectionId == null) {
                         finish(false);
                     } else {
                         back();
@@ -190,7 +287,9 @@ public final class GuideController {
             container.addView(overlay, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
             hideOthersFromAccessibility(container, overlay);
-            markOffered();
+            if (section == null) {
+                markOffered();
+            }
             overlay.appear();
             showStep(from);
         } catch (Throwable t) {
@@ -227,7 +326,8 @@ public final class GuideController {
     }
 
     private static boolean canGoBack(int i) {
-        return i > 1 && steps.get(i - 1).screen == steps.get(i).screen;
+        int first = sectionId != null ? 0 : 1;
+        return i > first && steps.get(i - 1).screen == steps.get(i).screen;
     }
 
     private static void finish(boolean completed) {
@@ -236,16 +336,22 @@ public final class GuideController {
             return;
         }
         AndroidUtilities.cancelRunOnUIThread(poll);
+        String section = sectionId;
         overlay = null;
         index = -1;
-        markOffered();
+        sectionId = null;
+        if (section == null) {
+            markOffered();
+        } else if (completed) {
+            markDone(section);
+        }
         restoreAccessibility();
         view.dismiss(() -> {
             if (view.getParent() instanceof ViewGroup) {
                 ((ViewGroup) view.getParent()).removeView(view);
             }
         });
-        if (!completed) {
+        if (!completed && section == null) {
             showLaterHint();
         }
     }
@@ -337,7 +443,9 @@ public final class GuideController {
             overlay.setTarget(null, false);
         }
         int textRes = target != null && target.textRes != 0 ? target.textRes : step.textRes;
-        int total = steps.size() - 1;
+        // the main tour does not count its welcome card; a guide to one screen has none
+        int number = sectionId != null ? index + 1 : index;
+        int total = sectionId != null ? steps.size() : steps.size() - 1;
         CharSequence back;
         CharSequence nextText;
         if (welcome) {
@@ -347,7 +455,7 @@ public final class GuideController {
             back = canGoBack(index) ? LocaleController.getString(R.string.MZGuideBack) : null;
             nextText = LocaleController.getString(index + 1 >= steps.size() ? R.string.MZGuideDone : R.string.MZGuideNext);
         }
-        overlay.showCard(index, total, LocaleController.getString(step.titleRes), LocaleController.getString(textRes),
+        overlay.showCard(number, total, LocaleController.getString(step.titleRes), LocaleController.getString(textRes),
                 back, nextText, welcome);
     }
 

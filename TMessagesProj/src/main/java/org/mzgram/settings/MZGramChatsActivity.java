@@ -906,6 +906,11 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     }
 
     @Override
+    public String mzGuideId() {
+        return screen == SCREEN_CHATS ? "chats" : null;
+    }
+
+    @Override
     protected String getActionBarTitle() {
         switch (screen) {
             case SCREEN_MENUS:

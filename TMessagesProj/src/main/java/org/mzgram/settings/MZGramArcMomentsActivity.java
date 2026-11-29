@@ -261,6 +261,11 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
     }
 
     @Override
+    public String mzGuideId() {
+        return "archive";
+    }
+
+    @Override
     protected String getActionBarTitle() {
         return getString(R.string.MZGramGhostArchive);
     }

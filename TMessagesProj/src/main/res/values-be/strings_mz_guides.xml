@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
+    <string name="MZGuideScreenGuide">Гід па гэтым экране</string>
+    <string name="MZGuideSectionsHeader">Гіды па раздзелах</string>
+    <string name="MZGuideScreenHint">Кароткі гід пакажа, для чаго кожная частка гэтага экрана.</string>
+    <string name="MZGuideScreenHintShow">Паказаць</string>
+    <string name="MZGuideSecArchive">Архіў паведамленняў</string>
+    <string name="MZGuideSecGeneralInfo">Пераклад, сетка, файлы, апавяшчэнні</string>
+    <string name="MZGuideSecAppearanceInfo">Спіс чатаў, значкі, эмодзі, стыль</string>
+    <string name="MZGuideSecChatsInfo">Стыкеры, падвойны дотык, поле ўводу, паведамленні</string>
+    <string name="MZGuideSecArchiveInfo">Выдаленыя і змененыя паведамленні</string>
+    <string name="MZGuideSecGhostInfo">Чытаць, быць у сетцы і пісаць непрыкметна</string>
+    <string name="MZGuideSecPluginsInfo">Усталяванне, уключэнне, налады</string>
+</resources>

@@ -80,6 +80,10 @@ public class GuideActivity extends BaseCoreSettingsActivity {
     private int tourRow;
     private int infoButtonsRow;
     private int tourDividerRow;
+    private int sectionsHeaderRow;
+    private int sectionsStartRow;
+    private int sectionsEndRow;
+    private int sectionsDividerRow;
     private int howHeaderRow;
     private int howStartRow;
     private int howEndRow;
@@ -91,6 +95,16 @@ public class GuideActivity extends BaseCoreSettingsActivity {
         tourRow = addRow("tour");
         infoButtonsRow = addRow("settingInfo");
         tourDividerRow = addRow();
+        sectionsHeaderRow = addRow("sectionGuidesHeader");
+        sectionsStartRow = -1;
+        for (String id : SectionGuides.IDS) {
+            int row = addRow("sectionGuide_" + id);
+            if (sectionsStartRow < 0) {
+                sectionsStartRow = row;
+            }
+        }
+        sectionsEndRow = sectionsStartRow + SectionGuides.IDS.length;
+        sectionsDividerRow = addRow();
         howHeaderRow = addRow("howHeader");
         howStartRow = -1;
         for (How how : HOWS) {
@@ -129,8 +143,19 @@ public class GuideActivity extends BaseCoreSettingsActivity {
                 ((TextCheckCell) view).setChecked(value);
             }
             listAdapter.notifyItemChanged(infoButtonsRow);
+        } else if (position >= sectionsStartRow && position < sectionsEndRow) {
+            GuideController.openSection(this, SectionGuides.IDS[position - sectionsStartRow]);
         } else if (position >= howStartRow && position < howEndRow) {
             openHow(HOWS[position - howStartRow].key);
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // a guide finished on its screen gets its check here
+        if (listAdapter != null && sectionsStartRow >= 0) {
+            listAdapter.notifyItemRangeChanged(sectionsStartRow, SectionGuides.IDS.length);
         }
     }
 
@@ -202,6 +227,8 @@ public class GuideActivity extends BaseCoreSettingsActivity {
                     HeaderCell cell = (HeaderCell) holder.itemView;
                     if (position == howHeaderRow) {
                         cell.setText(getString(R.string.MZGuideHowHeader));
+                    } else if (position == sectionsHeaderRow) {
+                        cell.setText(getString(R.string.MZGuideSectionsHeader));
                     }
                     break;
                 }
@@ -214,6 +241,13 @@ public class GuideActivity extends BaseCoreSettingsActivity {
                         cell.setSubtitle(getString(R.string.MZGuideTourSummary));
                         cell.heightDp = 64;
                         cell.setColors(Theme.key_windowBackgroundWhiteBlueIcon, Theme.key_windowBackgroundWhiteBlueText4);
+                    } else if (position >= sectionsStartRow && position < sectionsEndRow) {
+                        String id = SectionGuides.IDS[position - sectionsStartRow];
+                        cell.setColors(Theme.key_windowBackgroundWhiteGrayIcon, Theme.key_windowBackgroundWhiteBlackText);
+                        cell.setTextAndValueAndIcon(getString(SectionGuides.titleRes(id)),
+                                GuideController.isDone(id) ? "✓" : "", SectionGuides.iconRes(id), position + 1 < sectionsEndRow);
+                        cell.setSubtitle(getString(SectionGuides.subtitleRes(id)));
+                        cell.heightDp = 64;
                     }
                     cell.setImageLeft(21);
                     cell.setOffsetFromImage(71);
@@ -275,7 +309,9 @@ public class GuideActivity extends BaseCoreSettingsActivity {
                 return TYPE_CHECK;
             } else if (position == howHeaderRow) {
                 return TYPE_HEADER;
-            } else if (position == tourDividerRow) {
+            } else if (position == sectionsHeaderRow) {
+                return TYPE_HEADER;
+            } else if (position == tourDividerRow || position == sectionsDividerRow) {
                 return TYPE_SHADOW;
             } else if (position == footerRow) {
                 return TYPE_INFO_PRIVACY;

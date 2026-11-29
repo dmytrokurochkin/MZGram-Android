@@ -326,6 +326,11 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
     }
 
     @Override
+    public String mzGuideId() {
+        return "appearance";
+    }
+
+    @Override
     protected String getActionBarTitle() {
         return getString(R.string.MZAppearanceTitle);
     }

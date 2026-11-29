@@ -215,6 +215,11 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
                 }
             }
         });
+        if (mzShowsGuide()) {
+            org.telegram.ui.ActionBar.ActionBarMenuItem guide = actionBar.createMenu().addItem(MZ_GUIDE_ITEM, R.drawable.msg_help);
+            guide.setContentDescription(getString(R.string.MZGuideScreenGuide));
+            guide.setOnClickListener(v -> org.mzgram.guide.GuideController.startSection(mzGuideId(), this));
+        }
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         if (AndroidUtilities.isTablet()) {
             actionBar.setOccupyStatusBar(false);
@@ -361,8 +366,107 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
 
     /** The row view for a key if it is laid out, for the MZGram guide. */
     public View mzRowView(String key) {
-        Integer position = rowMap.get(key);
+        Integer position = mzPositionOf(key);
         return position == null || layoutManager == null ? null : layoutManager.findViewByPosition(position);
+    }
+
+    /** Where a row is: its own key, or on a list of sections the row that opens that section. */
+    private Integer mzPositionOf(String key) {
+        Integer position = rowMap.get(key);
+        if (position != null || key == null) {
+            return position;
+        }
+        for (java.util.Map.Entry<Integer, String> nav : mzNavRows.entrySet()) {
+            if (key.equals(nav.getValue())) {
+                return nav.getKey();
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Rows the MZGram guide lights up together. The first row is brought near the top; then the
+     * laid-out rows of the keys that fit on about half of the screen come back, so the card still
+     * has room. Null while the list is still moving or none of the keys is on this screen.
+     */
+    public View[] mzRevealGroup(String... keys) {
+        if (listView == null || layoutManager == null || keys == null) {
+            return null;
+        }
+        ArrayList<Integer> positions = new ArrayList<>();
+        for (String key : keys) {
+            Integer position = mzPositionOf(key);
+            if (position != null && position >= 0 && !positions.contains(position)) {
+                positions.add(position);
+            }
+        }
+        if (positions.isEmpty() || listView.getScrollState() != RecyclerView.SCROLL_STATE_IDLE) {
+            return null;
+        }
+        java.util.Collections.sort(positions);
+        final int first = positions.get(0);
+        final int last = positions.get(positions.size() - 1);
+        final int height = listView.getHeight();
+        final int bottom = height - listView.getPaddingBottom();
+        View firstView = layoutManager.findViewByPosition(first);
+        View lastView = layoutManager.findViewByPosition(last);
+        boolean firstShown = firstView != null && firstView.getTop() >= 0 && firstView.getBottom() <= bottom;
+        boolean allShown = firstShown && lastView != null && lastView.getBottom() <= bottom;
+        boolean nearTop = firstShown && firstView.getTop() <= height / 4;
+        if (!allShown && !nearTop) {
+            int direction = firstView != null ? (firstView.getTop() < 0 ? -1 : 1)
+                    : (first < layoutManager.findFirstVisibleItemPosition() ? -1 : 1);
+            if (listView.canScrollVertically(direction)) {
+                androidx.recyclerview.widget.LinearSmoothScroller scroller =
+                        new androidx.recyclerview.widget.LinearSmoothScroller(listView.getContext()) {
+                            @Override
+                            protected int getVerticalSnapPreference() {
+                                return SNAP_TO_START;
+                            }
+
+                            @Override
+                            public int calculateDtToFit(int viewStart, int viewEnd, int boxStart, int boxEnd, int snapPreference) {
+                                return super.calculateDtToFit(viewStart, viewEnd, boxStart, boxEnd, snapPreference) + dp(56);
+                            }
+                        };
+                scroller.setTargetPosition(first);
+                layoutManager.startSmoothScroll(scroller);
+                return null;
+            }
+            if (!firstShown) {
+                return null;
+            }
+        }
+        ArrayList<View> views = new ArrayList<>();
+        final int limit = Math.max(dp(120), height * 11 / 20);
+        int groupTop = Integer.MAX_VALUE;
+        for (int position : positions) {
+            View view = layoutManager.findViewByPosition(position);
+            if (view == null || view.getTop() < 0 || view.getBottom() > bottom) {
+                continue;
+            }
+            groupTop = Math.min(groupTop, view.getTop());
+            if (!views.isEmpty() && view.getBottom() - groupTop > limit) {
+                break;
+            }
+            views.add(view);
+        }
+        return views.isEmpty() ? null : views.toArray(new View[0]);
+    }
+
+    /** Whether a row of this key is on this screen now, for the MZGram guide. */
+    public boolean mzHasRow(String key) {
+        return mzPositionOf(key) != null;
+    }
+
+    /** The guide of this screen in {@link org.mzgram.guide.SectionGuides}, or null. */
+    public String mzGuideId() {
+        return null;
+    }
+
+    /** A section page has no guide of its own: the guide shows the list of its sections. */
+    protected boolean mzShowsGuide() {
+        return mzGuideId() != null && !mzOnSectionPage();
     }
 
     /**
@@ -370,7 +474,7 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
      * and returns null, so the caller can ask again once the list stops.
      */
     public View mzRevealRow(String key) {
-        Integer position = rowMap.get(key);
+        Integer position = mzPositionOf(key);
         if (position == null || listView == null || layoutManager == null) {
             return null;
         }
@@ -436,6 +540,8 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
 
     /** {@link #mzSection} value of the list of sections. */
     public static final String MZ_HUB = "";
+    /** The "?" that runs the guide of the screen. */
+    private static final int MZ_GUIDE_ITEM = 9_400;
     /** Section of the rows above the first header. */
     public static final String MZ_TOP = "_top";
 
@@ -612,6 +718,8 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
         mzPendingScroll = null;
         if (section != null && isOpen && !backward) {
             AndroidUtilities.runOnUIThread(() -> mzOpenSection(section, scrollTo));
+        } else if (isOpen && !backward && mzShowsGuide()) {
+            org.mzgram.guide.GuideController.maybeHintSection(this, mzGuideId());
         }
     }
 

@@ -10,12 +10,12 @@ scene: chat|hdr|in(l=2,t,-tr)|out(l=1,t,k)
 en: Translate opens a separate window, like in the official app, where you can switch the translation service. When this is off, the translation appears right inside the message.
 uk: «Перекласти» відкриває окреме вікно, як в офіційному застосунку, де можна змінити сервіс перекладу. Коли це вимкнено, переклад з’являється просто в повідомленні.
 
-## disableNumberRounding
+## disableNumberRounding DisableNumberRounding
 scene: cap|cap(i=views,*t=1.2K,+t=1 234)
 en: Numbers of views, members and subscribers are shown in full, for example 1 234 instead of 1.2K.
 uk: Кількість переглядів, учасників і підписників показується повністю, наприклад 1 234 замість 1,2 тис.
 
-## formatTimeWithSeconds
+## formatTimeWithSeconds showSeconds
 scene: chat|hdr|in(l=2,*t=12:34,+t=12:34:56)|out(l=1,*t=12:35,+t=12:35:08,k)
 en: Message times show seconds too, for example 12:34:56 instead of 12:34.
 uk: Час повідомлень показується із секундами, наприклад 12:34:56 замість 12:34.
@@ -32,7 +32,7 @@ scene: cap|cap(i=phone)
 en: The phone gives a short vibration when you hold a chat or a message, or drag something in a list. When this is off, the app does not vibrate.
 uk: Телефон коротко вібрує, коли ви утримуєте чат чи повідомлення або перетягуєте щось у списку. Коли це вимкнено, застосунок не вібрує.
 
-## filterZalgo
+## filterZalgo ZalgoFilter
 scene: cap|cap(i=edit,*t=H̸̢e̶̡l̷͈l̸̰o̵̧,+t=Hello)
 en: Removes the piles of extra marks that make some text look broken or creep over other lines. The words themselves stay.
 uk: Прибирає нагромадження зайвих знаків, через які текст виглядає зіпсованим або налазить на інші рядки. Самі слова лишаються.
@@ -67,7 +67,7 @@ scene: cap|cap(i=files)
 en: Files you save go into a separate folder named after the chat they came from, instead of all into one folder.
 uk: Збережені файли потрапляють в окрему папку з назвою чату, з якого вони, а не всі в одну папку.
 
-## savePath
+## savePath customSavePath
 scene: cap|cap(i=storage,t=Downloads/MZGram)
 en: The name of the folder inside Downloads where saved files are placed. Only letters, digits, spaces, dot, dash and underscore.
 uk: Назва папки в «Завантаженнях», куди потрапляють збережені файли. Лише літери, цифри, пробіли, крапка, дефіс і підкреслення.
@@ -82,7 +82,7 @@ scene: cap|cap(i=seen)
 en: Under a name, “last seen” shows how long ago, for example “5 minutes ago”, instead of the exact time. This works for the last 24 hours.
 uk: Під ім’ям «був у мережі» показує, скільки часу минуло, наприклад «5 хвилин тому», замість точного часу. Так — для останніх 24 годин.
 
-## hidePhone
+## hidePhone HidePhone
 scene: cap|cap(i=phone,*t=+380 67 123 45 67,+t=+380 •• ••• •• ••)
 en: Your own phone number is not shown in the side menu, in Settings and on your profile, so it does not get into screenshots.
 uk: Ваш власний номер телефону не показується в бічному меню, у налаштуваннях і у вашому профілі, тож не потрапляє на знімки екрана.
@@ -117,32 +117,32 @@ scene: list|hdr|search|row(pin,pinbg)|row(pin,pinbg)|row(pin,pinbg)|+row(pin,pin
 en: You can pin more chats than Telegram usually allows. The extra pins stay on this device and do not sync to your other devices.
 uk: Можна закріпити більше чатів, ніж зазвичай дозволяє Telegram. Додаткові закріплення лишаються на цьому пристрої й не синхронізуються з іншими.
 
-## hideArchive
+## hideArchive HideArchive
 scene: list|hdr|search|-arch|row|row|row
 en: The archive row is removed from the top of the chat list. You can still open the archive from the side menu.
 uk: Рядок архіву зникає з верху списку чатів. Архів і далі можна відкрити з бічного меню.
 
-## archiveOnPull
+## archiveOnPull OpenArchiveOnPull
 scene: list|hdr|search|*arch|row|row|row
 en: When you pull the chat list down and the archive row appears, the archive opens straight away.
 uk: Коли ви тягнете список чатів униз і з’являється рядок архіву, архів одразу відкривається.
 
-## disableUnarchiveSwipe
+## disableUnarchiveSwipe DoNotUnarchiveBySwipe
 scene: cap|cap(i=unarchive,+x)
 en: In the archive, swiping a chat to the left does not take it out of the archive.
 uk: В архіві свайп чату ліворуч не прибирає його з архіву.
 
-## mapProvider
+## mapProvider useOSMDroidMap
 scene: cap|cap(i=location)
 en: Which map shows when you pick a place to send and when you watch a live location: Google Maps or OpenStreetMap. The small map pictures in messages still come from Telegram.
 uk: Яка карта показується, коли ви вибираєте місце для надсилання і дивитеся геопозицію наживо: Google Maps чи OpenStreetMap. Маленькі картинки карт у повідомленнях і далі надходять від Telegram.
 
-## mapDriftingFix
+## mapDriftingFix mapDriftingFixForGoogleMaps
 scene: cap|cap(i=location)
 en: In China, Google Maps shows places shifted from where they really are. This corrects your position on the map so it matches the real place.
 uk: У Китаї карти Google показують місця зсунутими від справжніх. Це виправляє вашу позицію на карті, щоб вона збігалася зі справжнім місцем.
 
-## mapPreview
+## mapPreview MapPreviewProvider
 scene: chat|hdr|in(l=1,t)|out(-img,t,k)
 labels.en: Telegram|No previews
 labels.uk: Telegram|Без мініатюр

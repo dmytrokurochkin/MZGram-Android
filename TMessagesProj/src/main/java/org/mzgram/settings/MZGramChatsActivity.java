@@ -2286,11 +2286,12 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         return -1;
     }
 
-    private class StickerSizeCell extends FrameLayout {
+    private class StickerSizeCell extends FrameLayout implements org.mzgram.settings.info.SettingInfoRows.Titled {
 
         private final StickerSizePreviewMessagesCell messagesCell;
         private final SeekBarView sizeBar;
         private final TextView headerValue;
+        private final TextView title;
         private final int startStickerSize = 4;
         private final int endStickerSize = 20;
 
@@ -2302,7 +2303,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
 
-            TextView title = new TextView(context);
+            title = new TextView(context);
             title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
             title.setTypeface(org.telegram.messenger.AndroidUtilities.bold());
             title.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlueHeader));
@@ -2382,6 +2383,11 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             if (messagesCell != null) messagesCell.invalidate();
             if (sizeBar != null) sizeBar.invalidate();
             updateValueText();
+        }
+
+        @Override
+        public TextView infoTitle() {
+            return title;
         }
     }
 

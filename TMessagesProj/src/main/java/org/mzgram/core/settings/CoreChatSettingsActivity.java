@@ -345,8 +345,12 @@ public class CoreChatSettingsActivity extends BaseCoreXSettingsActivity implemen
                 groupedMessageMenuRow, hideKeyboardOnChatScrollRow, disableVibrationRow,
                 headerChannels, hideSendAsChannelRow, hideShareButtonInChannelRow,
                 disableSwipeToNextRow, dividerChannels));
+        // These three do nothing here any more: MZGram > Chats has the working switches
+        // (reply background, hide reactions by chat type), and the video sound shortcut is
+        // "Unmute with volume buttons" there.
+        cellGroup.rows.removeAll(Arrays.asList(hideReactionsRow, disablePreviewVideoSoundShortcutRow));
         cellGroup.rows.addAll(cellGroup.rows.indexOf(headerChats) + 1,
-                Arrays.asList(showTimeHintRow, disableReplyBackgroundRow));
+                Arrays.asList(showTimeHintRow));
         addRowsToMap(cellGroup);
     }
 

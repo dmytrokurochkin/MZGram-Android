@@ -151,6 +151,15 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
         super();
     }
 
+    /** The speed slider has no title of its own, so its "i" sits in the header above it. */
+    @Override
+    protected String mzInfoKey(int position) {
+        if (position < 0) return null;
+        if (position == speedHeaderRow) return "downloadSpeed";
+        if (position == downloadSpeedRow) return null;
+        return super.mzInfoKey(position);
+    }
+
     @Override
     public boolean onFragmentCreate() {
         GeneralConfig.init();

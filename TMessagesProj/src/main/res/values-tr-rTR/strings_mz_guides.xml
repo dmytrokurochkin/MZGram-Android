@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
+    <string name="MZGuideScreenGuide">Bu ekranın rehberi</string>
+    <string name="MZGuideSectionsHeader">Bölüm rehberleri</string>
+    <string name="MZGuideScreenHint">Kısa bir rehber, bu ekranın her bölümünün ne işe yaradığını gösterir.</string>
+    <string name="MZGuideScreenHintShow">Göster</string>
+    <string name="MZGuideSecArchive">Mesaj arşivi</string>
+    <string name="MZGuideSecGeneralInfo">Çeviri, ağ, dosyalar, bildirimler</string>
+    <string name="MZGuideSecAppearanceInfo">Sohbet listesi, simgeler, emoji, stil</string>
+    <string name="MZGuideSecChatsInfo">Çıkartmalar, çift dokunma, giriş alanı, mesajlar</string>
+    <string name="MZGuideSecArchiveInfo">Silinen ve düzenlenen mesajlar</string>
+    <string name="MZGuideSecGhostInfo">Görünmeden oku, çevrimiçi ol ve yaz</string>
+    <string name="MZGuideSecPluginsInfo">Yükleme, açma, ayarlama</string>
+</resources>

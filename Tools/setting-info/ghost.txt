@@ -1,0 +1,56 @@
+# Ghost Mode screen (org.mzgram.core.settings.GhostModeActivity)
+
+## ghostMode
+scene: cap|cap(i=ghost)
+en: The switch turns all five options below on or off at once; an option you held down keeps its state. Tap the row itself to open the list. The number shows how many options are on.
+uk: Перемикач одразу вмикає або вимикає всі п’ять пунктів нижче; пункт, який ви втримали, не змінюється. Торкніться самого рядка, щоб розгорнути список. Число показує, скільки пунктів увімкнено.
+
+## ghostReadMessages DontSendReadMessagePackets
+scene: cap|cap(i=seen,+x)
+en: MZGram does not tell Telegram that you read messages, so the sender does not see it: on their side the messages stay unread.
+uk: MZGram не повідомляє Telegram, що ви прочитали повідомлення, тож відправник цього не бачить: у нього повідомлення лишаються непрочитаними.
+
+## ghostReadStories DontReadStoriesPackets
+scene: cap|cap(i=story,+x)
+en: Watching a story is not reported, so its author does not see you among the viewers.
+uk: Перегляд історії не надсилається, тож автор не бачить вас серед тих, хто її переглянув.
+
+## ghostOnline DontSendOnlinePackets
+scene: cap|cap(i=contacts,+x)
+en: Your “online” status is not sent, so people see you as offline while you use the app. Sending a message can still show you online for a moment; the two options below help with that.
+uk: Статус «в мережі» не надсилається, тож поки ви в застосунку, люди бачать вас не в мережі. Надіслане повідомлення все одно може на мить показати вас у мережі; із цим допомагають два пункти нижче.
+
+## ghostTyping DontSendUploadProgress
+scene: cap|cap(i=kbd,+x)
+en: People do not see “typing…” or “sending a photo…” while you write to them or upload something.
+uk: Люди не бачать «пише…» чи «надсилає фото…», поки ви їм пишете або щось надсилаєте.
+
+## ghostGoOffline SendOfflinePacketAfterOnline
+scene: cap|cap(i=send)
+en: About a second after you send or edit a message, MZGram tells Telegram that you are offline again, so you show as online only for a moment.
+uk: Приблизно за секунду після того, як ви надіслали чи змінили повідомлення, MZGram повідомляє Telegram, що ви знову не в мережі, тож ви видні в мережі лише мить.
+
+## markReadAfterSend MarkReadAfterSend
+scene: cap|cap(i=markread)
+en: When “Don’t Read Messages” is on, a chat still becomes read for the other side as soon as you send a message, react or vote in a poll there: answering shows you read it anyway.
+uk: Коли увімкнено «Не читати повідомлення», чат усе одно стає прочитаним для співрозмовника, щойно ви надішлете в ньому повідомлення, поставите реакцію чи проголосуєте в опитуванні: відповідь і так показує, що ви прочитали.
+
+## sendWithoutSound SilentMessageByDefault
+scene: cap|cap(i=mute)
+en: Every message you send arrives without a notification sound, as if you had chosen “Send without sound” each time.
+uk: Кожне ваше повідомлення приходить без звуку сповіщення, ніби ви щоразу вибирали «Надіслати без звуку».
+
+## ghostScheduledSend GhostScheduledSend
+scene: cap|cap(i=sched)
+en: While “Don’t Send Online” is on, a message is sent as a scheduled one 12 seconds later, so sending it does not show you online. Bots, secret chats and Saved Messages are sent at once.
+uk: Коли увімкнено «Не надсилати онлайн-статус», повідомлення надсилається як заплановане через 12 секунд, тож надсилання не показує вас у мережі. Ботам, у секретні чати й «Збережене» надсилається одразу.
+
+## ghostShortcuts GhostModeInDrawer
+scene: cap|cap(i=ghost)
+en: Adds “Enable Ghost” to the chat list’s top menu and to the menu of a held Settings tab: a tap switches Ghost Mode, holding opens this screen. The ⋮ menu of a chat’s profile gets “Ghost Mode” to make that chat an exception.
+uk: Додає «Увімкнути привида» у верхнє меню списку чатів і в меню утримуваної вкладки «Налаштування»: дотик перемикає режим, утримання відкриває цей екран. У меню ⋮ профілю чату з’являється «Режим привида», щоб зробити цей чат винятком.
+
+## ghostIndicator GhostModeStatusIndicator
+scene: cap|cap(i=ghost)
+en: While Ghost Mode is on, a ghost icon shows next to the title at the top of the chat list, so you always know you are hidden.
+uk: Поки режим привида увімкнено, біля заголовка вгорі списку чатів видно іконку привида, тож ви завжди знаєте, що приховані.

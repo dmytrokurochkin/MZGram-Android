@@ -26,6 +26,10 @@ final class GuideStep {
         static Target round(View view) {
             return view == null ? null : new Target(new View[]{view}, 0, true);
         }
+
+        static Target group(View[] views) {
+            return views == null || views.length == 0 ? null : new Target(views, 0, false);
+        }
     }
 
     interface Finder {
@@ -37,6 +41,8 @@ final class GuideStep {
     static final int SCREEN_CHATS = 1;
     static final int SCREEN_SETTINGS = 2;
     static final int SCREEN_MZGRAM = 3;
+    /** Every step of a guide to one settings screen. */
+    static final int SCREEN_SECTION = 4;
 
     final int screen;
     final int titleRes;

@@ -306,6 +306,11 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
     }
 
     @Override
+    public String mzGuideId() {
+        return "general";
+    }
+
+    @Override
     protected String getActionBarTitle() {
         return getString(R.string.MZGeneralTitle);
     }

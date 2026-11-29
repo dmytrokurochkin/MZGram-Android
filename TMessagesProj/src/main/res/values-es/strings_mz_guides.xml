@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
+    <string name="MZGuideScreenGuide">Guía de esta pantalla</string>
+    <string name="MZGuideSectionsHeader">Guías por sección</string>
+    <string name="MZGuideScreenHint">Una guía breve muestra para qué sirve cada parte de esta pantalla.</string>
+    <string name="MZGuideScreenHintShow">Mostrar</string>
+    <string name="MZGuideSecArchive">Archivo de mensajes</string>
+    <string name="MZGuideSecGeneralInfo">Traducción, red, archivos, notificaciones</string>
+    <string name="MZGuideSecAppearanceInfo">Lista de chats, iconos, emoji, estilo</string>
+    <string name="MZGuideSecChatsInfo">Stickers, doble toque, campo de texto, mensajes</string>
+    <string name="MZGuideSecArchiveInfo">Mensajes eliminados y editados</string>
+    <string name="MZGuideSecGhostInfo">Lee, conéctate y escribe sin ser visto</string>
+    <string name="MZGuideSecPluginsInfo">Instalar, activar, configurar</string>
+</resources>

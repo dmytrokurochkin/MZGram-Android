@@ -322,6 +322,17 @@ final class SettingInfoRegistry {
         m.put("batteryOptimization", new SettingInfo(R.string.MZInfo_batteryOptimization, "cap|cap(i=battery)"));
         m.put("deviceCheck", new SettingInfo(R.string.MZInfo_deviceCheck, "cap|cap(i=check)"));
         m.put("glyph", new SettingInfo(R.string.MZInfo_glyph, "cap|cap(i=brightness)"));
+        m.put("ghostMode", new SettingInfo(R.string.MZInfo_ghostMode, "cap|cap(i=ghost)"));
+        put(m, new SettingInfo(R.string.MZInfo_ghostReadMessages, "cap|cap(i=seen,+x)"), "ghostReadMessages", "DontSendReadMessagePackets");
+        put(m, new SettingInfo(R.string.MZInfo_ghostReadStories, "cap|cap(i=story,+x)"), "ghostReadStories", "DontReadStoriesPackets");
+        put(m, new SettingInfo(R.string.MZInfo_ghostOnline, "cap|cap(i=contacts,+x)"), "ghostOnline", "DontSendOnlinePackets");
+        put(m, new SettingInfo(R.string.MZInfo_ghostTyping, "cap|cap(i=kbd,+x)"), "ghostTyping", "DontSendUploadProgress");
+        put(m, new SettingInfo(R.string.MZInfo_ghostGoOffline, "cap|cap(i=send)"), "ghostGoOffline", "SendOfflinePacketAfterOnline");
+        put(m, new SettingInfo(R.string.MZInfo_markReadAfterSend, "cap|cap(i=markread)"), "markReadAfterSend", "MarkReadAfterSend");
+        put(m, new SettingInfo(R.string.MZInfo_sendWithoutSound, "cap|cap(i=mute)"), "sendWithoutSound", "SilentMessageByDefault");
+        put(m, new SettingInfo(R.string.MZInfo_ghostScheduledSend, "cap|cap(i=sched)"), "ghostScheduledSend", "GhostScheduledSend");
+        put(m, new SettingInfo(R.string.MZInfo_ghostShortcuts, "cap|cap(i=ghost)"), "ghostShortcuts", "GhostModeInDrawer");
+        put(m, new SettingInfo(R.string.MZInfo_ghostIndicator, "cap|cap(i=ghost)"), "ghostIndicator", "GhostModeStatusIndicator");
         m.put("settingInfo", new SettingInfo(R.string.MZInfo_settingInfo, "settings|shdr|srow(i=bell,sw=1,+info)|srow(i=theme,+info)|srow(i=language,sub,+info)|sgap|srow(i=folders,+info)"));
         m.put("tour", new SettingInfo(R.string.MZInfo_tour, "cap|cap(i=help)"));
         m.put("iconPacksBase", new SettingInfo(R.string.MZInfo_iconPacksBase, "cap|cap(i=palette)"));

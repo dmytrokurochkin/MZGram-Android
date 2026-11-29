@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Píldoras</string>
-    <string name="PillStackPillsSettingsInfo">Configura qué píldoras se ven. Toca para mostrarlas u ocultarlas; mantén pulsado y arrastra para cambiar el orden.</string>
-    <string name="PillStackActivePills">Píldoras activas</string>
-    <string name="PillStackHiddenPills">Píldoras ocultas</string>
+    <string name="PillStackPillsSettingsInfo">Elige qué aparece en la barra de búsqueda. Toca un elemento para mostrarlo u ocultarlo; mantén pulsado y arrastra para cambiar el orden.</string>
+    <string name="PillStackActivePills">Visibles</string>
+    <string name="PillStackHiddenPills">Ocultos</string>
     <string name="PillStackInfiniteScrolling">Desplazamiento infinito</string>
     <string name="PillStackListEmpty">Vacío</string>
     <string name="PillStackReset">Restablecer valores</string>
-    <string name="PillStackResetDone">Se restableció la disposición de las píldoras</string>
+    <string name="PillStackResetDone">Se restableció la barra de búsqueda</string>
     <string name="PillStackWeather">Clima</string>
     <string name="PillStackWeatherCurrentLocation">Usar ubicación actual</string>
     <string name="PillStackWeatherLocationNotSet">Sin seleccionar</string>

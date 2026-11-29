@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Белгілер тізбегі</string>
-    <string name="PillStackPillsSettingsInfo">Қай белгілер көрінетінін таңдаңыз. Көрсету не жасыру үшін түртіңіз; ретін өзгерту үшін басып тұрып сүйреңіз.</string>
-    <string name="PillStackActivePills">Белсенді белгілер</string>
-    <string name="PillStackHiddenPills">Жасырын белгілер</string>
+    <string name="PillStackPillsSettingsInfo">Іздеу жолында не көрінетінін таңдаңыз. Көрсету не жасыру үшін элементті түртіңіз; ретін өзгерту үшін басып тұрып сүйреңіз.</string>
+    <string name="PillStackActivePills">Көрсетілетіндер</string>
+    <string name="PillStackHiddenPills">Жасырылғандар</string>
     <string name="PillStackInfiniteScrolling">Шексіз айналдыру</string>
     <string name="PillStackListEmpty">Бос</string>
     <string name="PillStackReset">Әдепкіге қайтару</string>
-    <string name="PillStackResetDone">Белгілер орналасуы қалпына келтірілді</string>
+    <string name="PillStackResetDone">Іздеу жолының көрінісі қалпына келтірілді</string>
     <string name="PillStackWeather">Ауа райы</string>
     <string name="PillStackWeatherCurrentLocation">Ағымдағы орынды пайдалану</string>
     <string name="PillStackWeatherLocationNotSet">Таңдалмаған</string>

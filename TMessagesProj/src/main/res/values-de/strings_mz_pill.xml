@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Pill-Stapel</string>
-    <string name="PillStackPillsSettingsInfo">Lege fest, welche Pills sichtbar sind. Tippen zum Ein- oder Ausblenden, halten und ziehen zum Sortieren.</string>
-    <string name="PillStackActivePills">Aktive Pills</string>
-    <string name="PillStackHiddenPills">Ausgeblendete Pills</string>
+    <string name="PillStackPillsSettingsInfo">Lege fest, was in der Suchleiste erscheint. Tippe auf einen Eintrag, um ihn ein- oder auszublenden; halten und ziehen, um die Reihenfolge zu ändern.</string>
+    <string name="PillStackActivePills">Angezeigt</string>
+    <string name="PillStackHiddenPills">Ausgeblendet</string>
     <string name="PillStackInfiniteScrolling">Endloses Scrollen</string>
     <string name="PillStackListEmpty">Leer</string>
     <string name="PillStackReset">Auf Standard zurücksetzen</string>
-    <string name="PillStackResetDone">Pill-Anordnung zurückgesetzt</string>
+    <string name="PillStackResetDone">Suchleiste zurückgesetzt</string>
     <string name="PillStackWeather">Wetter</string>
     <string name="PillStackWeatherCurrentLocation">Aktuellen Standort nutzen</string>
     <string name="PillStackWeatherLocationNotSet">Nicht ausgewählt</string>

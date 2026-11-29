@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Pill Stack</string>
-    <string name="PillStackPillsSettingsInfo">Настройте видимые виджеты. Нажмите, чтобы показать или скрыть, удерживайте и перетаскивайте для изменения порядка.</string>
-    <string name="PillStackActivePills">Активные виджеты</string>
-    <string name="PillStackHiddenPills">Скрытые виджеты</string>
+    <string name="PillStackPillsSettingsInfo">Выберите, что показывать в строке поиска. Нажмите на пункт, чтобы показать или скрыть его; удерживайте и перетаскивайте, чтобы изменить порядок.</string>
+    <string name="PillStackActivePills">Показываются</string>
+    <string name="PillStackHiddenPills">Скрытые</string>
     <string name="PillStackInfiniteScrolling">Бесконечная прокрутка</string>
     <string name="PillStackListEmpty">Пусто</string>
     <string name="PillStackReset">Сбросить настройки</string>
-    <string name="PillStackResetDone">Раскладка виджетов сброшена</string>
+    <string name="PillStackResetDone">Вид строки поиска сброшен</string>
 
     <string name="PillStackWeather">Погода</string>
     <string name="PillStackWeatherCurrentLocation">Текущее местоположение</string>

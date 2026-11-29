@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Hap yığını</string>
-    <string name="PillStackPillsSettingsInfo">Hangi hapların görüneceğini seçin. Göstermek/gizlemek için dokunun, sırayı değiştirmek için basılı tutup sürükleyin.</string>
-    <string name="PillStackActivePills">Etkin haplar</string>
-    <string name="PillStackHiddenPills">Gizli haplar</string>
+    <string name="PillStackPillsSettingsInfo">Arama çubuğunda nelerin görüneceğini seçin. Göstermek veya gizlemek için bir öğeye dokunun; sırayı değiştirmek için basılı tutup sürükleyin.</string>
+    <string name="PillStackActivePills">Gösterilenler</string>
+    <string name="PillStackHiddenPills">Gizlenenler</string>
     <string name="PillStackInfiniteScrolling">Sonsuz kaydırma</string>
     <string name="PillStackListEmpty">Boş</string>
     <string name="PillStackReset">Varsayılana sıfırla</string>
-    <string name="PillStackResetDone">Hap düzeni sıfırlandı</string>
+    <string name="PillStackResetDone">Arama çubuğu sıfırlandı</string>
     <string name="PillStackWeather">Hava durumu</string>
     <string name="PillStackWeatherCurrentLocation">Geçerli konumu kullan</string>
     <string name="PillStackWeatherLocationNotSet">Seçilmedi</string>

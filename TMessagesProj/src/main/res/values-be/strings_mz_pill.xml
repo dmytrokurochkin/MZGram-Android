@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Стос плашак</string>
-    <string name="PillStackPillsSettingsInfo">Выберыце, якія плашкі паказваць. Націсніце, каб паказаць ці схаваць; утрымлівайце і перацягвайце, каб змяніць парадак.</string>
-    <string name="PillStackActivePills">Актыўныя плашкі</string>
-    <string name="PillStackHiddenPills">Схаваныя плашкі</string>
+    <string name="PillStackPillsSettingsInfo">Выберыце, што паказваць у радку пошуку. Націсніце на пункт, каб паказаць ці схаваць яго; утрымлівайце і перацягвайце, каб змяніць парадак.</string>
+    <string name="PillStackActivePills">Паказваюцца</string>
+    <string name="PillStackHiddenPills">Схаваныя</string>
     <string name="PillStackInfiniteScrolling">Бясконцае гартанне</string>
     <string name="PillStackListEmpty">Пуста</string>
     <string name="PillStackReset">Скінуць да прадвызначанага</string>
-    <string name="PillStackResetDone">Размяшчэнне плашак скінута</string>
+    <string name="PillStackResetDone">Выгляд радка пошуку скінуты</string>
     <string name="PillStackWeather">Надвор\'е</string>
     <string name="PillStackWeatherCurrentLocation">Бягучае месцазнаходжанне</string>
     <string name="PillStackWeatherLocationNotSet">Не выбрана</string>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">شريط الكبسولات</string>
-    <string name="PillStackPillsSettingsInfo">حدّد الكبسولات التي ستظهر. اضغط للإظهار أو الإخفاء، واضغط مطولًا واسحب لتغيير ترتيب العرض.</string>
-    <string name="PillStackActivePills">الكبسولات النشطة</string>
-    <string name="PillStackHiddenPills">الكبسولات المخفية</string>
+    <string name="PillStackPillsSettingsInfo">اختر ما يظهر في شريط البحث. اضغط على عنصر لإظهاره أو إخفائه، واضغط مطولًا واسحب لتغيير الترتيب.</string>
+    <string name="PillStackActivePills">الظاهرة</string>
+    <string name="PillStackHiddenPills">المخفية</string>
     <string name="PillStackInfiniteScrolling">تمرير لا نهائي</string>
     <string name="PillStackListEmpty">فارغة</string>
     <string name="PillStackReset">إعادة التعيين إلى الافتراضي</string>
-    <string name="PillStackResetDone">تمت إعادة تعيين ترتيب الكبسولات</string>
+    <string name="PillStackResetDone">تمت إعادة تعيين شريط البحث</string>
     <string name="PillStackWeather">الطقس</string>
     <string name="PillStackWeatherCurrentLocation">استخدام الموقع الحالي</string>
     <string name="PillStackWeatherLocationNotSet">غير محدد</string>

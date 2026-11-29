@@ -290,6 +290,12 @@ public class CoreGeneralSettingsActivity extends BaseCoreXSettingsActivity {
                 hideDialogsSearchFieldRow, disableDialogsFloatingButtonRow,
                 typefaceRow, iconReplacements, tabletModeRow, disableAvatarBlurRow,
                 hideBottomNavigationBarRow, hidePhoneRow));
+        // Hidden: these rows do nothing (FolderNameAsTitle, StrokeOnViews, DisableCrashlyticsCollection),
+        // or repeat a MZGram > Appearance switch whose extra choices are reset at the next start
+        // (SliderStyle, CenterActionBarTitleType, ActionBarDecoration, ChatDecoration).
+        cellGroup.rows.removeAll(Arrays.asList(
+                folderNameAsTitleRow, headerBlur, strokeOnViews, dividerBlur, disableCrashlyticsCollectionRow,
+                sliderStyleRow, centerActionBarTitleRow, actionBarDecorationRow, chatDecorationRow));
         if (ExtConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
             cellGroup.rows.remove(headerMainTabs);
             cellGroup.rows.remove(dividerMainTabs);

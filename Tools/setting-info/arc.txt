@@ -170,7 +170,7 @@ scene: cap|cap(i=cancel)
 en: Turns off at once: saving deleted and edited messages and their files, last activity, read time, message filters, the look of deleted messages, protected content options, asking before stories and ghost mode. What is already kept stays.
 uk: Одним натиском вимикає: збереження видалених і змінених повідомлень та їхніх файлів, останню активність, час прочитання, фільтри повідомлень, вигляд видалених повідомлень, налаштування захищеного вмісту, питання перед історіями і режим привида. Уже збережене лишається.
 
-## arcClearDatabase
+## arcClearDatabase ClearMessageDatabase
 scene: cap|cap(i=delete)
 en: Deletes from this phone all kept deleted and edited messages and their saved attachments. This cannot be undone.
 uk: Видаляє з цього телефона всі збережені видалені й змінені повідомлення та їхні збережені вкладення. Це не можна скасувати.

@@ -202,6 +202,11 @@ public class NotificationsCheckCell extends FrameLayout {
         checkBox.setChecked(checked, iconType, true);
     }
 
+    /** The title, so MZGram can put its "i" next to it. */
+    public TextView getTextView() {
+        return textView;
+    }
+
     public boolean isChecked() {
         return checkBox.isChecked();
     }

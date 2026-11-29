@@ -42,6 +42,11 @@ public class AboutHeaderCell extends LinearLayout {
         return logo;
     }
 
+    /** The version line under the name. Used by the MZGram guide. */
+    public android.view.View getVersionView() {
+        return getChildAt(getChildCount() - 1);
+    }
+
     public AboutHeaderCell(Context context) {
         super(context);
         setOrientation(VERTICAL);

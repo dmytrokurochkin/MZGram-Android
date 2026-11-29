@@ -1,0 +1,45 @@
+# MZGram > Chats
+
+## stickerTime
+scene: chat|hdr|stk(s=46,-t)|gap(h=6)|stk(out,s=46,-t)
+labels.en: Default|Hidden
+labels.uk: Звичайно|Прихований
+en: Where the sending time of stickers is shown: on the sticker (Default), next to it (On the Side) or nowhere (Hidden).
+uk: Де показано час надсилання стікерів: на самому стікері (звичайно), поруч із ним («Збоку») або ніде («Прихований»).
+
+## replaceEdited UseEditedIcon
+scene: chat|hdr|in(l=2,t)|out(l=1,t,-ew,+e,k)
+en: A message that was changed after sending shows a small pencil next to its time instead of the word “edited”.
+uk: Повідомлення, яке змінили після надсилання, показує біля часу маленький олівець замість слова «відредаговано».
+
+## showOnlineStatus ShowOnlineStatus
+scene: list|hdr|search|row(+online)|row|row(+online)|row
+en: A coloured dot on people’s photos shows who is online now (green) or was online in the last 15 minutes (yellow). It is shown in the chat list and next to messages in groups.
+uk: Кольорова крапка на фото людей показує, хто зараз онлайн (зелена) або був онлайн за останні 15 хвилин (жовта). Її видно у списку чатів і біля повідомлень у групах.
+
+## dateOfForwardedMsg DateOfForwardedMsg
+scene: chat|hdr|in(fw,+fwd,l=2,t)|out(l=1,t,k)
+en: Forwarded messages also show when the original message was sent, after the name of the chat it was forwarded from.
+uk: Переслані повідомлення також показують, коли було надіслано оригінал, — після назви чату, з якого його переслали.
+
+## showTimeHint ShowTimeHint
+scene: chat|hdr|in(l=2,t)|gap(h=22)|out(l=1,t,k,+tip)
+en: Tapping the time of a message shows a hint with the exact date and time it was sent, and when it was edited or first sent before forwarding.
+uk: Натискання на час повідомлення показує підказку з точною датою й часом надсилання, а також коли його змінили чи коли надіслали оригінал до пересилання.
+
+## showMessageID ShowMessageID
+scene: chat|hdr|in(l=2,*t=12:30,+t=12:30 | 1042)|out(l=1,*t=12:31,+t=12:31 | 1043,k)
+en: Shows each message’s number in its chat after the time, for example “12:30 | 1042”.
+uk: Показує номер кожного повідомлення в чаті після часу, наприклад «12:30 | 1042».
+
+## hideFloatingButton DisableDialogsFloatingButton
+scene: list|hdr|search|row|row|row|row|-fab
+en: Hides the round button in the corner of the chat list that starts a new message.
+uk: Ховає круглу кнопку в куті списку чатів, якою починають нове повідомлення.
+
+## hideStories
+scene: list|hdr|-stories|row|row|row|row
+labels.en: Show|Hide from header
+labels.uk: Показувати|Сховати з шапки
+en: “Hide from header” removes the row of stories above the chat list. “Disable” turns stories off in the whole app and needs a restart.
+uk: «Сховати з шапки» прибирає ряд історій над списком чатів. «Вимкнути» вимикає історії в усьому застосунку, потрібен перезапуск.

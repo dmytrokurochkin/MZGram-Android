@@ -95,7 +95,12 @@ final class GuideTour {
                         mz.mzRevealRow("about");
                         return null;
                     }
-                    return about instanceof AboutHeaderCell ? GuideStep.Target.round(((AboutHeaderCell) about).getLogoView()) : null;
+                    if (!(about instanceof AboutHeaderCell)) {
+                        return null;
+                    }
+                    AboutHeaderCell cell = (AboutHeaderCell) about;
+                    // The logo and the version line together, so the card never covers the version.
+                    return new GuideStep.Target(new View[]{cell.getLogoView(), cell.getVersionView()}, 0, false);
                 }, null));
 
         steps.add(new GuideStep(GuideStep.SCREEN_MZGRAM,

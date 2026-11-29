@@ -74,7 +74,7 @@ import org.mzgram.core.ui.cells.AccountCell;
 import org.mzgram.core.ui.cells.EmojiSetCell;
 import org.mzgram.core.ui.cells.HeaderCell;
 
-public abstract class BaseCoreSettingsActivity extends BaseFragment {
+public abstract class BaseCoreSettingsActivity extends BaseFragment implements org.mzgram.settings.info.SettingInfoRows.Host {
 
     public static final Object PARTIAL = new Object();
 
@@ -156,6 +156,11 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment {
                 mzOpenSection(section, null);
                 return;
             }
+            String infoKey = mzInfoKey(position);
+            if (org.mzgram.settings.info.SettingInfoRows.has(infoKey) && org.mzgram.settings.info.SettingInfoRows.hit(view, x, y)) {
+                org.mzgram.settings.info.SettingInfoRows.open(this, this, infoKey);
+                return;
+            }
             onItemClick(view, position, x, y);
         });
         listView.setClipToPadding(false);
@@ -165,8 +170,15 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment {
             }
             var holder = listView.findViewHolderForAdapterPosition(position);
             var key = getKey();
+            String infoKey = mzInfoKey(position);
+            Runnable info = org.mzgram.settings.info.SettingInfoRows.has(infoKey)
+                    ? () -> org.mzgram.settings.info.SettingInfoRows.open(this, this, infoKey) : null;
             if (key != null && holder != null && listAdapter.isEnabled(holder) && rowMapReverse.containsKey(position)) {
-                org.mzgram.settings.utils.SettingsRowMenu.show(this, view, String.format(Locale.getDefault(), "https://%s/%s?r=%s", getMessagesController().linkPrefix, org.mzgram.core.helpers.SettingsHelper.linkPathFor(getKey()), rowMapReverse.get(position)));
+                org.mzgram.settings.utils.SettingsRowMenu.show(this, view, String.format(Locale.getDefault(), "https://%s/%s?r=%s", getMessagesController().linkPrefix, org.mzgram.core.helpers.SettingsHelper.linkPathFor(getKey()), rowMapReverse.get(position)), info);
+                return true;
+            }
+            if (info != null && holder != null && listAdapter.isEnabled(holder)) {
+                org.mzgram.settings.utils.SettingsRowMenu.show(this, view, null, info);
                 return true;
             }
             return false;
@@ -271,6 +283,49 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment {
         }
         mzLastRowWasDivider = true;
         return rowCount++;
+    }
+
+    // ---- the "i" next to a setting ----
+
+    /**
+     * The key the row's explanation is filed under. It is the row's key; screens with rows
+     * that have no key give one here.
+     */
+    protected String mzInfoKey(int position) {
+        return rowMapReverse.get(position);
+    }
+
+    private int mzInfoPosition(String key) {
+        Integer position = rowMap.get(key);
+        if (position != null && key.equals(mzInfoKey(position))) {
+            return position;
+        }
+        for (int i = 0; i < rowCount; i++) {
+            if (key.equals(mzInfoKey(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public View infoRowView(String key) {
+        int position = key == null ? -1 : mzInfoPosition(key);
+        if (position < 0 || listView == null) {
+            return null;
+        }
+        RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(position);
+        return holder == null ? null : holder.itemView;
+    }
+
+    @Override
+    public void infoToggle(String key) {
+        int position = key == null ? -1 : mzInfoPosition(key);
+        View row = infoRowView(key);
+        if (position < 0 || row == null) {
+            return;
+        }
+        onItemClick(row, position, org.mzgram.settings.info.SettingInfoRows.switchX(row), row.getHeight() / 2f);
     }
 
     // TODO: refactor the whole settings
@@ -720,6 +775,7 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             if (mzNavRows.containsKey(position) && holder.itemView instanceof TextCell) {
                 mzBindNavRow((TextCell) holder.itemView, position);
+                org.mzgram.settings.info.SettingInfoRows.bind(BaseCoreSettingsActivity.this, BaseCoreSettingsActivity.this, holder.itemView, null);
                 applySectionBackground(holder, position);
                 return;
             }
@@ -728,6 +784,7 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment {
             }
             var payload = holder.getPayload();
             onBindViewHolder(holder, position, PARTIAL.equals(payload));
+            org.mzgram.settings.info.SettingInfoRows.bind(BaseCoreSettingsActivity.this, BaseCoreSettingsActivity.this, holder.itemView, mzInfoKey(position));
             applySectionBackground(holder, position);
         }
 

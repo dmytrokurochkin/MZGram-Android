@@ -23,6 +23,11 @@ public final class SettingsRowMenu {
     }
 
     public static void show(BaseFragment fragment, View row, String link) {
+        show(fragment, row, link, null);
+    }
+
+    /** The row menu; {@code info} opens the row's "What is this?" sheet, and is first when given. */
+    public static void show(BaseFragment fragment, View row, String link, Runnable info) {
         ItemOptions options = ItemOptions.makeOptions(fragment, row);
         boolean hasText = false;
         if (hasTruncatedText(row)) {
@@ -35,10 +40,15 @@ public final class SettingsRowMenu {
             hasText = !texts.isEmpty();
         }
         options.addGapIf(hasText);
-        options.add(R.drawable.msg_link, getString(R.string.CopyLink), () -> {
-            AndroidUtilities.addToClipboard(link);
-            BulletinFactory.of(fragment).createCopyLinkBulletin().show();
-        });
+        if (info != null) {
+            options.add(R.drawable.msg_info, getString(R.string.MZInfoWhatIsThis), info);
+        }
+        if (link != null) {
+            options.add(R.drawable.msg_link, getString(R.string.CopyLink), () -> {
+                AndroidUtilities.addToClipboard(link);
+                BulletinFactory.of(fragment).createCopyLinkBulletin().show();
+            });
+        }
         options.show();
     }
 
@@ -99,6 +109,7 @@ public final class SettingsRowMenu {
             }
             return;
         }
+        text = org.mzgram.settings.info.SettingInfoRows.strip(text);
         if (!TextUtils.isEmpty(text)) {
             texts.add(text);
         }

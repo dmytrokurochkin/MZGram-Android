@@ -17,6 +17,26 @@ final class SettingInfoRegistry {
     }
 
     static void fill(HashMap<String, SettingInfo> m) {
+        m.put("aiProvider", new SettingInfo(R.string.MZInfo_aiProvider, "cap|cap(i=ai)"));
+        m.put("aiUrl", new SettingInfo(R.string.MZInfo_aiUrl, "cap|cap(i=link,t=URL)"));
+        m.put("aiModel", new SettingInfo(R.string.MZInfo_aiModel, "cap|cap(i=ai)"));
+        m.put("aiKey", new SettingInfo(R.string.MZInfo_aiKey, "cap|cap(i=ai,t=API)"));
+        m.put("aiGetKey", new SettingInfo(R.string.MZInfo_aiGetKey, "cap|cap(i=openin)"));
+        m.put("aiReasoning", new SettingInfo(R.string.MZInfo_aiReasoning, "cap|cap(i=ai)"));
+        m.put("aiPresets", new SettingInfo(R.string.MZInfo_aiPresets, "cap|cap(i=list)"));
+        m.put("aiTest", new SettingInfo(R.string.MZInfo_aiTest, "cap|cap(i=check)"));
+        m.put("aiRole", new SettingInfo(R.string.MZInfo_aiRole, "cap|cap(i=aichat)"));
+        m.put("aiTemperature", new SettingInfo(R.string.MZInfo_aiTemperature, "cap|cap(i=ai,t=0.0 – 2.0)"));
+        m.put("aiStreaming", new SettingInfo(R.string.MZInfo_aiStreaming, "cap|cap(i=aichat,-x)"));
+        m.put("aiSaveHistory", new SettingInfo(R.string.MZInfo_aiSaveHistory, "cap|cap(i=chats,-x)"));
+        m.put("aiDisableTools", new SettingInfo(R.string.MZInfo_aiDisableTools, "cap|cap(i=customize,-x)"));
+        m.put("aiClearHistory", new SettingInfo(R.string.MZInfo_aiClearHistory, "cap|cap(i=delete)"));
+        m.put("aiReplaceEditor", new SettingInfo(R.string.MZInfo_aiReplaceEditor, "cap|cap(i=edit,-x)"));
+        m.put("aiReplaceSummaries", new SettingInfo(R.string.MZInfo_aiReplaceSummaries, "cap|cap(i=list,-x)"));
+        m.put("aiSitesShow", new SettingInfo(R.string.MZInfo_aiSitesShow, "chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(reply,copy,+bot)"));
+        m.put("aiSitesDefault", new SettingInfo(R.string.MZInfo_aiSitesDefault, "cap|cap(i=bot)"));
+        m.put("aiSitesSignOut", new SettingInfo(R.string.MZInfo_aiSitesSignOut, "cap|cap(i=delete)"));
+        m.put("aiSitesButton", new SettingInfo(R.string.MZInfo_aiSitesButton, "cap|cap(i=bot,-x)"));
         m.put("avatarCorners", new SettingInfo(R.string.MZInfo_avatarCorners, "list|hdr|row(*rad=10,+rad=3)|row(*rad=10,+rad=3)|row(*rad=10,+rad=3)|row(*rad=10,+rad=3)", R.string.MZInfo_avatarCorners_off, R.string.MZInfo_avatarCorners_on));
         m.put("singleCornerRadius", new SettingInfo(R.string.MZInfo_singleCornerRadius, "list|hdr|row(rad=4)|*row(*rad=9,+rad=4,l=2)|row(rad=4)"));
         m.put("forceSnow", new SettingInfo(R.string.MZInfo_forceSnow, "list|hdr(+snow)|search|row|row|row"));

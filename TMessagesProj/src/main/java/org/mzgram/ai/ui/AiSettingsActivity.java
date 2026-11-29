@@ -133,6 +133,22 @@ public class AiSettingsActivity extends BaseCoreSettingsActivity {
         return "mzgram_ai";
     }
 
+    /**
+     * The row keys here are short ("model", "key"), so their explanations are filed under
+     * "ai" + the key, and every site button shares one.
+     */
+    @Override
+    protected String mzInfoKey(int position) {
+        String key = super.mzInfoKey(position);
+        if (key == null || key.isEmpty() || key.endsWith("Header")) {
+            return null;
+        }
+        if (key.startsWith("sitesButton_")) {
+            return "aiSitesButton";
+        }
+        return "ai" + Character.toUpperCase(key.charAt(0)) + key.substring(1);
+    }
+
     @Override
     protected void updateRows() {
         super.updateRows();
@@ -820,10 +836,11 @@ public class AiSettingsActivity extends BaseCoreSettingsActivity {
         return length <= 8 ? "••••" : key.substring(0, 4) + "••••" + key.substring(length - 4);
     }
 
-    private class TemperatureCell extends FrameLayout {
+    private class TemperatureCell extends FrameLayout implements org.mzgram.settings.info.SettingInfoRows.Titled {
 
         private final SeekBarView seekBar;
         private final TextView valueView;
+        private final TextView title;
 
         public TemperatureCell(Context context) {
             super(context);
@@ -833,7 +850,7 @@ public class AiSettingsActivity extends BaseCoreSettingsActivity {
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
 
-            TextView title = new TextView(context);
+            title = new TextView(context);
             title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
             title.setTypeface(AndroidUtilities.bold());
             title.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlueHeader));
@@ -912,6 +929,11 @@ public class AiSettingsActivity extends BaseCoreSettingsActivity {
                     MeasureSpec.makeMeasureSpec(dp(118), MeasureSpec.EXACTLY));
             seekBar.setProgress(AiConfig.getTemperature() / (float) MAX_TEMPERATURE);
             updateValue();
+        }
+
+        @Override
+        public TextView infoTitle() {
+            return title;
         }
     }
 

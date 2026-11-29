@@ -50,12 +50,12 @@ scene: chat|hdr|in(l=1,t)|out(l=2,t,k)|menu(react,*seen,reply,copy)
 en: Remembers when your messages were read and listened to. The time shows in the message menu when Telegram does not give it.
 uk: Запам’ятовує, коли ваші повідомлення прочитали й прослухали. Час показується в меню повідомлення, коли Telegram його не надає.
 
-## keepPrivateChats
+## keepPrivateChats SaveDeletedInPrivateChats
 scene: cap|cap(i=message)
 en: Deleted and edited messages are kept in private chats with people. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення зберігаються в особистих чатах з людьми. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
 
-## keepPrivateGroups
+## keepPrivateGroups SaveDeletedInGroups
 scene: cap|cap(i=groups)
 en: Deleted and edited messages are kept in private groups, the ones without a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення зберігаються в приватних групах, тобто без публічного посилання. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
@@ -65,7 +65,7 @@ scene: cap|cap(i=groups)
 en: Deleted and edited messages are kept in public groups, the ones with a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення зберігаються в публічних групах, тобто з публічним посиланням. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
 
-## keepPrivateChannels
+## keepPrivateChannels SaveDeletedInChannels
 scene: cap|cap(i=channel)
 en: Deleted and edited posts are kept in private channels, the ones without a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені дописи зберігаються в приватних каналах, тобто без публічного посилання. Якщо вимкнути, нові не зберігаються; уже збережене лишається.

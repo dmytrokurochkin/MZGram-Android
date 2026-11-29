@@ -24,13 +24,14 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.SeekBarView;
 
 @SuppressLint("ViewConstructor")
-public class AvatarCornersSeekBar extends FrameLayout {
+public class AvatarCornersSeekBar extends FrameLayout implements org.mzgram.settings.info.SettingInfoRows.Titled {
 
     public interface OnDrag {
         void run(int value);
     }
 
     private final AnimatedTextView headerValue;
+    private final TextView headerTextView;
     private final TextView leftTextView;
     private final TextView rightTextView;
     public final SeekBarView seekBarView;
@@ -50,7 +51,7 @@ public class AvatarCornersSeekBar extends FrameLayout {
         LinearLayout headerLayout = new LinearLayout(context);
         headerLayout.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
 
-        TextView headerTextView = new TextView(context);
+        headerTextView = new TextView(context);
         headerTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
         headerTextView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
         headerTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
@@ -182,5 +183,10 @@ public class AvatarCornersSeekBar extends FrameLayout {
                 MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(dp(112), MeasureSpec.EXACTLY)
         );
+    }
+
+    @Override
+    public TextView infoTitle() {
+        return headerTextView;
     }
 }

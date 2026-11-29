@@ -159,7 +159,7 @@ scene: chat|hdr(+bk)|in(l=2,t)|out(l=1,t,k)
 en: Inside a chat, the back arrow shows how many unread messages wait in your other chats.
 uk: Усередині чату стрілка «назад» показує, скільки непрочитаних повідомлень чекає в інших чатах.
 
-## hideKeyboardOnScroll
+## hideKeyboardOnScroll HideKeyboardOnChatScroll
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|in(l=1,t)|inp(emo,txt,att,mic)
 en: Scrolling through messages closes the keyboard, so you see more of the chat.
 uk: Гортання повідомлень закриває клавіатуру, щоб було видно більше чату.
@@ -251,12 +251,12 @@ scene: cap|cap(i=help)
 en: Choose actions MZGram confirms before doing them: sending a voice or video message, calling, repeating a message and sending a bot command by tapping it.
 uk: Виберіть дії, які MZGram підтверджує перед виконанням: надсилання голосового чи відеоповідомлення, дзвінок, повтор повідомлення й надсилання команди бота дотиком.
 
-## confirmAVMessage
+## confirmAVMessage ConfirmAVMessage
 scene: chat|hdr|in(l=1,t)|inp(emo,txt,att,*mic)
 en: After you record a voice or video message, MZGram asks whether to send it, so a slip of the finger doesn’t send it.
 uk: Після запису голосового чи відеоповідомлення MZGram питає, чи надсилати його, щоб випадковий рух пальця його не надіслав.
 
-## askBeforeCalling
+## askBeforeCalling AskBeforeCalling
 scene: chat|hdr(*calls)|in(l=1,t)|out(l=1,t,k)
 en: Tapping the call button first asks whether you really want to call.
 uk: Дотик до кнопки дзвінка спершу питає, чи ви справді хочете подзвонити.
@@ -266,7 +266,7 @@ scene: chat|hdr|in(l=1,t)|menu(repeat,reply,copy)
 en: Repeat in the message menu first asks whether to send the message again.
 uk: «Повторити» в меню повідомлення спершу питає, чи надіслати повідомлення ще раз.
 
-## disableClickCommandToSend
+## disableClickCommandToSend DisableClickCommandToSend
 scene: chat|hdr|in(l=2,link,t)|out(l=1,t,k)
 en: Tapping a /command in a bot’s message asks before sending it to the bot.
 uk: Дотик до /команди в повідомленні бота спершу питає, чи надсилати її боту.
@@ -318,7 +318,7 @@ scene: chat|hdr|in(l=2,t)|menu(admins,stats,search,mute)
 en: Choose which items the ⋮ menu of a chat shows: admin shortcuts, boost, linked chat, go to the first message, go to a message by number, hide the title, deleted messages and deleting your own messages.
 uk: Виберіть, які пункти показує меню ⋮ чату: швидкі дії адміністратора, буст, пов’язаний чат, перехід до першого повідомлення, перехід до повідомлення за номером, приховування назви, видалені повідомлення та видалення власних повідомлень.
 
-## groupedMessageMenu
+## groupedMessageMenu GroupedMessageMenu
 scene: chat|hdr|in(l=2,t)|menu(react,reply,copy,forward,+sep,delete)
 en: The main actions of the message menu (reply, copy, forward, delete) become a row of buttons at the bottom of the menu.
 uk: Головні дії меню повідомлення (відповісти, копіювати, переслати, видалити) стають рядом кнопок унизу меню.
@@ -383,10 +383,10 @@ scene: cap|cap(i=camera)
 en: The back camera starts with the wide-angle lens, if the phone has one.
 uk: Задня камера стартує з ширококутним об’єктивом, якщо він є в телефоні.
 
-## videoMessagesCamera
+## videoMessagesCamera CameraInVideoMessages
 scene: chat|hdr|in(l=1,t)|round(out,s=70)
-en: Which camera starts when you record a video message: front or back.
-uk: Яка камера вмикається, коли ви записуєте відеоповідомлення: передня чи задня.
+en: Which camera starts when you record a video message: front, back, or Ask, where MZGram lets you pick one each time.
+uk: Яка камера вмикається, коли ви записуєте відеоповідомлення: передня, задня або «Запитувати», коли MZGram щоразу дає вибрати.
 
 ## rememberLastUsedCamera
 scene: chat|hdr|in(l=1,t)|round(out,s=70)
@@ -468,7 +468,7 @@ scene: cap|cap(i=video)
 en: Playback pauses when you lock the phone or leave the app. Choose for which kinds of media this works.
 uk: Відтворення стає на паузу, коли ви блокуєте телефон чи виходите із застосунку. Виберіть, для яких медіа це працює.
 
-## pauseVideo
+## pauseVideo AutoPauseVideo
 scene: media|mtop|photo(video)|ctrl
 en: Videos pause when you lock the phone or leave the app.
 uk: Відео стають на паузу, коли ви блокуєте телефон чи виходите із застосунку.
@@ -519,26 +519,26 @@ en: Download speech models for Vosk, one for each language. After that voice mes
 uk: Завантажте мовні моделі для Vosk, по одній для кожної мови. Після цього голосові перетворюються на текст на телефоні, без інтернету.
 
 ## llmProviderGeminiKey LlmProviderGeminiKey
-scene: cap|cap(i=settings)
-en: Your Google Gemini API key for turning voice into text. It is stored only on this phone.
-uk: Ваш ключ API Google Gemini для перетворення голосу на текст. Він зберігається лише на цьому телефоні.
+scene: cap|cap(i=ai,t=API)
+en: Your Google Gemini API key. Gemini uses it to turn voice messages into text, and AI Translator uses it when its provider is Google AI Studio. Without the key, neither works with Gemini.
+uk: Ваш ключ API Google Gemini. З ним Gemini перетворює голосові на текст, а AI Translator перекладає, коли його провайдер — Google AI Studio. Без ключа Gemini не працює ні там, ні там.
 
 ## disableBotOpenButton DisableBotOpenButton
 scene: list|hdr|search|row(-open)|row|row(-open)|row
 en: Hides the “Open” button that bots with a mini app have in the chat list and in search.
 uk: Ховає кнопку «Відкрити», яку боти з міні-застосунком мають у списку чатів і в пошуку.
 
-## hideSearchBar
+## hideSearchBar HideDialogsSearchField
 scene: list|hdr|-search|row|row|row|row
 en: Hides the search field above the chat list. Search stays available from the magnifier button at the top.
 uk: Ховає поле пошуку над списком чатів. Пошук лишається доступним через кнопку з лупою вгорі.
 
-## hideAllChats
+## hideAllChats HideAllTab
 scene: list|hdr|tabs(n=2,-all)|row|row|row|row
 en: Hides the “All chats” tab when you have folders, so only your folders are shown.
 uk: Ховає вкладку «Усі чати», коли у вас є папки, тож показуються лише ваші папки.
 
-## hideSendAsPeer
+## hideSendAsPeer hideSendAsChannel
 scene: chat|hdr|in(l=1,t)|inp(-sendas,emo,txt,att,mic)
 en: Hides the round photo in front of the message field that chooses whether you write as yourself or as a channel. You can still open this choice by holding the emoji button.
 uk: Ховає кругле фото перед полем повідомлення, яким вибирають, від кого писати: від себе чи від каналу. Цей вибір усе ще можна відкрити, утримуючи кнопку емодзі.
@@ -548,7 +548,7 @@ scene: chat|hdr|in(l=1,t)|inp(emo,txt,-bot,att,mic)
 en: Hides the bot commands button in the message field of chats with bots.
 uk: Ховає кнопку команд бота в полі повідомлення в чатах з ботами.
 
-## hideShareButton
+## hideShareButton HideShareButtonInChannel
 scene: chat|hdr|in(l=2,t,views,-share)|in(l=1,t,views,-share)
 en: Hides the round share button next to posts in channels.
 uk: Ховає круглу кнопку «Поділитися» біля дописів у каналах.
@@ -608,7 +608,7 @@ scene: chat|hdr|in(nm,l=1,t)|inp(emo,txt,att,mic)|pnl(-grp)
 en: Hides the sticker set of a group from the sticker panel in that group.
 uk: Ховає набір стікерів групи з панелі стікерів у цій групі.
 
-## disableGreeting
+## disableGreeting DontSendGreetingSticker
 scene: chat|hdr|gap(h=24)|greet(-s)|inp(emo,txt,att,mic)
 en: In an empty private chat, the card “No messages here yet” shows no sticker to send as a greeting.
 uk: У порожньому особистому чаті картка «Тут ще немає повідомлень» не показує стікер для привітання.

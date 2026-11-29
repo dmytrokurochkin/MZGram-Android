@@ -51,7 +51,7 @@ scene: list|hdr|search|+tabs|row|row|row
 en: Shows your chat folders as tabs at the top of the chat list. When this is off, the list shows all chats and folders are not shown.
 uk: Показує ваші папки чатів як вкладки над списком чатів. Коли це вимкнено, у списку всі чати, а папки не показуються.
 
-## tabTitleStyle
+## tabTitleStyle TabTitleType
 scene: list|hdr|search|tabs(-ic,+ic)|row|row|row
 labels.en: Names only|Names with Icons
 labels.uk: Лише назви|Назви з іконками
@@ -63,7 +63,7 @@ scene: list|hdr|search|tabs|row|row|row
 en: Which folder opens when you start the app: the first one or the one you had open last. You can also hold a folder tab and pick “Open at Startup”.
 uk: Яка папка відкривається під час запуску застосунку: перша чи та, що була відкрита останньою. Також можна утримати вкладку папки й вибрати «Відкривати під час запуску».
 
-## tabCounter
+## tabCounter IgnoreUnreadCount
 scene: list|hdr|search|tabs(+cnt)|row|row|row
 en: The number of unread chats next to the folder names: counting all chats, all except muted ones, or not shown (Off).
 uk: Кількість непрочитаних чатів біля назв папок: з усіма чатами, з усіма, крім вимкнених, або без числа («Вимк.»).
@@ -105,7 +105,7 @@ labels.uk: Кругла|Квадратна
 en: The shape of the round button for a new message in the bottom corner of the chat list: a circle or a square with the same corners as photos.
 uk: Форма кнопки нового повідомлення в нижньому куті списку чатів: коло чи квадрат з такими самими кутами, як у фото.
 
-## useSystemFonts
+## useSystemFonts TypefaceUseDefault
 scene: cap|cap(i=edit,t=Aa)
 en: The app uses the font of your phone instead of its own. The app restarts to apply it.
 uk: Застосунок використовує шрифт вашого телефона замість власного. Щоб це застосувати, застосунок перезапуститься.
@@ -234,7 +234,7 @@ scene: list|hdr|search|tabs|row|row|row|nav(+ios)
 en: Panels are blurred in every theme, even in themes that are made without blur.
 uk: Панелі розмиваються в кожній темі, навіть у темах, зроблених без розмиття.
 
-## disableAvatarBlur
+## disableAvatarBlur DisableAvatarBlur
 scene: profile|phdr|pbtn(message,mute,calls)|prow(i=phone)
 en: Removes the blurred copy of the photo behind the top of a profile. This makes profiles open faster on slow phones.
 uk: Прибирає розмиту копію фото за верхом профілю. Так профілі відкриваються швидше на повільних телефонах.

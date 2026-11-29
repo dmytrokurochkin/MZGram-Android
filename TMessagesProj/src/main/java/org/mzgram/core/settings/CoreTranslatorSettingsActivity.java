@@ -240,6 +240,22 @@ public class CoreTranslatorSettingsActivity extends BaseCoreXSettingsActivity {
     private int oldLlmProvider;
     private final boolean isAutoTranslateEnabled;
 
+    /**
+     * Two rows are filed under their title, which changes with the language, so they get a
+     * fixed key for their explanation. The temperature slider has no title of its own, so its
+     * "i" sits in the header above it.
+     */
+    @Override
+    protected String mzInfoKey(int position) {
+        if (position >= 0 && position < cellGroup.rows.size()) {
+            AbstractConfigCell row = cellGroup.rows.get(position);
+            if (row == headerTemperature) return "LlmTemperature";
+            if (row == temperatureValueRow) return null;
+            if (row == preferredTranslateTargetLangRow) return "PreferredTranslateTargetLang";
+        }
+        return super.mzInfoKey(position);
+    }
+
     public CoreTranslatorSettingsActivity() {
         initialTranslationProvider = CoreConfig.translationProvider.Int();
         isAutoTranslateEnabled = ExtConfig.INSTANCE.getTelegramUIAutoTranslate().Bool();

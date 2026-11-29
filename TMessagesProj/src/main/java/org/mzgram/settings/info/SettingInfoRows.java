@@ -2,6 +2,9 @@ package org.mzgram.settings.info;
 
 import static org.telegram.messenger.LocaleController.getString;
 
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.SoundEffectConstants;
 import android.view.View;
 import android.widget.TextView;
 
@@ -13,6 +16,7 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.CheckBoxCell;
+import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.NotificationsCheckCell;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Cells.TextCheckCell;
@@ -42,7 +46,17 @@ public final class SettingInfoRows {
         void infoToggle(String key);
     }
 
+    /**
+     * A row of its own kind, such as a slider, that has a title. The "i" goes after that
+     * title, and a tap on it is answered by the row itself, since such rows are not tappable.
+     */
+    public interface Titled {
+        TextView infoTitle();
+    }
+
     private static final WeakHashMap<View, Integer> actions = new WeakHashMap<>();
+    private static final WeakHashMap<View, Boolean> tapRows = new WeakHashMap<>();
+    private static long lastOpen;
 
     private static final String PREF_SHOWN = "mzSettingInfoShown";
     private static Boolean shown;
@@ -70,6 +84,7 @@ public final class SettingInfoRows {
         }
         View title = titleOf(row);
         SettingInfo info = enabled() ? SettingInfo.find(key) : null;
+        listenOwnTaps(fragment, host, row, title != null && info != null ? key : null);
         Integer old = actions.remove(row);
         if (old != null) {
             ViewCompat.removeAccessibilityAction(row, old);
@@ -117,6 +132,11 @@ public final class SettingInfoRows {
         if (info == null || fragment == null || fragment.getParentActivity() == null) {
             return;
         }
+        long now = SystemClock.uptimeMillis();
+        if (now - lastOpen < 500) {
+            return;
+        }
+        lastOpen = now;
         View row = host.infoRowView(key);
         CharSequence title = row == null ? null : textOf(titleOf(row));
         new SettingInfoSheet(fragment, host, key, info, InfoSpan.plainTitle(title)).show();
@@ -160,7 +180,44 @@ public final class SettingInfoRows {
         return rtl ? org.telegram.messenger.AndroidUtilities.dp(40) : row.getWidth() - org.telegram.messenger.AndroidUtilities.dp(40);
     }
 
+    /**
+     * Headers and rows of their own kind are not tappable, so the list never reports a tap on
+     * their "i". Such a row listens for that tap itself; a tap anywhere else goes on as before.
+     */
+    private static void listenOwnTaps(BaseFragment fragment, Host host, View row, String key) {
+        if (!(row instanceof HeaderCell) && !(row instanceof Titled)) {
+            return;
+        }
+        if (key == null) {
+            if (tapRows.remove(row) != null) {
+                row.setOnTouchListener(null);
+            }
+            return;
+        }
+        tapRows.put(row, Boolean.TRUE);
+        row.setOnTouchListener((view, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    return hit(view, event.getX(), event.getY());
+                case MotionEvent.ACTION_UP:
+                    if (hit(view, event.getX(), event.getY())) {
+                        view.playSoundEffect(SoundEffectConstants.CLICK);
+                        open(fragment, host, key);
+                    }
+                    return true;
+                default:
+                    return true;
+            }
+        });
+    }
+
     static View titleOf(View row) {
+        if (row instanceof Titled) {
+            return ((Titled) row).infoTitle();
+        }
+        if (row instanceof HeaderCell) {
+            return ((HeaderCell) row).getTextView();
+        }
         if (row instanceof TextCheckCell) {
             return ((TextCheckCell) row).getTextView();
         }

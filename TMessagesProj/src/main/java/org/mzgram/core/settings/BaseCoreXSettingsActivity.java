@@ -242,9 +242,28 @@ public class BaseCoreXSettingsActivity extends BaseFragment implements org.mzgra
         return rowMapReverse.get(position);
     }
 
+    /** The row that shows this explanation: the one filed under the key, or one a screen gives it to. */
+    private Integer mzInfoPosition(String key) {
+        if (key == null) {
+            return null;
+        }
+        Integer position = rowMap.get(key);
+        if (position != null && key.equals(mzInfoKey(position))) {
+            return position;
+        }
+        CellGroup group = getCellGroup();
+        int count = group == null ? 0 : group.rows.size();
+        for (int i = 0; i < count; i++) {
+            if (key.equals(mzInfoKey(i))) {
+                return i;
+            }
+        }
+        return null;
+    }
+
     @Override
     public View infoRowView(String key) {
-        Integer position = key == null ? null : rowMap.get(key);
+        Integer position = mzInfoPosition(key);
         if (position == null || listView == null) {
             return null;
         }
@@ -254,7 +273,7 @@ public class BaseCoreXSettingsActivity extends BaseFragment implements org.mzgra
 
     @Override
     public void infoToggle(String key) {
-        Integer position = key == null ? null : rowMap.get(key);
+        Integer position = mzInfoPosition(key);
         View row = infoRowView(key);
         if (position == null || row == null) {
             return;

@@ -84,9 +84,9 @@ SHARED = {
 ICON_OPTIONS = "__icons__"
 ELEMENTS = {
     "chat": {
-        "hdr": {"av", "noav", "st", "nost", "online", "typing", "bk", ICON_OPTIONS},
-        "inp": {"emo", "txt", "ph", "sendas", ICON_OPTIONS},
-        "menu": {"react", "sep", ICON_OPTIONS},
+        "hdr": {"av", "noav", "st", "nost", "online", "typing", "bk", "pill", "c", ICON_OPTIONS},
+        "inp": {"emo", "txt", "ph", "sendas", "pill", ICON_OPTIONS},
+        "menu": {"react", "sep", "glass", ICON_OPTIONS},
         "pinbar": set(),
         "in": {"w", "l", "rad", "fs", "nm", "fw", "rp", "img", "ih", "blur", "voice", "speed", "file", "tr", "lnk",
                "t", "k", "e", "em", "dm", "id", "pin", "views", "r", "kb", "av", "sel", "spoil", "link", "fwd", "tip", "ew", "rpc", "rpb", "rpe", "tail", "share"},
@@ -100,15 +100,15 @@ ELEMENTS = {
         "att": {"cam", "money"},
     },
     "list": {
-        "hdr": {"back", "nomenu", "t", "es", ICON_OPTIONS},
+        "hdr": {"back", "nomenu", "t", "es", "c", "snow", "compact", ICON_OPTIONS},
         "search": set(),
         "tabs": {"n", "ic", "cnt", "bottom", "all"},
         "stories": set(),
-        "row": {"n", "pinbg", "story", "online", "sel", "secret", "ver", "mute", "not", "ticks", "draft", "media",
+        "row": {"n", "rad", "mini", "pinbg", "story", "online", "sel", "secret", "ver", "mute", "not", "ticks", "draft", "media",
                 "typing", "l", "badge", "pin", "mention", "open"},
         "banner": {"i"},
-        "fab": {"cam"},
-        "nav": {"n", "act", "nolbl"},
+        "fab": {"cam", "sq"},
+        "nav": {"n", "act", "nolbl", "ios"},
     },
     "profile": {
         "phdr": {"story", "nost"},
@@ -117,7 +117,7 @@ ELEMENTS = {
     },
     "drawer": {"drawer": {"sep", ICON_OPTIONS}},
     "notif": {"ntf": {"n", "act", "hide", "img", "noav"}},
-    "settings": {"shdr": set(), "srow": {"i", "t", "sub", "sw", "val", "info"}, "sgap": set()},
+    "settings": {"shdr": set(), "srow": {"i", "t", "sub", "sw", "val", "info"}, "sgap": set(), "sect": {"r", "div", "sep"}},
     "media": {"photo": {"video"}, "mtop": {ICON_OPTIONS}, "ctrl": {"speed", ICON_OPTIONS}},
     "cap": {"cap": {"i", "x", "t"}},
 }

@@ -315,7 +315,16 @@ final class InfoSceneView extends View {
     }
 
     private void drawChatHeader(Canvas canvas, InfoScene.Element e) {
-        fillRect(canvas, 0, 0, W, 28, 0, color(Theme.key_actionBarDefault));
+        boolean pill = e.option("pill") != null && e.has("pill", on);
+        int barColor = color(Theme.key_actionBarDefault);
+        if (pill) {
+            // Floating pills: a round back button, the name in a pill and round buttons on the right.
+            circle(canvas, 11, 14, 9.5f, barColor);
+            fillRect(canvas, 22, 4, e.has("noav", on) ? 70 : 88, 24, 10, barColor);
+        } else {
+            fillRect(canvas, 0, 0, W, 28, 0, barColor);
+        }
+        markIf(e, "pill", 0, 1, W, 27);
         int iconColor = color(Theme.key_actionBarDefaultIcon);
         icon(canvas, R.drawable.ic_ab_back, 11, 14, 12, iconColor);
         if (e.has("bk", on)) {
@@ -325,18 +334,28 @@ final class InfoSceneView extends View {
         }
         markIf(e, "bk", 3, 5, 24, 24);
         boolean avatar = !e.has("noav", on);
+        boolean centered = e.option("c") != null && e.has("c", on);
         float nameX = 24;
-        if (avatar) {
+        if (centered) {
+            if (avatar) {
+                circle(canvas, W - 16, 14, 8, avatarColor(0));
+            }
+            nameX = W / 2 - 19;
+        } else if (avatar) {
             circle(canvas, 31, 14, 8, avatarColor(0));
             markIf(e, "av", 23, 6, 39, 22);
             nameX = 43;
         }
+        markIf(e, "c", 24, 5, W - 4, 23);
         bar(canvas, nameX, 8.5f, 38, 4.5f, ColorUtils.setAlphaComponent(color(Theme.key_actionBarDefaultTitle), 0xE6));
         if (e.has("st", on) || e.bare || e.option("st") == null) {
             if (!e.has("nost", on)) {
                 int statusColor = e.has("online", on) ? accentOn(color(Theme.key_actionBarDefault)) : color(Theme.key_actionBarDefaultSubtitle);
-                bar(canvas, nameX, 16.5f, e.has("typing", on) ? 30 : 24, 3.2f, statusColor);
+                bar(canvas, centered ? W / 2 - 12 : nameX, 16.5f, e.has("typing", on) ? 30 : 24, 3.2f, statusColor);
             }
+        }
+        if (centered) {
+            return;
         }
         markIf(e, "online", nameX - 2, 14.5f, nameX + 28, 21.5f);
         markIf(e, "typing", nameX - 2, 14.5f, nameX + 32, 21.5f);
@@ -350,14 +369,20 @@ final class InfoSceneView extends View {
             }
             any = true;
             if (part.shown(on)) {
+                if (pill) {
+                    circle(canvas, x, 14, 8.5f, barColor);
+                }
                 icon(canvas, res, x, 14, 11, iconColor);
             }
             if (part.marked()) {
                 mark(x - 7, 7, x + 7, 21, part.shown(on));
             }
-            x -= 16;
+            x -= pill ? 19 : 16;
         }
         if (!any) {
+            if (pill) {
+                circle(canvas, x, 14, 8.5f, barColor);
+            }
             icon(canvas, R.drawable.ic_ab_other, x, 14, 11, iconColor);
         }
     }
@@ -812,7 +837,12 @@ final class InfoSceneView extends View {
             markIf(e.self, 0, top, W, inputBottom);
             return;
         }
-        fillRect(canvas, 0, top, W, inputBottom, 0, color(Theme.key_chat_messagePanelBackground));
+        if (e.option("pill") != null && e.has("pill", on)) {
+            fillRect(canvas, 3, top + 2, W - 3, inputBottom - 2, 11, color(Theme.key_chat_messagePanelBackground));
+        } else {
+            fillRect(canvas, 0, top, W, inputBottom, 0, color(Theme.key_chat_messagePanelBackground));
+        }
+        markIf(e, "pill", 1, top, W - 1, inputBottom);
         int iconColor = color(Theme.key_chat_messagePanelIcons);
         float y = top + 13;
         boolean bare = e.bare;
@@ -841,7 +871,7 @@ final class InfoSceneView extends View {
         } else {
             for (int i = e.options.size() - 1; i >= 0; i--) {
                 InfoScene.Part part = e.options.get(i);
-                if (!"emo".equals(part.name) && !"txt".equals(part.name) && !"ph".equals(part.name) && iconRes(part.name) != 0) {
+                if (!"emo".equals(part.name) && !"txt".equals(part.name) && !"ph".equals(part.name) && !"pill".equals(part.name) && iconRes(part.name) != 0) {
                     rightIcons.add(part);
                 }
             }
@@ -873,11 +903,16 @@ final class InfoSceneView extends View {
         boolean shown = e.self.shown(on);
         int count = 0;
         for (InfoScene.Part part : e.options) {
-            if (!"react".equals(part.name)) {
+            if (!"react".equals(part.name) && !"glass".equals(part.name)) {
                 count++;
             }
         }
         boolean reactions = e.option("react") != null;
+        boolean glass = e.option("glass") != null && e.has("glass", on);
+        int menuColor = color(Theme.key_actionBarDefaultSubmenuBackground);
+        if (glass) {
+            menuColor = ColorUtils.setAlphaComponent(menuColor, 0xA8);
+        }
         float itemH = 15;
         float width = 92;
         float left = W - 8 - width;
@@ -888,7 +923,10 @@ final class InfoSceneView extends View {
         }
         if (reactions) {
             if (shown && e.has("react", on)) {
-                fillRect(canvas, left, y, left + width, y + 15, 7.5f, color(Theme.key_actionBarDefaultSubmenuBackground));
+                fillRect(canvas, left, y, left + width, y + 15, 7.5f, menuColor);
+                if (glass) {
+                    outline(canvas, left, y, left + width, y + 15, 7.5f);
+                }
                 String[] faces = {"👍", "❤️", "😂", "🔥", "😮"};
                 for (int i = 0; i < faces.length; i++) {
                     text(canvas, faces[i], left + 10 + i * 17, y + 10.6f, 7.5f, 0xFF000000, false, Paint.Align.CENTER);
@@ -899,14 +937,18 @@ final class InfoSceneView extends View {
         }
         float menuHeight = count * itemH + 6;
         if (shown) {
-            fillRect(canvas, left, y, left + width, y + menuHeight, 7, color(Theme.key_actionBarDefaultSubmenuBackground));
+            fillRect(canvas, left, y, left + width, y + menuHeight, 7, menuColor);
+            if (glass) {
+                outline(canvas, left, y, left + width, y + menuHeight, 7);
+            }
         }
+        markIf(e, "glass", left - 2, top - 2, left + width + 2, y + menuHeight + 2);
         int itemIcon = color(Theme.key_actionBarDefaultSubmenuItemIcon);
         int itemText = ColorUtils.setAlphaComponent(color(Theme.key_actionBarDefaultSubmenuItem), 0xA0);
         float iy = y + 3;
         int index = 0;
         for (InfoScene.Part part : e.options) {
-            if ("react".equals(part.name)) {
+            if ("react".equals(part.name) || "glass".equals(part.name)) {
                 continue;
             }
             if (shown && part.shown(on)) {
@@ -1010,10 +1052,15 @@ final class InfoSceneView extends View {
                 float cx = W - 20;
                 float cy = bottom - 18;
                 if (e.self.shown(on)) {
-                    circle(canvas, cx, cy, 11, color(Theme.key_chats_actionBackground));
+                    if (e.option("sq") != null && e.has("sq", on)) {
+                        fillRect(canvas, cx - 11, cy - 11, cx + 11, cy + 11, 6, color(Theme.key_chats_actionBackground));
+                    } else {
+                        circle(canvas, cx, cy, 11, color(Theme.key_chats_actionBackground));
+                    }
                     icon(canvas, R.drawable.msg_edit, cx, cy, 11, color(Theme.key_chats_actionIcon));
                 }
                 markIf(e.self, cx - 12, cy - 12, cx + 12, cy + 12);
+                markIf(e, "sq", cx - 13, cy - 13, cx + 13, cy + 13);
                 if (e.option("cam") != null) {
                     if (e.has("cam", on)) {
                         circle(canvas, cx, cy - 25, 8, color(Theme.key_windowBackgroundWhite));
@@ -1044,9 +1091,37 @@ final class InfoSceneView extends View {
             x = 26;
         }
         markIf(e, "nomenu", 4, 6, 21, 22);
+        if (e.option("snow") != null && e.has("snow", on)) {
+            // Falling snowflakes over the top bar.
+            float[][] flakes = {{34, 5}, {58, 22}, {77, 9}, {96, 19}, {118, 4}, {131, 15}, {150, 24}, {163, 8}, {46, 13}, {108, 25}};
+            for (float[] flake : flakes) {
+                circle(canvas, flake[0], flake[1], 1.1f, 0xEEFFFFFF);
+            }
+        }
+        markIf(e, "snow", 24, 1, W - 1, 27);
+        if (e.option("compact") != null && e.has("compact", on)) {
+            // The folder tabs sit in the top bar instead of the title.
+            int active = color(Theme.key_actionBarDefaultTitle);
+            int inactive = color(Theme.key_actionBarDefaultSubtitle);
+            for (int i = 0; i < 3; i++) {
+                float cx = x + 14 + i * 32;
+                bar(canvas, cx - 11, 12.2f, 22, 3.6f, i == 0 ? active : inactive);
+                if (i == 0) {
+                    fillRect(canvas, cx - 12, 24.5f, cx + 12, 27, 1.2f, color(Theme.key_actionBarTabLine));
+                }
+            }
+            markIf(e, "compact", x - 2, 4, x + 96, 27);
+            icon(canvas, R.drawable.msg_search, W - 10, 14, 11, iconColor);
+            return;
+        }
+        markIf(e, "compact", x - 2, 4, x + 96, 27);
         String title = e.value("t", on, "MZGram");
+        if (e.option("c") != null && e.has("c", on)) {
+            x = W / 2 - textWidth(title, 8.5f) / 2;
+        }
         text(canvas, title, x, 17.2f, 8.5f, color(Theme.key_actionBarDefaultTitle), true, Paint.Align.LEFT);
         markIf(e, "t", x - 2, 7, x + textWidth(title, 8.5f) + 2, 21);
+        markIf(e, "c", x - 2, 7, x + textWidth(title, 8.5f) + 2, 21);
         if (e.option("es") != null) {
             // Your emoji status after the title.
             float sx = x + textWidth(title, 8.5f) + 7;
@@ -1133,6 +1208,10 @@ final class InfoSceneView extends View {
             } else if (saved) {
                 circle(canvas, 17, cy, 10, color(Theme.key_avatar_backgroundSaved));
                 icon(canvas, R.drawable.msg_saved, 17, cy, 11, 0xFFFFFFFF);
+            } else if (e.option("rad") != null) {
+                // Avatar corners: 10 is a circle, 0 is a square.
+                float radius = Math.max(0, Math.min(10, e.number("rad", on, 10)));
+                fillRect(canvas, 7, cy - 10, 27, cy + 10, radius, avatarColor(index));
             } else {
                 circle(canvas, 17, cy, 10, avatarColor(index));
             }
@@ -1181,6 +1260,11 @@ final class InfoSceneView extends View {
                 fillRect(canvas, msgX, y + 15, msgX + 6.5f, y + 21.5f, 1.5f, ColorUtils.setAlphaComponent(color(Theme.key_chats_message), 0x66));
                 msgX += 9;
             }
+            if (e.has("mini", on)) {
+                // A small photo of who wrote the last message in a group.
+                circle(canvas, msgX + 3, y + 18.2f, 3.2f, avatarColor(index + 3));
+                msgX += 8.5f;
+            }
             int messageColor = e.has("typing", on) ? color(Theme.key_chats_actionMessage) : ColorUtils.setAlphaComponent(color(Theme.key_chats_message), 0xAA);
             int lines = Math.round(e.number("l", on, 1));
             bar(canvas, msgX, y + 16.5f, Math.min(78, W - 22 - msgX), 3.3f, messageColor);
@@ -1222,6 +1306,8 @@ final class InfoSceneView extends View {
             markIf(e, "pin", W - 18, y + 12, W - 4, y + 25);
             markIf(e, "mention", W - 29, y + 12, W - 15, y + 25);
             markIf(e, "open", W - 32, y + 12, W - 4, y + 25);
+            markIf(e, "rad", 5, cy - 12, 29, cy + 12);
+            markIf(e, "mini", 31, y + 13, 44, y + 23.5f);
             markIf(e, "pinbg", 0, y, W, y + 27);
             markIf(e, "l", 31, y + 14, W - 20, y + 26);
         }
@@ -1233,7 +1319,8 @@ final class InfoSceneView extends View {
             markIf(e.self, 0, top, W, H);
             return;
         }
-        fillRect(canvas, 0, top, W, H, 0, color(Theme.key_windowBackgroundWhite));
+        boolean ios = e.option("ios") != null && e.has("ios", on);
+        fillRect(canvas, 0, top, W, H, 0, ios ? ColorUtils.setAlphaComponent(color(Theme.key_windowBackgroundWhite), 0xC8) : color(Theme.key_windowBackgroundWhite));
         fillRect(canvas, 0, top, W, top + 0.6f, 0, color(Theme.key_divider));
         int[] res = {R.drawable.tabs_chats_24, R.drawable.tabs_contacts_24, R.drawable.tabs_calls_24, R.drawable.msg_settings};
         int count = Math.round(e.number("n", on, 4));
@@ -1242,7 +1329,7 @@ final class InfoSceneView extends View {
         for (int i = 0; i < count; i++) {
             float cx = cell * i + cell / 2;
             boolean isActive = i == active;
-            if (isActive) {
+            if (isActive && !ios) {
                 fillRect(canvas, cx - 11, top + 3, cx + 11, top + 14, 5.5f, ColorUtils.setAlphaComponent(accent, 0x26));
             }
             icon(canvas, res[i % res.length], cx, top + 8.5f, 10, isActive ? accent : color(Theme.key_windowBackgroundWhiteGrayIcon));
@@ -1251,6 +1338,7 @@ final class InfoSceneView extends View {
             }
         }
         markIf(e, "nolbl", 0, top + 14, W, H);
+        markIf(e, "ios", 0, top, W, H);
         markIf(e.self, 0, top, W, H);
     }
 
@@ -1459,10 +1547,72 @@ final class InfoSceneView extends View {
         fillRect(canvas, 0, 0, W, 26, 0, color(Theme.key_actionBarDefault));
         icon(canvas, R.drawable.ic_ab_back, 11, 13, 11, color(Theme.key_actionBarDefaultIcon));
         bar(canvas, 24, 11, 46, 4.4f, color(Theme.key_actionBarDefaultTitle));
+        InfoScene.Element sect = null;
+        for (InfoScene.Element e : scene.elements) {
+            if ("sect".equals(e.name())) {
+                sect = e;
+            }
+        }
+        // 0 no lines between rows, 1 a thin line, 2 every row is its own piece.
+        int divider = sect == null ? 1 : Math.round(sect.number("div", on, 1));
+        float radius = sect == null ? 0 : sect.number("r", on, 0);
+        boolean headerOutside = sect == null || sect.option("sep") == null || sect.has("sep", on);
+        int white = color(Theme.key_windowBackgroundWhite);
+
+        // First pass: where each section card begins and ends.
+        ArrayList<float[]> cards = new ArrayList<>();
         float y = 32;
+        float start = -1;
+        float firstHeader = -1;
+        for (InfoScene.Element e : scene.elements) {
+            switch (e.name()) {
+                case "shdr":
+                    if (start >= 0) {
+                        cards.add(new float[]{start, y});
+                        start = -1;
+                    }
+                    if (firstHeader < 0) {
+                        firstHeader = y;
+                    }
+                    if (!headerOutside) {
+                        start = y;
+                    }
+                    y += 12;
+                    break;
+                case "srow":
+                    if (start < 0) {
+                        start = y;
+                    }
+                    y += e.has("sub", on) ? 24 : 19;
+                    break;
+                case "sgap":
+                    if (start >= 0) {
+                        cards.add(new float[]{start, y});
+                        start = -1;
+                    }
+                    y += 8;
+                    break;
+            }
+        }
+        if (start >= 0) {
+            cards.add(new float[]{start, y});
+        }
+        if (sect != null && divider != 2) {
+            for (float[] card : cards) {
+                fillRect(canvas, 6, card[0], W - 6, card[1], radius, white);
+            }
+        }
+        if (sect != null && !cards.isEmpty()) {
+            float[] card = cards.get(0);
+            markIf(sect, "r", 3, card[0] - 3, 30, card[0] + 13);
+            markIf(sect, "div", 6, card[0], W - 6, card[1]);
+            if (firstHeader >= 0) {
+                markIf(sect, "sep", 6, firstHeader, W - 6, firstHeader + 12);
+            }
+        }
+
+        y = 32;
         int index = 0;
-        boolean cardOpen = false;
-        float cardTop = y;
         for (InfoScene.Element e : scene.elements) {
             switch (e.name()) {
                 case "shdr":
@@ -1476,7 +1626,11 @@ final class InfoSceneView extends View {
                     boolean shown = e.self.shown(on);
                     float h = e.has("sub", on) ? 24 : 19;
                     if (shown) {
-                        fillRect(canvas, 6, y, W - 6, y + h, 0, color(Theme.key_windowBackgroundWhite));
+                        if (sect == null) {
+                            fillRect(canvas, 6, y, W - 6, y + h, 0, white);
+                        } else if (divider == 2) {
+                            fillRect(canvas, 6, y + 0.8f, W - 6, y + h - 0.8f, Math.min(Math.max(radius, 2), 4), white);
+                        }
                         float x = 14;
                         int res = iconRes(e.value("i", on, ""));
                         if (res != 0) {
@@ -1512,7 +1666,9 @@ final class InfoSceneView extends View {
                                 bar(canvas, W - 34, y + h / 2 - 1.6f, 22, 3.2f, accent);
                             }
                         }
-                        fillRect(canvas, x, y + h - 0.5f, W - 6, y + h, 0, color(Theme.key_divider));
+                        if (divider == 1) {
+                            fillRect(canvas, x, y + h - 0.5f, W - 6, y + h, 0, color(Theme.key_divider));
+                        }
                     }
                     markIf(e.self, 6, y, W - 6, y + h);
                     markIf(e, "sw", W - 34, y + 2, W - 9, y + h - 2);
@@ -1738,6 +1894,14 @@ final class InfoSceneView extends View {
         line.setColor(c);
         line.setStrokeWidth(u(width));
         canvas.drawCircle(u(cx), u(cy), u(r), line);
+    }
+
+    /** The thin light edge around frosted glass. */
+    private void outline(Canvas canvas, float l, float t, float r, float b, float radius) {
+        line.setColor(0x80FFFFFF);
+        line.setStrokeWidth(u(0.7f));
+        rect.set(u(l), u(t), u(r), u(b));
+        canvas.drawRoundRect(rect, u(radius), u(radius), line);
     }
 
     private void checkMark(Canvas canvas, float cx, float cy, float size, int c, float width) {

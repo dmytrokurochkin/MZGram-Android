@@ -9,7 +9,7 @@
     <string name="PushTestRefused">The gateway refused the test push: HTTP %1$s.</string>
     <string name="PushTestFailed">The test push could not be sent: %1$s</string>
     <string name="PushTestNoEndpoint">There is nothing to send to yet: the distributor has not given an endpoint, or the gateway is turned off.</string>
-    <string name="DeviceCheck">Device check</string>
+    <string name="DeviceCheck">Device Check</string>
     <string name="DeviceCheckInfo">MZGram only reads these settings and never changes them. Tap a row to open the screen where you can change it yourself.</string>
     <string name="DeviceCheckYes">Yes</string>
     <string name="DeviceCheckNo">No</string>

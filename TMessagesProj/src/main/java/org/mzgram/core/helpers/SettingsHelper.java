@@ -498,7 +498,8 @@ public class SettingsHelper {
             }
             int uid = fragment.getSearchGuid();
             int drawable = fragment.getSearchIcon();
-            String f_title = fragment.getSearchTitle();
+            // MZGram: rows of the root screen show "MZGram" once, not "MZGram > MZGram"
+            String f_title = e_title.equals(fragment.getSearchTitle()) ? null : fragment.getSearchTitle();
             for (Map.Entry<Integer, String> entry : fragment.getSearchRows().entrySet()) {
                 String key = entry.getValue();
                 if (key == null || key.endsWith("Header") || key.equals(String.valueOf(entry.getKey()))) {

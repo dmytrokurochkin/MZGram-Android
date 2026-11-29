@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZPrefsGeneralSummary">Tradução, rede, armazenamento, arquivo, notificações</string>
+    <string name="MZPrefsGeneralSummary">Tradução, rede, notificações, lista de conversas</string>
     <string name="MZPrefsAppearanceSummary">Estilo Material, cabeçalho, pastas, navegação, ícones</string>
     <string name="MZPrefsChatsSummary">Figurinhas, mensagens, digitação, menus, toque duplo</string>
     <string name="MZPrefsPluginsSummary">Plugins instalados, instalar de arquivo</string>

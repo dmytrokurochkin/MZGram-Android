@@ -85,7 +85,7 @@
     <string name="MZGeneralPushStatusNoToken">not connected yet</string>
     <string name="MZGeneralPushStatusNotRegistered">not registered</string>
     <string name="MZGeneralPushStatusNothing">nothing received</string>
-    <string name="MZGeneralBatteryOptimization">Battery optimization</string>
+    <string name="MZGeneralBatteryOptimization">Battery Optimization</string>
     <string name="MZGeneralBatteryOptimizationOn">On — notifications may be late</string>
     <string name="MZGeneralBatteryOptimizationOff">Disabled</string>
     <string name="MZGeneralBatteryOptimizationUnavailable">Battery settings are unavailable on this device</string>

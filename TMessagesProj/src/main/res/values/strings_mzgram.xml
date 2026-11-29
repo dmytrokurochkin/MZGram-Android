@@ -24,7 +24,7 @@
     <string name="MZPluginsEmptyBody">Plugins add new features to MZGram. Write your own and install its .plugin file above.</string>
     <string name="MZMonetWallpaperColors">Wallpaper colours</string>
     <string name="MZMonetSeedColor">Colour %1$d</string>
-    <string name="MZPrefsGeneralSummary">Translation, network, storage, archive, notifications</string>
+    <string name="MZPrefsGeneralSummary">Translation, network, notifications, chat list</string>
     <string name="MZPrefsAppearanceSummary">Material style, header, folders, navigation, icons</string>
     <string name="MZPrefsChatsSummary">Stickers, messages, input, menus, double tap</string>
     <string name="MZPrefsPluginsSummary">Installed plugins, install from file</string>

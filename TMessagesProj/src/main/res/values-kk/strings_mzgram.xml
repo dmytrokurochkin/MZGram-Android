@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZPrefsGeneralSummary">Аударма, желі, жад, мұрағат, хабарландырулар</string>
+    <string name="MZPrefsGeneralSummary">Аударма, желі, хабарландырулар, чаттар тізімі</string>
     <string name="MZPrefsAppearanceSummary">Material стилі, тақырып, қалталар, навигация, белгішелер</string>
     <string name="MZPrefsChatsSummary">Стикерлер, хабарлар, енгізу, мәзірлер, қос түрту</string>
     <string name="MZPrefsPluginsSummary">Орнатылған плагиндер, файлдан орнату</string>

@@ -29,7 +29,7 @@
     <string name="PluginsInstallFromFile">Встановити з файлу</string>
     <string name="MZMonetWallpaperColors">Кольори шпалер</string>
     <string name="MZMonetSeedColor">Колір %1$d</string>
-    <string name="MZPrefsGeneralSummary">Переклад, мережа, сховище, архів, сповіщення</string>
+    <string name="MZPrefsGeneralSummary">Переклад, мережа, сповіщення, список чатів</string>
     <string name="MZPrefsAppearanceSummary">Стиль Material, шапка, папки, навігація, іконки</string>
     <string name="MZPrefsChatsSummary">Наліпки, повідомлення, введення, меню, подвійний дотик</string>
     <string name="MZPrefsPluginsSummary">Встановлені плагіни, встановлення з файлу</string>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Pile de pastilles</string>
-    <string name="PillStackPillsSettingsInfo">Choisissez les pastilles visibles. Touchez pour afficher ou masquer, maintenez et glissez pour changer l’ordre.</string>
-    <string name="PillStackActivePills">Pastilles actives</string>
-    <string name="PillStackHiddenPills">Pastilles masquées</string>
+    <string name="PillStackPillsSettingsInfo">Choisissez ce qui apparaît dans la barre de recherche. Touchez un élément pour l\'afficher ou le masquer ; maintenez et glissez pour changer l\'ordre.</string>
+    <string name="PillStackActivePills">Affichés</string>
+    <string name="PillStackHiddenPills">Masqués</string>
     <string name="PillStackInfiniteScrolling">Défilement infini</string>
     <string name="PillStackListEmpty">Vide</string>
     <string name="PillStackReset">Rétablir par défaut</string>
-    <string name="PillStackResetDone">Disposition des pastilles réinitialisée</string>
+    <string name="PillStackResetDone">Barre de recherche réinitialisée</string>
     <string name="PillStackWeather">Météo</string>
     <string name="PillStackWeatherCurrentLocation">Utiliser la position actuelle</string>
     <string name="PillStackWeatherLocationNotSet">Non choisi</string>

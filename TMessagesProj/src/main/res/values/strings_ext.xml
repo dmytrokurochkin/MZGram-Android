@@ -101,7 +101,7 @@
     <string name="SendWithPangu">Send with Pangu</string>
     <string name="SendWithoutPangu">Send without Pangu</string>
     <string name="DefaultHlsVideoQuality">Default HLS Video Quality</string>
-    <string name="DisableBotOpenButton">Hide “Open” Button on Bots</string>
+    <string name="DisableBotOpenButton">Hide \"Open\" Button on Bots</string>
     <string name="CustomTitleUserName">Use User Nickname as Title</string>
     <string name="EnhancedVideoBitrate">Higher Quality for Sent Videos</string>
     <string name="ActionBarButtons">Action Bar Buttons</string>

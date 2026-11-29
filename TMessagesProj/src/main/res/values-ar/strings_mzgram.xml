@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZPrefsGeneralSummary">الترجمة، الشبكة، التخزين، الأرشيف، الإشعارات</string>
+    <string name="MZPrefsGeneralSummary">الترجمة، الشبكة، الإشعارات، قائمة الدردشات</string>
     <string name="MZPrefsAppearanceSummary">نمط Material، الترويسة، المجلدات، التنقل، الأيقونات</string>
     <string name="MZPrefsChatsSummary">الملصقات، الرسائل، الكتابة، القوائم، النقر المزدوج</string>
     <string name="MZPrefsPluginsSummary">الإضافات المثبّتة، التثبيت من ملف</string>

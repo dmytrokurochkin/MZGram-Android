@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZPrefsGeneralSummary">Пераклад, сетка, сховішча, архіў, апавяшчэнні</string>
+    <string name="MZPrefsGeneralSummary">Пераклад, сетка, апавяшчэнні, спіс чатаў</string>
     <string name="MZPrefsAppearanceSummary">Стыль Material, шапка, папкі, навігацыя, значкі</string>
     <string name="MZPrefsChatsSummary">Стыкеры, паведамленні, увод, меню, падвойны дотык</string>
     <string name="MZPrefsPluginsSummary">Усталяваныя плагіны, усталяванне з файла</string>

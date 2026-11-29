@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="PillStackTitle">Pigułki</string>
-    <string name="PillStackPillsSettingsInfo">Wybierz, które pigułki mają być widoczne. Dotknij, aby pokazać lub ukryć, przytrzymaj i przeciągnij, aby zmienić kolejność.</string>
-    <string name="PillStackActivePills">Aktywne pigułki</string>
-    <string name="PillStackHiddenPills">Ukryte pigułki</string>
+    <string name="PillStackPillsSettingsInfo">Wybierz, co ma się pojawiać na pasku wyszukiwania. Dotknij elementu, aby go pokazać lub ukryć; przytrzymaj i przeciągnij, aby zmienić kolejność.</string>
+    <string name="PillStackActivePills">Widoczne</string>
+    <string name="PillStackHiddenPills">Ukryte</string>
     <string name="PillStackInfiniteScrolling">Nieskończone przewijanie</string>
     <string name="PillStackListEmpty">Pusto</string>
     <string name="PillStackReset">Przywróć domyślne</string>
-    <string name="PillStackResetDone">Przywrócono domyślny układ pigułek</string>
+    <string name="PillStackResetDone">Przywrócono domyślny wygląd paska wyszukiwania</string>
     <string name="PillStackWeather">Pogoda</string>
     <string name="PillStackWeatherCurrentLocation">Użyj bieżącej lokalizacji</string>
     <string name="PillStackWeatherLocationNotSet">Nie wybrano</string>

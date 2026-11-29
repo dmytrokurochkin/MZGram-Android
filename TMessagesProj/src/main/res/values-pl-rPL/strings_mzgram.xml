@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="MZPrefsGeneralSummary">Tłumaczenie, sieć, pamięć, archiwum, powiadomienia</string>
+    <string name="MZPrefsGeneralSummary">Tłumaczenie, sieć, powiadomienia, lista czatów</string>
     <string name="MZPrefsAppearanceSummary">Styl Material, nagłówek, foldery, nawigacja, ikony</string>
     <string name="MZPrefsChatsSummary">Naklejki, wiadomości, pisanie, menu, podwójne dotknięcie</string>
     <string name="MZPrefsPluginsSummary">Zainstalowane wtyczki, instalacja z pliku</string>

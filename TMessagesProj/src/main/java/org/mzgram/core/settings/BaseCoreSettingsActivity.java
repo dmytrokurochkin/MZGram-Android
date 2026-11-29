@@ -304,6 +304,32 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment {
         return row;
     }
 
+    /** The row view for a key if it is laid out, for the MZGram guide. */
+    public View mzRowView(String key) {
+        Integer position = rowMap.get(key);
+        return position == null || layoutManager == null ? null : layoutManager.findViewByPosition(position);
+    }
+
+    /**
+     * The row view for a key when it is fully on screen. Otherwise starts scrolling to it
+     * and returns null, so the caller can ask again once the list stops.
+     */
+    public View mzRevealRow(String key) {
+        Integer position = rowMap.get(key);
+        if (position == null || listView == null || layoutManager == null) {
+            return null;
+        }
+        View view = layoutManager.findViewByPosition(position);
+        int bottom = listView.getHeight() - listView.getPaddingBottom();
+        if (view != null && view.getTop() >= 0 && view.getBottom() <= bottom) {
+            return view;
+        }
+        if (listView.getScrollState() == RecyclerView.SCROLL_STATE_IDLE) {
+            listView.smoothScrollToPosition(position);
+        }
+        return null;
+    }
+
     public void scrollToRow(String key, Runnable unknown) {
         if (MZ_HUB.equals(mzSection) && !rowMap.containsKey(key)) {
             // the row lives on the page of its section

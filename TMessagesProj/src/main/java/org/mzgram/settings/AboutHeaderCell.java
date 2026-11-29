@@ -37,6 +37,11 @@ public class AboutHeaderCell extends LinearLayout {
         return shapePath;
     }
 
+    /** The logo; tapping it checks for updates. Used by the MZGram guide. */
+    public android.view.View getLogoView() {
+        return logo;
+    }
+
     public AboutHeaderCell(Context context) {
         super(context);
         setOrientation(VERTICAL);

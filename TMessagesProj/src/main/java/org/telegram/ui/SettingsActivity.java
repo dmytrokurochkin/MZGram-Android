@@ -1464,6 +1464,30 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         return super.onBackPressed(invoked);
     }
 
+    /** The magnifier in the action bar, for the MZGram guide. */
+    public View mzSearchButton() {
+        return searchItem;
+    }
+
+    /** The "MZGram Preferences" row if it is on screen, for the MZGram guide. */
+    public View mzPreferencesRow() {
+        if (listView == null || listView.adapter == null) {
+            return null;
+        }
+        for (int i = 0; i < listView.getChildCount(); i++) {
+            View child = listView.getChildAt(i);
+            if (!(child instanceof SettingCell)) {
+                continue;
+            }
+            int position = listView.getChildAdapterPosition(child);
+            UItem item = position < 0 ? null : listView.adapter.getItem(position);
+            if (item != null && item.id == -1) {
+                return child;
+            }
+        }
+        return null;
+    }
+
     public static class SettingCell extends LinearLayout implements Theme.Colorable {
 
         private final Theme.ResourcesProvider resourcesProvider;

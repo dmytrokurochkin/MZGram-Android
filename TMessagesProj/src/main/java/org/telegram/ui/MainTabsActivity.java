@@ -1034,6 +1034,27 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     public GlassTabView[] tabs;
 
+    /** The Settings tab when it is shown in the bottom bar, for the MZGram guide. */
+    public View mzSettingsTab() {
+        if (tabs == null || tabsView == null || !tabsView.isShown()) {
+            return null;
+        }
+        GlassTabView tab = tabs[INDEX_SETTINGS];
+        if (tab == null || indexToPosition(INDEX_SETTINGS) < 0 || !tabsView.isViewVisible(tab) || !tab.isShown()) {
+            return null;
+        }
+        return tab;
+    }
+
+    /** Switches to the chat list tab, for the MZGram guide. */
+    public void mzShowChats() {
+        if (viewPager == null || tabs == null) {
+            return;
+        }
+        selectTab(getPositionChats(), false);
+        viewPager.scrollToPosition(getPositionChats());
+    }
+
     public void selectTab(int position, boolean animated) {
         for (int a = 0; a < tabs.length; a++) {
             GlassTabView tab = tabs[a];

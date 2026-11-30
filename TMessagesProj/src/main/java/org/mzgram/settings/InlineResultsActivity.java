@@ -167,7 +167,7 @@ public class InlineResultsActivity extends BaseFragment {
         if (ChatsConfig.inlineMathResult.Bool()) {
             items.add(UItem.asHeader(getString(R.string.MZInlineFeatures)));
             items.add(check(ID_CALCULATOR, R.string.MZInlineCalculator, ChatsConfig.inlineMathCalculator));
-            items.add(check(ID_CURRENCIES, R.string.MZInlineCurrencies, ChatsConfig.inlineMathCurrency));
+            items.add(UItem.asCheck(ID_CURRENCIES, getString(R.string.MZInlineCurrencies)).setChecked(InlineResults.currencies()));
             items.add(check(ID_UNITS, R.string.MZInlineUnits, ChatsConfig.inlineMathUnits));
             items.add(check(ID_TIME_ZONES, R.string.MZInlineTimeZones, ChatsConfig.inlineMathTimeZones));
             items.add(UItem.asShadow(null));
@@ -178,7 +178,7 @@ public class InlineResultsActivity extends BaseFragment {
             if (ChatsConfig.inlineMathUnits.Bool()) {
                 items.add(UItem.asButton(ID_MEASURE, getString(R.string.MZInlineMeasure), measureValue()));
             }
-            if (ChatsConfig.inlineMathCurrency.Bool()) {
+            if (InlineResults.currencies()) {
                 items.add(UItem.asButton(ID_TARGET_CURRENCY, getString(R.string.MZInlineTargetCurrency), currencyValue()));
                 items.add(check(ID_BOT, R.string.MZChatsInlineMathCurrency, ChatsConfig.inlineMathCalcmula));
                 items.add(UItem.asShadow(getString(R.string.MZChatsInlineMathCurrencyInfo)));
@@ -205,6 +205,33 @@ public class InlineResultsActivity extends BaseFragment {
         update();
     }
 
+    /** Turning currencies on asks once whether rates may be loaded from Coinbase. */
+    private void toggleCurrencies() {
+        if (InlineResults.currencies()) {
+            ChatsConfig.inlineMathCurrency.setConfigBool(false);
+            update();
+            return;
+        }
+        if (ChatsConfig.inlineMathRatesAllowed.Bool()) {
+            ChatsConfig.inlineMathCurrency.setConfigBool(true);
+            update();
+            return;
+        }
+        if (getParentActivity() == null) {
+            return;
+        }
+        showDialog(new AlertDialog.Builder(getParentActivity())
+                .setTitle(getString(R.string.MZInlineRatesTitle))
+                .setMessage(getString(R.string.MZInlineRatesText))
+                .setPositiveButton(getString(R.string.MZInlineRatesAllow), (dialog, which) -> {
+                    ChatsConfig.inlineMathRatesAllowed.setConfigBool(true);
+                    ChatsConfig.inlineMathCurrency.setConfigBool(true);
+                    update();
+                })
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .create());
+    }
+
     private void pick(CharSequence title, CharSequence[] options, IntConsumer onPick) {
         if (getParentActivity() == null) {
             return;
@@ -227,7 +254,7 @@ public class InlineResultsActivity extends BaseFragment {
                 toggle(ChatsConfig.inlineMathCalculator);
                 return;
             case ID_CURRENCIES:
-                toggle(ChatsConfig.inlineMathCurrency);
+                toggleCurrencies();
                 return;
             case ID_UNITS:
                 toggle(ChatsConfig.inlineMathUnits);

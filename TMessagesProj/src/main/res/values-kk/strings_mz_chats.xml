@@ -143,7 +143,10 @@
     <string name="MZChatsInlineMath">Теру кезінде есептеу</string>
     <string name="MZChatsInlineMathInfo">Нәтижені көру үшін өрнек пен «=» теріңіз, Бос орын оны кірістіреді.</string>
     <string name="MZChatsInlineMathCurrency">Басқа валюталар @calcmulabot арқылы</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Кең таралған валюталар құрылғыда айырбасталады. Басқалары бар өрнектер, мысалы «10 sek to rub =», @calcmulabot-қа жіберіледі.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Кең таралған валюталар құрылғыда Coinbase бағамдары бойынша айырбасталады. Басқалары бар өрнектер, мысалы «10 sek to rub =», @calcmulabot-қа жіберіледі.</string>
+    <string name="MZInlineRatesTitle">Валюта бағамдары</string>
+    <string name="MZInlineRatesText">Валюталарды есептеу үшін MZGram бағамдарды Coinbase-тен (api.coinbase.com) 5 минутта бір реттен жиі емес жүктейді. Coinbase сіздің IP мекенжайыңызды көреді; жазғаныңыз оған жіберілмейді.</string>
+    <string name="MZInlineRatesAllow">Рұқсат ету</string>
     <string name="MZInlineTitle">Теру кезінде есептеу</string>
     <string name="MZInlineTitleInfo">Калькулятор, валюталар, бірліктер және уақыт белдеулері</string>
     <string name="MZInlineShow">Нәтижелерді көрсету</string>

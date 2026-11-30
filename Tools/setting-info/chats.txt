@@ -171,8 +171,8 @@ uk: Коли ви вибираєте людину зі списку @, післ�
 
 ## inlineMathResult
 scene: chat|hdr|in(l=1,t)|svc(+t=2+2*3 = 8)|inp(emo,txt,att,send)
-en: Type an expression and “=” in the message field to see the result; press Space to put it in the text. It also converts common currencies.
-uk: Наберіть вираз і «=» у полі повідомлення, щоб побачити результат; натисніть пробіл, щоб вставити його в текст. Також перераховує поширені валюти.
+en: Type an expression and “=” in the message field to see the result; press Space to put it in the text. It can also convert currencies with rates from Coinbase, once you allow it in the settings of inline results.
+uk: Наберіть вираз і «=» у полі повідомлення, щоб побачити результат; натисніть пробіл, щоб вставити його в текст. Також може перераховувати валюти за курсами з Coinbase, коли ви дозволите це в налаштуваннях результатів.
 
 ## inlineMathSettings
 scene: cap|cap(i=settings)

@@ -140,7 +140,10 @@
     <string name="MZChatsInlineMath">Resultados de cálculo en línea</string>
     <string name="MZChatsInlineMathInfo">Escribe una expresión y «=» para ver el resultado; pulsa Espacio para insertarlo.</string>
     <string name="MZChatsInlineMathCurrency">Divisas mediante @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Las expresiones con divisas, como «10 usd to rub =», se envían a @calcmulabot para obtener el tipo de cambio.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Las divisas comunes se convierten en el dispositivo con tipos de cambio de Coinbase. Las expresiones con las demás, como «10 sek to rub =», se envían a @calcmulabot.</string>
+    <string name="MZInlineRatesTitle">Tipos de cambio</string>
+    <string name="MZInlineRatesText">Para convertir divisas, MZGram descarga los tipos de cambio de Coinbase (api.coinbase.com), como máximo una vez cada 5 minutos. Coinbase ve tu dirección IP; lo que escribes no se envía allí.</string>
+    <string name="MZInlineRatesAllow">Permitir</string>
     <string name="MZChatsInlineMathAnnouncement">Resultado: %1$s</string>
     <string name="MZChatsSections">Secciones</string>
     <string name="MZChatsMenus">Menús y botones</string>

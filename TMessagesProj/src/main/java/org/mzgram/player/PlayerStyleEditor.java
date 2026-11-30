@@ -112,6 +112,9 @@ public class PlayerStyleEditor extends LinearLayout {
         backgroundGroup = addSegmented(new String[]{
                 getString(R.string.MZPlayerBackgroundSolid), getString(R.string.MZPlayerBackgroundGradient), getString(R.string.MZPlayerBackgroundBlur)
         }, PlayerStyle::background, value -> AppearanceConfig.playerBackground.setConfigInt(value));
+        addHeader(R.string.MZPlayerOnlineTitle);
+        addChip(addChips(), R.string.MZPlayerOnlineLyricsCovers, AppearanceConfig.lrclibAllowed);
+        addInfo(R.string.MZPlayerOnlineInfo);
 
         section = sections[1];
         addInfo(R.string.MZPlayerEditorTapHint);

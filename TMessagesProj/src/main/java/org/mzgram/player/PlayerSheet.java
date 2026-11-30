@@ -437,6 +437,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             public void onAction(int state) {
                 if (state == LyricsView.STATE_OFFER) {
                     AppearanceConfig.lrclibAllowed.setConfigBool(true);
+                    refreshCovers();
                 }
                 fetchLyrics();
             }
@@ -2093,6 +2094,14 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         editorReset.setBackground(Theme.createSelectorDrawable(c.ripple(), Theme.RIPPLE_MASK_ROUNDRECT_6DP));
     }
 
+    /** Picks up a change of the online covers consent: finds a cover once it is given, drops it once it is taken back. */
+    private void refreshCovers() {
+        if (current != null) {
+            cover.setMessage(current);
+            smallCover.setMessage(current);
+        }
+    }
+
     private void applyStyle(boolean animated) {
         int style = PlayerStyle.coverStyle();
         boolean styleChanged = style != coverStyle;
@@ -2123,6 +2132,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         }
         cover.setDisc(style == PlayerStyle.COVER_DISC, colors.surface);
         cover.invalidateOutline();
+        refreshCovers();
         coverScrim.setVisibility(framed ? View.GONE : View.VISIBLE);
         coverScrim.invalidate();
 

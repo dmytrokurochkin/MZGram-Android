@@ -121,6 +121,10 @@ object ChatsConfig {
     @JvmField
     val inlineMathCurrency = addConfig("MZChatsInlineMathCurrency", ConfigItem.configTypeBool, true)
 
+    /** Consent to load exchange rates from Coinbase for the currencies in inline results. */
+    @JvmField
+    val inlineMathRatesAllowed = addConfig("MZChatsInlineMathRatesAllowed", ConfigItem.configTypeBool, false)
+
     @JvmField
     val inlineMathCalculator = addConfig("MZChatsInlineMathCalculator", ConfigItem.configTypeBool, true)
 

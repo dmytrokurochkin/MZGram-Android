@@ -143,7 +143,10 @@
     <string name="MZChatsInlineMath">Rechnen beim Tippen</string>
     <string name="MZChatsInlineMathInfo">Gib einen Ausdruck und „=“ ein, um das Ergebnis zu sehen; Leertaste fügt es ein.</string>
     <string name="MZChatsInlineMathCurrency">Weitere Währungen über @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Gängige Währungen werden auf dem Gerät umgerechnet. Ausdrücke mit anderen, etwa „10 sek to rub =“, gehen an @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Gängige Währungen werden auf dem Gerät mit Kursen von Coinbase umgerechnet. Ausdrücke mit anderen, etwa „10 sek to rub =“, gehen an @calcmulabot.</string>
+    <string name="MZInlineRatesTitle">Wechselkurse</string>
+    <string name="MZInlineRatesText">Zum Umrechnen von Währungen lädt MZGram die Wechselkurse von Coinbase (api.coinbase.com), höchstens alle 5 Minuten. Coinbase sieht deine IP-Adresse; was du schreibst, wird nicht dorthin gesendet.</string>
+    <string name="MZInlineRatesAllow">Erlauben</string>
     <string name="MZInlineTitle">Rechnen beim Tippen</string>
     <string name="MZInlineTitleInfo">Rechner, Währungen, Einheiten und Zeitzonen</string>
     <string name="MZInlineShow">Ergebnisse zeigen</string>

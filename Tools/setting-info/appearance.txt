@@ -90,8 +90,8 @@ uk: Відкриває налаштування маленьких кнопок 
 
 ## playerStyle
 scene: cap|cap(i=music)
-en: Opens the settings of the music player: the cover, the layout and the colours.
-uk: Відкриває налаштування музичного плеєра: обкладинку, розташування і кольори.
+en: Opens the settings of the music player: the cover, the layout, the colours and whether lyrics and covers are looked up on the internet.
+uk: Відкриває налаштування музичного плеєра: обкладинку, розташування, кольори і чи шукати тексти й обкладинки в інтернеті.
 
 ## hiding
 scene: cap|cap(i=customize)

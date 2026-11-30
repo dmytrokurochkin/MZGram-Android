@@ -143,7 +143,10 @@
     <string name="MZChatsInlineMath">Cálculos ao digitar</string>
     <string name="MZChatsInlineMathInfo">Digite uma expressão e “=” para ver o resultado; Espaço o insere.</string>
     <string name="MZChatsInlineMathCurrency">Outras moedas via @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Moedas comuns são convertidas no aparelho. Expressões com as demais, como “10 sek to rub =”, vão para @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Moedas comuns são convertidas no aparelho com taxas da Coinbase. Expressões com as demais, como “10 sek to rub =”, vão para @calcmulabot.</string>
+    <string name="MZInlineRatesTitle">Taxas de câmbio</string>
+    <string name="MZInlineRatesText">Para converter moedas, o MZGram baixa as taxas de câmbio da Coinbase (api.coinbase.com), no máximo uma vez a cada 5 minutos. A Coinbase vê seu endereço IP; o que você digita não é enviado para lá.</string>
+    <string name="MZInlineRatesAllow">Permitir</string>
     <string name="MZInlineTitle">Cálculos ao digitar</string>
     <string name="MZInlineTitleInfo">Calculadora, moedas, unidades e fusos horários</string>
     <string name="MZInlineShow">Mostrar resultados</string>

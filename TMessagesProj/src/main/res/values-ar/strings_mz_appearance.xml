@@ -114,6 +114,7 @@
     <string name="MZAppearanceTabCounterOff">إيقاف</string>
     <string name="MZAppearanceEmojiSetsInfo">تغيير الإيموجي في جميع أنحاء التطبيق</string>
     <string name="MZAppearanceHideSettingsSections">إخفاء أقسام الإعدادات</string>
+    <string name="MZAppearanceHideSections">إخفاء الأقسام</string>
     <string name="MZBottomNavigationBar">الشريط السفلي</string>
     <string name="MZProfileMusicDesign">موسيقى الملف الشخصي</string>
     <string name="MZProfileMusicUseOfficial">نمط Telegram</string>

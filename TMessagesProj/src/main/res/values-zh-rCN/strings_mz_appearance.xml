@@ -115,6 +115,7 @@
     <string name="MZAppearanceTabCounterOff">关闭</string>
     <string name="MZAppearanceEmojiSetsInfo">更换应用中的表情</string>
     <string name="MZAppearanceHideSettingsSections">隐藏设置分区</string>
+    <string name="MZAppearanceHideSections">隐藏分区</string>
     <string name="MZBottomNavigationBar">底部栏</string>
     <string name="MZProfileMusicDesign">资料音乐</string>
     <string name="MZProfileMusicUseOfficial">Telegram 样式</string>

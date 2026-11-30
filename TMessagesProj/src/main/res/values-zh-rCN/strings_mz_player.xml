@@ -15,8 +15,11 @@
     <string name="MZPlayerClassic">经典播放器</string>
     <string name="MZPlayerPlaybackOrder">播放顺序</string>
     <string name="MZPlayerNoLyricsTitle">文件中没有歌词</string>
-    <string name="MZPlayerNoLyricsText">可以在 LRCLIB、lrcmux、Better Lyrics、Paxsenix、Binimum 和 LyricsPlus 上搜索歌词。曲目名称将发送给这些服务和 Apple Music 搜索。</string>
+    <string name="MZPlayerNoLyricsText">可以在 LRCLIB、lrcmux、Better Lyrics、Paxsenix、Binimum 和 LyricsPlus 上搜索歌词。曲目名称将发送给这些服务和 Apple Music 搜索。Apple Music 搜索也会为没有封面的曲目查找封面。</string>
     <string name="MZPlayerFindLyrics">在线搜索</string>
+    <string name="MZPlayerOnlineTitle">来自网络</string>
+    <string name="MZPlayerOnlineLyricsCovers">查找歌词和封面</string>
+    <string name="MZPlayerOnlineInfo">用于没有歌词或封面的曲目。曲目名称会发送到 Apple Music 搜索以及 LRCLIB、lrcmux、Better Lyrics、Paxsenix、Binimum 和 LyricsPlus。</string>
     <string name="MZPlayerLyricsSearching">正在搜索歌词…</string>
     <string name="MZPlayerLyricsNotFound">未找到歌词</string>
     <string name="MZPlayerLyricsNotFoundText">没有任何提供方返回这首歌的歌词。</string>

@@ -116,6 +116,7 @@
     <string name="MZAppearanceTabCounterOff">Вимк.</string>
     <string name="MZAppearanceEmojiSetsInfo">Емоджі в усьому застосунку</string>
     <string name="MZAppearanceHideSettingsSections">Сховати розділи налаштувань</string>
+    <string name="MZAppearanceHideSections">Сховати розділи</string>
     <string name="MZBottomNavigationBar">Нижня панель</string>
     <string name="MZProfileMusicDesign">Музика в профілі</string>
     <string name="MZProfileMusicUseOfficial">Стиль Telegram</string>

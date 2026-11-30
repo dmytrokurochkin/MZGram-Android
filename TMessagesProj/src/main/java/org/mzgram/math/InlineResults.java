@@ -41,9 +41,12 @@ public final class InlineResults {
 
     private static final class CachedRates implements InlineOptions.Rates {
         private final Runnable onUpdated;
+        private final boolean network;
 
-        CachedRates(Runnable onUpdated) {
+        /** {@code network} false keeps to the rates already on the device and never asks Coinbase. */
+        CachedRates(Runnable onUpdated, boolean network) {
             this.onUpdated = onUpdated;
+            this.network = network;
         }
 
         @Override
@@ -63,7 +66,9 @@ public final class InlineResults {
                 float rate = MessagesController.getInstance(UserConfig.selectedAccount).starsUsdSellRate1000;
                 return rate > 0 ? rate / 100000d : null;
             }
-            requestRates(onUpdated);
+            if (network) {
+                requestRates(onUpdated);
+            }
             ExchangeRates.State state = ExchangeRates.getCached();
             BigDecimal price = state == null ? null : state.getUsdRate(rateCode(code));
             return price == null ? null : price.doubleValue();
@@ -88,6 +93,12 @@ public final class InlineResults {
     /** True until the first rates have arrived, a bot lookup would race them. */
     static boolean ratesPending() {
         return requesting && ExchangeRates.getCached() == null;
+    }
+
+    /** Currencies work only when the switch is on and the person allowed loading rates from Coinbase. */
+    public static boolean currencies() {
+        ChatsConfig.ensureLoaded();
+        return ChatsConfig.inlineMathCurrency.Bool() && ChatsConfig.inlineMathRatesAllowed.Bool();
     }
 
     public static boolean isImperial() {
@@ -129,8 +140,8 @@ public final class InlineResults {
         options.cyrillicLabels = cyrillicLabels();
         Locale locale = LocaleController.getInstance().getCurrentLocale();
         options.ukrainian = locale != null && "uk".equals(locale.getLanguage());
-        if (everything || ChatsConfig.inlineMathCurrency.Bool()) {
-            options.rates = new CachedRates(onRatesUpdated);
+        if (everything || currencies()) {
+            options.rates = new CachedRates(onRatesUpdated, ChatsConfig.inlineMathRatesAllowed.Bool());
             options.localCurrency = localCurrency(options.rates);
         }
         if (everything || ChatsConfig.inlineMathTimeZones.Bool()) {

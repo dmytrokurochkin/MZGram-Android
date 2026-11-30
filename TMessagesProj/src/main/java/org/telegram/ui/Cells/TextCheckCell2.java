@@ -86,6 +86,7 @@ public class TextCheckCell2 extends FrameLayout {
         collapseViewContainer.setVisibility(View.VISIBLE);
         checkBoxClickArea.setVisibility(View.VISIBLE);
         animatedTextView.setText(text, animated);
+        requestLayout();
         collapsedArrow.animate().cancel();
         if (animated) {
             collapsedArrow.animate().rotation(collapsed ? 0 : 180).setDuration(340).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();
@@ -159,10 +160,26 @@ public class TextCheckCell2 extends FrameLayout {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        reserveCollapseSpace(MeasureSpec.getSize(widthMeasureSpec));
         if (isMultiline) {
             super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
         } else {
             super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(dp(valueTextView.getVisibility() == VISIBLE ? 64 : 50) + (needDivider ? 1 : 0), MeasureSpec.EXACTLY));
+        }
+    }
+
+    // MZGram: the counter after the title must never run under the switch, so the title gives way to it.
+    private void reserveCollapseSpace(int width) {
+        int end = dp(64);
+        if (collapseViewContainer != null && collapseViewContainer.getVisibility() != View.GONE) {
+            collapseViewContainer.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(dp(40), MeasureSpec.AT_MOST));
+            end += collapseViewContainer.getMeasuredWidth() + dp(8);
+        }
+        LayoutParams lp = (LayoutParams) textView.getLayoutParams();
+        if (LocaleController.isRTL) {
+            lp.leftMargin = end;
+        } else {
+            lp.rightMargin = end;
         }
     }
 

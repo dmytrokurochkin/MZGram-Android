@@ -115,6 +115,7 @@
     <string name="MZAppearanceTabCounterOff">Kapalı</string>
     <string name="MZAppearanceEmojiSetsInfo">Uygulama genelindeki emojiler</string>
     <string name="MZAppearanceHideSettingsSections">Ayar bölümlerini gizle</string>
+    <string name="MZAppearanceHideSections">Bölümleri gizle</string>
     <string name="MZBottomNavigationBar">Alt çubuk</string>
     <string name="MZProfileMusicDesign">Profil müziği</string>
     <string name="MZProfileMusicUseOfficial">Telegram stili</string>

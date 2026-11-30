@@ -15,8 +15,11 @@
     <string name="MZPlayerClassic">Lecteur classique</string>
     <string name="MZPlayerPlaybackOrder">Ordre de lecture</string>
     <string name="MZPlayerNoLyricsTitle">Pas de paroles dans le fichier</string>
-    <string name="MZPlayerNoLyricsText">Vous pouvez chercher les paroles sur LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum et LyricsPlus. Le titre sera envoyé à ces services et à la recherche Apple Music.</string>
+    <string name="MZPlayerNoLyricsText">Vous pouvez chercher les paroles sur LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum et LyricsPlus. Le titre sera envoyé à ces services et à la recherche Apple Music. La recherche Apple Music trouve aussi des pochettes pour les titres qui n’en ont pas.</string>
     <string name="MZPlayerFindLyrics">Chercher en ligne</string>
+    <string name="MZPlayerOnlineTitle">Depuis Internet</string>
+    <string name="MZPlayerOnlineLyricsCovers">Chercher paroles et pochettes</string>
+    <string name="MZPlayerOnlineInfo">Pour les titres sans paroles ni pochette. Le nom du titre est envoyé à la recherche Apple Music ainsi qu’à LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum et LyricsPlus.</string>
     <string name="MZPlayerLyricsSearching">Recherche des paroles…</string>
     <string name="MZPlayerLyricsNotFound">Paroles introuvables</string>
     <string name="MZPlayerLyricsNotFoundText">Aucun service n’a renvoyé de paroles pour ce titre.</string>

@@ -352,6 +352,7 @@ object AppearanceConfig {
         return md3QrScanner.Bool()
     }
 
+    /** Consent to send track names to Apple Music search and the lyrics services, for lyrics and covers. */
     @JvmField
     val lrclibAllowed =
         addConfig("MZPlayerLrclibAllowed", ConfigItem.configTypeBool, false)

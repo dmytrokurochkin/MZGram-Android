@@ -140,6 +140,7 @@
     <string name="MZAppearanceTabCounterOff">Off</string>
     <string name="MZAppearanceEmojiSetsInfo">Change emoji across the app</string>
     <string name="MZAppearanceHideSettingsSections">Hide Settings Sections</string>
+    <string name="MZAppearanceHideSections">Hide Sections</string>
     <string name="MZBottomNavigationBar">Bottom Bar</string>
     <string name="MZProfileMusicDesign">Profile Music</string>
     <string name="MZProfileMusicUseOfficial">Telegram Style</string>

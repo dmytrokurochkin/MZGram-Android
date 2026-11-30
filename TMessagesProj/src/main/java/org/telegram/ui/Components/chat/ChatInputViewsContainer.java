@@ -242,6 +242,10 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
     private boolean needDrawInAppKeyboard;
 
     public void checkInsets() {
+        final float oldMaxBottomInset = maxBottomInset;
+        final float oldImeBottomInset = imeBottomInset;
+        final boolean oldNeedDrawInAppKeyboard = needDrawInAppKeyboard;
+
         maxBottomInset = windowInsetsProvider.getAnimatedMaxBottomInset();
         imeBottomInset = windowInsetsProvider.getAnimatedImeBottomInset();
 
@@ -254,6 +258,14 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
         checkInAppKeyboardViewHeight();
         checkBlurredHeight(false);
         checkInAppKeyboardChild();
+
+        // MZGram: dispatchDraw clips the emoji panel to the in-app keyboard height. When the system keyboard
+        // gives way to the panel the total inset stays the same, so checkBlurredHeight does not redraw, and
+        // the clip of a middle frame stayed: the panel showed only its bottom bar over a black bar.
+        if (oldImeBottomInset != imeBottomInset || oldMaxBottomInset != maxBottomInset
+                || oldNeedDrawInAppKeyboard != needDrawInAppKeyboard) {
+            invalidate();
+        }
 
         if (underKeyboardBackgroundDrawable != null) {
             int leftBottomRadius = 0;

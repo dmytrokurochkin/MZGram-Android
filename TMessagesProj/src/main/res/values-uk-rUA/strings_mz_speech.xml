@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Налаштувати</string>
     <string name="TranscribeSetupCredentials">Не налаштовано облікових даних STT</string>
     <string name="TranscribeSetupVosk">Не завантажено офлайн-моделі</string>
+    <string name="TranscribeProviderSystem">Системне розпізнавання</string>
+    <string name="SystemSttService">Сервіс розпізнавання</string>
+    <string name="SystemSttServiceDefault">Системний за замовчуванням</string>
+    <string name="SystemSttServiceNone">Сервіс розпізнавання не знайдено</string>
+    <string name="SystemSttRequiresAndroid13">Системне розпізнавання аудіофайлу потребує Android 13 або новішого</string>
 </resources>

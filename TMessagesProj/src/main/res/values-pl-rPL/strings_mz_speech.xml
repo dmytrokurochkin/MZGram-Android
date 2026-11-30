@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Skonfiguruj</string>
     <string name="TranscribeSetupCredentials">Nie skonfigurowano danych STT</string>
     <string name="TranscribeSetupVosk">Nie pobrano modelu offline</string>
+    <string name="TranscribeProviderSystem">Rozpoznawanie systemowe</string>
+    <string name="SystemSttService">Usługa rozpoznawania</string>
+    <string name="SystemSttServiceDefault">Domyślna systemowa</string>
+    <string name="SystemSttServiceNone">Nie znaleziono usługi rozpoznawania</string>
+    <string name="SystemSttRequiresAndroid13">Rozpoznawanie systemowe plików audio wymaga Androida 13 lub nowszego</string>
 </resources>

@@ -185,4 +185,8 @@
     <string name="MZInlineDocArithmetic">الحساب والدوال</string>
     <string name="MZInlineDocPercent">النسب المئوية والاختصارات</string>
     <string name="MZInlineTapToCopy">انقر على مثال لنسخه.</string>
+    <string name="EnableMarkdown">تفعيل Markdown</string>
+    <string name="MZCrossAccountForwardDone">أُعيد التوجيه عبر %1$s</string>
+    <string name="MZCrossAccountForwardFailed">تعذّرت إعادة التوجيه عبر %1$s: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">لم تصل الرسائل إلى الحساب الآخر</string>
 </resources>

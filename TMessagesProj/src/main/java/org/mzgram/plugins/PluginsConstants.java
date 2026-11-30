@@ -11,6 +11,8 @@ public final class PluginsConstants {
     public static final String KEY_SAFE_MODE = "pluginsSafeMode";
     public static final String KEY_DEVELOPER_MODE = "pluginsDeveloperMode";
     public static final String KEY_COMPACT_VIEW = "plugins_compact_view";
+    public static final String KEY_SORT_MODE = "plugins_sort_by";
+    public static final String KEY_SORT_REVERSED = "plugins_sort_reversed";
     public static final String KEY_COMPATIBILITY_MODE = "plugins_compatibility_mode";
     public static final String KEY_UNSAFE_MODE = "pluginsUnsafeMode";
 
@@ -18,6 +20,7 @@ public final class PluginsConstants {
 
     public static final String KEY_PLUGIN_PERMS_PREFIX = "plugin_perms_";
     public static final String KEY_PLUGIN_LEVEL_PREFIX = "plugin_level_";
+    public static final String KEY_PLUGIN_NEW_PREFIX = "plugin_new_";
 
     public static final String KEY_WATCHDOG_LOADING_LEGACY = "watchdog_loading_plugin";
     public static final String KEY_WATCHDOG_CRASHED = "watchdog_crashed_plugin";
@@ -41,7 +44,7 @@ public final class PluginsConstants {
     public static final String PLUGIN_EXT_MZPACK = ".mzpack";
     public static final String PLUGIN_EXT_EAF = ".eaf";
 
-    public static final String SDK_VERSION = "1.4.6.3";
+    public static final String SDK_VERSION = "1.4.6.5";
 
     public static final String PYTHON = "python";
 

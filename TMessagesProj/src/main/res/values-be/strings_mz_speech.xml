@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Наладзіць</string>
     <string name="TranscribeSetupCredentials">Не наладжаны ўліковыя даныя STT</string>
     <string name="TranscribeSetupVosk">Не спампавана афлайн-мадэлі</string>
+    <string name="TranscribeProviderSystem">Сістэмнае распазнаванне</string>
+    <string name="SystemSttService">Сэрвіс распазнавання</string>
+    <string name="SystemSttServiceDefault">Сістэмны па змаўчанні</string>
+    <string name="SystemSttServiceNone">Сэрвіс распазнавання не знойдзены</string>
+    <string name="SystemSttRequiresAndroid13">Сістэмнае распазнаванне аўдыяфайла патрабуе Android 13 або навейшы</string>
 </resources>

@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Einrichten</string>
     <string name="TranscribeSetupCredentials">Keine STT-Zugangsdaten eingerichtet</string>
     <string name="TranscribeSetupVosk">Kein Offline-Modell geladen</string>
+    <string name="TranscribeProviderSystem">Systemerkennung</string>
+    <string name="SystemSttService">Erkennungsdienst</string>
+    <string name="SystemSttServiceDefault">Systemstandard</string>
+    <string name="SystemSttServiceNone">Kein Erkennungsdienst gefunden</string>
+    <string name="SystemSttRequiresAndroid13">Systemerkennung von Audiodateien erfordert Android 13 oder neuer</string>
 </resources>

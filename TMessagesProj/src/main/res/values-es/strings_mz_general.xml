@@ -259,4 +259,8 @@
     <string name="MZGuideHowPlugins">Añadir plugins</string>
     <string name="MZGuideHowLanguage">Cambiar el idioma</string>
     <string name="MZGuideHowUpdate">Actualizar MZGram</string>
+    <string name="MZQrNotFoundInImage">No hay ningún código QR en esta imagen</string>
+    <string name="MZClearIncompleteDownloads">Borrar descargas incompletas</string>
+    <string name="MZClearIncompleteDownloadsTitle">¿Borrar descargas incompletas?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Las descargas activas y en pausa se cancelarán y se eliminarán sus archivos incompletos.</string>
 </resources>

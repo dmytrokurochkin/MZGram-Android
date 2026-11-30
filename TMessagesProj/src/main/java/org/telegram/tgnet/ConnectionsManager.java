@@ -539,6 +539,7 @@ public class ConnectionsManager extends BaseController {
                     final TLRPC.TL_error finalError = error;
                     Utilities.stageQueue.postRunnable(() -> {
                         TLObject pluginResponse = finalResponse;
+                        TLRPC.TL_error pluginError = finalError;
                         // mzgram plugins: post_request_hook
                         if (org.mzgram.plugins.PluginsController.getInstance().hasAnyRequestHooks()) {
                             org.mzgram.plugins.HookResult postHook = org.mzgram.plugins.PluginsController.getInstance()
@@ -557,11 +558,15 @@ public class ConnectionsManager extends BaseController {
                             if (replacement != null) {
                                 pluginResponse = replacement;
                             }
+                            TLRPC.TL_error errorReplacement = postHook.errorReplacement(TLRPC.TL_error.class);
+                            if (errorReplacement != null) {
+                                pluginError = errorReplacement;
+                            }
                         }
                         if (onComplete != null) {
-                            onComplete.run(pluginResponse, finalError);
+                            onComplete.run(pluginResponse, pluginError);
                         } else if (onCompleteTimestamp != null) {
-                            onCompleteTimestamp.run(pluginResponse, finalError, timestamp);
+                            onCompleteTimestamp.run(pluginResponse, pluginError, timestamp);
                         } else if (pluginResponse instanceof TLRPC.Updates) {
                             KeepAliveJob.finishJob();
                             AccountInstance.getInstance(currentAccount).getMessagesController().processUpdates((TLRPC.Updates) pluginResponse, false);

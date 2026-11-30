@@ -230,4 +230,8 @@
     <string name="MZGuideHowPlugins">Eklenti eklemek</string>
     <string name="MZGuideHowLanguage">Dili değiştirmek</string>
     <string name="MZGuideHowUpdate">MZGram\'ı güncellemek</string>
+    <string name="MZQrNotFoundInImage">Bu görselde QR kodu yok</string>
+    <string name="MZClearIncompleteDownloads">Tamamlanmamış indirmeleri temizle</string>
+    <string name="MZClearIncompleteDownloadsTitle">Tamamlanmamış indirmeler temizlensin mi?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Etkin ve duraklatılmış indirmeler iptal edilecek, tamamlanmamış dosyaları silinecek.</string>
 </resources>

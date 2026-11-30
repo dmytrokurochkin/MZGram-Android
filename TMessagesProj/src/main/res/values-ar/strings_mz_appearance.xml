@@ -135,4 +135,5 @@
     <string name="MZAppearancePowerSaverActive">يعمل توفير الطاقة عندما تقل البطارية عن %1$d%%، لذا توقّف التمويه والحركات مؤقتًا. الإعداد محفوظ ويعود عند الشحن.</string>
     <string name="MZAppearancePowerSaverSettings">توفير الطاقة</string>
     <string name="MZAppearanceIosDesign">تصميم iOS</string>
+    <string name="MZAppearanceMd3QrScanner">رمز QR والماسح (MD3)</string>
 </resources>

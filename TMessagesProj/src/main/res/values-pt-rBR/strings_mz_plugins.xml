@@ -188,4 +188,20 @@
     <string name="PluginsImportInvalid">Este arquivo não é um backup de plugins</string>
     <string name="PluginsRetryHooks">Tentar hooks de novo</string>
     <string name="PluginsHooksBrokenInfo">O app travou duas vezes ao iniciar o motor de hooks, então os hooks dos plugins foram desligados. Toque para tentar de novo — vale após reiniciar.</string>
+    <string name="PluginsInstalledOpenSettings">Configurações</string>
+    <string name="PluginsNewBadge">Novo</string>
+    <string name="PluginsSort">Ordenar</string>
+    <string name="PluginsSortByName">Por nome</string>
+    <string name="PluginsSortByInstallDate">Por data de instalação</string>
+    <string name="PluginsSortBySize">Por tamanho</string>
+    <string name="PluginsSortByStatus">Por status</string>
+    <string name="PluginVersionValue">Versão %1$s</string>
+    <string name="PluginRequired">Plugins necessários</string>
+    <string name="PluginRequiredMissing">Não instalado</string>
+    <string name="PluginRequiredVersion">Requer a versão %1$s</string>
+    <string name="PluginRequiredDisabled">Instalado, mas desativado</string>
+    <string name="PluginRequiredOutdated">Versão %1$s, requer %2$s</string>
+    <string name="PluginRequiredDownload">Baixar</string>
+    <string name="PluginRequiredUpdate">Atualizar</string>
+    <string name="PluginRequiredInstalled">Instalado</string>
 </resources>

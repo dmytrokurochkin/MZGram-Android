@@ -183,4 +183,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Touchez pour charger</string>
     <string name="MZChatsWidgetPlaceholderLoading">Chargement…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Aperçu désactivé</string>
+    <string name="EnableMarkdown">Activer Markdown</string>
+    <string name="MZCrossAccountForwardDone">Transféré via %1$s</string>
+    <string name="MZCrossAccountForwardFailed">Impossible de transférer via %1$s : %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">les messages ne sont pas parvenus à l\'autre compte</string>
 </resources>

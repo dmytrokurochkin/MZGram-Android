@@ -195,4 +195,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Tap to load</string>
     <string name="MZChatsWidgetPlaceholderLoading">Loading…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Preview disabled</string>
+    <string name="EnableMarkdown">Enable Markdown</string>
+    <string name="MZCrossAccountForwardDone">Forwarded via %1$s</string>
+    <string name="MZCrossAccountForwardFailed">Couldn\'t forward via %1$s: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">messages didn\'t reach the other account</string>
 </resources>

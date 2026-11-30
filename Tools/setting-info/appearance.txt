@@ -175,6 +175,11 @@ scene: chat|hdr|pinbar|in(l=2,t)|out(l=1,t,k)
 en: The small player at the top of the screen while music plays looks like in Material 3.
 uk: Маленький плеєр угорі екрана, коли грає музика, виглядає як у Material 3.
 
+## md3QrScanner
+scene: cap|cap(i=qr)
+en: The screen with your QR code and the code scanner gets plain Material 3 panels instead of glass.
+uk: Екран з вашим QR-кодом і сканер кодів отримують прості панелі Material 3 замість скляних.
+
 ## iosStyles
 scene: list|hdr|search|row|row|row|nav(+ios)
 en: Parts of the app in the style of iPhone: the bottom bar and the chat header.

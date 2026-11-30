@@ -11,13 +11,15 @@ import org.telegram.messenger.R;
 import org.telegram.ui.ProfileActivity;
 
 /**
- * Chats settings > Hiding > "Hide in Telegram's Settings": a switch for each row of
- * Telegram's Settings that has nothing to do with the app itself (Money, Premium, Stars,
- * Gram Earnings, Business, Send a Gift, and the Help rows). A hidden row is gone from
+ * Chats settings > Hiding > "Hide in Telegram's Settings": a switch for the list of accounts
+ * and for each row of Telegram's Settings that has nothing to do with the app itself (Money,
+ * Premium, Stars, Gram Earnings, Business, Send a Gift, and the Help rows). A hidden row is gone from
  * Settings and from the settings search; nothing else changes.
  */
 public final class HiddenSettingsRows {
 
+    /** The Accounts section of Settings: not one row, so its id is no item id. */
+    public static final int ACCOUNTS = -100;
     // Item ids of the rows in SettingsActivity.fillItems.
     public static final int WALLET = 25;
     public static final int PREMIUM = 11;
@@ -30,9 +32,9 @@ public final class HiddenSettingsRows {
     public static final int FEATURES = 23;
     public static final int POLICY = 19;
 
-    public static final int[] IDS = {WALLET, PREMIUM, STARS, EARNINGS, BUSINESS, GIFT, ASK, FAQ, FEATURES, POLICY};
+    public static final int[] IDS = {ACCOUNTS, WALLET, PREMIUM, STARS, EARNINGS, BUSINESS, GIFT, ASK, FAQ, FEATURES, POLICY};
     public static final int[] TITLES = {
-            R.string.WalletAttachMoney, R.string.TelegramPremium, R.string.TelegramStars, R.string.GramEarnings,
+            R.string.SettingsAccounts, R.string.WalletAttachMoney, R.string.TelegramPremium, R.string.TelegramStars, R.string.GramEarnings,
             R.string.TelegramBusiness, R.string.SendAGift, R.string.AskAQuestion, R.string.TelegramFAQ,
             R.string.TelegramFeatures, R.string.PrivacyPolicy,
     };
@@ -47,7 +49,7 @@ public final class HiddenSettingsRows {
         migrate();
         final ExtConfig c = ExtConfig.INSTANCE;
         return new ConfigItem[]{
-                c.getHideRowWallet(), c.getHideRowPremium(), c.getHideRowStars(), c.getHideRowEarnings(),
+                c.getHideAccountsSection(), c.getHideRowWallet(), c.getHideRowPremium(), c.getHideRowStars(), c.getHideRowEarnings(),
                 c.getHideRowBusiness(), c.getHideRowGift(), c.getHideRowAsk(), c.getHideRowFaq(),
                 c.getHideRowFeatures(), c.getHideRowPolicy(),
         };

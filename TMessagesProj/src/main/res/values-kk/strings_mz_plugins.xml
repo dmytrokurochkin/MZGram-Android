@@ -188,4 +188,20 @@
     <string name="PluginsImportInvalid">Бұл файл плагиндердің сақтық көшірмесі емес</string>
     <string name="PluginsRetryHooks">Хуктарды қайталау</string>
     <string name="PluginsHooksBrokenInfo">Хук қозғалтқышы іске қосылғанда қолданба екі рет құлады, сондықтан плагин хуктары өшірілді. Қайталау үшін түртіңіз — қайта іске қосқаннан кейін күшіне енеді.</string>
+    <string name="PluginsInstalledOpenSettings">Баптаулар</string>
+    <string name="PluginsNewBadge">Жаңа</string>
+    <string name="PluginsSort">Сұрыптау</string>
+    <string name="PluginsSortByName">Аты бойынша</string>
+    <string name="PluginsSortByInstallDate">Орнатылған күні бойынша</string>
+    <string name="PluginsSortBySize">Өлшемі бойынша</string>
+    <string name="PluginsSortByStatus">Күйі бойынша</string>
+    <string name="PluginVersionValue">Нұсқа %1$s</string>
+    <string name="PluginRequired">Қажетті плагиндер</string>
+    <string name="PluginRequiredMissing">Орнатылмаған</string>
+    <string name="PluginRequiredVersion">%1$s нұсқасы қажет</string>
+    <string name="PluginRequiredDisabled">Орнатылған, бірақ өшірулі</string>
+    <string name="PluginRequiredOutdated">Нұсқа %1$s, қажеті %2$s</string>
+    <string name="PluginRequiredDownload">Жүктеп алу</string>
+    <string name="PluginRequiredUpdate">Жаңарту</string>
+    <string name="PluginRequiredInstalled">Орнатылған</string>
 </resources>

@@ -134,4 +134,5 @@
     <string name="MZStartupFolderSet">**%1$s** başlangıçta açılacak</string>
     <string name="MZStartupFolderReset">Başlangıçta ilk klasör açılacak</string>
     <string name="MZAppearanceIosDesign">iOS tasarımı</string>
+    <string name="MZAppearanceMd3QrScanner">QR kodu ve tarayıcı (MD3)</string>
 </resources>

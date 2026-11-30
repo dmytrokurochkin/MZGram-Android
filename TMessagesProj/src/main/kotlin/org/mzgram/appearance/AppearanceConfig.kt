@@ -40,6 +40,16 @@ object AppearanceConfig {
     val singleCornerRadius =
         addConfig("MZAppearanceSingleCornerRadius", ConfigItem.configTypeBool, false)
 
+    @JvmField
+    val localPremiumFolderIcons =
+        addConfig("MZAppearanceLocalPremiumFolderIcons", ConfigItem.configTypeBool, false)
+
+    @JvmStatic
+    fun localPremiumFolderIcons(): Boolean {
+        // MZGram: always off. It unlocks a Premium feature on this device, and MZGram has no local Premium.
+        return false
+    }
+
 
     @JvmField
     val senderMiniAvatars =
@@ -330,6 +340,16 @@ object AppearanceConfig {
     fun hideFolderTabs(): Boolean {
         ensureLoaded()
         return hideFolderTabs.Bool()
+    }
+
+    @JvmField
+    val md3QrScanner =
+        addConfig("MZAppearanceMd3QrScanner", ConfigItem.configTypeBool, false)
+
+    @JvmStatic
+    fun md3QrScanner(): Boolean {
+        ensureLoaded()
+        return md3QrScanner.Bool()
     }
 
     @JvmField

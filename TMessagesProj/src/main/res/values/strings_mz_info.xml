@@ -75,6 +75,7 @@
     <string name="MZInfo_md3ListItems">Rows in settings lists are separate rounded pieces with small gaps, and section titles are above them.</string>
     <string name="MZInfo_md3Player">The full music player looks like in Material 3: a big cover, a wide progress bar and round buttons.</string>
     <string name="MZInfo_md3MiniPlayer">The small player at the top of the screen while music plays looks like in Material 3.</string>
+    <string name="MZInfo_md3QrScanner">The screen with your QR code and the code scanner gets plain Material 3 panels instead of glass.</string>
     <string name="MZInfo_iosStyles">Parts of the app in the style of iPhone: the bottom bar and the chat header.</string>
     <string name="MZInfo_iosNavBar">The bottom bar is see-through, like on iPhone, and the open tab is shown only by colour. It turns off the Material 3 bottom bar.</string>
     <string name="MZInfo_iosChatHeader">In the top of a chat the name is in the middle and the photo is on the right, like on iPhone.</string>
@@ -232,7 +233,8 @@
     <string name="MZInfo_noiseSuppressAndVoiceEnhance">When you record a voice message, background noise is reduced and your voice is made clearer by the phone.</string>
     <string name="MZInfo_dontAutoPlayNextVoice">After one voice message ends, the next one doesn’t start by itself.</string>
     <string name="MZInfo_disableProximityEvents">Holding the phone to your ear won’t play voice messages through the earpiece or turn off the screen in calls.</string>
-    <string name="MZInfo_transcribeProvider">Who turns voice messages into text: Whisper on Cloudflare Workers AI, Google Gemini or any OpenAI-compatible service with your key, or Vosk right on the phone without internet. Auto-select uses Telegram if you have Premium, otherwise the service you gave a key for. Except Vosk and Telegram, the recording is sent to the chosen service.</string>
+    <string name="MZInfo_transcribeProvider">Who turns voice messages into text: Whisper on Cloudflare Workers AI, Google Gemini or any OpenAI-compatible service with your key, Vosk right on the phone without internet, or the phone\'s own speech recognition. Auto-select uses Telegram if you have Premium, otherwise the service you gave a key for. Except Vosk and Telegram, the recording is sent to the chosen service.</string>
+    <string name="MZInfo_systemSttService">Which of the phone\'s speech recognition services turns voice messages into text. The recording goes to that service; whether it leaves the phone depends on the service. Turning a voice message into text needs Android 13 or newer.</string>
     <string name="MZInfo_cloudflareCredentials">Your Cloudflare account ID and API token for turning voice into text with Workers AI. They are stored only on this phone.</string>
     <string name="MZInfo_transcribeProviderOpenAI">The address, model and key of an OpenAI-compatible service for turning voice into text. They are stored only on this phone.</string>
     <string name="MZInfo_voskModels">Download speech models for Vosk, one for each language. After that voice messages are turned into text on the phone, without the internet.</string>
@@ -260,7 +262,8 @@
     <string name="MZInfo_hideAiSummary">Hides the button that makes a short summary of a long message.</string>
     <string name="MZInfo_hideAiIv">Hides the AI summary block at the top of articles opened in Instant View.</string>
     <string name="MZInfo_premiumElements">Choose which Premium extras of other people you see: emoji statuses, emoji and colours in replies, custom wallpapers, animated profile photos, the star reaction, sticker effects and the boost counter.</string>
-    <string name="MZInfo_hideSettingsSections">Hides rows of Telegram’s Settings that you don’t use, such as Wallet, Premium, Stars, Business, Gifts or Telegram FAQ.</string>
+    <string name="MZInfo_hideSettingsSections">Hides rows of Telegram’s Settings that you don’t use, such as your other accounts, Wallet, Premium, Stars, Business, Gifts or Telegram FAQ.</string>
+    <string name="MZInfo_HideAccountsSection">Hides the list of your accounts in Settings. Accounts can still be switched from the menu of the chat list.</string>
     <string name="MZInfo_HideRowWallet">The “Money” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.</string>
     <string name="MZInfo_HideRowPremium">The “Telegram Premium” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.</string>
     <string name="MZInfo_HideRowStars">The “Telegram Stars” row disappears from the main Settings page. Nothing else changes, and you can bring the row back here at any time.</string>
@@ -351,7 +354,7 @@
     <string name="MZInfo_ghostGoOffline">About a second after you send or edit a message, MZGram tells Telegram that you are offline again, so you show as online only for a moment.</string>
     <string name="MZInfo_markReadAfterSend">When “Don’t Read Messages” is on, a chat still becomes read for the other side as soon as you send a message, react or vote in a poll there: answering shows you read it anyway.</string>
     <string name="MZInfo_sendWithoutSound">Every message you send arrives without a notification sound, as if you had chosen “Send without sound” each time.</string>
-    <string name="MZInfo_ghostScheduledSend">While “Don’t Send Online” is on, a message is sent as a scheduled one 12 seconds later, so sending it does not show you online. Bots, secret chats and Saved Messages are sent at once.</string>
+    <string name="MZInfo_ghostScheduledSend">While “Don’t Send Online” is on, a message is sent as a scheduled one 12 seconds later, so sending it does not show you online. This works in Saved Messages and chats with bots too; only secret chats are sent at once.</string>
     <string name="MZInfo_ghostShortcuts">Adds “Enable Ghost” to the chat list’s top menu and to the menu of a held Settings tab: a tap switches Ghost Mode, holding opens this screen. The ⋮ menu of a chat’s profile gets “Ghost Mode” to make that chat an exception.</string>
     <string name="MZInfo_ghostIndicator">While Ghost Mode is on, a ghost icon shows next to the title at the top of the chat list, so you always know you are hidden.</string>
     <string name="MZInfo_settingInfo">Puts a small “i” after the names of settings. Tap it to see a picture of what the setting changes and a short explanation. When this is off, the explanations are hidden everywhere.</string>

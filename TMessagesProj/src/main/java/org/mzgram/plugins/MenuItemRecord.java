@@ -2,6 +2,8 @@ package org.mzgram.plugins;
 
 import com.chaquo.python.PyObject;
 
+import java.util.Locale;
+
 public class MenuItemRecord {
 
     public enum MenuType {
@@ -12,8 +14,11 @@ public class MenuItemRecord {
         PROFILE_ACTION_MENU;
 
         public static MenuType fromString(String s) {
+            if (s == null) {
+                return MESSAGE_CONTEXT_MENU;
+            }
             try {
-                return s == null ? MESSAGE_CONTEXT_MENU : valueOf(s);
+                return valueOf(s.trim().replace('-', '_').toUpperCase(Locale.US));
             } catch (IllegalArgumentException e) {
                 return MESSAGE_CONTEXT_MENU;
             }
@@ -29,10 +34,17 @@ public class MenuItemRecord {
     public final String condition;
     public final int priority;
     public final transient PyObject onClick;
+    public final transient PyObject onLongClick;
 
     public MenuItemRecord(String pluginId, String itemId, MenuType menuType, String text,
                           String subtext, String icon, String condition, int priority,
                           PyObject onClick) {
+        this(pluginId, itemId, menuType, text, subtext, icon, condition, priority, onClick, null);
+    }
+
+    public MenuItemRecord(String pluginId, String itemId, MenuType menuType, String text,
+                          String subtext, String icon, String condition, int priority,
+                          PyObject onClick, PyObject onLongClick) {
         this.pluginId = pluginId;
         this.itemId = itemId;
         this.menuType = menuType;
@@ -42,5 +54,6 @@ public class MenuItemRecord {
         this.condition = condition;
         this.priority = priority;
         this.onClick = onClick;
+        this.onLongClick = onLongClick;
     }
 }

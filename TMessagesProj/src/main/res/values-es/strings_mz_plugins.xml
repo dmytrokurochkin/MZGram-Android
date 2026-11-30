@@ -52,7 +52,6 @@
     <string name="PluginsPythonSdkInfo">El SDK viene incluido en la app, así que no hay nada que descargar ni actualizar.</string>
     <string name="PluginsLinks">Enlaces</string>
     <string name="PluginsDocumentation">Documentación</string>
-    <string name="PluginsTrusted">Plugins de confianza</string>
     <string name="PluginsPoweredBy">Con tecnología de Chaquopy.</string>
     <string name="PluginsNotFound">No se encontraron plugins</string>
     <string name="EnablePluginsEngine">Activar el motor de plugins</string>
@@ -201,4 +200,20 @@ Código:
     <string name="PluginsDexLoaded">%1$s. El plugin lo carga y lo ejecuta; lo que llama se cuenta en los permisos de abajo y se marca como «DEX».</string>
     <string name="PluginsDexUnused">%1$s, pero nada en el plugin lo carga: este código nunca se ejecuta.</string>
     <string name="PluginsDexClasses">Clases: %1$s</string>
+    <string name="PluginsInstalledOpenSettings">Ajustes</string>
+    <string name="PluginsNewBadge">Nuevo</string>
+    <string name="PluginsSort">Ordenar</string>
+    <string name="PluginsSortByName">Por nombre</string>
+    <string name="PluginsSortByInstallDate">Por fecha de instalación</string>
+    <string name="PluginsSortBySize">Por tamaño</string>
+    <string name="PluginsSortByStatus">Por estado</string>
+    <string name="PluginVersionValue">Versión %1$s</string>
+    <string name="PluginRequired">Plugins necesarios</string>
+    <string name="PluginRequiredMissing">No instalado</string>
+    <string name="PluginRequiredVersion">Requiere la versión %1$s</string>
+    <string name="PluginRequiredDisabled">Instalado, pero desactivado</string>
+    <string name="PluginRequiredOutdated">Versión %1$s, requiere %2$s</string>
+    <string name="PluginRequiredDownload">Descargar</string>
+    <string name="PluginRequiredUpdate">Actualizar</string>
+    <string name="PluginRequiredInstalled">Instalado</string>
 </resources>

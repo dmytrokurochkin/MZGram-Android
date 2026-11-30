@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Configurer</string>
     <string name="TranscribeSetupCredentials">Aucun identifiant STT configuré</string>
     <string name="TranscribeSetupVosk">Aucun modèle hors ligne téléchargé</string>
+    <string name="TranscribeProviderSystem">Reconnaissance du système</string>
+    <string name="SystemSttService">Service de reconnaissance</string>
+    <string name="SystemSttServiceDefault">Par défaut du système</string>
+    <string name="SystemSttServiceNone">Aucun service de reconnaissance trouvé</string>
+    <string name="SystemSttRequiresAndroid13">La reconnaissance du système des fichiers audio nécessite Android 13 ou plus récent</string>
 </resources>

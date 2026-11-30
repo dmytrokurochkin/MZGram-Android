@@ -70,6 +70,7 @@ final class SettingInfoRegistry {
         m.put("md3ListItems", new SettingInfo(R.string.MZInfo_md3ListItems, "settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(*div=1,+div=2,sep)"));
         m.put("md3Player", new SettingInfo(R.string.MZInfo_md3Player, "cap|cap(i=music)"));
         m.put("md3MiniPlayer", new SettingInfo(R.string.MZInfo_md3MiniPlayer, "chat|hdr|pinbar|in(l=2,t)|out(l=1,t,k)"));
+        m.put("md3QrScanner", new SettingInfo(R.string.MZInfo_md3QrScanner, "cap|cap(i=qr)"));
         m.put("iosStyles", new SettingInfo(R.string.MZInfo_iosStyles, "list|hdr|search|row|row|row|nav(+ios)"));
         m.put("iosNavBar", new SettingInfo(R.string.MZInfo_iosNavBar, "list|hdr|search|row|row|row|nav(+ios)"));
         m.put("iosChatHeader", new SettingInfo(R.string.MZInfo_iosChatHeader, "chat|hdr(+c)|in(l=2,t)|out(l=1,t,k)"));
@@ -216,6 +217,7 @@ final class SettingInfoRegistry {
         put(m, new SettingInfo(R.string.MZInfo_dontAutoPlayNextVoice, "chat|hdr|in(voice,l=0,t)|in(voice,l=0,t)|out(l=1,t,k)"), "dontAutoPlayNextVoice", "DontAutoPlayNextVoice");
         put(m, new SettingInfo(R.string.MZInfo_disableProximityEvents, "cap|cap(i=phone,+x)"), "disableProximityEvents", "DisableProximityEvents");
         put(m, new SettingInfo(R.string.MZInfo_transcribeProvider, "chat|hdr|in(voice,tr,l=0,t)|out(l=1,t,k)"), "transcribeProvider", "TranscribeProviderShort");
+        put(m, new SettingInfo(R.string.MZInfo_systemSttService, "cap|cap(i=mic)"), "systemSttService", "SystemSttService");
         put(m, new SettingInfo(R.string.MZInfo_cloudflareCredentials, "cap|cap(i=settings)"), "cloudflareCredentials", "CloudflareCredentials");
         put(m, new SettingInfo(R.string.MZInfo_transcribeProviderOpenAI, "cap|cap(i=settings)"), "transcribeProviderOpenAI", "TranscribeProviderOpenAI");
         put(m, new SettingInfo(R.string.MZInfo_voskModels, "cap|cap(i=download)"), "voskModels", "VoskModelsShort");
@@ -244,6 +246,7 @@ final class SettingInfoRegistry {
         m.put("hideAiIv", new SettingInfo(R.string.MZInfo_hideAiIv, "cap|cap(i=openin)"));
         put(m, new SettingInfo(R.string.MZInfo_premiumElements, "chat|hdr|in(nm,rp,rpe,rpc,l=1,t)|out(l=1,t,k)"), "premiumElements", "PremiumElements");
         m.put("hideSettingsSections", new SettingInfo(R.string.MZInfo_hideSettingsSections, "settings|shdr|srow(i=settings)|-srow(i=premium)|-srow(i=gift)|srow(i=help)"));
+        m.put("HideAccountsSection", new SettingInfo(R.string.MZInfo_HideAccountsSection, "settings|shdr|srow(i=settings)|-srow(i=contacts)|srow(i=bell)"));
         m.put("HideRowWallet", new SettingInfo(R.string.MZInfo_HideRowWallet, "settings|shdr|srow(i=settings)|-srow(i=wallet)|srow(i=bell)"));
         m.put("HideRowPremium", new SettingInfo(R.string.MZInfo_HideRowPremium, "settings|shdr|srow(i=settings)|-srow(i=premium)|srow(i=bell)"));
         m.put("HideRowStars", new SettingInfo(R.string.MZInfo_HideRowStars, "settings|shdr|srow(i=settings)|-srow(i=premium)|srow(i=bell)"));

@@ -820,7 +820,7 @@ public final class MathExpression {
         }
 
         private Operand parseExpression(int minPrecedence) {
-            if (++depth > 32) {
+            if (++depth > 64) {
                 throw ERROR;
             }
             try {
@@ -1107,7 +1107,7 @@ public final class MathExpression {
     }
 
     private static int expressionStart(CharSequence text, int equalsIndex) {
-        int limit = Math.max(0, equalsIndex - 64);
+        int limit = Math.max(0, equalsIndex - 512);
         int i = equalsIndex - 1;
         while (i >= limit && isExpressionChar(text.charAt(i))) {
             i--;

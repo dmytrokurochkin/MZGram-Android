@@ -183,4 +183,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Zum Laden tippen</string>
     <string name="MZChatsWidgetPlaceholderLoading">Wird geladen…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Vorschau deaktiviert</string>
+    <string name="EnableMarkdown">Markdown aktivieren</string>
+    <string name="MZCrossAccountForwardDone">Weitergeleitet über %1$s</string>
+    <string name="MZCrossAccountForwardFailed">Weiterleiten über %1$s fehlgeschlagen: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">Nachrichten haben das andere Konto nicht erreicht</string>
 </resources>

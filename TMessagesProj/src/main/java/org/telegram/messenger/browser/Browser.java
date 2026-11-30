@@ -370,9 +370,11 @@ public class Browser {
             if (org.mzgram.plugins.intents.IntentsDispatcher.dispatchBefore(pluginContext)) {
                 return;
             }
+            org.mzgram.plugins.intents.IntentsDispatcher.beginUriDispatch();
             try {
                 openUrlInternal(context, uri, _allowCustom, tryTelegraph, forceNotInternalForApps, inCaseLoading, browser, allowIntent, allowInAppBrowser, forceRequest, keepWebAuthTokens);
             } finally {
+                org.mzgram.plugins.intents.IntentsDispatcher.endUriDispatch();
                 org.mzgram.plugins.intents.IntentsDispatcher.dispatchAfter(pluginContext);
             }
             return;
@@ -564,6 +566,7 @@ public class Browser {
         intent.putExtra(android.provider.Browser.EXTRA_APPLICATION_ID, context.getPackageName());
         intent.putExtra(LaunchActivity.EXTRA_FORCE_NOT_INTERNAL_APPS, forceNotInternalForApps);
         intent.putExtra(LaunchActivity.EXTRA_FORCE_REQUEST, forceRequest);
+        org.mzgram.plugins.intents.IntentsDispatcher.markIfUriDispatching(intent);
         activity.onNewIntent(intent, progress);
         return true;
     }

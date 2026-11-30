@@ -77,7 +77,7 @@
     <string name="MZChatsMenuSave">Сохранить</string>
     <string name="MZChatsMenuRepeat">Повторить</string>
     <string name="MZChatsMenuClear">Очистить из кэша</string>
-    <string name="MZChatsMenuHistory">История сообщения</string>
+    <string name="MZChatsMenuHistory">Сообщения пользователя</string>
     <string name="MZChatsMenuReport">Пожаловаться</string>
     <string name="MZChatsMenuDetails">Подробности</string>
     <string name="MZChatsSeamlessSwitching">Бесшовное переключение</string>
@@ -193,4 +193,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Нажмите, чтобы загрузить</string>
     <string name="MZChatsWidgetPlaceholderLoading">Загрузка…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Предпросмотр отключён</string>
+    <string name="EnableMarkdown">Включить Markdown</string>
+    <string name="MZCrossAccountForwardDone">Переслано через %1$s</string>
+    <string name="MZCrossAccountForwardFailed">Не удалось переслать через %1$s: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">сообщения не дошли до другого аккаунта</string>
 </resources>

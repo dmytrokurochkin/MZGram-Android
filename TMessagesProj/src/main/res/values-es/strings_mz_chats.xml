@@ -185,4 +185,8 @@
     <string name="MZInlineDocArithmetic">Aritmética y funciones</string>
     <string name="MZInlineDocPercent">Porcentajes y abreviaturas</string>
     <string name="MZInlineTapToCopy">Toca un ejemplo para copiarlo.</string>
+    <string name="EnableMarkdown">Activar Markdown</string>
+    <string name="MZCrossAccountForwardDone">Reenviado mediante %1$s</string>
+    <string name="MZCrossAccountForwardFailed">No se pudo reenviar mediante %1$s: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">los mensajes no llegaron a la otra cuenta</string>
 </resources>

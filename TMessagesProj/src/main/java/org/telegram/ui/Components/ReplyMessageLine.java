@@ -38,8 +38,6 @@ import org.telegram.ui.Cells.ChatMessageCell;
 
 import java.util.ArrayList;
 
-import org.mzgram.ext.ExtConfig;
-
 public class ReplyMessageLine {
 
     private final RectF rectF = new RectF();
@@ -420,9 +418,6 @@ public class ReplyMessageLine {
             } else {
                 colorId = 0;
             }
-            if (!ExtConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool()) {
-                colorId = 0;
-            }
             if (mzReplyColors()) {
                 resolveColor(messageObject, colorId, resourcesProvider);
                 nameColor = color1;
@@ -477,9 +472,6 @@ public class ReplyMessageLine {
             } else {
                 colorId = 0;
             }
-            if (!ExtConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool()) {
-                colorId = 0;
-            }
             if (mzReplyColors()) {
                 resolveColor(messageObject.replyMessageObject, colorId, resourcesProvider);
                 nameColor = color1;
@@ -526,7 +518,7 @@ public class ReplyMessageLine {
         if ((type == TYPE_REPLY || type == TYPE_LINK || type == TYPE_CONTACT) && messageObject != null && messageObject.overrideLinkEmoji != -1) {
             emojiDocumentId = messageObject.overrideLinkEmoji;
         }
-        if (!ExtConfig.INSTANCE.getPremiumItemEmojiInReplies().Bool() || !mzReplyEmoji()) {
+        if (!mzReplyEmoji()) {
             emojiDocumentId = 0;
         }
         if (emojiDocumentId != 0 && emoji == null && parentView != null) {

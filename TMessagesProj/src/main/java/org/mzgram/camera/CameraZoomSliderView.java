@@ -16,7 +16,6 @@ import android.graphics.Shader;
 import android.os.Bundle;
 import android.util.AttributeSet;
 import android.util.SparseArray;
-import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
@@ -189,7 +188,6 @@ public abstract class CameraZoomSliderView extends View {
     private float lastTouchX;
     private float dragTick;
     private int dragPrimarySegment = Integer.MIN_VALUE;
-    private int lastHapticTick = Integer.MIN_VALUE;
     private int stickyTick = -1;
     private float stickyDistance;
     private float stickyFactor;
@@ -203,7 +201,6 @@ public abstract class CameraZoomSliderView extends View {
             if (!compactGestureDown || movedPastSlop || expanded) {
                 return;
             }
-            performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
             dragStartedFromCompact = true;
             beginDrag(downX);
             setExpanded(true, true);
@@ -857,7 +854,6 @@ public abstract class CameraZoomSliderView extends View {
         if (index == selectedToggleIndex && selectedShowsStopValue) {
             return;
         }
-        performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
         animateZoomTo(toggleStops[index], true, index);
     }
 
@@ -885,7 +881,6 @@ public abstract class CameraZoomSliderView extends View {
         lastTouchX = x;
         dragTick = zoomToTick(zoom);
         dragPrimarySegment = Integer.MIN_VALUE;
-        lastHapticTick = primaryTickIndices.length == 0 ? (int) Math.floor(dragTick) : Integer.MIN_VALUE;
         stickyTick = -1;
         stickyDistance = 0f;
         stickyFactor = 0f;
@@ -923,7 +918,6 @@ public abstract class CameraZoomSliderView extends View {
             } else if (segment != dragPrimarySegment) {
                 final int previous = dragPrimarySegment;
                 dragPrimarySegment = segment;
-                performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                 final float stickiness = calculateStickiness(velocity);
                 if (stickiness > 0f) {
                     final int anchor = Math.max(previous, segment);
@@ -947,9 +941,6 @@ public abstract class CameraZoomSliderView extends View {
         }
 
         final float target = clamp(tick - delta / tickSpacing, 0f, intervalCount);
-        if (primaryTickIndices.length == 0) {
-            performTickHaptic((int) Math.floor(target));
-        }
         setDragTick(target);
     }
 
@@ -962,14 +953,6 @@ public abstract class CameraZoomSliderView extends View {
             return 0f;
         }
         return (1000f - speed) / 900f * 0.7f;
-    }
-
-    private void performTickHaptic(int tick) {
-        if (lastHapticTick == tick) {
-            return;
-        }
-        lastHapticTick = tick;
-        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
 
     private void setDragTick(float tick) {
@@ -985,10 +968,7 @@ public abstract class CameraZoomSliderView extends View {
         animateZoomTo(tickToZoom(zoomToTick(zoom) + (x - rulerBounds.centerX()) / tickSpacing), true);
     }
 
-    private void finishDrag(boolean click, boolean haptic) {
-        if (click && haptic) {
-            performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-        }
+    private void finishDrag(boolean click) {
         dragging = false;
         compactGestureDown = false;
         dragStartedFromCompact = false;
@@ -1116,7 +1096,7 @@ public abstract class CameraZoomSliderView extends View {
                 if (tap) {
                     setZoomFromRulerTap(event.getX());
                 }
-                finishDrag(true, tap);
+                finishDrag(true);
             } else if (movedPastSlop || pressedToggleIndex < 0) {
                 clearTouchState();
             } else {
@@ -1134,7 +1114,7 @@ public abstract class CameraZoomSliderView extends View {
         if (action == MotionEvent.ACTION_CANCEL) {
             removeCallbacks(longPressRunnable);
             if (dragging) {
-                finishDrag(false, false);
+                finishDrag(false);
             } else {
                 clearTouchState();
             }

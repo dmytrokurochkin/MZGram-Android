@@ -52,7 +52,6 @@
     <string name="PluginsPythonSdkInfo">SDK jest dołączone do aplikacji, więc nie ma czego pobierać ani aktualizować.</string>
     <string name="PluginsLinks">Linki</string>
     <string name="PluginsDocumentation">Dokumentacja</string>
-    <string name="PluginsTrusted">Zaufane wtyczki</string>
     <string name="PluginsPoweredBy">Napędzane przez Chaquopy.</string>
     <string name="PluginsNotFound">Nie znaleziono wtyczek</string>
     <string name="EnablePluginsEngine">Włącz silnik wtyczek</string>
@@ -201,4 +200,20 @@ Wtyczka: %1$s
     <string name="PluginsDexLoaded">%1$s. Wtyczka go ładuje i uruchamia; to, co wywołuje, jest liczone w uprawnieniach poniżej i oznaczone „DEX”.</string>
     <string name="PluginsDexUnused">%1$s, ale nic we wtyczce go nie ładuje — ten kod nigdy się nie wykonuje.</string>
     <string name="PluginsDexClasses">Klasy: %1$s</string>
+    <string name="PluginsInstalledOpenSettings">Ustawienia</string>
+    <string name="PluginsNewBadge">Nowa</string>
+    <string name="PluginsSort">Sortuj</string>
+    <string name="PluginsSortByName">Według nazwy</string>
+    <string name="PluginsSortByInstallDate">Według daty instalacji</string>
+    <string name="PluginsSortBySize">Według rozmiaru</string>
+    <string name="PluginsSortByStatus">Według stanu</string>
+    <string name="PluginVersionValue">Wersja %1$s</string>
+    <string name="PluginRequired">Wymagane wtyczki</string>
+    <string name="PluginRequiredMissing">Nie zainstalowano</string>
+    <string name="PluginRequiredVersion">Wymaga wersji %1$s</string>
+    <string name="PluginRequiredDisabled">Zainstalowana, ale wyłączona</string>
+    <string name="PluginRequiredOutdated">Wersja %1$s, wymagana %2$s</string>
+    <string name="PluginRequiredDownload">Pobierz</string>
+    <string name="PluginRequiredUpdate">Aktualizuj</string>
+    <string name="PluginRequiredInstalled">Zainstalowana</string>
 </resources>

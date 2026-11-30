@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Баптау</string>
     <string name="TranscribeSetupCredentials">STT тіркелгі деректері бапталмаған</string>
     <string name="TranscribeSetupVosk">Офлайн модель жүктелмеген</string>
+    <string name="TranscribeProviderSystem">Жүйелік тану</string>
+    <string name="SystemSttService">Тану қызметі</string>
+    <string name="SystemSttServiceDefault">Жүйелік әдепкі</string>
+    <string name="SystemSttServiceNone">Тану қызметі табылмады</string>
+    <string name="SystemSttRequiresAndroid13">Аудиофайлды жүйелік тану үшін Android 13 немесе жаңарағы қажет</string>
 </resources>

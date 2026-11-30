@@ -257,4 +257,8 @@
     <string name="MZGuideHowPlugins">Дадаць плагіны</string>
     <string name="MZGuideHowLanguage">Змяніць мову</string>
     <string name="MZGuideHowUpdate">Абнавіць MZGram</string>
+    <string name="MZQrNotFoundInImage">На гэтым відарысе няма QR-кода</string>
+    <string name="MZClearIncompleteDownloads">Ачысціць незавершаныя спампоўкі</string>
+    <string name="MZClearIncompleteDownloadsTitle">Ачысціць незавершаныя спампоўкі?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Актыўныя і прыпыненыя спампоўкі будуць скасаваныя, а іх незавершаныя файлы выдаленыя.</string>
 </resources>

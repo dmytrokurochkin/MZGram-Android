@@ -17,16 +17,20 @@ import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.CheckBoxCell;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Locale;
 
 import org.mzgram.appearance.AppearanceConfig;
+import org.mzgram.feed.FeedChannelAvatarMenu;
 import org.mzgram.feed.FeedConfig;
 import org.mzgram.feed.FeedController;
 
@@ -113,8 +117,7 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
         FrameLayout contentView = new FrameLayout(context);
         contentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
 
-        listView = new UniversalRecyclerView(this, this::fillItems, this::onClick,
-                (item, view, position, x, y) -> false);
+        listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
         listView.setSections();
         listView.adapter.setApplyBackground(false);
         listView.setClipToPadding(false);
@@ -196,6 +199,19 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
             channels.sort(BY_TITLE);
             update();
         });
+    }
+
+    private void removeChannel(long dialogId) {
+        for (int i = 0; i < channels.size(); i++) {
+            if (-channels.get(i).id == dialogId) {
+                channels.remove(i);
+                break;
+            }
+        }
+        FeedConfig config = FeedConfig.getInstance(currentAccount);
+        config.removeExcluded(Collections.singleton(dialogId));
+        config.removeFromCategories(Collections.singleton(dialogId));
+        update();
     }
 
     private void update() {
@@ -321,6 +337,30 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
             FeedConfig.getInstance(currentAccount).setExcluded(-chat.id, !checked);
             setCheckedAndRefresh(item, checked);
         }
+    }
+
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
+        if (!(item.object instanceof TLRPC.Chat)) {
+            return false;
+        }
+        final TLRPC.Chat chat = (TLRPC.Chat) item.object;
+        final FeedConfig config = FeedConfig.getInstance(currentAccount);
+        final boolean hidden = config.isHiddenFromAll(-chat.id);
+        ItemOptions.makeOptions(this, view)
+                .setLongPressSelectionEnabled(false)
+                .add(R.drawable.msg_channel, getString(R.string.OpenChannel2),
+                        () -> presentFragment(ChatActivity.of(-chat.id)))
+                .add(hidden ? R.drawable.msg_select : R.drawable.menu_hide_gift,
+                        getString(hidden ? R.string.Show : R.string.FeedHideChannel),
+                        () -> {
+                            config.setExcluded(-chat.id, !hidden);
+                            update();
+                        })
+                .addIf(FeedChannelAvatarMenu.canLeave(chat), R.drawable.msg_leave,
+                        getString(R.string.LeaveChannelMenu), true,
+                        () -> FeedChannelAvatarMenu.leaveChannel(this, chat, () -> removeChannel(-chat.id), null))
+                .show();
+        return true;
     }
 
     private void setCheckedAndRefresh(UItem item, boolean checked) {

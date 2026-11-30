@@ -40,6 +40,9 @@
     <string name="MZAppearanceTabTitleStyleTextWithIcons">Names with Icons</string>
     <string name="MZAppearanceTabCounter">Notification Counter</string>
     <string name="MZAppearanceHideAllChats">Hide \"%1$s\" Tab</string>
+    <string name="MZAppearanceLocalPremiumFolderIcons">Allow Premium folder icons</string>
+    <string name="MZLocalFolderIconChoose">Choose custom emoji</string>
+    <string name="MZLocalFolderIconDeviceOnly">Custom emoji folder icons are visible only on this device.</string>
     <string name="MZAppearanceFoldersInfo">Icons are synchronized with your account.</string>
 
     <!-- App Navigation -->
@@ -121,6 +124,7 @@
     <string name="MZAppearanceNewChatHeaderStyle">Chat Header</string>
     <string name="MZAppearanceNewNavigationBarStyle">Navigation Bar</string>
     <string name="MZAppearanceM3ListItems">List Items</string>
+    <string name="MZAppearanceMd3QrScanner">QR Code &amp; Scanner (MD3)</string>
     <string name="MZAppearanceIosDesign" translatable="false">iOS Design</string>
     <string name="MZAppearanceIosNavigationBarStyle">Navigation Bar</string>
     <string name="MZAppearanceIosChatHeader">iOS Chat Header</string>

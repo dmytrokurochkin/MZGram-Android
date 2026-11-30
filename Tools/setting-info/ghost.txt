@@ -42,8 +42,8 @@ uk: Кожне ваше повідомлення приходить без зв�
 
 ## ghostScheduledSend GhostScheduledSend
 scene: cap|cap(i=sched)
-en: While “Don’t Send Online” is on, a message is sent as a scheduled one 12 seconds later, so sending it does not show you online. Bots, secret chats and Saved Messages are sent at once.
-uk: Коли увімкнено «Не надсилати онлайн-статус», повідомлення надсилається як заплановане через 12 секунд, тож надсилання не показує вас у мережі. Ботам, у секретні чати й «Збережене» надсилається одразу.
+en: While “Don’t Send Online” is on, a message is sent as a scheduled one 12 seconds later, so sending it does not show you online. This works in Saved Messages and chats with bots too; only secret chats are sent at once.
+uk: Коли увімкнено «Не надсилати онлайн-статус», повідомлення надсилається як заплановане через 12 секунд, тож надсилання не показує вас у мережі. Так працює і в «Збереженому», і в чатах з ботами; одразу надсилається лише в секретні чати.
 
 ## ghostShortcuts GhostModeInDrawer
 scene: cap|cap(i=ghost)

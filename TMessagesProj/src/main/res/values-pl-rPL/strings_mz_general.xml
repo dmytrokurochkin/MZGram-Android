@@ -232,4 +232,8 @@
     <string name="MZGuideHowPlugins">Dodać wtyczki</string>
     <string name="MZGuideHowLanguage">Zmienić język</string>
     <string name="MZGuideHowUpdate">Zaktualizować MZGram</string>
+    <string name="MZQrNotFoundInImage">Na tym obrazie nie ma kodu QR</string>
+    <string name="MZClearIncompleteDownloads">Wyczyść niedokończone pobrania</string>
+    <string name="MZClearIncompleteDownloadsTitle">Wyczyścić niedokończone pobrania?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Aktywne i wstrzymane pobrania zostaną anulowane, a ich niedokończone pliki usunięte.</string>
 </resources>

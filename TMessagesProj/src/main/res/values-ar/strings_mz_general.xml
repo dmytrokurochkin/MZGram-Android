@@ -259,4 +259,8 @@
     <string name="MZGuideHowPlugins">إضافة إضافات</string>
     <string name="MZGuideHowLanguage">تغيير اللغة</string>
     <string name="MZGuideHowUpdate">تحديث MZGram</string>
+    <string name="MZQrNotFoundInImage">لا يوجد رمز QR في هذه الصورة</string>
+    <string name="MZClearIncompleteDownloads">مسح التنزيلات غير المكتملة</string>
+    <string name="MZClearIncompleteDownloadsTitle">مسح التنزيلات غير المكتملة؟</string>
+    <string name="MZClearIncompleteDownloadsMessage">ستُلغى التنزيلات النشطة والمتوقفة مؤقتًا وتُحذف ملفاتها غير المكتملة.</string>
 </resources>

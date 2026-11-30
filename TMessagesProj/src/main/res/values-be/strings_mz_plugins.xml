@@ -188,4 +188,20 @@
     <string name="PluginsImportInvalid">Гэты файл не з\'яўляецца рэзервовай копіяй плагінаў</string>
     <string name="PluginsRetryHooks">Паўтарыць хукі</string>
     <string name="PluginsHooksBrokenInfo">Праграма двойчы ўпала падчас запуску рухавіка хукаў, таму хукі плагінаў выключаны. Націсніце, каб паспрабаваць зноў, — дзейнічае пасля перазапуску.</string>
+    <string name="PluginsInstalledOpenSettings">Налады</string>
+    <string name="PluginsNewBadge">Новы</string>
+    <string name="PluginsSort">Сартаванне</string>
+    <string name="PluginsSortByName">Па назве</string>
+    <string name="PluginsSortByInstallDate">Па даце ўсталявання</string>
+    <string name="PluginsSortBySize">Па памеры</string>
+    <string name="PluginsSortByStatus">Па стане</string>
+    <string name="PluginVersionValue">Версія %1$s</string>
+    <string name="PluginRequired">Патрэбныя плагіны</string>
+    <string name="PluginRequiredMissing">Не ўсталяваны</string>
+    <string name="PluginRequiredVersion">Патрэбна версія %1$s</string>
+    <string name="PluginRequiredDisabled">Усталяваны, але выключаны</string>
+    <string name="PluginRequiredOutdated">Версія %1$s, патрэбна %2$s</string>
+    <string name="PluginRequiredDownload">Спампаваць</string>
+    <string name="PluginRequiredUpdate">Абнавіць</string>
+    <string name="PluginRequiredInstalled">Усталяваны</string>
 </resources>

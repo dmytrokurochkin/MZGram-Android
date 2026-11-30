@@ -188,4 +188,20 @@
     <string name="PluginsImportInvalid">Bu dosya bir eklenti yedeği değil</string>
     <string name="PluginsRetryHooks">Kancaları yeniden dene</string>
     <string name="PluginsHooksBrokenInfo">Uygulama kanca motorunu başlatırken iki kez çöktü, bu yüzden eklenti kancaları kapatıldı. Yeniden denemek için dokunun — yeniden başlatmadan sonra geçerli olur.</string>
+    <string name="PluginsInstalledOpenSettings">Ayarlar</string>
+    <string name="PluginsNewBadge">Yeni</string>
+    <string name="PluginsSort">Sırala</string>
+    <string name="PluginsSortByName">Ada göre</string>
+    <string name="PluginsSortByInstallDate">Yükleme tarihine göre</string>
+    <string name="PluginsSortBySize">Boyuta göre</string>
+    <string name="PluginsSortByStatus">Duruma göre</string>
+    <string name="PluginVersionValue">Sürüm %1$s</string>
+    <string name="PluginRequired">Gerekli eklentiler</string>
+    <string name="PluginRequiredMissing">Yüklü değil</string>
+    <string name="PluginRequiredVersion">%1$s sürümü gerekli</string>
+    <string name="PluginRequiredDisabled">Yüklü, ancak devre dışı</string>
+    <string name="PluginRequiredOutdated">Sürüm %1$s, gereken %2$s</string>
+    <string name="PluginRequiredDownload">İndir</string>
+    <string name="PluginRequiredUpdate">Güncelle</string>
+    <string name="PluginRequiredInstalled">Yüklü</string>
 </resources>

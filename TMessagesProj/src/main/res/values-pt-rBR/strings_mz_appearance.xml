@@ -134,4 +134,5 @@
     <string name="MZStartupFolderSet">**%1$s** abrirá ao iniciar</string>
     <string name="MZStartupFolderReset">A primeira pasta abrirá ao iniciar</string>
     <string name="MZAppearanceIosDesign">Design do iOS</string>
+    <string name="MZAppearanceMd3QrScanner">Código QR e leitor (MD3)</string>
 </resources>

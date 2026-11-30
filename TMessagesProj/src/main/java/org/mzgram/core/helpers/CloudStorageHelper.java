@@ -14,8 +14,9 @@ import java.util.HashMap;
 public class CloudStorageHelper extends AccountInstance {
 
     private static final CloudStorageHelper[] Instance = new CloudStorageHelper[UserConfig.MAX_ACCOUNT_COUNT];
-    private static final long WEBVIEW_BOT_ID = 8856509355L;
-    private static final String WEBVIEW_BOT = "exteralesscloudbot";
+    // MZGram's own bot: Telegram keeps the settings in this bot's per-user cloud storage, nothing runs on a server
+    private static final long WEBVIEW_BOT_ID = 9215156012L;
+    private static final String WEBVIEW_BOT = "MZGramSyncBot";
 
     private final Gson gson = new Gson();
 

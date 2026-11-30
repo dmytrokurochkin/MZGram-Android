@@ -2992,11 +2992,37 @@ public class EmojiView extends FrameLayout implements
         return mzFlatBarColorKey != -1 ? 0x40 : 20;
     }
 
+    private boolean mzFlatBarIsDrawn() {
+        return mzFlatBarColorKey != -1 && needEmojiSearch && bottomTabContainer != null && bottomTabContainer.getVisibility() == View.VISIBLE;
+    }
+
+    /** Where the bar was put the last time this view was drawn: NaN until it is drawn. */
+    private float mzFlatBarDrawnTop = Float.NaN;
+    private float mzFlatBarDrawnAlpha = Float.NaN;
+    private boolean mzDispatchingDraw;
+
+    /**
+     * MZGram: the bar is a rect in this view's own drawing, while the row above it moves only by its translation, which
+     * redraws the row and not this view. When the panel opened again, the bar stayed where the first frame of the
+     * opening put it, at the top, and covered the whole panel: only the row of Emoji/GIFs/Stickers was seen. Redraw
+     * this view when the row is not where the bar was drawn.
+     */
+    private void checkMzFlatBarPosition() {
+        if (mzDispatchingDraw || !mzFlatBarIsDrawn()) {
+            return;
+        }
+        if (bottomTabContainer.getY() != mzFlatBarDrawnTop || bottomTabContainer.getAlpha() != mzFlatBarDrawnAlpha) {
+            invalidate();
+        }
+    }
+
     private void drawMzFlatBottomBar(Canvas canvas) {
-        if (mzFlatBarColorKey == -1 || !needEmojiSearch || bottomTabContainer == null || bottomTabContainer.getVisibility() != View.VISIBLE) {
+        if (!mzFlatBarIsDrawn()) {
             return;
         }
         final float top = bottomTabContainer.getY();
+        mzFlatBarDrawnTop = top;
+        mzFlatBarDrawnAlpha = bottomTabContainer.getAlpha();
         if (top >= getMeasuredHeight()) {
             return;
         }
@@ -4677,6 +4703,7 @@ public class EmojiView extends FrameLayout implements
             if (needEmojiSearch) {
                 bulletinContainer.setTranslationY(bottomTabMainTranslation + bottomTabAdditionalTranslation);
             }
+            checkMzFlatBarPosition();
         }
     }
 
@@ -4718,7 +4745,10 @@ public class EmojiView extends FrameLayout implements
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
+        // the bar is drawn below with the row where it is now, no need to ask for one more frame
+        mzDispatchingDraw = true;
         updateBottomTabContainerPosition();
+        mzDispatchingDraw = false;
         super.dispatchDraw(canvas);
     }
 

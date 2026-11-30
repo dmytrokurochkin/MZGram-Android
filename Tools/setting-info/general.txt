@@ -4,21 +4,61 @@
 scene: cap|cap(i=translate)
 en: Opens the translator settings: which service translates, into which language, and where the Translate button appears.
 uk: Відкриває налаштування перекладача: який сервіс перекладає, якою мовою і де з’являється кнопка «Перекласти».
+es: Abre los ajustes del traductor: qué servicio traduce, a qué idioma y dónde aparece el botón Traducir.
+de: Öffnet die Übersetzer-Einstellungen: welcher Dienst übersetzt, in welche Sprache und wo die Übersetzen-Taste erscheint.
+fr: Ouvre les réglages du traducteur : quel service traduit, vers quelle langue et où apparaît le bouton Traduire.
+pt: Abre as configurações do tradutor: qual serviço traduz, para qual idioma e onde aparece o botão Traduzir.
+pl: Otwiera ustawienia tłumacza: która usługa tłumaczy, na jaki język i gdzie pojawia się przycisk Przetłumacz.
+tr: Çevirmen ayarlarını açar: hangi hizmetin çevireceği, hangi dile ve Çevir düğmesinin nerede görüneceği.
+ru: Открывает настройки переводчика: какой сервис переводит, на какой язык и где появляется кнопка «Перевести».
+be: Адкрывае налады перакладчыка: які сэрвіс перакладае, на якую мову і дзе з'яўляецца кнопка «Перакласці».
+kk: Аудармашы баптауларын ашады: қай қызмет аударады, қай тілге және «Аудару» түймесі қай жерде шығады.
+ar: يفتح إعدادات المترجم: أي خدمة تترجم، وإلى أي لغة، وأين يظهر زر الترجمة.
 
 ## translateInSheet
 scene: chat|hdr|in(l=2,t,-tr)|out(l=1,t,k)
 en: Translate opens a separate window, like in the official app, where you can switch the translation service. When this is off, the translation appears right inside the message.
 uk: «Перекласти» відкриває окреме вікно, як в офіційному застосунку, де можна змінити сервіс перекладу. Коли це вимкнено, переклад з’являється просто в повідомленні.
+es: Traducir abre una ventana aparte, como en la app oficial, donde puedes cambiar el servicio de traducción. Si está desactivado, la traducción aparece dentro del mensaje.
+de: Übersetzen öffnet ein eigenes Fenster wie in der offiziellen App, in dem du den Übersetzungsdienst wechseln kannst. Ist es aus, erscheint die Übersetzung direkt in der Nachricht.
+fr: Traduire ouvre une fenêtre séparée, comme dans l’app officielle, où vous pouvez changer de service de traduction. Si c’est désactivé, la traduction s’affiche dans le message même.
+pt: Traduzir abre uma janela separada, como no app oficial, onde você pode trocar o serviço de tradução. Desativado, a tradução aparece dentro da mensagem.
+pl: Przetłumacz otwiera osobne okno, jak w oficjalnej aplikacji, w którym możesz zmienić usługę tłumaczenia. Gdy wyłączone, tłumaczenie pojawia się wewnątrz wiadomości.
+tr: Çevir, resmî uygulamadaki gibi çeviri hizmetini değiştirebileceğiniz ayrı bir pencere açar. Kapalıyken çeviri doğrudan mesajın içinde görünür.
+ru: «Перевести» открывает отдельное окно, как в официальном приложении, где можно сменить сервис перевода. Когда выключено, перевод появляется прямо в сообщении.
+be: «Перакласці» адкрывае асобнае акно, як у афіцыйнай праграме, дзе можна змяніць сэрвіс перакладу. Калі выключана, пераклад з'яўляецца проста ў паведамленні.
+kk: «Аудару» ресми қолданбадағыдай аударма қызметін ауыстыруға болатын бөлек терезе ашады. Өшірулі болса, аударма тікелей хабардың ішінде шығады.
+ar: تفتح الترجمة نافذة منفصلة، كما في التطبيق الرسمي، يمكنك فيها تبديل خدمة الترجمة. عند الإيقاف تظهر الترجمة داخل الرسالة مباشرة.
 
 ## disableNumberRounding DisableNumberRounding
 scene: cap|cap(i=views,*t=1.2K,+t=1 234)
 en: Numbers of views, members and subscribers are shown in full, for example 1 234 instead of 1.2K.
 uk: Кількість переглядів, учасників і підписників показується повністю, наприклад 1 234 замість 1,2 тис.
+es: Las cifras de vistas, miembros y suscriptores se muestran completas, por ejemplo 1 234 en lugar de 1,2K.
+de: Zahlen von Aufrufen, Mitgliedern und Abonnenten werden vollständig gezeigt, zum Beispiel 1 234 statt 1,2K.
+fr: Les nombres de vues, de membres et d’abonnés s’affichent en entier, par exemple 1 234 au lieu de 1,2 k.
+pt: Números de visualizações, membros e inscritos aparecem completos, por exemplo 1 234 em vez de 1,2 mil.
+pl: Liczby wyświetleń, członków i subskrybentów są pokazywane w całości, na przykład 1 234 zamiast 1,2 tys.
+tr: Görüntülenme, üye ve abone sayıları tam gösterilir, örneğin 1,2B yerine 1 234.
+ru: Числа просмотров, участников и подписчиков показываются полностью, например 1 234 вместо 1,2K.
+be: Лічбы праглядаў, удзельнікаў і падпісчыкаў паказваюцца цалкам, напрыклад 1 234 замест 1,2K.
+kk: Қаралым, мүше және жазылушы сандары толық көрсетіледі, мысалы 1,2K орнына 1 234.
+ar: تُعرض أعداد المشاهدات والأعضاء والمشتركين كاملة، مثلًا 1 234 بدل 1.2K.
 
 ## formatTimeWithSeconds showSeconds
 scene: chat|hdr|in(l=2,*t=12:34,+t=12:34:56)|out(l=1,*t=12:35,+t=12:35:08,k)
 en: Message times show seconds too, for example 12:34:56 instead of 12:34.
 uk: Час повідомлень показується із секундами, наприклад 12:34:56 замість 12:34.
+es: La hora de los mensajes muestra también los segundos, por ejemplo 12:34:56 en lugar de 12:34.
+de: Nachrichtenzeiten zeigen auch Sekunden, zum Beispiel 12:34:56 statt 12:34.
+fr: L’heure des messages affiche aussi les secondes, par exemple 12:34:56 au lieu de 12:34.
+pt: A hora das mensagens mostra também os segundos, por exemplo 12:34:56 em vez de 12:34.
+pl: Godziny wiadomości pokazują też sekundy, na przykład 12:34:56 zamiast 12:34.
+tr: Mesaj saatleri saniyeleri de gösterir, örneğin 12:34 yerine 12:34:56.
+ru: Время сообщений показывает и секунды, например 12:34:56 вместо 12:34.
+be: Час паведамленняў паказвае і секунды, напрыклад 12:34:56 замест 12:34.
+kk: Хабар уақыты секундтарды да көрсетеді, мысалы 12:34 орнына 12:34:56.
+ar: تعرض أوقات الرسائل الثواني أيضًا، مثلًا 12:34:56 بدل 12:34.
 
 ## nameOrder NameOrder
 scene: cap|cap(i=username,*t=Shevchenko Taras,+t=Taras Shevchenko)
@@ -26,121 +66,371 @@ labels.en: Last name first|First name first
 labels.uk: Спочатку прізвище|Спочатку ім’я
 en: In which order names of people are written in the whole app: first name, then last name, or the other way round.
 uk: У якому порядку пишуться імена людей у всьому застосунку: спочатку ім’я, потім прізвище, або навпаки.
+es: En qué orden se escriben los nombres de las personas en toda la app: nombre y luego apellido, o al revés.
+labels.es: Apellido primero|Nombre primero
+de: In welcher Reihenfolge Namen in der ganzen App geschrieben werden: Vorname, dann Nachname, oder umgekehrt.
+labels.de: Nachname zuerst|Vorname zuerst
+fr: Dans quel ordre les noms des personnes s’écrivent dans toute l’app : prénom puis nom, ou l’inverse.
+labels.fr: Nom d’abord|Prénom d’abord
+pt: Em que ordem os nomes das pessoas são escritos no app inteiro: nome e depois sobrenome, ou ao contrário.
+labels.pt: Sobrenome primeiro|Nome primeiro
+pl: W jakiej kolejności zapisywane są imiona i nazwiska w całej aplikacji: imię, potem nazwisko, albo odwrotnie.
+labels.pl: Najpierw nazwisko|Najpierw imię
+tr: Tüm uygulamada kişi adlarının hangi sırayla yazılacağı: önce ad sonra soyadı veya tersi.
+labels.tr: Önce soyadı|Önce ad
+ru: В каком порядке пишутся имена людей во всём приложении: имя, затем фамилия, или наоборот.
+labels.ru: Сначала фамилия|Сначала имя
+be: У якім парадку пішуцца імёны людзей ва ўсёй праграме: імя, потым прозвішча, або наадварот.
+labels.be: Спачатку прозвішча|Спачатку імя
+kk: Бүкіл қолданбада адамдардың аты-жөні қандай ретпен жазылады: алдымен аты, сосын тегі, не керісінше.
+labels.kk: Алдымен тегі|Алдымен аты
+ar: بأي ترتيب تُكتب أسماء الأشخاص في التطبيق كله: الاسم الأول ثم اسم العائلة، أو العكس.
+labels.ar: اسم العائلة أولًا|الاسم الأول أولًا
 
 ## inAppVibration
 scene: cap|cap(i=phone)
 en: The phone gives a short vibration when you hold a chat or a message, or drag something in a list. When this is off, the app does not vibrate.
 uk: Телефон коротко вібрує, коли ви утримуєте чат чи повідомлення або перетягуєте щось у списку. Коли це вимкнено, застосунок не вібрує.
+es: El teléfono vibra brevemente al mantener pulsado un chat o un mensaje, o al arrastrar algo en una lista. Si está desactivado, la app no vibra.
+de: Das Telefon vibriert kurz, wenn du einen Chat oder eine Nachricht hältst oder etwas in einer Liste ziehst. Ist es aus, vibriert die App nicht.
+fr: Le téléphone vibre brièvement quand vous maintenez un chat ou un message, ou glissez quelque chose dans une liste. Si c’est désactivé, l’app ne vibre pas.
+pt: O telefone vibra rapidamente quando você segura um chat ou uma mensagem, ou arrasta algo numa lista. Desativado, o app não vibra.
+pl: Telefon krótko wibruje, gdy przytrzymasz czat lub wiadomość albo przeciągasz coś na liście. Gdy wyłączone, aplikacja nie wibruje.
+tr: Bir sohbete veya mesaja basılı tuttuğunuzda ya da listede bir şeyi sürüklediğinizde telefon kısa bir titreşim verir. Kapalıyken uygulama titreşmez.
+ru: Телефон коротко вибрирует, когда вы удерживаете чат или сообщение либо перетаскиваете что-то в списке. Когда выключено, приложение не вибрирует.
+be: Тэлефон коратка вібруе, калі вы ўтрымліваеце чат ці паведамленне або перацягваеце нешта ў спісе. Калі выключана, праграма не вібруе.
+kk: Чатты не хабарды басып тұрғанда не тізімде бір нәрсені сүйрегенде телефон қысқа дірілдейді. Өшірулі болса, қолданба дірілдемейді.
+ar: يهتز الهاتف اهتزازًا قصيرًا عند الضغط المطول على محادثة أو رسالة أو سحب شيء في قائمة. عند الإيقاف لا يهتز التطبيق.
 
 ## filterZalgo ZalgoFilter
 scene: cap|cap(i=edit,*t=H̸̢e̶̡l̷͈l̸̰o̵̧,+t=Hello)
 en: Removes the piles of extra marks that make some text look broken or creep over other lines. The words themselves stay.
 uk: Прибирає нагромадження зайвих знаків, через які текст виглядає зіпсованим або налазить на інші рядки. Самі слова лишаються.
+es: Quita los montones de marcas extra que hacen que algunos textos se vean rotos o invadan otras líneas. Las palabras se mantienen.
+de: Entfernt die Haufen zusätzlicher Zeichen, die manchen Text kaputt aussehen lassen oder über andere Zeilen kriechen. Die Wörter selbst bleiben.
+fr: Retire les amas de signes en plus qui font paraître certains textes cassés ou débordent sur d’autres lignes. Les mots eux-mêmes restent.
+pt: Remove os montes de marcas extras que fazem alguns textos parecerem quebrados ou invadirem outras linhas. As palavras ficam.
+pl: Usuwa stosy dodatkowych znaków, przez które niektóre teksty wyglądają na zepsute lub nachodzą na inne wiersze. Same słowa zostają.
+tr: Bazı metinleri bozuk gösteren veya diğer satırların üstüne taşan fazla işaret yığınlarını kaldırır. Kelimelerin kendisi kalır.
+ru: Убирает нагромождения лишних знаков, из-за которых текст выглядит сломанным или наползает на другие строки. Сами слова остаются.
+be: Прыбірае нагрувашчванні лішніх знакаў, праз якія тэкст выглядае зламаным або напаўзае на іншыя радкі. Самі словы застаюцца.
+kk: Кейбір мәтінді бұзылған етіп көрсететін не басқа жолдарға шығып кететін артық белгілер үйіндісін алып тастайды. Сөздердің өзі қалады.
+ar: يزيل أكوام العلامات الزائدة التي تجعل بعض النصوص تبدو مكسورة أو تزحف فوق أسطر أخرى. تبقى الكلمات نفسها.
 
 ## downloadSpeed
 scene: cap|cap(i=download)
 en: Makes files download faster: Off, Fast or Ultra. “Ultra” is the fastest but can drain the battery or cause problems on some networks.
 uk: Пришвидшує завантаження файлів: «Вимк.», «Швидко» чи «Ультра». «Ультра» найшвидше, але може садити батарею чи заважати деяким мережам.
+es: Hace que los archivos se descarguen más rápido: Desactivado, Rápido o Ultra. «Ultra» es el más rápido, pero puede gastar batería o dar problemas en algunas redes.
+de: Lässt Dateien schneller herunterladen: Aus, Schnell oder Ultra. „Ultra“ ist am schnellsten, kann aber den Akku leeren oder in manchen Netzen Probleme machen.
+fr: Accélère le téléchargement des fichiers : Désactivé, Rapide ou Ultra. « Ultra » est le plus rapide mais peut vider la batterie ou poser problème sur certains réseaux.
+pt: Faz os arquivos baixarem mais rápido: Desativado, Rápido ou Ultra. "Ultra" é o mais rápido, mas pode gastar bateria ou causar problemas em algumas redes.
+pl: Przyspiesza pobieranie plików: Wyłączone, Szybko lub Ultra. „Ultra” jest najszybsze, ale może rozładowywać baterię lub sprawiać problemy w niektórych sieciach.
+tr: Dosyaların daha hızlı inmesini sağlar: Kapalı, Hızlı veya Ultra. "Ultra" en hızlısıdır ama pili tüketebilir veya bazı ağlarda sorun çıkarabilir.
+ru: Ускоряет скачивание файлов: Выкл., Быстро или Ультра. «Ультра» быстрее всего, но может сажать батарею или вызывать проблемы в некоторых сетях.
+be: Паскарае спампоўванне файлаў: Выкл., Хутка або Ультра. «Ультра» найхутчэйшы, але можа садзіць батарэю або выклікаць праблемы ў некаторых сетках.
+kk: Файлдарды жылдамырақ жүктейді: Өшірулі, Жылдам не Ультра. «Ультра» ең жылдамы, бірақ батареяны отырғызуы не кейбір желілерде мәселе тудыруы мүмкін.
+ar: يسرّع تنزيل الملفات: متوقف أو سريع أو فائق. «فائق» هو الأسرع لكنه قد يستنزف البطارية أو يسبب مشاكل في بعض الشبكات.
 
 ## uploadBoost
 scene: cap|cap(i=send)
 en: Files you send are uploaded in bigger pieces, so they go faster but use more mobile data.
 uk: Файли, які ви надсилаєте, вивантажуються більшими частинами, тож швидше, але з більшою витратою мобільного інтернету.
+es: Los archivos que envías se suben en trozos más grandes, así van más rápido pero gastan más datos móviles.
+de: Gesendete Dateien werden in größeren Stücken hochgeladen, sodass sie schneller gehen, aber mehr mobile Daten verbrauchen.
+fr: Les fichiers que vous envoyez partent en plus gros morceaux : plus rapides, mais plus de données mobiles.
+pt: Os arquivos que você envia sobem em pedaços maiores, então vão mais rápido, mas gastam mais dados móveis.
+pl: Wysyłane pliki są wgrywane w większych kawałkach, więc idą szybciej, ale zużywają więcej danych komórkowych.
+tr: Gönderdiğiniz dosyalar daha büyük parçalar halinde yüklenir; daha hızlı gider ama daha çok mobil veri harcar.
+ru: Отправляемые файлы загружаются большими кусками: так быстрее, но тратится больше мобильного трафика.
+be: Адпраўленыя файлы загружаюцца большымі кавалкамі: так хутчэй, але расходуецца больш мабільнага трафіку.
+kk: Жіберетін файлдарыңыз үлкенірек бөліктермен жүктеледі, сонда жылдамырақ, бірақ мобильді трафикті көбірек жұмсайды.
+ar: تُرفع الملفات التي ترسلها بقطع أكبر، فتذهب أسرع لكنها تستهلك بيانات جوال أكثر.
 
 ## IPv6
 scene: cap|cap(i=data,t=IPv6)
 en: Connects using the newer kind of internet address when your network has it. Turn it off if chats stop loading.
 uk: Підключається через новіший тип інтернет-адрес, якщо мережа його має. Вимкніть, якщо чати перестали завантажуватися.
+es: Se conecta usando el tipo de dirección de internet más nuevo cuando tu red lo tiene. Desactívalo si los chats dejan de cargar.
+de: Verbindet über die neuere Art von Internetadresse, wenn dein Netz sie hat. Schalte es aus, wenn Chats nicht mehr laden.
+fr: Se connecte avec le type d’adresse internet plus récent quand votre réseau l’a. Désactivez-le si les chats ne se chargent plus.
+pt: Conecta usando o tipo mais novo de endereço de internet quando sua rede tem. Desative se os chats pararem de carregar.
+pl: Łączy się przez nowszy rodzaj adresu internetowego, gdy twoja sieć go ma. Wyłącz, jeśli czaty przestaną się ładować.
+tr: Ağınızda varsa daha yeni tür internet adresiyle bağlanır. Sohbetler yüklenmemeye başlarsa kapatın.
+ru: Подключается через более новый тип интернет-адреса, когда он есть в вашей сети. Выключите, если чаты перестали загружаться.
+be: Падключаецца праз навейшы тып інтэрнэт-адраса, калі ён ёсць у вашай сетцы. Выключыце, калі чаты перасталі загружацца.
+kk: Желіңізде болса, интернет мекенжайының жаңарақ түрі арқылы қосылады. Чаттар жүктелмей қалса, өшіріңіз.
+ar: يتصل باستخدام النوع الأحدث من عناوين الإنترنت حين تدعمه شبكتك. أوقفه إذا توقفت المحادثات عن التحميل.
 
 ## dnsType DnsType
 scene: cap|cap(i=data,t=DNS)
 en: How the app finds the addresses of Telegram servers: the usual Telegram way, over an encrypted connection (DNS over HTTPS), through your phone’s settings (System) or through your own server (Custom DoH). Change it only if the app cannot connect.
 uk: Як застосунок знаходить адреси серверів Telegram: звичайним способом Telegram, через зашифроване з’єднання (DNS over HTTPS), через налаштування телефона («Системний») або через ваш власний сервер («Власний DoH»). Змінюйте, лише якщо застосунок не може під’єднатися.
+es: Cómo encuentra la app las direcciones de los servidores de Telegram: a la manera habitual de Telegram, por una conexión cifrada (DNS sobre HTTPS), con los ajustes del teléfono (Sistema) o con tu propio servidor (DoH propio). Cámbialo solo si la app no puede conectarse.
+de: Wie die App die Adressen der Telegram-Server findet: auf dem üblichen Telegram-Weg, über eine verschlüsselte Verbindung (DNS over HTTPS), über die Einstellungen deines Telefons (System) oder über deinen eigenen Server (Eigenes DoH). Ändere es nur, wenn die App keine Verbindung bekommt.
+fr: Comment l’app trouve les adresses des serveurs Telegram : à la façon habituelle de Telegram, par une connexion chiffrée (DNS over HTTPS), via les réglages du téléphone (Système) ou via votre propre serveur (DoH personnalisé). Ne le changez que si l’app ne se connecte pas.
+pt: Como o app encontra os endereços dos servidores do Telegram: do jeito comum do Telegram, por uma conexão criptografada (DNS sobre HTTPS), pelas configurações do telefone (Sistema) ou pelo seu próprio servidor (DoH próprio). Mude só se o app não conseguir conectar.
+pl: Jak aplikacja znajduje adresy serwerów Telegrama: zwykłym sposobem Telegrama, przez szyfrowane połączenie (DNS over HTTPS), przez ustawienia telefonu (System) lub przez własny serwer (Własny DoH). Zmień tylko, jeśli aplikacja nie może się połączyć.
+tr: Uygulamanın Telegram sunucularının adreslerini nasıl bulduğu: olağan Telegram yoluyla, şifreli bağlantıyla (HTTPS üzerinden DNS), telefonunuzun ayarlarıyla (Sistem) veya kendi sunucunuzla (Özel DoH). Yalnızca uygulama bağlanamıyorsa değiştirin.
+ru: Как приложение находит адреса серверов Telegram: обычным способом Telegram, через зашифрованное соединение (DNS over HTTPS), через настройки телефона (Системный) или через ваш сервер (Свой DoH). Меняйте, только если приложение не может подключиться.
+be: Як праграма знаходзіць адрасы сервераў Telegram: звычайным спосабам Telegram, праз зашыфраванае злучэнне (DNS over HTTPS), праз налады тэлефона (Сістэмны) або праз ваш сервер (Свой DoH). Мяняйце, толькі калі праграма не можа падключыцца.
+kk: Қолданба Telegram серверлерінің мекенжайларын қалай табады: Telegram-ның әдеттегі жолымен, шифрланған байланыс арқылы (DNS over HTTPS), телефон баптаулары арқылы (Жүйелік) не өз серверіңіз арқылы (Өз DoH). Қолданба қосыла алмаса ғана өзгертіңіз.
+ar: كيف يجد التطبيق عناوين خوادم Telegram: بطريقة Telegram المعتادة، أو عبر اتصال مشفر (DNS عبر HTTPS)، أو عبر إعدادات هاتفك (النظام)، أو عبر خادمك الخاص (DoH مخصص). غيّره فقط إن لم يستطع التطبيق الاتصال.
 
 ## customDoH CustomDoH
 scene: cap|cap(i=link,t=DoH)
 en: The address of your own DNS-over-HTTPS server, for example https://1.0.0.1/dns-query. You can write several, separated by commas.
 uk: Адреса вашого власного сервера DNS over HTTPS, наприклад https://1.0.0.1/dns-query. Можна вписати кілька через кому.
+es: La dirección de tu propio servidor DNS sobre HTTPS, por ejemplo https://1.0.0.1/dns-query. Puedes escribir varias separadas por comas.
+de: Die Adresse deines eigenen DNS-over-HTTPS-Servers, zum Beispiel https://1.0.0.1/dns-query. Du kannst mehrere durch Kommas getrennt angeben.
+fr: L’adresse de votre propre serveur DNS over HTTPS, par exemple https://1.0.0.1/dns-query. Vous pouvez en écrire plusieurs, séparées par des virgules.
+pt: O endereço do seu próprio servidor DNS sobre HTTPS, por exemplo https://1.0.0.1/dns-query. Você pode escrever vários, separados por vírgulas.
+pl: Adres twojego serwera DNS over HTTPS, na przykład https://1.0.0.1/dns-query. Możesz wpisać kilka, oddzielając przecinkami.
+tr: Kendi HTTPS üzerinden DNS sunucunuzun adresi, örneğin https://1.0.0.1/dns-query. Virgülle ayırarak birkaç tane yazabilirsiniz.
+ru: Адрес вашего сервера DNS over HTTPS, например https://1.0.0.1/dns-query. Можно указать несколько через запятую.
+be: Адрас вашага сервера DNS over HTTPS, напрыклад https://1.0.0.1/dns-query. Можна ўказаць некалькі праз коску.
+kk: Өз DNS over HTTPS серверіңіздің мекенжайы, мысалы https://1.0.0.1/dns-query. Үтірмен бөліп бірнешеуін жазуға болады.
+ar: عنوان خادم DNS عبر HTTPS الخاص بك، مثلًا https://1.0.0.1/dns-query. يمكنك كتابة عدة عناوين مفصولة بفواصل.
 
 ## saveToChatSubfolder SaveToChatSubfolder
 scene: cap|cap(i=files)
 en: Files you save go into a separate folder named after the chat they came from, instead of all into one folder.
 uk: Збережені файли потрапляють в окрему папку з назвою чату, з якого вони, а не всі в одну папку.
+es: Los archivos que guardas van a una carpeta aparte con el nombre del chat del que vienen, en lugar de todos a una sola carpeta.
+de: Gespeicherte Dateien kommen in einen eigenen Ordner, benannt nach dem Chat, aus dem sie stammen, statt alle in einen Ordner.
+fr: Les fichiers enregistrés vont dans un dossier séparé au nom du chat d’où ils viennent, au lieu d’un seul dossier pour tous.
+pt: Os arquivos que você salva vão para uma pasta separada com o nome do chat de onde vieram, em vez de todos numa só pasta.
+pl: Zapisywane pliki trafiają do osobnego folderu nazwanego od czatu, z którego pochodzą, zamiast wszystkie do jednego folderu.
+tr: Kaydettiğiniz dosyalar hepsi tek klasöre değil, geldikleri sohbetin adını taşıyan ayrı bir klasöre gider.
+ru: Сохраняемые файлы попадают в отдельную папку с названием чата, из которого они пришли, а не все в одну папку.
+be: Захаваныя файлы трапляюць у асобную папку з назвай чата, з якога яны прыйшлі, а не ўсе ў адну папку.
+kk: Сақтаған файлдарыңыз бәрі бір қалтаға емес, келген чатының атымен аталған бөлек қалтаға түседі.
+ar: تذهب الملفات التي تحفظها إلى مجلد منفصل باسم المحادثة التي جاءت منها، بدل وضعها كلها في مجلد واحد.
 
 ## savePath customSavePath
 scene: cap|cap(i=storage,t=Downloads/MZGram)
 en: The name of the folder inside Downloads where saved files are placed. Only letters, digits, spaces, dot, dash and underscore.
 uk: Назва папки в «Завантаженнях», куди потрапляють збережені файли. Лише літери, цифри, пробіли, крапка, дефіс і підкреслення.
+es: El nombre de la carpeta dentro de Descargas donde se ponen los archivos guardados. Solo letras, cifras, espacios, punto, guion y guion bajo.
+de: Der Name des Ordners in Downloads, in den gespeicherte Dateien kommen. Nur Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich.
+fr: Le nom du dossier dans Téléchargements où sont placés les fichiers enregistrés. Seulement lettres, chiffres, espaces, point, tiret et tiret bas.
+pt: O nome da pasta dentro de Downloads onde os arquivos salvos ficam. Só letras, dígitos, espaços, ponto, hífen e sublinhado.
+pl: Nazwa folderu w Pobranych, do którego trafiają zapisane pliki. Tylko litery, cyfry, spacje, kropka, myślnik i podkreślnik.
+tr: İndirilenler içinde kaydedilen dosyaların konduğu klasörün adı. Yalnızca harf, rakam, boşluk, nokta, tire ve alt çizgi.
+ru: Название папки внутри «Загрузок», куда кладутся сохранённые файлы. Только буквы, цифры, пробелы, точка, дефис и подчёркивание.
+be: Назва папкі ўнутры «Спампоўванняў», куды кладуцца захаваныя файлы. Толькі літары, лічбы, прабелы, кропка, злучок і падкрэсліванне.
+kk: Сақталған файлдар салынатын «Жүктеулер» ішіндегі қалтаның атауы. Тек әріптер, цифрлар, бос орындар, нүкте, сызықша және астын сызу.
+ar: اسم المجلد داخل التنزيلات الذي توضع فيه الملفات المحفوظة. حروف وأرقام ومسافات ونقطة وشرطة وشرطة سفلية فقط.
 
 ## botPrivacyAccount MZBotPrivacyAccount
 scene: cap|cap(i=bot)
 en: New private conversations with bots go through the account you choose here, or the app asks each time. Bots you already talked to keep their accounts. This keeps accounts apart, but it does not make you anonymous.
 uk: Нові приватні розмови з ботами йдуть через акаунт, вибраний тут, або застосунок питає щоразу. Боти, з якими ви вже спілкувалися, лишаються у своїх акаунтах. Це розділяє акаунти, але не робить вас анонімним.
+es: Las nuevas conversaciones privadas con bots van por la cuenta que elijas aquí, o la app pregunta cada vez. Los bots con los que ya hablaste conservan su cuenta. Esto mantiene las cuentas separadas, pero no te hace anónimo.
+de: Neue private Unterhaltungen mit Bots laufen über das hier gewählte Konto, oder die App fragt jedes Mal. Bots, mit denen du schon geschrieben hast, behalten ihr Konto. Das hält Konten getrennt, macht dich aber nicht anonym.
+fr: Les nouvelles conversations privées avec des bots passent par le compte choisi ici, ou l’app demande à chaque fois. Les bots avec qui vous avez déjà parlé gardent leur compte. Cela sépare les comptes, mais ne vous rend pas anonyme.
+pt: Novas conversas privadas com bots passam pela conta que você escolher aqui, ou o app pergunta toda vez. Bots com quem você já falou mantêm a conta deles. Isso mantém as contas separadas, mas não deixa você anônimo.
+pl: Nowe prywatne rozmowy z botami idą przez konto wybrane tutaj albo aplikacja pyta za każdym razem. Boty, z którymi już rozmawiałeś, zachowują swoje konto. To rozdziela konta, ale nie czyni cię anonimowym.
+tr: Botlarla yeni özel konuşmalar burada seçtiğiniz hesap üzerinden yürür ya da uygulama her seferinde sorar. Zaten konuştuğunuz botlar hesaplarını korur. Bu hesapları ayrı tutar ama sizi anonim yapmaz.
+ru: Новые личные разговоры с ботами идут через аккаунт, выбранный здесь, или приложение спрашивает каждый раз. Боты, с которыми вы уже общались, сохраняют свои аккаунты. Это разделяет аккаунты, но не делает вас анонимным.
+be: Новыя асабістыя размовы з ботамі ідуць праз акаўнт, выбраны тут, або праграма пытае кожны раз. Боты, з якімі вы ўжо размаўлялі, захоўваюць свае акаўнты. Гэта раздзяляе акаўнты, але не робіць вас ананімным.
+kk: Боттармен жаңа жеке әңгімелер осы жерде таңдаған тіркелгі арқылы өтеді не қолданба әр жолы сұрайды. Бұрын сөйлескен боттар өз тіркелгісін сақтайды. Бұл тіркелгілерді бөлек ұстайды, бірақ сізді анонимді етпейді.
+ar: المحادثات الخاصة الجديدة مع البوتات تمر عبر الحساب الذي تختاره هنا، أو يسأل التطبيق في كل مرة. البوتات التي تحدثت معها سابقًا تحتفظ بحساباتها. هذا يفصل الحسابات لكنه لا يجعلك مجهول الهوية.
 
 ## relativeLastSeen
 scene: cap|cap(i=seen)
 en: Under a name, “last seen” shows how long ago, for example “5 minutes ago”, instead of the exact time. This works for the last 24 hours.
 uk: Під ім’ям «був у мережі» показує, скільки часу минуло, наприклад «5 хвилин тому», замість точного часу. Так — для останніх 24 годин.
+es: Bajo un nombre, «última vez» muestra hace cuánto, por ejemplo «hace 5 minutos», en lugar de la hora exacta. Funciona para las últimas 24 horas.
+de: Unter einem Namen zeigt „zuletzt online“, wie lange es her ist, zum Beispiel „vor 5 Minuten“, statt der genauen Uhrzeit. Das gilt für die letzten 24 Stunden.
+fr: Sous un nom, « vu » indique il y a combien de temps, par exemple « il y a 5 minutes », au lieu de l’heure exacte. Cela vaut pour les dernières 24 heures.
+pt: Abaixo de um nome, "visto por último" mostra há quanto tempo, por exemplo "há 5 minutos", em vez da hora exata. Funciona para as últimas 24 horas.
+pl: Pod nazwą „ostatnio widziany” pokazuje, jak dawno, na przykład „5 minut temu”, zamiast dokładnej godziny. Działa dla ostatnich 24 godzin.
+tr: Bir adın altında "son görülme" tam saat yerine ne kadar önce olduğunu gösterir, örneğin "5 dakika önce". Bu son 24 saat için geçerlidir.
+ru: Под именем «был(а)» показывает, как давно, например «5 минут назад», вместо точного времени. Это работает для последних 24 часов.
+be: Пад імем «быў(-ла)» паказвае, як даўно, напрыклад «5 хвілін таму», замест дакладнага часу. Гэта працуе для апошніх 24 гадзін.
+kk: Аттың астында «соңғы рет» нақты уақыттың орнына қанша бұрын екенін көрсетеді, мысалы «5 минут бұрын». Бұл соңғы 24 сағат үшін жұмыс істейді.
+ar: تحت الاسم يعرض «آخر ظهور» منذ متى، مثلًا «قبل 5 دقائق»، بدل الوقت الدقيق. يعمل ذلك لآخر 24 ساعة.
 
 ## hidePhone HidePhone
 scene: cap|cap(i=phone,*t=+380 67 123 45 67,+t=+380 •• ••• •• ••)
 en: Your own phone number is not shown in the side menu, in Settings and on your profile, so it does not get into screenshots.
 uk: Ваш власний номер телефону не показується в бічному меню, у налаштуваннях і у вашому профілі, тож не потрапляє на знімки екрана.
+es: Tu propio número de teléfono no se muestra en el menú lateral, en Ajustes ni en tu perfil, así no sale en capturas de pantalla.
+de: Deine eigene Telefonnummer wird im Seitenmenü, in den Einstellungen und in deinem Profil nicht gezeigt, damit sie nicht auf Screenshots landet.
+fr: Votre propre numéro de téléphone ne s’affiche pas dans le menu latéral, les Réglages et votre profil, pour qu’il n’apparaisse pas sur les captures d’écran.
+pt: Seu próprio número de telefone não aparece no menu lateral, nas Configurações e no seu perfil, para não sair em capturas de tela.
+pl: Twój własny numer telefonu nie jest pokazywany w menu bocznym, w Ustawieniach i w profilu, więc nie trafia na zrzuty ekranu.
+tr: Kendi telefon numaranız yan menüde, Ayarlar'da ve profilinizde gösterilmez; böylece ekran görüntülerine girmez.
+ru: Ваш собственный номер телефона не показывается в боковом меню, в Настройках и в профиле, так что он не попадает на скриншоты.
+be: Ваш уласны нумар тэлефона не паказваецца ў бакавым меню, у Наладах і ў профілі, так што ён не трапляе на здымкі экрана.
+kk: Өз телефон нөміріңіз бүйір мәзірде, Баптауларда және профиліңізде көрсетілмейді, сонда ол скриншоттарға түспейді.
+ar: لا يظهر رقم هاتفك في القائمة الجانبية ولا في الإعدادات ولا في ملفك الشخصي، كي لا يظهر في لقطات الشاشة.
 
 ## showFullAbout ShowFullAbout
 scene: profile|phdr|pbtn(message,mute,calls)|pcard(i=info,*h=30,+h=52)|prow(i=phone)
 en: In profiles, the whole description is shown at once, without the “more” link.
 uk: У профілях увесь опис показується одразу, без посилання «ще».
+es: En los perfiles, la descripción entera se muestra de una vez, sin el enlace «más».
+de: In Profilen wird die ganze Beschreibung auf einmal gezeigt, ohne den Link „mehr“.
+fr: Dans les profils, toute la description s’affiche d’un coup, sans le lien « plus ».
+pt: Nos perfis, a descrição inteira aparece de uma vez, sem o link "mais".
+pl: W profilach cały opis jest pokazywany od razu, bez linku „więcej”.
+tr: Profillerde açıklamanın tamamı "daha fazla" bağlantısı olmadan tek seferde gösterilir.
+ru: В профилях всё описание показывается сразу, без ссылки «ещё».
+be: У профілях усё апісанне паказваецца адразу, без спасылкі «яшчэ».
+kk: Профильдерде бүкіл сипаттама «тағы» сілтемесінсіз бірден көрсетіледі.
+ar: في الملفات الشخصية يظهر الوصف كاملًا دفعة واحدة، دون رابط «المزيد».
 
 ## preferCommonGroupsTab PreferCommonGroupsTab
 scene: cap|cap(i=groups)
 en: In someone’s profile, the Groups tab opens instead of Gifts, when you have groups in common.
 uk: У профілі людини відкривається вкладка «Групи», а не «Подарунки», якщо у вас є спільні групи.
+es: En el perfil de otra persona se abre la pestaña Grupos en lugar de Regalos cuando tenéis grupos en común.
+de: Im Profil einer anderen Person öffnet sich der Tab Gruppen statt Geschenke, wenn ihr gemeinsame Gruppen habt.
+fr: Dans le profil de quelqu’un, l’onglet Groupes s’ouvre au lieu de Cadeaux quand vous avez des groupes en commun.
+pt: No perfil de outra pessoa, abre-se a aba Grupos em vez de Presentes quando vocês têm grupos em comum.
+pl: W czyimś profilu otwiera się karta Grupy zamiast Prezenty, gdy macie wspólne grupy.
+tr: Birinin profilinde, ortak gruplarınız varsa Hediyeler yerine Gruplar sekmesi açılır.
+ru: В чужом профиле открывается вкладка «Группы» вместо «Подарков», когда у вас есть общие группы.
+be: У чужым профілі адкрываецца ўкладка «Групы» замест «Падарункаў», калі ў вас ёсць агульныя групы.
+kk: Біреудің профилінде, ортақ топтарыңыз болса, «Сыйлықтар» орнына «Топтар» қойындысы ашылады.
+ar: في الملف الشخصي لشخص آخر يُفتح تبويب المجموعات بدل الهدايا عندما تكون بينكما مجموعات مشتركة.
 
 ## showIdAndDc
 scene: profile|phdr|pbtn(message,mute,calls)|prow(i=phone)|+prow(i=info,t=ID 123456789 · DC 2)
 en: Profiles of people and chats show their ID and the number of the data center that stores them. You can pick the ID format: Telegram API or Bot API.
 uk: Профілі людей і чатів показують їхній ID і номер дата-центру, де вони зберігаються. Можна вибрати формат ID: Telegram API чи Bot API.
+es: Los perfiles de personas y chats muestran su ID y el número del centro de datos que los guarda. Puedes elegir el formato del ID: Telegram API o Bot API.
+de: Profile von Personen und Chats zeigen ihre ID und die Nummer des Rechenzentrums, das sie speichert. Du kannst das ID-Format wählen: Telegram API oder Bot API.
+fr: Les profils des personnes et des chats affichent leur ID et le numéro du centre de données qui les stocke. Vous pouvez choisir le format de l’ID : Telegram API ou Bot API.
+pt: Perfis de pessoas e chats mostram o ID e o número do data center que os guarda. Você pode escolher o formato do ID: Telegram API ou Bot API.
+pl: Profile osób i czatów pokazują ich ID i numer centrum danych, które je przechowuje. Możesz wybrać format ID: Telegram API lub Bot API.
+tr: Kişi ve sohbet profilleri kimliklerini ve onları saklayan veri merkezinin numarasını gösterir. Kimlik biçimini seçebilirsiniz: Telegram API veya Bot API.
+ru: Профили людей и чатов показывают их ID и номер дата-центра, где они хранятся. Можно выбрать формат ID: Telegram API или Bot API.
+be: Профілі людзей і чатаў паказваюць іх ID і нумар дата-цэнтра, дзе яны захоўваюцца. Можна выбраць фармат ID: Telegram API або Bot API.
+kk: Адамдар мен чаттардың профильдері олардың ID-ін және оларды сақтайтын дата-орталықтың нөмірін көрсетеді. ID пішімін таңдауға болады: Telegram API не Bot API.
+ar: تعرض الملفات الشخصية للأشخاص والمحادثات معرّفها (ID) ورقم مركز البيانات الذي يخزنها. يمكنك اختيار صيغة المعرّف: Telegram API أو Bot API.
 
 ## sortByUnread SortByUnread
 scene: list|hdr|search|+row(badge)|row|row|-row(badge)
 en: Chats with unread messages, mentions or reactions move to the top of the list. Muted chats move up only for mentions and reactions.
 uk: Чати з непрочитаними повідомленнями, згадками чи реакціями піднімаються на верх списку. Вимкнені чати піднімаються лише через згадки й реакції.
+es: Los chats con mensajes sin leer, menciones o reacciones suben al principio de la lista. Los chats silenciados suben solo por menciones y reacciones.
+de: Chats mit ungelesenen Nachrichten, Erwähnungen oder Reaktionen rücken an den Anfang der Liste. Stummgeschaltete Chats rücken nur bei Erwähnungen und Reaktionen nach oben.
+fr: Les chats avec des messages non lus, des mentions ou des réactions remontent en haut de la liste. Les chats en sourdine ne remontent que pour les mentions et les réactions.
+pt: Chats com mensagens não lidas, menções ou reações sobem para o topo da lista. Chats silenciados sobem só por menções e reações.
+pl: Czaty z nieprzeczytanymi wiadomościami, wzmiankami lub reakcjami przesuwają się na górę listy. Wyciszone czaty przesuwają się w górę tylko przy wzmiankach i reakcjach.
+tr: Okunmamış mesajı, bahsedilmesi veya tepkisi olan sohbetler listenin başına çıkar. Sessize alınmış sohbetler yalnızca bahsetme ve tepkilerde yukarı çıkar.
+ru: Чаты с непрочитанными сообщениями, упоминаниями или реакциями поднимаются в начало списка. Чаты без звука поднимаются только из-за упоминаний и реакций.
+be: Чаты з непрачытанымі паведамленнямі, згадкамі або рэакцыямі падымаюцца ў пачатак спіса. Чаты без гуку падымаюцца толькі праз згадкі і рэакцыі.
+kk: Оқылмаған хабарлары, атаулары не реакциялары бар чаттар тізімнің басына көтеріледі. Дыбысы өшірілген чаттар тек атаулар мен реакциялар үшін көтеріледі.
+ar: المحادثات التي فيها رسائل غير مقروءة أو إشارات أو تفاعلات تصعد إلى أعلى القائمة. المحادثات المكتومة تصعد فقط بسبب الإشارات والتفاعلات.
 
 ## mediaPreview MediaPreview
 scene: list|hdr|search|row(+media)|row|row(+media)|row
 en: A small picture of the last photo or video appears next to the message in the chat list.
 uk: Біля останнього повідомлення в списку чатів видно маленьке фото чи кадр відео.
+es: Junto al mensaje en la lista de chats aparece una pequeña imagen de la última foto o vídeo.
+de: Neben der Nachricht in der Chatliste erscheint ein kleines Bild des letzten Fotos oder Videos.
+fr: Une petite image de la dernière photo ou vidéo apparaît à côté du message dans la liste des chats.
+pt: Uma pequena imagem da última foto ou vídeo aparece ao lado da mensagem na lista de chats.
+pl: Obok wiadomości na liście czatów pojawia się mały obrazek ostatniego zdjęcia lub filmu.
+tr: Sohbet listesinde mesajın yanında son fotoğrafın veya videonun küçük bir resmi görünür.
+ru: Рядом с сообщением в списке чатов появляется маленькая картинка последнего фото или видео.
+be: Побач з паведамленнем у спісе чатаў з'яўляецца маленькая выява апошняга фота ці відэа.
+kk: Чат тізіміндегі хабардың жанында соңғы фото не бейненің кішкентай суреті шығады.
+ar: تظهر صورة صغيرة لآخر صورة أو فيديو بجانب الرسالة في قائمة المحادثات.
 
 ## unlimitedPinnedDialogs UnlimitedPinnedDialogs
 scene: list|hdr|search|row(pin,pinbg)|row(pin,pinbg)|row(pin,pinbg)|+row(pin,pinbg)|+row(pin,pinbg)|row
 en: You can pin more chats than Telegram usually allows. The extra pins stay on this device and do not sync to your other devices.
 uk: Можна закріпити більше чатів, ніж зазвичай дозволяє Telegram. Додаткові закріплення лишаються на цьому пристрої й не синхронізуються з іншими.
+es: Puedes fijar más chats de los que Telegram suele permitir. Los fijados de más se quedan en este dispositivo y no se sincronizan con tus otros dispositivos.
+de: Du kannst mehr Chats anheften, als Telegram sonst erlaubt. Die zusätzlichen Anheftungen bleiben auf diesem Gerät und werden nicht mit deinen anderen Geräten synchronisiert.
+fr: Vous pouvez épingler plus de chats que Telegram ne le permet d’habitude. Les épingles en plus restent sur cet appareil et ne se synchronisent pas avec vos autres appareils.
+pt: Você pode fixar mais chats do que o Telegram costuma permitir. Os fixados extras ficam neste aparelho e não sincronizam com seus outros aparelhos.
+pl: Możesz przypiąć więcej czatów, niż Telegram zwykle pozwala. Dodatkowe przypięcia zostają na tym urządzeniu i nie synchronizują się z innymi urządzeniami.
+tr: Telegram'ın normalde izin verdiğinden fazla sohbet sabitleyebilirsiniz. Fazladan sabitlemeler bu cihazda kalır ve diğer cihazlarınızla eşitlenmez.
+ru: Можно закрепить больше чатов, чем обычно разрешает Telegram. Лишние закрепления остаются на этом устройстве и не синхронизируются с другими устройствами.
+be: Можна замацаваць больш чатаў, чым звычайна дазваляе Telegram. Лішнія замацаванні застаюцца на гэтай прыладзе і не сінхранізуюцца з іншымі прыладамі.
+kk: Telegram әдетте рұқсат ететіннен көбірек чатты бекітуге болады. Артық бекітулер осы құрылғыда қалады және басқа құрылғыларыңызбен үндестірілмейді.
+ar: يمكنك تثبيت محادثات أكثر مما يسمح به Telegram عادة. التثبيتات الزائدة تبقى على هذا الجهاز ولا تُزامَن مع أجهزتك الأخرى.
 
 ## hideArchive HideArchive
 scene: list|hdr|search|-arch|row|row|row
 en: The archive row is removed from the top of the chat list. You can still open the archive from the side menu.
 uk: Рядок архіву зникає з верху списку чатів. Архів і далі можна відкрити з бічного меню.
+es: La fila del archivo se quita de la parte superior de la lista de chats. Puedes seguir abriendo el archivo desde el menú lateral.
+de: Die Archivzeile wird oben aus der Chatliste entfernt. Das Archiv lässt sich weiter über das Seitenmenü öffnen.
+fr: La ligne des archives est retirée du haut de la liste des chats. Vous pouvez toujours ouvrir les archives depuis le menu latéral.
+pt: A linha do arquivo é removida do topo da lista de chats. Você ainda pode abrir o arquivo pelo menu lateral.
+pl: Wiersz archiwum znika z góry listy czatów. Archiwum nadal otworzysz z menu bocznego.
+tr: Arşiv satırı sohbet listesinin üstünden kaldırılır. Arşivi yine yan menüden açabilirsiniz.
+ru: Строка архива убирается из верхней части списка чатов. Архив по-прежнему можно открыть из бокового меню.
+be: Радок архіва прыбіраецца з верху спіса чатаў. Архіў па-ранейшаму можна адкрыць з бакавога меню.
+kk: Мұрағат жолы чат тізімінің жоғарғы жағынан алынады. Мұрағатты бүйір мәзірден әлі де ашуға болады.
+ar: يُزال صف الأرشيف من أعلى قائمة المحادثات. لا يزال بإمكانك فتح الأرشيف من القائمة الجانبية.
 
 ## archiveOnPull OpenArchiveOnPull
 scene: list|hdr|search|*arch|row|row|row
 en: When you pull the chat list down and the archive row appears, the archive opens straight away.
 uk: Коли ви тягнете список чатів униз і з’являється рядок архіву, архів одразу відкривається.
+es: Cuando deslizas la lista de chats hacia abajo y aparece la fila del archivo, el archivo se abre de inmediato.
+de: Wenn du die Chatliste nach unten ziehst und die Archivzeile erscheint, öffnet sich das Archiv sofort.
+fr: Quand vous tirez la liste des chats vers le bas et que la ligne des archives apparaît, les archives s’ouvrent tout de suite.
+pt: Quando você puxa a lista de chats para baixo e a linha do arquivo aparece, o arquivo abre na hora.
+pl: Gdy przeciągniesz listę czatów w dół i pojawi się wiersz archiwum, archiwum otwiera się od razu.
+tr: Sohbet listesini aşağı çekip arşiv satırı göründüğünde arşiv hemen açılır.
+ru: Когда вы тянете список чатов вниз и появляется строка архива, архив сразу открывается.
+be: Калі вы цягнеце спіс чатаў уніз і з'яўляецца радок архіва, архіў адразу адкрываецца.
+kk: Чат тізімін төмен тартқанда мұрағат жолы шыққан сәтте мұрағат бірден ашылады.
+ar: عندما تسحب قائمة المحادثات إلى الأسفل ويظهر صف الأرشيف، يُفتح الأرشيف فورًا.
 
 ## disableUnarchiveSwipe DoNotUnarchiveBySwipe
 scene: cap|cap(i=unarchive,+x)
 en: In the archive, swiping a chat to the left does not take it out of the archive.
 uk: В архіві свайп чату ліворуч не прибирає його з архіву.
+es: En el archivo, deslizar un chat hacia la izquierda no lo saca del archivo.
+de: Im Archiv holt ein Wischen nach links einen Chat nicht aus dem Archiv.
+fr: Dans les archives, glisser un chat vers la gauche ne le sort pas des archives.
+pt: No arquivo, deslizar um chat para a esquerda não o tira do arquivo.
+pl: W archiwum przesunięcie czatu w lewo nie wyjmuje go z archiwum.
+tr: Arşivde bir sohbeti sola kaydırmak onu arşivden çıkarmaz.
+ru: В архиве свайп чата влево не достаёт его из архива.
+be: У архіве свайп чата ўлева не дастае яго з архіва.
+kk: Мұрағатта чатты солға сырғыту оны мұрағаттан шығармайды.
+ar: في الأرشيف، سحب محادثة إلى اليسار لا يخرجها من الأرشيف.
 
 ## mapProvider useOSMDroidMap
 scene: cap|cap(i=location)
 en: Which map shows when you pick a place to send and when you watch a live location: Google Maps or OpenStreetMap. The small map pictures in messages still come from Telegram.
 uk: Яка карта показується, коли ви вибираєте місце для надсилання і дивитеся геопозицію наживо: Google Maps чи OpenStreetMap. Маленькі картинки карт у повідомленнях і далі надходять від Telegram.
+es: Qué mapa se muestra al elegir un lugar para enviar y al ver una ubicación en tiempo real: Google Maps u OpenStreetMap. Las pequeñas imágenes de mapa en los mensajes siguen viniendo de Telegram.
+de: Welche Karte erscheint, wenn du einen Ort zum Senden wählst und einen Live-Standort ansiehst: Google Maps oder OpenStreetMap. Die kleinen Kartenbilder in Nachrichten kommen weiter von Telegram.
+fr: Quelle carte s’affiche quand vous choisissez un lieu à envoyer et quand vous regardez une position en direct : Google Maps ou OpenStreetMap. Les petites images de carte dans les messages viennent toujours de Telegram.
+pt: Qual mapa aparece quando você escolhe um lugar para enviar e quando vê uma localização em tempo real: Google Maps ou OpenStreetMap. As pequenas imagens de mapa nas mensagens continuam vindo do Telegram.
+pl: Która mapa się pokazuje, gdy wybierasz miejsce do wysłania i gdy oglądasz lokalizację na żywo: Google Maps lub OpenStreetMap. Małe obrazki map w wiadomościach nadal przychodzą z Telegrama.
+tr: Gönderilecek bir yer seçerken ve canlı konum izlerken hangi haritanın görüneceği: Google Haritalar veya OpenStreetMap. Mesajlardaki küçük harita resimleri yine Telegram'dan gelir.
+ru: Какая карта показывается, когда вы выбираете место для отправки и когда смотрите геопозицию в реальном времени: Google Maps или OpenStreetMap. Маленькие картинки карт в сообщениях по-прежнему приходят от Telegram.
+be: Якая карта паказваецца, калі вы выбіраеце месца для адпраўкі і калі глядзіце геапазіцыю ў рэальным часе: Google Maps або OpenStreetMap. Маленькія выявы карт у паведамленнях па-ранейшаму прыходзяць ад Telegram.
+kk: Жіберуге орын таңдағанда және тікелей орналасуды көргенде қай карта көрсетіледі: Google Maps не OpenStreetMap. Хабарлардағы кішкентай карта суреттері бұрынғыдай Telegram-нан келеді.
+ar: أي خريطة تظهر عندما تختار مكانًا لإرساله وعندما تشاهد موقعًا مباشرًا: خرائط Google أو OpenStreetMap. صور الخرائط الصغيرة في الرسائل تبقى من Telegram.
 
 ## mapDriftingFix mapDriftingFixForGoogleMaps
 scene: cap|cap(i=location)
 en: In China, Google Maps shows places shifted from where they really are. This corrects your position on the map so it matches the real place.
 uk: У Китаї карти Google показують місця зсунутими від справжніх. Це виправляє вашу позицію на карті, щоб вона збігалася зі справжнім місцем.
+es: En China, Google Maps muestra los lugares desplazados de donde realmente están. Esto corrige tu posición en el mapa para que coincida con el lugar real.
+de: In China zeigt Google Maps Orte verschoben gegenüber ihrer wirklichen Lage. Das korrigiert deine Position auf der Karte, damit sie zum echten Ort passt.
+fr: En Chine, Google Maps affiche les lieux décalés par rapport à leur vraie position. Ceci corrige votre position sur la carte pour qu’elle corresponde au vrai lieu.
+pt: Na China, o Google Maps mostra os lugares deslocados de onde realmente estão. Isto corrige sua posição no mapa para coincidir com o lugar real.
+pl: W Chinach Google Maps pokazuje miejsca przesunięte względem ich prawdziwego położenia. To poprawia twoją pozycję na mapie, by zgadzała się z prawdziwym miejscem.
+tr: Çin'de Google Haritalar yerleri gerçek konumlarından kaymış gösterir. Bu, haritadaki konumunuzu gerçek yerle eşleşecek şekilde düzeltir.
+ru: В Китае Google Maps показывает места смещёнными относительно их настоящего положения. Это исправляет вашу позицию на карте, чтобы она совпадала с реальным местом.
+be: У Кітаі Google Maps паказвае месцы зрушанымі адносна іх сапраўднага становішча. Гэта выпраўляе вашу пазіцыю на карце, каб яна супадала з рэальным месцам.
+kk: Қытайда Google Maps орындарды нақты орнынан ығысқан күйде көрсетеді. Бұл картадағы орныңызды нақты орынмен сәйкес келетіндей түзетеді.
+ar: في الصين تعرض خرائط Google الأماكن مُزاحة عن مواقعها الحقيقية. هذا يصحح موقعك على الخريطة ليطابق المكان الحقيقي.
 
 ## mapPreview MapPreviewProvider
 scene: chat|hdr|in(l=1,t)|out(-img,t,k)
@@ -148,43 +438,143 @@ labels.en: Telegram|No previews
 labels.uk: Telegram|Без мініатюр
 en: The small map picture in location messages: loaded from Telegram, or not shown at all (No previews).
 uk: Маленька картинка карти в повідомленнях з геопозицією: завантажується від Telegram або не показується зовсім («Без мініатюр»).
+es: La pequeña imagen de mapa en los mensajes de ubicación: cargada desde Telegram o no mostrada (Sin vistas previas).
+labels.es: Telegram|Sin vistas previas
+de: Das kleine Kartenbild in Standortnachrichten: von Telegram geladen oder gar nicht gezeigt (Keine Vorschau).
+labels.de: Telegram|Keine Vorschau
+fr: La petite image de carte dans les messages de position : chargée depuis Telegram ou pas affichée du tout (Sans aperçu).
+labels.fr: Telegram|Sans aperçu
+pt: A pequena imagem de mapa nas mensagens de localização: carregada do Telegram ou não mostrada (Sem prévia).
+labels.pt: Telegram|Sem prévia
+pl: Mały obrazek mapy w wiadomościach z lokalizacją: ładowany z Telegrama albo w ogóle niepokazywany (Bez podglądu).
+labels.pl: Telegram|Bez podglądu
+tr: Konum mesajlarındaki küçük harita resmi: Telegram'dan yüklenir veya hiç gösterilmez (Önizleme yok).
+labels.tr: Telegram|Önizleme yok
+ru: Маленькая картинка карты в сообщениях с геопозицией: загружается из Telegram или не показывается вовсе (Без превью).
+labels.ru: Telegram|Без превью
+be: Маленькая выява карты ў паведамленнях з геапазіцыяй: загружаецца з Telegram або не паказваецца зусім (Без папярэдняга прагляду).
+labels.be: Telegram|Без папярэдняга прагляду
+kk: Орналасу хабарларындағы кішкентай карта суреті: Telegram-нан жүктеледі не мүлде көрсетілмейді (Алдын ала қараусыз).
+labels.kk: Telegram|Алдын ала қараусыз
+ar: صورة الخريطة الصغيرة في رسائل الموقع: تُحمَّل من Telegram أو لا تظهر أبدًا (بدون معاينات).
+labels.ar: Telegram|بدون معاينات
 
 ## pushServiceType PushServiceType
 scene: notif|ntf|ntf
 en: How notifications about new messages reach your phone: through Google Play Services (the usual way), through UnifiedPush or microG, or the app keeps its own connection in the background (In-App), which uses more battery.
 uk: Як сповіщення про нові повідомлення доходять до телефона: через сервіси Google Play (звичайний спосіб), через UnifiedPush чи microG, або застосунок тримає власне з’єднання у фоні («У застосунку»), що витрачає більше батареї.
+es: Cómo llegan a tu teléfono las notificaciones de mensajes nuevos: por los Servicios de Google Play (lo habitual), por UnifiedPush o microG, o la app mantiene su propia conexión en segundo plano (En la app), que gasta más batería.
+de: Wie Benachrichtigungen über neue Nachrichten dein Telefon erreichen: über die Google-Play-Dienste (der übliche Weg), über UnifiedPush oder microG, oder die App hält eine eigene Verbindung im Hintergrund (In der App), was mehr Akku braucht.
+fr: Comment les notifications de nouveaux messages arrivent sur votre téléphone : via les services Google Play (la voie habituelle), via UnifiedPush ou microG, ou l’app garde sa propre connexion en arrière-plan (Dans l’app), ce qui consomme plus de batterie.
+pt: Como as notificações de novas mensagens chegam ao seu telefone: pelos Serviços do Google Play (o jeito comum), por UnifiedPush ou microG, ou o app mantém sua própria conexão em segundo plano (No app), o que gasta mais bateria.
+pl: Jak powiadomienia o nowych wiadomościach docierają do telefonu: przez Usługi Google Play (zwykły sposób), przez UnifiedPush lub microG, albo aplikacja trzyma własne połączenie w tle (W aplikacji), co zużywa więcej baterii.
+tr: Yeni mesaj bildirimlerinin telefonunuza nasıl ulaştığı: Google Play Hizmetleri üzerinden (olağan yol), UnifiedPush veya microG üzerinden ya da uygulama arka planda kendi bağlantısını tutar (Uygulama içi); bu daha çok pil harcar.
+ru: Как уведомления о новых сообщениях доходят до телефона: через Сервисы Google Play (обычный способ), через UnifiedPush или microG, или приложение держит своё соединение в фоне (В приложении), что тратит больше заряда.
+be: Як апавяшчэнні пра новыя паведамленні даходзяць да тэлефона: праз Сэрвісы Google Play (звычайны спосаб), праз UnifiedPush або microG, або праграма трымае сваё злучэнне ў фоне (У праграме), што расходуе больш зараду.
+kk: Жаңа хабарлар туралы хабарландырулар телефоныңызға қалай жетеді: Google Play қызметтері арқылы (әдеттегі жол), UnifiedPush не microG арқылы, не қолданба фонда өз байланысын ұстайды (Қолданба ішінде), бұл батареяны көбірек жұмсайды.
+ar: كيف تصل إشعارات الرسائل الجديدة إلى هاتفك: عبر خدمات Google Play (الطريقة المعتادة)، أو عبر UnifiedPush أو microG، أو يحتفظ التطبيق باتصاله الخاص في الخلفية (داخل التطبيق)، وهذا يستهلك بطارية أكثر.
 
 ## pushServiceTypeUnifiedGateway PushServiceTypeUnifiedGateway
 scene: cap|cap(i=link)
 en: The address of the UnifiedPush gateway that passes notifications to your distributor app. Hold this row to see how many notifications came through it.
 uk: Адреса шлюзу UnifiedPush, що передає сповіщення вашому застосунку-розповсюджувачу. Утримайте цей рядок, щоб побачити, скільки сповіщень через нього пройшло.
+es: La dirección de la pasarela UnifiedPush que pasa las notificaciones a tu app distribuidora. Mantén pulsada esta fila para ver cuántas notificaciones llegaron por ella.
+de: Die Adresse des UnifiedPush-Gateways, das Benachrichtigungen an deine Verteiler-App weitergibt. Halte diese Zeile, um zu sehen, wie viele Benachrichtigungen darüber kamen.
+fr: L’adresse de la passerelle UnifiedPush qui transmet les notifications à votre app distributrice. Maintenez cette ligne pour voir combien de notifications sont passées par elle.
+pt: O endereço do gateway UnifiedPush que repassa as notificações ao seu app distribuidor. Segure esta linha para ver quantas notificações chegaram por ele.
+pl: Adres bramy UnifiedPush, która przekazuje powiadomienia do twojej aplikacji dystrybutora. Przytrzymaj ten wiersz, by zobaczyć, ile powiadomień przez nią przyszło.
+tr: Bildirimleri dağıtıcı uygulamanıza ileten UnifiedPush ağ geçidinin adresi. Kaç bildirimin onun üzerinden geldiğini görmek için bu satıra basılı tutun.
+ru: Адрес шлюза UnifiedPush, который передаёт уведомления в ваше приложение-распространитель. Удерживайте эту строку, чтобы увидеть, сколько уведомлений прошло через него.
+be: Адрас шлюза UnifiedPush, які перадае апавяшчэнні ў вашу праграму-распаўсюджвальнік. Утрымлівайце гэты радок, каб убачыць, колькі апавяшчэнняў прайшло праз яго.
+kk: Хабарландыруларды тарататын қолданбаңызға жеткізетін UnifiedPush шлюзінің мекенжайы. Ол арқылы қанша хабарландыру келгенін көру үшін осы жолды басып тұрыңыз.
+ar: عنوان بوابة UnifiedPush التي تمرر الإشعارات إلى تطبيق التوزيع لديك. اضغط مطولًا على هذا الصف لترى كم إشعارًا وصل عبرها.
 
 ## pushServiceTypeInAppDialog PushServiceTypeInAppDialog
 scene: notif|+ntf(n=1)|ntf
 en: When notifications come In-App, the app keeps a permanent “Push Service” notification. With this on, it is shown like a usual notification; when off, it is made as quiet and small as Android allows. The app restarts to apply it.
 uk: Коли сповіщення надходять «У застосунку», застосунок тримає постійне сповіщення «Служба Push-сповіщень». Коли це ввімкнено, воно показується як звичайне; коли вимкнено — тихе й мале настільки, наскільки дозволяє Android. Щоб застосувати, застосунок перезапуститься.
+es: Cuando las notificaciones llegan En la app, la app mantiene una notificación permanente «Servicio de notificaciones push». Con esto activado se muestra como una notificación normal; desactivado, se hace tan discreta y pequeña como permite Android. La app se reinicia para aplicarlo.
+de: Kommen Benachrichtigungen In der App, hält die App eine dauerhafte Benachrichtigung „Push-Dienst“. Ist dies an, wird sie wie eine normale Benachrichtigung gezeigt; ist es aus, wird sie so leise und klein gemacht, wie Android es erlaubt. Die App startet neu, um es anzuwenden.
+fr: Quand les notifications arrivent Dans l’app, l’app garde une notification permanente « Service de notifications push ». Si c’est activé, elle s’affiche comme une notification normale ; sinon, elle est rendue aussi discrète et petite qu’Android le permet. L’app redémarre pour l’appliquer.
+pt: Quando as notificações chegam No app, o app mantém uma notificação permanente "Serviço de notificação". Ativado, ela aparece como uma notificação normal; desativado, fica tão discreta e pequena quanto o Android permite. O app reinicia para aplicar.
+pl: Gdy powiadomienia przychodzą W aplikacji, aplikacja trzyma stałe powiadomienie „Usługa powiadomień push”. Gdy to włączone, jest pokazywane jak zwykłe powiadomienie; gdy wyłączone, staje się tak ciche i małe, jak pozwala Android. Aplikacja uruchamia się ponownie, by to zastosować.
+tr: Bildirimler Uygulama içi geldiğinde uygulama kalıcı bir "Bildirim (Push) Servisi" bildirimi tutar. Bu açıkken normal bir bildirim gibi gösterilir; kapalıyken Android'in izin verdiği kadar sessiz ve küçük yapılır. Uygulamak için uygulama yeniden başlar.
+ru: Когда уведомления приходят «В приложении», приложение держит постоянное уведомление «Push-сервис». Когда это включено, оно показывается как обычное уведомление; когда выключено — делается настолько тихим и маленьким, насколько позволяет Android. Приложение перезапускается, чтобы применить это.
+be: Калі апавяшчэнні прыходзяць «У праграме», праграма трымае пастаяннае апавяшчэнне «Служба push-апавяшчэнняў». Калі гэта ўключана, яно паказваецца як звычайнае апавяшчэнне; калі выключана — робіцца настолькі ціхім і маленькім, наколькі дазваляе Android. Праграма перазапускаецца, каб ужыць гэта.
+kk: Хабарландырулар «Қолданба ішінде» келгенде, қолданба тұрақты «Push-хабарландыру қызметі» хабарландыруын ұстайды. Бұл қосулы болса, ол әдеттегі хабарландыру сияқты көрсетіледі; өшірулі болса — Android рұқсат еткендей тыныш әрі кішкентай етіледі. Қолдану үшін қолданба қайта іске қосылады.
+ar: عندما تصل الإشعارات «داخل التطبيق» يحتفظ التطبيق بإشعار دائم «خدمة الإشعارات الفورية». مع التفعيل يظهر كإشعار عادي؛ ومع الإيقاف يُجعل هادئًا وصغيرًا بقدر ما يسمح Android. يُعاد تشغيل التطبيق لتطبيق ذلك.
 
 ## disableNotificationBubbles
 scene: cap|cap(i=bubble,+x)
 en: Chats cannot open from notifications as floating bubbles over other apps.
 uk: Чати не відкриваються зі сповіщень як плаваючі бульбашки поверх інших застосунків.
+es: Los chats no pueden abrirse desde las notificaciones como burbujas flotantes sobre otras apps.
+de: Chats lassen sich aus Benachrichtigungen nicht als schwebende Bubbles über anderen Apps öffnen.
+fr: Les chats ne peuvent pas s’ouvrir depuis les notifications en bulles flottantes au-dessus des autres apps.
+pt: Os chats não podem abrir pelas notificações como bolhas flutuantes sobre outros apps.
+pl: Czatów nie da się otwierać z powiadomień jako pływających dymków nad innymi aplikacjami.
+tr: Sohbetler bildirimlerden diğer uygulamaların üstünde yüzen baloncuklar olarak açılamaz.
+ru: Чаты нельзя открывать из уведомлений как плавающие пузыри поверх других приложений.
+be: Чаты нельга адкрываць з апавяшчэнняў як плаваючыя бурбалкі па-над іншымі праграмамі.
+kk: Чаттарды хабарландырулардан басқа қолданбалардың үстінде қалқыған көпіршіктер ретінде ашу мүмкін емес.
+ar: لا يمكن فتح المحادثات من الإشعارات كفقاعات عائمة فوق التطبيقات الأخرى.
 
 ## pushStatus
 scene: cap|cap(i=bell)
 en: Shows whether notifications work and what arrived last. Copy the report and attach it when you tell us about a notification problem.
 uk: Показує, чи працюють сповіщення і що надійшло останнім. Скопіюйте звіт і додайте його, коли повідомляєте про проблему зі сповіщеннями.
+es: Muestra si las notificaciones funcionan y qué llegó por última vez. Copia el informe y adjúntalo cuando nos cuentes un problema con las notificaciones.
+de: Zeigt, ob Benachrichtigungen funktionieren und was zuletzt kam. Kopiere den Bericht und hänge ihn an, wenn du uns ein Benachrichtigungsproblem meldest.
+fr: Indique si les notifications fonctionnent et ce qui est arrivé en dernier. Copiez le rapport et joignez-le quand vous nous signalez un problème de notifications.
+pt: Mostra se as notificações funcionam e o que chegou por último. Copie o relatório e anexe-o quando nos contar sobre um problema com notificações.
+pl: Pokazuje, czy powiadomienia działają i co przyszło ostatnio. Skopiuj raport i dołącz go, gdy zgłaszasz nam problem z powiadomieniami.
+tr: Bildirimlerin çalışıp çalışmadığını ve en son neyin geldiğini gösterir. Bir bildirim sorununu bize anlatırken raporu kopyalayıp ekleyin.
+ru: Показывает, работают ли уведомления и что пришло последним. Скопируйте отчёт и приложите его, когда сообщаете нам о проблеме с уведомлениями.
+be: Паказвае, ці працуюць апавяшчэнні і што прыйшло апошнім. Скапіруйце справаздачу і дадайце яе, калі паведамляеце нам пра праблему з апавяшчэннямі.
+kk: Хабарландырулар жұмыс істей ме және соңғы не келгенін көрсетеді. Хабарландыру мәселесі туралы бізге айтқанда есепті көшіріп, тіркеңіз.
+ar: يعرض ما إذا كانت الإشعارات تعمل وما الذي وصل آخرًا. انسخ التقرير وأرفقه حين تخبرنا بمشكلة في الإشعارات.
 
 ## batteryOptimization
 scene: cap|cap(i=battery)
 en: Opens the Android setting that lets the app work in the background. While battery optimization is on, notifications may come late or not at all.
 uk: Відкриває налаштування Android, що дозволяє застосунку працювати у фоні. Поки оптимізація батареї ввімкнена, сповіщення можуть запізнюватися або не надходити.
+es: Abre el ajuste de Android que deja a la app funcionar en segundo plano. Mientras la optimización de batería esté activada, las notificaciones pueden llegar tarde o no llegar.
+de: Öffnet die Android-Einstellung, die der App das Arbeiten im Hintergrund erlaubt. Solange die Akkuoptimierung an ist, kommen Benachrichtigungen womöglich spät oder gar nicht.
+fr: Ouvre le réglage Android qui laisse l’app fonctionner en arrière-plan. Tant que l’optimisation de batterie est active, les notifications peuvent arriver en retard ou pas du tout.
+pt: Abre o ajuste do Android que deixa o app funcionar em segundo plano. Enquanto a otimização de bateria estiver ativa, as notificações podem chegar atrasadas ou nem chegar.
+pl: Otwiera ustawienie Androida, które pozwala aplikacji działać w tle. Dopóki optymalizacja baterii jest włączona, powiadomienia mogą przychodzić z opóźnieniem lub wcale.
+tr: Uygulamanın arka planda çalışmasına izin veren Android ayarını açar. Pil optimizasyonu açıkken bildirimler geç gelebilir veya hiç gelmeyebilir.
+ru: Открывает настройку Android, которая разрешает приложению работать в фоне. Пока включена оптимизация батареи, уведомления могут приходить с опозданием или не приходить вовсе.
+be: Адкрывае наладу Android, якая дазваляе праграме працаваць у фоне. Пакуль уключана аптымізацыя батарэі, апавяшчэнні могуць прыходзіць са спазненнем або не прыходзіць зусім.
+kk: Қолданбаға фонда жұмыс істеуге рұқсат беретін Android баптауын ашады. Батареяны оңтайландыру қосулы тұрғанда хабарландырулар кешігіп келуі не мүлде келмеуі мүмкін.
+ar: يفتح إعداد Android الذي يسمح للتطبيق بالعمل في الخلفية. ما دام تحسين البطارية مفعّلًا، قد تصل الإشعارات متأخرة أو لا تصل أبدًا.
 
 ## deviceCheck
 scene: cap|cap(i=check)
 en: Shows the phone settings that affect notifications and calls: notifications, battery limits, autostart and pop-up windows. MZGram only reads them; tap a row to change it yourself.
 uk: Показує налаштування телефона, які впливають на сповіщення й дзвінки: сповіщення, обмеження батареї, автозапуск і спливаючі вікна. MZGram лише читає їх; торкніться рядка, щоб змінити його самі.
+es: Muestra los ajustes del teléfono que afectan a notificaciones y llamadas: notificaciones, límites de batería, inicio automático y ventanas emergentes. MZGram solo los lee; toca una fila para cambiarla tú.
+de: Zeigt die Telefoneinstellungen, die Benachrichtigungen und Anrufe beeinflussen: Benachrichtigungen, Akkulimits, Autostart und Pop-up-Fenster. MZGram liest sie nur; tippe auf eine Zeile, um sie selbst zu ändern.
+fr: Affiche les réglages du téléphone qui touchent aux notifications et aux appels : notifications, limites de batterie, démarrage auto et fenêtres pop-up. MZGram ne fait que les lire ; touchez une ligne pour la changer vous-même.
+pt: Mostra as configurações do telefone que afetam notificações e chamadas: notificações, limites de bateria, início automático e janelas pop-up. O MZGram só as lê; toque numa linha para mudá-la você mesmo.
+pl: Pokazuje ustawienia telefonu wpływające na powiadomienia i połączenia: powiadomienia, limity baterii, autostart i okna wyskakujące. MZGram tylko je odczytuje; dotknij wiersza, by zmienić go samodzielnie.
+tr: Bildirimleri ve aramaları etkileyen telefon ayarlarını gösterir: bildirimler, pil sınırları, otomatik başlatma ve açılır pencereler. MZGram bunları yalnızca okur; değiştirmek için bir satıra kendiniz dokunun.
+ru: Показывает настройки телефона, влияющие на уведомления и звонки: уведомления, ограничения батареи, автозапуск и всплывающие окна. MZGram только читает их; коснитесь строки, чтобы изменить её самостоятельно.
+be: Паказвае налады тэлефона, што ўплываюць на апавяшчэнні і званкі: апавяшчэнні, абмежаванні батарэі, аўтазапуск і ўсплывальныя вокны. MZGram толькі чытае іх; націсніце на радок, каб змяніць яго самастойна.
+kk: Хабарландырулар мен қоңырауларға әсер ететін телефон баптауларын көрсетеді: хабарландырулар, батарея шектеулері, автоіске қосу және қалқымалы терезелер. MZGram оларды тек оқиды; өзгерту үшін жолды өзіңіз түртіңіз.
+ar: يعرض إعدادات الهاتف التي تؤثر في الإشعارات والمكالمات: الإشعارات وحدود البطارية والتشغيل التلقائي والنوافذ المنبثقة. MZGram يقرؤها فقط؛ اضغط على صف لتغييره بنفسك.
 
 ## glyph
 scene: cap|cap(i=brightness)
 en: Opens the settings of the lights on the back of Nothing phones: a flash for new messages and a glow during calls and while you record voice messages.
 uk: Відкриває налаштування підсвітки на задній панелі телефонів Nothing: спалах на нові повідомлення і світіння під час дзвінків та запису голосових.
+es: Abre los ajustes de las luces de la parte trasera de los teléfonos Nothing: un destello con los mensajes nuevos y un brillo durante las llamadas y mientras grabas mensajes de voz.
+de: Öffnet die Einstellungen der Lichter auf der Rückseite von Nothing-Telefonen: ein Blitz bei neuen Nachrichten und ein Leuchten bei Anrufen und während du Sprachnachrichten aufnimmst.
+fr: Ouvre les réglages des lumières au dos des téléphones Nothing : un flash pour les nouveaux messages et une lueur pendant les appels et quand vous enregistrez des messages vocaux.
+pt: Abre as configurações das luzes na traseira dos telefones Nothing: um flash para novas mensagens e um brilho durante chamadas e enquanto você grava mensagens de voz.
+pl: Otwiera ustawienia świateł z tyłu telefonów Nothing: błysk przy nowych wiadomościach i poświata podczas połączeń i nagrywania wiadomości głosowych.
+tr: Nothing telefonlarının arkasındaki ışıkların ayarlarını açar: yeni mesajlarda bir parlama, aramalarda ve sesli mesaj kaydederken bir ışıma.
+ru: Открывает настройки подсветки на задней панели телефонов Nothing: вспышка при новых сообщениях и свечение во время звонков и записи голосовых сообщений.
+be: Адкрывае налады падсветкі на задняй панэлі тэлефонаў Nothing: успышка пры новых паведамленнях і свячэнне падчас званкоў і запісу галасавых паведамленняў.
+kk: Nothing телефондарының артқы жағындағы шамдардың баптауларын ашады: жаңа хабарларда жарқыл және қоңыраулар кезінде әрі дауыс хабарын жазғанда жарқырау.
+ar: يفتح إعدادات الأضواء في ظهر هواتف Nothing: وميض للرسائل الجديدة وتوهج أثناء المكالمات وأثناء تسجيل الرسائل الصوتية.

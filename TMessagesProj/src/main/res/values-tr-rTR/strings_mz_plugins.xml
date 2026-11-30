@@ -204,4 +204,5 @@
     <string name="PluginRequiredDownload">İndir</string>
     <string name="PluginRequiredUpdate">Güncelle</string>
     <string name="PluginRequiredInstalled">Yüklü</string>
+    <string name="PluginsAiReview">Yapay zekâ incelemesi</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="MZGlyphPreview">Алдын ала қарау</string>
     <string name="MZGlyphUnsupported">Glyph Interface тек Nothing телефондарында бар</string>
     <string name="MZGlyphInfo">Nothing телефонының артқы жағындағы Glyph Interface-ті жағады: кіріс хабарларға жыпылықтау, Phone (3) Glyph Matrix-те MZGram логотипі және дауыстық хабар жазғанда не қоңырау келгенде «тыныс алатын» жарқырау. Дыбысы өшірілген чаттар ешқашан жыпылықтатпайды.</string>
+    <string name="MZGlyphTitle">Nothing Glyph</string>
+    <string name="MZGlyphEnable">Glyph Interface</string>
 </resources>

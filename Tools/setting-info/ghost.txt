@@ -4,53 +4,163 @@
 scene: cap|cap(i=ghost)
 en: The switch turns all five options below on or off at once; an option you held down keeps its state. Tap the row itself to open the list. The number shows how many options are on.
 uk: Перемикач одразу вмикає або вимикає всі п’ять пунктів нижче; пункт, який ви втримали, не змінюється. Торкніться самого рядка, щоб розгорнути список. Число показує, скільки пунктів увімкнено.
+es: El interruptor activa o desactiva a la vez las cinco opciones de abajo; una opción que mantuviste pulsada conserva su estado. Toca la fila para abrir la lista. El número indica cuántas opciones están activadas.
+de: Der Schalter schaltet alle fünf Optionen darunter gleichzeitig an oder aus; eine Option, die du gehalten hast, behält ihren Zustand. Tippe auf die Zeile selbst, um die Liste zu öffnen. Die Zahl zeigt, wie viele Optionen an sind.
+fr: L’interrupteur active ou désactive d’un coup les cinq options ci-dessous ; une option que vous avez maintenue garde son état. Touchez la ligne elle-même pour ouvrir la liste. Le nombre indique combien d’options sont activées.
+pt: O interruptor liga ou desliga as cinco opções abaixo de uma vez; uma opção que você segurou mantém seu estado. Toque na própria linha para abrir a lista. O número mostra quantas opções estão ativadas.
+pl: Przełącznik włącza lub wyłącza naraz pięć opcji poniżej; opcja, którą przytrzymałeś, zachowuje swój stan. Dotknij samego wiersza, by otworzyć listę. Liczba pokazuje, ile opcji jest włączonych.
+tr: Anahtar aşağıdaki beş seçeneğin hepsini birden açar veya kapatır; basılı tuttuğunuz bir seçenek durumunu korur. Listeyi açmak için satırın kendisine dokunun. Sayı kaç seçeneğin açık olduğunu gösterir.
+ru: Переключатель включает или выключает сразу все пять опций ниже; опция, которую вы удерживали, сохраняет своё состояние. Коснитесь самой строки, чтобы открыть список. Число показывает, сколько опций включено.
+be: Пераключальнік уключае або выключае адразу ўсе пяць опцый ніжэй; опцыя, якую вы ўтрымлівалі, захоўвае свой стан. Націсніце на сам радок, каб адкрыць спіс. Лік паказвае, колькі опцый уключана.
+kk: Ауыстырғыш төмендегі бес опцияның бәрін бірден қосады не өшіреді; сіз басып тұрған опция өз күйін сақтайды. Тізімді ашу үшін жолдың өзін түртіңіз. Сан қанша опция қосулы екенін көрсетеді.
+ar: يشغّل المفتاح الخيارات الخمسة أدناه أو يوقفها دفعة واحدة؛ الخيار الذي ضغطت عليه مطولًا يحتفظ بحالته. اضغط على الصف نفسه لفتح القائمة. يبين الرقم عدد الخيارات المفعّلة.
 
 ## ghostReadMessages DontSendReadMessagePackets
 scene: cap|cap(i=seen,+x)
 en: MZGram does not tell Telegram that you read messages, so the sender does not see it: on their side the messages stay unread.
 uk: MZGram не повідомляє Telegram, що ви прочитали повідомлення, тож відправник цього не бачить: у нього повідомлення лишаються непрочитаними.
+es: MZGram no le dice a Telegram que leíste los mensajes, así que el remitente no lo ve: en su lado los mensajes siguen sin leer.
+de: MZGram teilt Telegram nicht mit, dass du Nachrichten gelesen hast, also sieht der Absender es nicht: bei ihm bleiben die Nachrichten ungelesen.
+fr: MZGram ne dit pas à Telegram que vous avez lu les messages, donc l’expéditeur ne le voit pas : de son côté, les messages restent non lus.
+pt: O MZGram não avisa o Telegram que você leu as mensagens, então o remetente não vê: do lado dele as mensagens continuam não lidas.
+pl: MZGram nie mówi Telegramowi, że przeczytałeś wiadomości, więc nadawca tego nie widzi: u niego wiadomości zostają nieprzeczytane.
+tr: MZGram, mesajları okuduğunuzu Telegram'a söylemez, bu yüzden gönderen bunu görmez: onun tarafında mesajlar okunmamış kalır.
+ru: MZGram не сообщает Telegram, что вы прочитали сообщения, поэтому отправитель этого не видит: у него сообщения остаются непрочитанными.
+be: MZGram не паведамляе Telegram, што вы прачыталі паведамленні, таму адпраўнік гэтага не бачыць: у яго паведамленні застаюцца непрачытанымі.
+kk: MZGram хабарларды оқығаныңызды Telegram-ға айтпайды, сондықтан жіберуші оны көрмейді: оның жағында хабарлар оқылмаған күйде қалады.
+ar: لا يخبر MZGram تطبيق Telegram بأنك قرأت الرسائل، فلا يرى المرسل ذلك: تبقى الرسائل غير مقروءة من جهته.
 
 ## ghostReadStories DontReadStoriesPackets
 scene: cap|cap(i=story,+x)
 en: Watching a story is not reported, so its author does not see you among the viewers.
 uk: Перегляд історії не надсилається, тож автор не бачить вас серед тих, хто її переглянув.
+es: Ver una historia no se notifica, así que su autor no te ve entre los espectadores.
+de: Das Ansehen einer Story wird nicht gemeldet, also sieht ihr Autor dich nicht unter den Zuschauern.
+fr: Regarder une story n’est pas signalé, donc son auteur ne vous voit pas parmi les spectateurs.
+pt: Ver um story não é informado, então o autor não vê você entre os espectadores.
+pl: Obejrzenie relacji nie jest zgłaszane, więc jej autor nie widzi cię wśród oglądających.
+tr: Bir hikâyeyi izlemeniz bildirilmez, bu yüzden yazarı sizi izleyenler arasında görmez.
+ru: Просмотр истории не передаётся, поэтому её автор не видит вас среди зрителей.
+be: Прагляд гісторыі не перадаецца, таму яе аўтар не бачыць вас сярод гледачоў.
+kk: Әңгімені көргеніңіз хабарланбайды, сондықтан оның авторы сізді көрушілер арасында көрмейді.
+ar: لا يُبلَّغ عن مشاهدتك لقصة، فلا يراك صاحبها بين المشاهدين.
 
 ## ghostOnline DontSendOnlinePackets
 scene: cap|cap(i=contacts,+x)
 en: Your “online” status is not sent, so people see you as offline while you use the app. Sending a message can still show you online for a moment; the two options below help with that.
 uk: Статус «в мережі» не надсилається, тож поки ви в застосунку, люди бачать вас не в мережі. Надіслане повідомлення все одно може на мить показати вас у мережі; із цим допомагають два пункти нижче.
+es: Tu estado «en línea» no se envía, así que la gente te ve desconectado mientras usas la app. Enviar un mensaje aún puede mostrarte en línea un momento; las dos opciones de abajo ayudan con eso.
+de: Dein Status „online“ wird nicht gesendet, also sehen andere dich offline, während du die App nutzt. Eine Nachricht zu senden kann dich trotzdem kurz online zeigen; die zwei Optionen darunter helfen dabei.
+fr: Votre statut « en ligne » n’est pas envoyé, donc les gens vous voient hors ligne pendant que vous utilisez l’app. Envoyer un message peut quand même vous montrer en ligne un instant ; les deux options ci-dessous aident pour cela.
+pt: Seu status "online" não é enviado, então as pessoas veem você offline enquanto usa o app. Enviar uma mensagem ainda pode mostrar você online por um instante; as duas opções abaixo ajudam nisso.
+pl: Twój status „online” nie jest wysyłany, więc inni widzą cię offline, gdy używasz aplikacji. Wysłanie wiadomości nadal może na chwilę pokazać cię online; pomagają w tym dwie opcje poniżej.
+tr: "Çevrimiçi" durumunuz gönderilmez, bu yüzden uygulamayı kullanırken insanlar sizi çevrimdışı görür. Mesaj göndermek sizi yine bir anlığına çevrimiçi gösterebilir; aşağıdaki iki seçenek buna yardım eder.
+ru: Ваш статус «в сети» не отправляется, поэтому люди видят вас не в сети, пока вы пользуетесь приложением. Отправка сообщения всё равно может на мгновение показать вас в сети; с этим помогают две опции ниже.
+be: Ваш статус «у сетцы» не адпраўляецца, таму людзі бачаць вас не ў сетцы, пакуль вы карыстаецеся праграмай. Адпраўка паведамлення ўсё роўна можа на імгненне паказаць вас у сетцы; з гэтым дапамагаюць дзве опцыі ніжэй.
+kk: «Желіде» күйіңіз жіберілмейді, сондықтан қолданбаны пайдаланып отырғанда адамдар сізді желіден тыс деп көреді. Хабар жіберу сізді бір сәтке желіде көрсетуі мүмкін; бұған төмендегі екі опция көмектеседі.
+ar: لا تُرسَل حالتك «متصل»، فيراك الناس غير متصل أثناء استخدامك التطبيق. قد يُظهرك إرسال رسالة متصلًا للحظة؛ والخياران أدناه يساعدان في ذلك.
 
 ## ghostTyping DontSendUploadProgress
 scene: cap|cap(i=kbd,+x)
 en: People do not see “typing…” or “sending a photo…” while you write to them or upload something.
 uk: Люди не бачать «пише…» чи «надсилає фото…», поки ви їм пишете або щось надсилаєте.
+es: La gente no ve «escribiendo…» ni «enviando una foto…» mientras les escribes o subes algo.
+de: Andere sehen kein „schreibt…“ oder „sendet ein Foto…“, während du ihnen schreibst oder etwas hochlädst.
+fr: Les gens ne voient pas « écrit… » ou « envoie une photo… » pendant que vous leur écrivez ou envoyez quelque chose.
+pt: As pessoas não veem "digitando…" ou "enviando uma foto…" enquanto você escreve para elas ou envia algo.
+pl: Inni nie widzą „pisze…” ani „wysyła zdjęcie…”, gdy do nich piszesz lub coś wgrywasz.
+tr: Onlara yazarken veya bir şey yüklerken insanlar "yazıyor…" ya da "fotoğraf gönderiyor…" görmez.
+ru: Люди не видят «печатает…» или «отправляет фото…», пока вы им пишете или что-то загружаете.
+be: Людзі не бачаць «піша…» або «адпраўляе фота…», пакуль вы ім пішаце ці нешта загружаеце.
+kk: Сіз оларға жазып не бірдеңе жүктеп отырғанда адамдар «жазып жатыр…» не «фото жіберіп жатыр…» дегенді көрмейді.
+ar: لا يرى الناس «يكتب…» أو «يرسل صورة…» أثناء كتابتك لهم أو رفعك شيئًا.
 
 ## ghostGoOffline SendOfflinePacketAfterOnline
 scene: cap|cap(i=send)
 en: About a second after you send or edit a message, MZGram tells Telegram that you are offline again, so you show as online only for a moment.
 uk: Приблизно за секунду після того, як ви надіслали чи змінили повідомлення, MZGram повідомляє Telegram, що ви знову не в мережі, тож ви видні в мережі лише мить.
+es: Un segundo después de enviar o editar un mensaje, MZGram le dice a Telegram que vuelves a estar desconectado, así que apareces en línea solo un momento.
+de: Etwa eine Sekunde nach dem Senden oder Bearbeiten einer Nachricht teilt MZGram Telegram mit, dass du wieder offline bist, sodass du nur kurz online erscheinst.
+fr: Environ une seconde après l’envoi ou la modification d’un message, MZGram dit à Telegram que vous êtes de nouveau hors ligne, donc vous n’apparaissez en ligne qu’un instant.
+pt: Cerca de um segundo depois de enviar ou editar uma mensagem, o MZGram avisa o Telegram que você está offline de novo, então você aparece online só por um instante.
+pl: Około sekundy po wysłaniu lub edycji wiadomości MZGram mówi Telegramowi, że znów jesteś offline, więc jesteś online tylko przez chwilę.
+tr: Bir mesajı gönderdikten veya düzenledikten yaklaşık bir saniye sonra MZGram, Telegram'a yeniden çevrimdışı olduğunuzu söyler; böylece yalnızca bir anlığına çevrimiçi görünürsünüz.
+ru: Примерно через секунду после отправки или правки сообщения MZGram сообщает Telegram, что вы снова не в сети, так что вы в сети лишь на мгновение.
+be: Прыкладна праз секунду пасля адпраўкі або праўкі паведамлення MZGram паведамляе Telegram, што вы зноў не ў сетцы, так што вы ў сетцы толькі на імгненне.
+kk: Хабарды жіберген не өңдеген соң шамамен бір секундтан кейін MZGram Telegram-ға сіздің қайта желіден тыс екеніңізді айтады, сонда сіз тек бір сәтке желіде көрінесіз.
+ar: بعد نحو ثانية من إرسال رسالة أو تعديلها يخبر MZGram تطبيق Telegram بأنك غير متصل مجددًا، فتظهر متصلًا للحظة فقط.
 
 ## markReadAfterSend MarkReadAfterSend
 scene: cap|cap(i=markread)
 en: When “Don’t Read Messages” is on, a chat still becomes read for the other side as soon as you send a message, react or vote in a poll there: answering shows you read it anyway.
 uk: Коли увімкнено «Не читати повідомлення», чат усе одно стає прочитаним для співрозмовника, щойно ви надішлете в ньому повідомлення, поставите реакцію чи проголосуєте в опитуванні: відповідь і так показує, що ви прочитали.
+es: Con «No marcar mensajes como leídos» activado, un chat igualmente queda leído para la otra parte en cuanto envías un mensaje, reaccionas o votas en una encuesta allí: responder muestra que lo leíste.
+de: Ist „Nachrichten nicht als gelesen markieren“ an, wird ein Chat für die andere Seite trotzdem gelesen, sobald du dort eine Nachricht sendest, reagierst oder in einer Umfrage abstimmst: Antworten zeigt ja, dass du gelesen hast.
+fr: Quand « Ne pas marquer les messages comme lus » est activé, un chat devient quand même lu pour l’autre côté dès que vous y envoyez un message, réagissez ou votez dans un sondage : répondre montre de toute façon que vous avez lu.
+pt: Com "Não ler mensagens" ativado, um chat ainda fica lido para o outro lado assim que você envia uma mensagem, reage ou vota numa enquete ali: responder mostra que você leu de qualquer jeito.
+pl: Gdy „Nie odczytuj wiadomości” jest włączone, czat i tak staje się przeczytany dla drugiej strony, gdy tylko wyślesz tam wiadomość, zareagujesz lub zagłosujesz w ankiecie: odpowiedź i tak pokazuje, że przeczytałeś.
+tr: "Mesajları Okundu İşaretleme" açıkken, bir sohbette mesaj gönderdiğiniz, tepki verdiğiniz veya ankette oy kullandığınız anda sohbet karşı taraf için yine de okunmuş olur: yanıt vermek zaten okuduğunuzu gösterir.
+ru: Когда включено «Не читать сообщения», чат всё равно становится прочитанным для другой стороны, как только вы отправляете там сообщение, ставите реакцию или голосуете в опросе: ответ и так показывает, что вы прочитали.
+be: Калі ўключана «Не адзначаць паведамленні як прачытаныя», чат усё роўна становіцца прачытаным для другога боку, як толькі вы адпраўляеце там паведамленне, ставіце рэакцыю або галасуеце ў апытанні: адказ і так паказвае, што вы прачыталі.
+kk: «Хабарларды оқылды деп белгілемеу» қосулы болса да, чатта хабар жіберген, реакция қойған не сауалнамада дауыс берген сәтте чат басқа тарап үшін оқылған болады: жауап беру оқығаныңызды бәрібір көрсетеді.
+ar: عند تفعيل «عدم تعليم الرسائل كمقروءة» تصبح المحادثة مقروءة للطرف الآخر مع ذلك بمجرد أن ترسل فيها رسالة أو تتفاعل أو تصوّت في استطلاع: فالرد يُظهر أنك قرأت على أي حال.
 
 ## sendWithoutSound SilentMessageByDefault
 scene: cap|cap(i=mute)
 en: Every message you send arrives without a notification sound, as if you had chosen “Send without sound” each time.
 uk: Кожне ваше повідомлення приходить без звуку сповіщення, ніби ви щоразу вибирали «Надіслати без звуку».
+es: Cada mensaje que envías llega sin sonido de notificación, como si eligieras «Enviar sin sonido» cada vez.
+de: Jede gesendete Nachricht kommt ohne Benachrichtigungston an, als hättest du jedes Mal „Ohne Ton senden“ gewählt.
+fr: Chaque message que vous envoyez arrive sans son de notification, comme si vous choisissiez « Envoyer sans son » à chaque fois.
+pt: Toda mensagem que você envia chega sem som de notificação, como se você escolhesse "Enviar sem som" toda vez.
+pl: Każda wysłana wiadomość przychodzi bez dźwięku powiadomienia, jakbyś za każdym razem wybierał „Wyślij bez dźwięku”.
+tr: Gönderdiğiniz her mesaj, her seferinde "Sessiz Gönder"i seçmişsiniz gibi bildirim sesi olmadan ulaşır.
+ru: Каждое отправленное сообщение приходит без звука уведомления, как будто вы каждый раз выбирали «Отправлять без звука».
+be: Кожнае адпраўленае паведамленне прыходзіць без гуку апавяшчэння, як быццам вы кожны раз выбіралі «Адправіць без гуку».
+kk: Жіберген әр хабарыңыз әр жолы «Дыбыссыз жіберу» таңдағандай хабарландыру дыбысынсыз жетеді.
+ar: كل رسالة ترسلها تصل دون صوت إشعار، كأنك اخترت «الإرسال دون صوت» في كل مرة.
 
 ## ghostScheduledSend GhostScheduledSend
 scene: cap|cap(i=sched)
 en: While “Don’t Send Online” is on, a message is sent as a scheduled one 12 seconds later, so sending it does not show you online. This works in Saved Messages and chats with bots too; only secret chats are sent at once.
 uk: Коли увімкнено «Не надсилати онлайн-статус», повідомлення надсилається як заплановане через 12 секунд, тож надсилання не показує вас у мережі. Так працює і в «Збереженому», і в чатах з ботами; одразу надсилається лише в секретні чати.
+es: Mientras “No enviar «en línea»” está activado, un mensaje se envía como programado 12 segundos después, así enviarlo no te muestra en línea. Funciona también en Mensajes guardados y en chats con bots; solo los chats secretos se envían al momento.
+de: Solange »„Online“ nicht senden« an ist, wird eine Nachricht als geplante 12 Sekunden später gesendet, sodass das Senden dich nicht online zeigt. Das gilt auch in Gespeicherte Nachrichten und Chats mit Bots; nur geheime Chats werden sofort gesendet.
+fr: Tant que “Ne pas envoyer « en ligne »” est activé, un message est envoyé comme programmé 12 secondes plus tard, donc l’envoyer ne vous montre pas en ligne. Cela marche aussi dans Messages enregistrés et les chats avec des bots ; seuls les chats secrets partent tout de suite.
+pt: Enquanto "Ocultar status online" estiver ativado, uma mensagem é enviada como agendada 12 segundos depois, então enviá-la não mostra você online. Funciona também em Mensagens Salvas e chats com bots; só os chats secretos são enviados na hora.
+pl: Dopóki „Nie wysyłaj statusu online” jest włączone, wiadomość jest wysyłana jako zaplanowana 12 sekund później, więc jej wysłanie nie pokazuje cię online. Działa to też w Zapisanych wiadomościach i czatach z botami; tylko czaty sekretne są wysyłane od razu.
+tr: "Çevrimiçi Bilgisini Gönderme" açıkken bir mesaj 12 saniye sonrasına zamanlanmış olarak gönderilir, böylece göndermek sizi çevrimiçi göstermez. Bu Kayıtlı Mesajlar'da ve botlarla sohbetlerde de çalışır; yalnızca gizli sohbetler hemen gönderilir.
+ru: Пока включено «Не отправлять онлайн-статус», сообщение отправляется как отложенное на 12 секунд, поэтому отправка не показывает вас в сети. Это работает и в Избранном, и в чатах с ботами; только секретные чаты отправляются сразу.
+be: Пакуль уключана “Не адпраўляць «у сетцы»”, паведамленне адпраўляецца як адкладзенае на 12 секунд, таму адпраўка не паказвае вас у сетцы. Гэта працуе і ў Захаваным, і ў чатах з ботамі; толькі сакрэтныя чаты адпраўляюцца адразу.
+kk: “«Желіде» жібермеу” қосулы тұрғанда хабар 12 секундтан кейінге жоспарланған хабар ретінде жіберіледі, сондықтан жіберу сізді желіде көрсетпейді. Бұл Сақталғандарда және боттармен чаттарда да істейді; тек құпия чаттар бірден жіберіледі.
+ar: ما دام “عدم إرسال حالة «متصل»” مفعّلًا، تُرسَل الرسالة كرسالة مجدولة بعد 12 ثانية، فلا يُظهرك إرسالها متصلًا. يعمل هذا أيضًا في الرسائل المحفوظة والمحادثات مع البوتات؛ وحدها المحادثات السرية تُرسَل فورًا.
 
 ## ghostShortcuts GhostModeInDrawer
 scene: cap|cap(i=ghost)
 en: Adds “Enable Ghost” to the chat list’s top menu and to the menu of a held Settings tab: a tap switches Ghost Mode, holding opens this screen. The ⋮ menu of a chat’s profile gets “Ghost Mode” to make that chat an exception.
 uk: Додає «Увімкнути привида» у верхнє меню списку чатів і в меню утримуваної вкладки «Налаштування»: дотик перемикає режим, утримання відкриває цей екран. У меню ⋮ профілю чату з’являється «Режим привида», щоб зробити цей чат винятком.
+es: Añade «Activar modo fantasma» al menú superior de la lista de chats y al menú de la pestaña Ajustes al mantenerla pulsada: un toque cambia el modo fantasma y mantener pulsado abre esta pantalla. El menú ⋮ del perfil de un chat recibe «Modo fantasma» para hacer de ese chat una excepción.
+de: Fügt „Geistermodus einschalten“ zum oberen Menü der Chatliste und zum Menü des gehaltenen Einstellungen-Tabs hinzu: Tippen schaltet den Geistermodus um, Halten öffnet diesen Bildschirm. Das ⋮-Menü im Profil eines Chats bekommt „Geistermodus“, um diesen Chat zur Ausnahme zu machen.
+fr: Ajoute « Activer le mode fantôme » au menu du haut de la liste des chats et au menu de l’onglet Réglages maintenu : un toucher bascule le mode fantôme, un appui long ouvre cet écran. Le menu ⋮ du profil d’un chat reçoit « Mode fantôme » pour faire de ce chat une exception.
+pt: Adiciona "Ativar fantasma" ao menu superior da lista de chats e ao menu da aba Configurações ao segurá-la: um toque alterna o modo fantasma, segurar abre esta tela. O menu ⋮ do perfil de um chat ganha "Modo fantasma" para tornar esse chat uma exceção.
+pl: Dodaje „Włącz tryb ducha” do górnego menu listy czatów i do menu przytrzymanej karty Ustawienia: dotknięcie przełącza tryb ducha, przytrzymanie otwiera ten ekran. Menu ⋮ w profilu czatu dostaje „Tryb ducha”, by zrobić z tego czatu wyjątek.
+tr: Sohbet listesinin üst menüsüne ve basılı tutulan Ayarlar sekmesinin menüsüne "Hayaleti Etkinleştir" ekler: dokunmak Hayalet Modu'nu değiştirir, basılı tutmak bu ekranı açar. Bir sohbet profilinin ⋮ menüsüne o sohbeti istisna yapmak için "Hayalet Modu" eklenir.
+ru: Добавляет «Включить «Призрака»» в верхнее меню списка чатов и в меню удерживаемой вкладки «Настройки»: касание переключает режим «Призрака», удержание открывает этот экран. В меню ⋮ профиля чата появляется «Режим «Призрака»», чтобы сделать этот чат исключением.
+be: Дадае «Уключыць рэжым прывіда» ў верхняе меню спіса чатаў і ў меню ўтрыманай укладкі «Налады»: націсканне пераключае рэжым прывіда, утрыманне адкрывае гэты экран. У меню ⋮ профілю чата з'яўляецца «Рэжым прывіда», каб зрабіць гэты чат выключэннем.
+kk: Чат тізімінің жоғарғы мәзіріне және басып тұрған «Баптаулар» қойындысының мәзіріне «Елес режимін қосу» қосады: түрту елес режимін ауыстырады, басып тұру осы экранды ашады. Чат профилінің ⋮ мәзіріне сол чатты ерекшелік ету үшін «Елес режимі» қосылады.
+ar: يضيف «تفعيل وضع الشبح» إلى القائمة العلوية لقائمة المحادثات وإلى قائمة تبويب الإعدادات عند الضغط المطول عليه: النقرة تبدّل وضع الشبح، والضغط المطول يفتح هذه الشاشة. وتحصل قائمة ⋮ في الملف الشخصي للمحادثة على «وضع الشبح» لجعل تلك المحادثة استثناءً.
 
 ## ghostIndicator GhostModeStatusIndicator
 scene: cap|cap(i=ghost)
 en: While Ghost Mode is on, a ghost icon shows next to the title at the top of the chat list, so you always know you are hidden.
 uk: Поки режим привида увімкнено, біля заголовка вгорі списку чатів видно іконку привида, тож ви завжди знаєте, що приховані.
+es: Mientras el modo fantasma está activado, junto al título en la parte superior de la lista de chats aparece un icono de fantasma, así siempre sabes que estás oculto.
+de: Solange der Geistermodus an ist, steht ein Geistersymbol neben dem Titel oben in der Chatliste, damit du immer weißt, dass du verborgen bist.
+fr: Tant que le mode fantôme est activé, une icône de fantôme s’affiche à côté du titre en haut de la liste des chats, pour que vous sachiez toujours que vous êtes caché.
+pt: Enquanto o modo fantasma está ativado, um ícone de fantasma aparece ao lado do título no topo da lista de chats, para você sempre saber que está oculto.
+pl: Gdy tryb ducha jest włączony, obok tytułu u góry listy czatów widać ikonę ducha, więc zawsze wiesz, że jesteś ukryty.
+tr: Hayalet Modu açıkken sohbet listesinin üstündeki başlığın yanında bir hayalet simgesi görünür; böylece gizli olduğunuzu her zaman bilirsiniz.
+ru: Пока режим «Призрака» включён, рядом с заголовком вверху списка чатов виден значок призрака, так что вы всегда знаете, что скрыты.
+be: Пакуль рэжым прывіда ўключаны, побач з загалоўкам уверсе спіса чатаў бачны значок прывіда, так што вы заўсёды ведаеце, што схаваныя.
+kk: Елес режимі қосулы тұрғанда чат тізімінің жоғарғы жағындағы тақырыптың жанында елес белгішесі көрінеді, сонда жасырын екеніңізді әрқашан білесіз.
+ar: ما دام وضع الشبح مفعّلًا تظهر أيقونة شبح بجانب العنوان أعلى قائمة المحادثات، فتعرف دائمًا أنك مخفي.

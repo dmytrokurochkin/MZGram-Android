@@ -261,4 +261,8 @@
     <string name="Chat">Czaty</string>
     <string name="Appearance">Wygląd</string>
     <string name="UnknownCoreSettingsOption">W ustawieniach zaawansowanych nie ma takiej opcji.</string>
+    <string name="CloudConfigAutoSyncDesc">Automatycznie synchronizuj z chmurą po zmianie ustawień zaawansowanych.</string>
+    <string name="CloudConfigDesc">Zapisz swoje ustawienia zaawansowane w chmurze Telegram.</string>
+    <string name="GoogleCloudTransKey">Klucz Google Cloud Translate</string>
+    <string name="PasscodeShowInSettings">Pokaż w ustawieniach zaawansowanych</string>
 </resources>

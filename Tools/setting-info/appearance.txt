@@ -6,31 +6,101 @@ labels.en: Circle|Square
 labels.uk: Коло|Квадрат
 en: The shape of profile photos in the whole app, from a circle to a square with rounded corners. Move the slider; the example above it changes straight away.
 uk: Форма фото профілю в усьому застосунку — від кола до квадрата із заокругленими кутами. Посуньте повзунок, і приклад над ним одразу зміниться.
+es: La forma de las fotos de perfil en toda la app, de círculo a cuadrado con esquinas redondeadas. Mueve el control; el ejemplo de arriba cambia al instante.
+labels.es: Círculo|Cuadrado
+de: Die Form der Profilbilder in der ganzen App, von Kreis bis Quadrat mit abgerundeten Ecken. Bewege den Regler; das Beispiel darüber ändert sich sofort.
+labels.de: Kreis|Quadrat
+fr: La forme des photos de profil dans toute l’app, du cercle au carré aux coins arrondis. Déplacez le curseur ; l’exemple au-dessus change aussitôt.
+labels.fr: Cercle|Carré
+pt: O formato das fotos de perfil no app todo, de círculo a quadrado com cantos arredondados. Mova o controle; o exemplo acima muda na hora.
+labels.pt: Círculo|Quadrado
+pl: Kształt zdjęć profilowych w całej aplikacji, od koła do kwadratu z zaokrąglonymi rogami. Przesuń suwak; przykład powyżej zmienia się od razu.
+labels.pl: Koło|Kwadrat
+tr: Tüm uygulamada profil fotoğraflarının şekli, daireden yuvarlak köşeli kareye. Kaydırıcıyı oynatın; üstteki örnek hemen değişir.
+labels.tr: Daire|Kare
+ru: Форма фото профиля во всём приложении, от круга до квадрата со скруглёнными углами. Двигайте ползунок; пример над ним меняется сразу.
+labels.ru: Круг|Квадрат
+be: Форма фота профілю ва ўсёй праграме, ад круга да квадрата з закругленымі вугламі. Рухайце паўзунок; прыклад над ім мяняецца адразу.
+labels.be: Круг|Квадрат
+kk: Бүкіл қолданбадағы профиль фотоларының пішіні, шеңберден бұрыштары дөңгеленген шаршыға дейін. Сырғытпаны жылжытыңыз; үстіндегі мысал бірден өзгереді.
+labels.kk: Шеңбер|Шаршы
+ar: شكل صور الملف الشخصي في التطبيق كله، من دائرة إلى مربع بزوايا مستديرة. حرّك المؤشر؛ يتغير المثال فوقه فورًا.
+labels.ar: دائرة|مربع
 
 ## singleCornerRadius
 scene: list|hdr|row(rad=4)|*row(*rad=9,+rad=4,l=2)|row(rad=4)
 en: Forums with topics normally have a slightly different photo shape. With this on, they have the same shape as all other chats.
 uk: Форуми з темами зазвичай мають трохи іншу форму фото. Коли це ввімкнено, у них така сама форма, як у всіх інших чатів.
+es: Los foros con temas suelen tener una forma de foto un poco distinta. Con esto activado, tienen la misma forma que los demás chats.
+de: Foren mit Themen haben normalerweise eine etwas andere Bildform. Ist dies an, haben sie dieselbe Form wie alle anderen Chats.
+fr: Les forums à sujets ont normalement une forme de photo un peu différente. Avec ceci activé, ils ont la même forme que les autres chats.
+pt: Fóruns com tópicos normalmente têm um formato de foto um pouco diferente. Com isto ativado, têm o mesmo formato dos outros chats.
+pl: Fora z tematami mają zwykle nieco inny kształt zdjęcia. Gdy to włączone, mają ten sam kształt co inne czaty.
+tr: Konulu forumların fotoğraf şekli normalde biraz farklıdır. Bu açıkken diğer sohbetlerle aynı şekle sahip olurlar.
+ru: У форумов с темами форма фото обычно немного другая. Когда включено, у них та же форма, что и у остальных чатов.
+be: У форумаў з тэмамі форма фота звычайна крыху іншая. Калі ўключана, у іх тая ж форма, што і ў астатніх чатаў.
+kk: Тақырыптары бар форумдардың фото пішіні әдетте сәл басқаша. Бұл қосулы болса, олардың пішіні басқа чаттармен бірдей болады.
+ar: المنتديات ذات المواضيع لها عادة شكل صورة مختلف قليلًا. مع تفعيل هذا تأخذ الشكل نفسه كباقي المحادثات.
 
 ## forceSnow
 scene: list|hdr(+snow)|search|row|row|row
 en: Falling snowflakes appear in the top bar, the side menu and chat backgrounds, at any time of the year.
 uk: Сніжинки падають у верхній панелі, бічному меню й на тлі чатів у будь-яку пору року.
+es: Caen copos de nieve en la barra superior, el menú lateral y los fondos de chat, en cualquier época del año.
+de: Fallende Schneeflocken erscheinen in der oberen Leiste, im Seitenmenü und in Chat-Hintergründen, zu jeder Jahreszeit.
+fr: Des flocons de neige tombent dans la barre du haut, le menu latéral et les fonds de chat, en toute saison.
+pt: Flocos de neve caem na barra superior, no menu lateral e nos fundos de chat, em qualquer época do ano.
+pl: Na górnym pasku, w menu bocznym i w tłach czatów padają płatki śniegu, o każdej porze roku.
+tr: Üst çubukta, yan menüde ve sohbet arka planlarında yılın her zamanı kar taneleri düşer.
+ru: В верхней панели, боковом меню и на фонах чатов падают снежинки, в любое время года.
+be: На верхняй панэлі, у бакавым меню і на фонах чатаў падаюць сняжынкі, у любую пару года.
+kk: Үстіңгі панельде, бүйір мәзірде және чат фондарында жылдың кез келген уақытында қар ұлпалары түседі.
+ar: تتساقط ندف الثلج في الشريط العلوي والقائمة الجانبية وخلفيات المحادثات، في أي وقت من السنة.
 
 ## centerTitle
 scene: list|hdr(+c)|search|row|row|row
 en: The title at the top of the chat list is in the middle instead of on the left.
 uk: Заголовок над списком чатів стоїть посередині, а не зліва.
+es: El título de la parte superior de la lista de chats queda en el centro en lugar de a la izquierda.
+de: Der Titel oben in der Chatliste steht in der Mitte statt links.
+fr: Le titre en haut de la liste des chats est au centre au lieu d’être à gauche.
+pt: O título no topo da lista de chats fica no centro em vez de à esquerda.
+pl: Tytuł na górze listy czatów jest na środku zamiast po lewej.
+tr: Sohbet listesinin üstündeki başlık solda değil ortada durur.
+ru: Заголовок вверху списка чатов стоит по центру, а не слева.
+be: Загаловак уверсе спіса чатаў стаіць па цэнтры, а не злева.
+kk: Чаттар тізімінің жоғарғы жағындағы тақырып сол жақта емес, ортада тұрады.
+ar: يكون العنوان أعلى قائمة المحادثات في الوسط بدل اليسار.
 
 ## senderMiniAvatars
 scene: list|hdr|search|row(+mini)|row(+mini)|row|row
 en: In groups in the chat list, a small photo of who wrote the last message appears before the message.
 uk: У групах у списку чатів перед останнім повідомленням з’являється маленьке фото того, хто його написав.
+es: En los grupos de la lista de chats aparece una pequeña foto de quien escribió el último mensaje antes del mensaje.
+de: Bei Gruppen in der Chatliste erscheint vor der Nachricht ein kleines Bild dessen, der die letzte Nachricht schrieb.
+fr: Dans les groupes de la liste des chats, une petite photo de l’auteur du dernier message apparaît devant le message.
+pt: Nos grupos da lista de chats aparece uma pequena foto de quem escreveu a última mensagem antes dela.
+pl: W grupach na liście czatów przed wiadomością pojawia się małe zdjęcie autora ostatniej wiadomości.
+tr: Sohbet listesindeki gruplarda, mesajın önünde son mesajı yazanın küçük fotoğrafı görünür.
+ru: В группах в списке чатов перед сообщением появляется маленькое фото того, кто написал последнее сообщение.
+be: У групах у спісе чатаў перад паведамленнем з'яўляецца маленькае фота таго, хто напісаў апошняе паведамленне.
+kk: Чаттар тізіміндегі топтарда хабардың алдында соңғы хабарды жазған адамның кішкентай фотосы шығады.
+ar: في المجموعات ضمن قائمة المحادثات تظهر صورة صغيرة لكاتب آخر رسالة قبل الرسالة.
 
 ## titleText
 scene: list|hdr(*t=MZGram)|search|row|row|row
 en: What the title above the chat list shows: the app name, your username, your first name or your own text.
 uk: Що показує заголовок над списком чатів: назву застосунку, ваше ім’я користувача, ваше ім’я чи ваш власний текст.
+es: Qué muestra el título sobre la lista de chats: el nombre de la app, tu nombre de usuario, tu nombre o tu propio texto.
+de: Was der Titel über der Chatliste zeigt: den App-Namen, deinen Benutzernamen, deinen Vornamen oder einen eigenen Text.
+fr: Ce que montre le titre au-dessus de la liste des chats : le nom de l’app, votre nom d’utilisateur, votre prénom ou votre propre texte.
+pt: O que o título acima da lista de chats mostra: o nome do app, seu nome de usuário, seu nome ou um texto seu.
+pl: Co pokazuje tytuł nad listą czatów: nazwę aplikacji, twoją nazwę użytkownika, twoje imię lub własny tekst.
+tr: Sohbet listesi üstündeki başlığın gösterdiği: uygulama adı, kullanıcı adınız, adınız veya kendi metniniz.
+ru: Что показывает заголовок над списком чатов: название приложения, ваше имя пользователя, ваше имя или ваш текст.
+be: Што паказвае загаловак над спісам чатаў: назву праграмы, ваша імя карыстальніка, ваша імя або ваш тэкст.
+kk: Чаттар тізімінің үстіндегі тақырып не көрсетеді: қолданба атауын, пайдаланушы атыңызды, атыңызды не өз мәтініңізді.
+ar: ما يعرضه العنوان فوق قائمة المحادثات: اسم التطبيق أو اسم المستخدم أو اسمك الأول أو نصك الخاص.
 
 ## MZHeaderStyle
 scene: list|hdr(+compact)|-search|-tabs|row|row|row
@@ -38,6 +108,26 @@ labels.en: Standard|Compact
 labels.uk: Звичайна|Компактна
 en: Standard: the title on top, then the search bar and folder tabs. Compact: the menu button, folder tabs and the search button share one top bar, so more chats fit on the screen.
 uk: «Звичайна»: зверху заголовок, під ним рядок пошуку й вкладки папок. «Компактна»: кнопка меню, вкладки папок і кнопка пошуку в одній верхній панелі, тож на екран вміщується більше чатів.
+es: Estándar: el título arriba, luego la barra de búsqueda y las pestañas de carpetas. Compacto: el botón de menú, las pestañas de carpetas y el botón de búsqueda comparten una barra superior, así caben más chats en pantalla.
+labels.es: Estándar|Compacto
+de: Standard: oben der Titel, darunter die Suchleiste und die Ordner-Tabs. Kompakt: Menütaste, Ordner-Tabs und Suchtaste teilen sich eine obere Leiste, sodass mehr Chats auf den Bildschirm passen.
+labels.de: Standard|Kompakt
+fr: Standard : le titre en haut, puis la barre de recherche et les onglets de dossiers. Compact : le bouton de menu, les onglets de dossiers et le bouton de recherche partagent une barre, donc plus de chats tiennent à l’écran.
+labels.fr: Standard|Compact
+pt: Padrão: o título em cima, depois a barra de busca e as abas de pastas. Compacto: o botão de menu, as abas de pastas e o botão de busca dividem uma barra superior, então cabem mais chats na tela.
+labels.pt: Padrão|Compacto
+pl: Standardowy: tytuł u góry, pod nim pasek wyszukiwania i karty folderów. Kompaktowy: przycisk menu, karty folderów i przycisk wyszukiwania dzielą jeden górny pasek, więc mieści się więcej czatów.
+labels.pl: Standardowy|Kompaktowy
+tr: Standart: üstte başlık, sonra arama çubuğu ve klasör sekmeleri. Kompakt: menü düğmesi, klasör sekmeleri ve arama düğmesi tek üst çubuğu paylaşır; ekrana daha çok sohbet sığar.
+labels.tr: Standart|Kompakt
+ru: Стандарт: сверху заголовок, ниже строка поиска и вкладки папок. Компакт: кнопка меню, вкладки папок и кнопка поиска делят одну верхнюю панель, поэтому на экран помещается больше чатов.
+labels.ru: Стандарт|Компакт
+be: Стандарт: зверху загаловак, ніжэй радок пошуку і ўкладкі папак. Кампакт: кнопка меню, укладкі папак і кнопка пошуку дзеляць адну верхнюю панэль, таму на экран змяшчаецца больш чатаў.
+labels.be: Стандарт|Кампакт
+kk: Стандарт: жоғарыда тақырып, одан кейін іздеу жолағы мен қалта қойындылары. Ықшам: мәзір түймесі, қалта қойындылары мен іздеу түймесі бір үстіңгі панельде тұрады, сондықтан экранға көбірек чат сыяды.
+labels.kk: Стандарт|Ықшам
+ar: قياسي: العنوان في الأعلى، ثم شريط البحث وتبويبات المجلدات. مضغوط: زر القائمة وتبويبات المجلدات وزر البحث في شريط علوي واحد، فيتسع لمحادثات أكثر.
+labels.ar: قياسي|مضغوط
 
 ## MZSearchStyle
 scene: list|hdr(+search)|-search|tabs|row|row|row
@@ -45,11 +135,41 @@ labels.en: Search bar|Button
 labels.uk: Рядок пошуку|Кнопка
 en: How search looks above the chat list: a wide search bar, a magnifier button in the top bar, or nothing (Hidden).
 uk: Як виглядає пошук над списком чатів: широкий рядок пошуку, кнопка з лупою у верхній панелі або нічого («Сховано»).
+es: Cómo se ve la búsqueda sobre la lista de chats: una barra de búsqueda ancha, un botón de lupa en la barra superior o nada (Oculta).
+de: Wie die Suche über der Chatliste aussieht: eine breite Suchleiste, eine Lupentaste in der oberen Leiste oder nichts (Ausgeblendet).
+fr: L’aspect de la recherche au-dessus de la liste des chats : une large barre de recherche, un bouton loupe dans la barre du haut, ou rien (Masquée).
+pt: Como a busca aparece acima da lista de chats: uma barra de busca larga, um botão de lupa na barra superior ou nada (Oculta).
+pl: Jak wygląda wyszukiwanie nad listą czatów: szeroki pasek wyszukiwania, przycisk lupy na górnym pasku lub nic (Ukryte).
+tr: Sohbet listesi üstünde aramanın görünümü: geniş bir arama çubuğu, üst çubukta büyüteç düğmesi veya hiçbir şey (Gizli).
+ru: Как выглядит поиск над списком чатов: широкая строка поиска, кнопка-лупа в верхней панели или ничего (Скрыт).
+be: Як выглядае пошук над спісам чатаў: шырокі радок пошуку, кнопка-лупа на верхняй панэлі або нічога (Схаваны).
+kk: Чаттар тізімі үстіндегі іздеудің көрінісі: кең іздеу жолағы, үстіңгі панельдегі лупа түймесі не ештеңе (Жасырын).
+ar: شكل البحث فوق قائمة المحادثات: شريط بحث عريض أو زر عدسة في الشريط العلوي أو لا شيء (مخفي).
+labels.es: Barra de búsqueda|Botón
+labels.de: Suchleiste|Taste
+labels.fr: Barre de recherche|Bouton
+labels.pt: Barra de busca|Botão
+labels.pl: Pasek wyszukiwania|Przycisk
+labels.tr: Arama çubuğu|Düğme
+labels.ru: Строка поиска|Кнопка
+labels.be: Радок пошуку|Кнопка
+labels.kk: Іздеу жолағы|Түйме
+labels.ar: شريط البحث|زر
 
 ## MZShowFolderTabs
 scene: list|hdr|search|+tabs|row|row|row
 en: Shows your chat folders as tabs at the top of the chat list. When this is off, the list shows all chats and folders are not shown.
 uk: Показує ваші папки чатів як вкладки над списком чатів. Коли це вимкнено, у списку всі чати, а папки не показуються.
+es: Muestra tus carpetas de chats como pestañas arriba de la lista de chats. Si está desactivado, la lista muestra todos los chats y no se ven las carpetas.
+de: Zeigt deine Chatordner als Tabs oben in der Chatliste. Ist es aus, zeigt die Liste alle Chats und keine Ordner.
+fr: Affiche vos dossiers de chats en onglets en haut de la liste. Si c’est désactivé, la liste montre tous les chats et les dossiers ne sont pas affichés.
+pt: Mostra suas pastas de chats como abas no topo da lista de chats. Desativado, a lista mostra todos os chats e as pastas não aparecem.
+pl: Pokazuje foldery czatów jako karty u góry listy czatów. Gdy wyłączone, lista pokazuje wszystkie czaty, a folderów nie widać.
+tr: Sohbet klasörlerinizi sohbet listesinin üstünde sekmeler olarak gösterir. Kapalıyken liste tüm sohbetleri gösterir ve klasörler görünmez.
+ru: Показывает папки чатов вкладками вверху списка чатов. Когда выключено, список показывает все чаты, а папок не видно.
+be: Паказвае папкі чатаў укладкамі ўверсе спіса чатаў. Калі выключана, спіс паказвае ўсе чаты, а папак не відаць.
+kk: Чат қалталарыңызды чаттар тізімінің жоғарғы жағында қойындылар ретінде көрсетеді. Өшірулі болса, тізім барлық чатты көрсетеді, қалталар көрінбейді.
+ar: يعرض مجلدات محادثاتك كتبويبات أعلى قائمة المحادثات. عند الإيقاف تعرض القائمة كل المحادثات ولا تظهر المجلدات.
 
 ## tabTitleStyle TabTitleType
 scene: list|hdr|search|tabs(-ic,+ic)|row|row|row
@@ -57,46 +177,146 @@ labels.en: Names only|Names with Icons
 labels.uk: Лише назви|Назви з іконками
 en: What folder tabs show: names, icons, or both. With icons only, the title at the top shows the name of the open folder.
 uk: Що показують вкладки папок: назви, іконки чи і те, і те. Коли лише іконки, заголовок угорі показує назву відкритої папки.
+es: Qué muestran las pestañas de carpetas: nombres, iconos o ambos. Con solo iconos, el título de arriba muestra el nombre de la carpeta abierta.
+labels.es: Solo nombres|Nombres con iconos
+de: Was die Ordner-Tabs zeigen: Namen, Symbole oder beides. Nur mit Symbolen zeigt der Titel oben den Namen des offenen Ordners.
+labels.de: Nur Namen|Namen mit Symbolen
+fr: Ce que montrent les onglets de dossiers : noms, icônes ou les deux. Avec les icônes seules, le titre en haut affiche le nom du dossier ouvert.
+labels.fr: Noms seuls|Noms avec icônes
+pt: O que as abas de pastas mostram: nomes, ícones ou os dois. Só com ícones, o título no topo mostra o nome da pasta aberta.
+labels.pt: Só nomes|Nomes com ícones
+pl: Co pokazują karty folderów: nazwy, ikony lub jedno i drugie. Przy samych ikonach tytuł u góry pokazuje nazwę otwartego folderu.
+labels.pl: Tylko nazwy|Nazwy z ikonami
+tr: Klasör sekmelerinin gösterdiği: adlar, simgeler veya ikisi. Yalnızca simgelerle üstteki başlık açık klasörün adını gösterir.
+labels.tr: Yalnızca adlar|Simgeli adlar
+ru: Что показывают вкладки папок: названия, значки или и то и другое. Если только значки, заголовок вверху показывает название открытой папки.
+labels.ru: Только названия|Названия со значками
+be: Што паказваюць укладкі папак: назвы, значкі або і тое, і другое. Калі толькі значкі, загаловак уверсе паказвае назву адкрытай папкі.
+labels.be: Толькі назвы|Назвы са значкамі
+kk: Қалта қойындылары не көрсетеді: атауларды, белгішелерді не екеуін де. Тек белгішелер болса, жоғарыдағы тақырып ашық қалтаның атауын көрсетеді.
+labels.kk: Тек атаулар|Белгішелі атаулар
+ar: ما تعرضه تبويبات المجلدات: الأسماء أو الأيقونات أو كلاهما. مع الأيقونات فقط يعرض العنوان في الأعلى اسم المجلد المفتوح.
+labels.ar: الأسماء فقط|أسماء مع أيقونات
 
 ## startupFolder
 scene: list|hdr|search|tabs|row|row|row
 en: Which folder opens when you start the app: the first one or the one you had open last. You can also hold a folder tab and pick “Open at Startup”.
 uk: Яка папка відкривається під час запуску застосунку: перша чи та, що була відкрита останньою. Також можна утримати вкладку папки й вибрати «Відкривати під час запуску».
+es: Qué carpeta se abre al iniciar la app: la primera o la última que tenías abierta. También puedes mantener pulsada una pestaña y elegir «Abrir al iniciar».
+de: Welcher Ordner beim Start der App öffnet: der erste oder der zuletzt geöffnete. Du kannst auch einen Ordner-Tab gedrückt halten und „Beim Start öffnen“ wählen.
+fr: Quel dossier s’ouvre au lancement de l’app : le premier ou le dernier ouvert. Vous pouvez aussi maintenir un onglet de dossier et choisir « Ouvrir au démarrage ».
+pt: Qual pasta abre ao iniciar o app: a primeira ou a última que estava aberta. Você também pode segurar uma aba de pasta e escolher "Abrir ao iniciar".
+pl: Który folder otwiera się przy starcie aplikacji: pierwszy lub ostatnio otwarty. Możesz też przytrzymać kartę folderu i wybrać „Otwieraj przy starcie”.
+tr: Uygulama açılınca hangi klasörün açılacağı: ilki veya en son açık olan. Bir klasör sekmesine basılı tutup "Açılışta aç" da seçebilirsiniz.
+ru: Какая папка открывается при запуске: первая или та, что была открыта последней. Также можно зажать вкладку папки и выбрать «Открывать при запуске».
+be: Якая папка адкрываецца пры запуску: першая або тая, што была адкрыта апошняй. Таксама можна ўтрымліваць укладку папкі і выбраць «Адкрываць пры запуску».
+kk: Қолданба іске қосылғанда қай қалта ашылады: біріншісі не соңғы ашық тұрғаны. Қалта қойындысын басып тұрып, «Іске қосқанда ашу» таңдауға да болады.
+ar: أي مجلد يُفتح عند تشغيل التطبيق: الأول أو آخر مجلد كان مفتوحًا. يمكنك أيضًا الضغط مطولًا على تبويب مجلد واختيار «فتح عند التشغيل».
 
 ## tabCounter IgnoreUnreadCount
 scene: list|hdr|search|tabs(+cnt)|row|row|row
 en: The number of unread chats next to the folder names: counting all chats, all except muted ones, or not shown (Off).
 uk: Кількість непрочитаних чатів біля назв папок: з усіма чатами, з усіма, крім вимкнених, або без числа («Вимк.»).
+es: El número de chats no leídos junto a los nombres de carpetas: contando todos los chats, todos menos los silenciados, o sin mostrar (Desactivado).
+de: Die Zahl ungelesener Chats neben den Ordnernamen: alle Chats gezählt, alle außer stummgeschalteten oder gar nicht (Aus).
+fr: Le nombre de chats non lus à côté des noms de dossiers : tous les chats, tous sauf les muets, ou rien (Désactivé).
+pt: O número de chats não lidos ao lado dos nomes das pastas: contando todos os chats, todos menos os silenciados, ou sem mostrar (Desativado).
+pl: Liczba nieprzeczytanych czatów obok nazw folderów: wszystkie czaty, wszystkie poza wyciszonymi lub bez liczby (Wył.).
+tr: Klasör adlarının yanında okunmamış sohbet sayısı: tüm sohbetler, sessize alınanlar hariç hepsi veya gösterilmez (Kapalı).
+ru: Число непрочитанных чатов рядом с названиями папок: все чаты, все кроме заглушённых или не показывать (Выкл.).
+be: Колькасць непрачытаных чатаў побач з назвамі папак: усе чаты, усе акрамя заглушаных або не паказваць (Выкл.).
+kk: Қалта атауларының жанындағы оқылмаған чаттар саны: барлық чат, дыбысы өшірілгендерден басқасы не көрсетілмейді (Өшірулі).
+ar: عدد المحادثات غير المقروءة بجانب أسماء المجلدات: بعدّ كل المحادثات، أو كلها عدا المكتومة، أو دون عرض (إيقاف).
 
 ## appNavigation
 scene: drawer|drawer(settings,saved,contacts,calls)
 en: Opens the settings of the side menu and the ⋮ menu at the top right: which items they show and in which order.
 uk: Відкриває налаштування бічного меню й меню ⋮ угорі праворуч: які пункти в них є і в якому порядку.
+es: Abre los ajustes del menú lateral y del menú ⋮ de arriba a la derecha: qué elementos muestran y en qué orden.
+de: Öffnet die Einstellungen des Seitenmenüs und des ⋮-Menüs oben rechts: welche Punkte sie zeigen und in welcher Reihenfolge.
+fr: Ouvre les réglages du menu latéral et du menu ⋮ en haut à droite : quels éléments ils montrent et dans quel ordre.
+pt: Abre as configurações do menu lateral e do menu ⋮ no canto superior direito: quais itens mostram e em que ordem.
+pl: Otwiera ustawienia menu bocznego i menu ⋮ w prawym górnym rogu: jakie pozycje pokazują i w jakiej kolejności.
+tr: Yan menünün ve sağ üstteki ⋮ menüsünün ayarlarını açar: hangi öğeleri hangi sırayla gösterdikleri.
+ru: Открывает настройки бокового меню и меню ⋮ справа вверху: какие пункты в них есть и в каком порядке.
+be: Адкрывае налады бакавога меню і меню ⋮ справа ўверсе: якія пункты ў іх ёсць і ў якім парадку.
+kk: Бүйір мәзір мен оң жақ жоғарыдағы ⋮ мәзірінің баптауларын ашады: қандай элементтер қай ретпен көрсетіледі.
+ar: يفتح إعدادات القائمة الجانبية وقائمة ⋮ أعلى اليمين: أي العناصر تعرضها وبأي ترتيب.
 
 ## iconPacks
 scene: cap|cap(i=palette)
 en: Opens icon packs: choose how icons look in the whole app.
 uk: Відкриває набори іконок: виберіть, як виглядають іконки в усьому застосунку.
+es: Abre los paquetes de iconos: elige cómo se ven los iconos en toda la app.
+de: Öffnet Symbolpakete: Wähle, wie Symbole in der ganzen App aussehen.
+fr: Ouvre les packs d’icônes : choisissez l’aspect des icônes dans toute l’app.
+pt: Abre os pacotes de ícones: escolha a aparência dos ícones no app todo.
+pl: Otwiera paczki ikon: wybierz wygląd ikon w całej aplikacji.
+tr: Simge paketlerini açar: tüm uygulamada simgelerin görünümünü seçin.
+ru: Открывает пакеты значков: выберите вид значков во всём приложении.
+be: Адкрывае пакеты значкоў: выберыце выгляд значкоў ва ўсёй праграме.
+kk: Белгіше жинақтарын ашады: бүкіл қолданбадағы белгішелердің көрінісін таңдаңыз.
+ar: يفتح حزم الأيقونات: اختر شكل الأيقونات في التطبيق كله.
 
 ## emojiSets EmojiSets
 scene: cap|cap(i=emo)
 en: Opens emoji sets: choose the style of emoji in the whole app, or use the emoji of your phone.
 uk: Відкриває набори емодзі: виберіть стиль емодзі в усьому застосунку або використовуйте емодзі вашого телефона.
+es: Abre los conjuntos de emoji: elige el estilo de los emoji en toda la app o usa los emoji de tu teléfono.
+de: Öffnet Emoji-Sets: Wähle den Emoji-Stil in der ganzen App oder nutze die Emoji deines Handys.
+fr: Ouvre les jeux d’emoji : choisissez le style des emoji dans toute l’app ou utilisez ceux de votre téléphone.
+pt: Abre os conjuntos de emoji: escolha o estilo dos emoji no app todo ou use os emoji do seu celular.
+pl: Otwiera zestawy emoji: wybierz styl emoji w całej aplikacji lub użyj emoji telefonu.
+tr: Emoji setlerini açar: tüm uygulamada emoji stilini seçin veya telefonunuzun emojilerini kullanın.
+ru: Открывает наборы эмодзи: выберите стиль эмодзи во всём приложении или используйте эмодзи телефона.
+be: Адкрывае наборы эмодзі: выберыце стыль эмодзі ва ўсёй праграме або карыстайцеся эмодзі тэлефона.
+kk: Эмодзи жинақтарын ашады: бүкіл қолданбадағы эмодзи стилін таңдаңыз не телефонның эмодзиін қолданыңыз.
+ar: يفتح مجموعات الرموز التعبيرية: اختر نمطها في التطبيق كله أو استخدم رموز هاتفك.
 
 ## pillStack
 scene: list|hdr|search|tabs|row|row
 en: Opens the settings of the small buttons in the search bar that show the weather, network speed, ghost mode and more.
 uk: Відкриває налаштування маленьких кнопок у рядку пошуку, які показують погоду, швидкість мережі, режим привида та інше.
+es: Abre los ajustes de los botoncitos de la barra de búsqueda que muestran el tiempo, la velocidad de red, el modo fantasma y más.
+de: Öffnet die Einstellungen der kleinen Tasten in der Suchleiste, die Wetter, Netzgeschwindigkeit, Geistermodus und mehr zeigen.
+fr: Ouvre les réglages des petits boutons de la barre de recherche qui affichent la météo, la vitesse réseau, le mode fantôme et plus.
+pt: Abre as configurações dos botõezinhos da barra de busca que mostram o clima, a velocidade da rede, o modo fantasma e mais.
+pl: Otwiera ustawienia małych przycisków w pasku wyszukiwania, które pokazują pogodę, prędkość sieci, tryb ducha i więcej.
+tr: Arama çubuğunda hava durumu, ağ hızı, hayalet mod ve dahasını gösteren küçük düğmelerin ayarlarını açar.
+ru: Открывает настройки маленьких кнопок в строке поиска, которые показывают погоду, скорость сети, режим призрака и другое.
+be: Адкрывае налады маленькіх кнопак у радку пошуку, якія паказваюць надвор'е, хуткасць сеткі, рэжым прывіда і іншае.
+kk: Іздеу жолағындағы ауа райын, желі жылдамдығын, елес режимін және т.б. көрсететін кішкентай түймелердің баптауларын ашады.
+ar: يفتح إعدادات الأزرار الصغيرة في شريط البحث التي تعرض الطقس وسرعة الشبكة ووضع الشبح وغيرها.
 
 ## playerStyle
 scene: cap|cap(i=music)
 en: Opens the settings of the music player: the cover, the layout, the colours and whether lyrics and covers are looked up on the internet.
 uk: Відкриває налаштування музичного плеєра: обкладинку, розташування, кольори і чи шукати тексти й обкладинки в інтернеті.
+es: Abre los ajustes del reproductor de música: la portada, el diseño, los colores y si se buscan letras y portadas en internet.
+de: Öffnet die Einstellungen des Musikplayers: Cover, Layout, Farben und ob Songtexte und Cover im Internet gesucht werden.
+fr: Ouvre les réglages du lecteur de musique : la pochette, la disposition, les couleurs et la recherche des paroles et pochettes sur Internet.
+pt: Abre as configurações do player de música: a capa, o layout, as cores e se letras e capas são buscadas na internet.
+pl: Otwiera ustawienia odtwarzacza muzyki: okładkę, układ, kolory i to, czy teksty i okładki są szukane w internecie.
+tr: Müzik çalarının ayarlarını açar: kapak, düzen, renkler ve şarkı sözleri ile kapakların internette aranıp aranmayacağı.
+ru: Открывает настройки музыкального плеера: обложку, раскладку, цвета и то, ищутся ли тексты песен и обложки в интернете.
+be: Адкрывае налады музычнага плэера: вокладку, размяшчэнне, колеры і тое, ці шукаюцца тэксты песень і вокладкі ў інтэрнэце.
+kk: Музыка ойнатқышының баптауларын ашады: мұқаба, орналасу, түстер және ән мәтіндері мен мұқабалардың интернеттен ізделуі.
+ar: يفتح إعدادات مشغل الموسيقى: الغلاف والتخطيط والألوان وهل يُبحث عن الكلمات والأغلفة على الإنترنت.
 
 ## hiding
 scene: cap|cap(i=customize)
 en: Opens the list of things you can hide: stories, buttons, tabs, AI and Premium features.
 uk: Відкриває перелік того, що можна сховати: історії, кнопки, вкладки, AI- і Premium-функції.
+es: Abre la lista de cosas que puedes ocultar: historias, botones, pestañas, funciones de IA y Premium.
+de: Öffnet die Liste der Dinge, die du ausblenden kannst: Storys, Tasten, Tabs, KI- und Premium-Funktionen.
+fr: Ouvre la liste de ce que vous pouvez masquer : stories, boutons, onglets, fonctions IA et Premium.
+pt: Abre a lista do que você pode ocultar: stories, botões, abas, recursos de IA e Premium.
+pl: Otwiera listę rzeczy, które możesz ukryć: relacje, przyciski, karty, funkcje AI i Premium.
+tr: Gizleyebileceğiniz şeylerin listesini açar: hikâyeler, düğmeler, sekmeler, yapay zekâ ve Premium özellikleri.
+ru: Открывает список того, что можно скрыть: истории, кнопки, вкладки, функции ИИ и Premium.
+be: Адкрывае спіс таго, што можна схаваць: гісторыі, кнопкі, укладкі, функцыі ІІ і Premium.
+kk: Жасыруға болатын нәрселер тізімін ашады: әңгімелер, түймелер, қойындылар, ЖИ және Premium мүмкіндіктері.
+ar: يفتح قائمة ما يمكنك إخفاؤه: القصص والأزرار والتبويبات وميزات الذكاء الاصطناعي وPremium.
 
 ## fabShape
 scene: list|hdr|search|row|row|row|fab(+sq)
@@ -104,106 +324,326 @@ labels.en: Round|Square
 labels.uk: Кругла|Квадратна
 en: The shape of the round button for a new message in the bottom corner of the chat list: a circle or a square with the same corners as photos.
 uk: Форма кнопки нового повідомлення в нижньому куті списку чатів: коло чи квадрат з такими самими кутами, як у фото.
+es: La forma del botón redondo de nuevo mensaje en la esquina inferior de la lista de chats: un círculo o un cuadrado con las mismas esquinas que las fotos.
+labels.es: Redondo|Cuadrado
+de: Die Form der runden Taste für eine neue Nachricht unten in der Ecke der Chatliste: ein Kreis oder ein Quadrat mit denselben Ecken wie Fotos.
+labels.de: Rund|Quadratisch
+fr: La forme du bouton rond de nouveau message en bas de la liste des chats : un cercle ou un carré aux mêmes coins que les photos.
+labels.fr: Rond|Carré
+pt: O formato do botão redondo de nova mensagem no canto inferior da lista de chats: um círculo ou um quadrado com os mesmos cantos das fotos.
+labels.pt: Redondo|Quadrado
+pl: Kształt okrągłego przycisku nowej wiadomości w dolnym rogu listy czatów: koło lub kwadrat z takimi samymi rogami jak zdjęcia.
+labels.pl: Okrągły|Kwadratowy
+tr: Sohbet listesinin alt köşesindeki yeni mesaj düğmesinin şekli: daire veya fotoğraflarla aynı köşelere sahip kare.
+labels.tr: Yuvarlak|Kare
+ru: Форма круглой кнопки нового сообщения в нижнем углу списка чатов: круг или квадрат с такими же углами, как у фото.
+labels.ru: Круглая|Квадратная
+be: Форма круглай кнопкі новага паведамлення ў ніжнім куце спіса чатаў: круг або квадрат з такімі ж вугламі, як у фота.
+labels.be: Круглая|Квадратная
+kk: Чаттар тізімінің төменгі бұрышындағы жаңа хабар түймесінің пішіні: шеңбер не фотолармен бірдей бұрышты шаршы.
+labels.kk: Дөңгелек|Шаршы
+ar: شكل الزر الدائري للرسالة الجديدة في الزاوية السفلية لقائمة المحادثات: دائرة أو مربع بزوايا مثل الصور.
+labels.ar: دائري|مربع
 
 ## useSystemFonts TypefaceUseDefault
 scene: cap|cap(i=edit,t=Aa)
 en: The app uses the font of your phone instead of its own. The app restarts to apply it.
 uk: Застосунок використовує шрифт вашого телефона замість власного. Щоб це застосувати, застосунок перезапуститься.
+es: La app usa la fuente de tu teléfono en lugar de la suya. La app se reinicia para aplicarlo.
+de: Die App nutzt die Schrift deines Handys statt ihrer eigenen. Die App startet neu, um das zu übernehmen.
+fr: L’app utilise la police de votre téléphone au lieu de la sienne. L’app redémarre pour l’appliquer.
+pt: O app usa a fonte do seu celular em vez da própria. O app reinicia para aplicar.
+pl: Aplikacja używa czcionki telefonu zamiast własnej. Aplikacja uruchomi się ponownie, by to zastosować.
+tr: Uygulama kendi yazı tipi yerine telefonunuzunkini kullanır. Uygulamak için uygulama yeniden başlar.
+ru: Приложение использует шрифт телефона вместо своего. Для применения приложение перезапустится.
+be: Праграма выкарыстоўвае шрыфт тэлефона замест свайго. Для прымянення праграма перазапусціцца.
+kk: Қолданба өз қарпінің орнына телефоныңыздың қарпін қолданады. Қолдану үшін қолданба қайта іске қосылады.
+ar: يستخدم التطبيق خط هاتفك بدل خطه. يُعاد تشغيل التطبيق لتطبيق ذلك.
 
 ## md3Styles
 scene: chat|hdr(-pill)|in(l=2,t)|out(l=1,t,k)|inp(-pill,emo,txt,att,mic)
 en: Material 3 is the look of modern Android apps. Here you can turn each part of it on or off: panels, dialogs, bars, input field, loading, sliders, switches, headers, the bottom bar, lists and players.
 uk: Material 3 — це вигляд сучасних застосунків Android. Тут кожну його частину можна ввімкнути чи вимкнути: панелі, діалоги, панелі зверху, поле введення, завантаження, повзунки, перемикачі, шапки, нижню панель, списки й плеєри.
+es: Material 3 es el aspecto de las apps modernas de Android. Aquí puedes activar o desactivar cada parte: paneles, diálogos, barras, campo de entrada, carga, controles deslizantes, interruptores, cabeceras, barra inferior, listas y reproductores.
+de: Material 3 ist der Look moderner Android-Apps. Hier schaltest du jeden Teil ein oder aus: Leisten, Dialoge, Balken, Eingabefeld, Laden, Schieberegler, Schalter, Kopfzeilen, untere Leiste, Listen und Player.
+fr: Material 3 est le style des apps Android modernes. Ici, vous activez ou désactivez chaque partie : panneaux, dialogues, barres, champ de saisie, chargement, curseurs, interrupteurs, en-têtes, barre du bas, listes et lecteurs.
+pt: Material 3 é o visual dos apps Android modernos. Aqui você liga ou desliga cada parte: painéis, diálogos, barras, campo de entrada, carregamento, controles deslizantes, interruptores, cabeçalhos, barra inferior, listas e players.
+pl: Material 3 to wygląd nowoczesnych aplikacji Androida. Tu włączysz lub wyłączysz każdą część: panele, okna dialogowe, paski, pole wpisywania, ładowanie, suwaki, przełączniki, nagłówki, dolny pasek, listy i odtwarzacze.
+tr: Material 3, modern Android uygulamalarının görünümüdür. Burada her parçasını açıp kapatabilirsiniz: paneller, iletişim kutuları, çubuklar, giriş alanı, yükleme, kaydırıcılar, anahtarlar, başlıklar, alt çubuk, listeler ve oynatıcılar.
+ru: Material 3 — облик современных Android-приложений. Здесь можно включить или выключить каждую его часть: панели, диалоги, полосы, поле ввода, загрузку, ползунки, переключатели, шапки, нижнюю панель, списки и плееры.
+be: Material 3 — выгляд сучасных Android-праграм. Тут можна ўключыць або выключыць кожную яго частку: панэлі, дыялогі, палосы, поле ўводу, загрузку, паўзункі, пераключальнікі, шапкі, ніжнюю панэль, спісы і плэеры.
+kk: Material 3 — заманауи Android қолданбаларының көрінісі. Мұнда оның әр бөлігін қосып не өшіре аласыз: панельдер, диалогтар, жолақтар, енгізу өрісі, жүктелу, сырғытпалар, қосқыштар, тақырыптар, төменгі панель, тізімдер және ойнатқыштар.
+ar: Material 3 هو مظهر تطبيقات Android الحديثة. هنا يمكنك تشغيل أو إيقاف كل جزء منه: اللوحات والحوارات والأشرطة وحقل الإدخال والتحميل والمنزلقات والمفاتيح والترويسات والشريط السفلي والقوائم والمشغلات.
 
 ## MZMaterialSurfaces
 scene: list|hdr|search|tabs|row|row|row|nav(*ios=1,+ios=0)
 en: Panels that are see-through glass or blur, such as the search bar, folder tabs, the bottom bar, the chat header and menus, become solid. Glass options are hidden while this is on.
 uk: Прозорі панелі зі склом чи розмиттям — рядок пошуку, вкладки папок, нижня панель, шапка чату й меню — стають суцільними. Поки це ввімкнено, налаштування скла сховані.
+es: Los paneles de cristal transparente o desenfoque, como la barra de búsqueda, las pestañas de carpetas, la barra inferior, la cabecera del chat y los menús, se vuelven sólidos. Las opciones de cristal se ocultan mientras esto esté activado.
+de: Durchsichtige Glas- oder Weichzeichner-Leisten wie Suchleiste, Ordner-Tabs, untere Leiste, Chat-Kopf und Menüs werden undurchsichtig. Glas-Optionen sind ausgeblendet, solange dies an ist.
+fr: Les panneaux en verre transparent ou flou, comme la barre de recherche, les onglets de dossiers, la barre du bas, l’en-tête du chat et les menus, deviennent opaques. Les options de verre sont masquées tant que c’est activé.
+pt: Painéis de vidro transparente ou desfoque, como a barra de busca, as abas de pastas, a barra inferior, o cabeçalho do chat e os menus, ficam sólidos. As opções de vidro ficam ocultas enquanto isto estiver ativado.
+pl: Panele z przezroczystego szkła lub rozmycia, jak pasek wyszukiwania, karty folderów, dolny pasek, nagłówek czatu i menu, stają się pełne. Opcje szkła są ukryte, gdy to jest włączone.
+tr: Arama çubuğu, klasör sekmeleri, alt çubuk, sohbet başlığı ve menüler gibi şeffaf cam veya bulanık paneller düz olur. Bu açıkken cam seçenekleri gizlenir.
+ru: Прозрачные стеклянные или размытые панели — строка поиска, вкладки папок, нижняя панель, шапка чата и меню — становятся сплошными. Пока это включено, настройки стекла скрыты.
+be: Празрыстыя шкляныя або размытыя панэлі — радок пошуку, укладкі папак, ніжняя панэль, шапка чата і меню — становяцца суцэльнымі. Пакуль гэта ўключана, налады шкла схаваны.
+kk: Іздеу жолағы, қалта қойындылары, төменгі панель, чат тақырыбы мен мәзірлер сияқты мөлдір шыны не бұлыңғыр панельдер тұтас болады. Бұл қосулы тұрғанда шыны опциялары жасырылады.
+ar: اللوحات الزجاجية الشفافة أو الضبابية، مثل شريط البحث وتبويبات المجلدات والشريط السفلي وترويسة المحادثة والقوائم، تصبح صلبة. تُخفى خيارات الزجاج ما دام هذا مفعّلًا.
 
 ## MZMaterialDialogs
 scene: cap|cap(i=info)
 en: Dialogs and pop-up windows have big rounded corners and the Material 3 look.
 uk: Діалоги й спливні вікна мають великі заокруглені кути і вигляд Material 3.
+es: Los diálogos y ventanas emergentes tienen esquinas muy redondeadas y el aspecto de Material 3.
+de: Dialoge und Pop-up-Fenster haben stark abgerundete Ecken und den Material-3-Look.
+fr: Les dialogues et fenêtres contextuelles ont de grands coins arrondis et le style Material 3.
+pt: Diálogos e janelas pop-up têm cantos bem arredondados e o visual Material 3.
+pl: Okna dialogowe i wyskakujące mają mocno zaokrąglone rogi i wygląd Material 3.
+tr: İletişim kutuları ve açılır pencereler büyük yuvarlak köşelere ve Material 3 görünümüne sahip olur.
+ru: Диалоги и всплывающие окна получают сильно скруглённые углы и облик Material 3.
+be: Дыялогі і ўсплывальныя вокны атрымліваюць моцна закругленыя вуглы і выгляд Material 3.
+kk: Диалогтар мен қалқымалы терезелердің бұрыштары қатты дөңгеленеді және Material 3 көрінісін алады.
+ar: تأخذ الحوارات والنوافذ المنبثقة زوايا مستديرة كبيرة ومظهر Material 3.
 
 ## MZMaterialBars
 scene: chat|hdr(-pill,calls)|in(l=2,t)|out(l=1,t,k)|inp(emo,txt,att,mic)
 en: The top of chats and screens is a full-width bar with plain icons. When this is off, the name is in a floating pill and buttons are round.
 uk: Верх чатів і екранів — панель на всю ширину з простими іконками. Коли це вимкнено, ім’я в плаваючій «пігулці», а кнопки круглі.
+es: La parte superior de chats y pantallas es una barra de ancho completo con iconos simples. Si está desactivado, el nombre va en una píldora flotante y los botones son redondos.
+de: Oben in Chats und Bildschirmen ist eine durchgehende Leiste mit schlichten Symbolen. Ist es aus, steht der Name in einer schwebenden Pille und die Tasten sind rund.
+fr: Le haut des chats et des écrans est une barre pleine largeur avec des icônes simples. Si c’est désactivé, le nom est dans une pilule flottante et les boutons sont ronds.
+pt: O topo de chats e telas é uma barra de largura total com ícones simples. Desativado, o nome fica numa pílula flutuante e os botões são redondos.
+pl: Góra czatów i ekranów to pasek na całą szerokość z prostymi ikonami. Gdy wyłączone, nazwa jest w pływającej pigułce, a przyciski są okrągłe.
+tr: Sohbetlerin ve ekranların üstü sade simgeli tam genişlikte bir çubuktur. Kapalıyken ad yüzen bir hapın içindedir ve düğmeler yuvarlaktır.
+ru: Верх чатов и экранов — панель во всю ширину с простыми значками. Когда выключено, название в плавающей «таблетке», а кнопки круглые.
+be: Верх чатаў і экранаў — панэль на ўсю шырыню з простымі значкамі. Калі выключана, назва ў плаваючай «пігулцы», а кнопкі круглыя.
+kk: Чаттар мен экрандардың жоғарғы жағы — қарапайым белгішелері бар толық енді панель. Өшірулі болса, атау қалқымалы «таблеткада», түймелер дөңгелек.
+ar: أعلى المحادثات والشاشات شريط بعرض كامل بأيقونات بسيطة. عند الإيقاف يكون الاسم في كبسولة عائمة والأزرار دائرية.
 
 ## MZMaterialInput
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|inp(-pill,emo,txt,att,mic)
 en: The message field sits on a full-width bar at the bottom, with the channel and selection buttons on it. When this is off, the field is a floating pill.
 uk: Поле повідомлення стоїть на панелі на всю ширину внизу, разом з кнопками каналу й вибору. Коли це вимкнено, поле — плаваюча «пігулка».
+es: El campo de mensaje está en una barra de ancho completo abajo, con los botones de canal y selección. Si está desactivado, el campo es una píldora flotante.
+de: Das Nachrichtenfeld liegt unten auf einer durchgehenden Leiste mit den Kanal- und Auswahltasten. Ist es aus, ist das Feld eine schwebende Pille.
+fr: Le champ de message repose sur une barre pleine largeur en bas, avec les boutons de chaîne et de sélection. Si c’est désactivé, le champ est une pilule flottante.
+pt: O campo de mensagem fica numa barra de largura total embaixo, com os botões de canal e seleção. Desativado, o campo é uma pílula flutuante.
+pl: Pole wiadomości leży na pasku na całą szerokość na dole, z przyciskami kanału i zaznaczania. Gdy wyłączone, pole jest pływającą pigułką.
+tr: Mesaj alanı altta tam genişlikte bir çubukta, kanal ve seçim düğmeleriyle durur. Kapalıyken alan yüzen bir haptır.
+ru: Поле сообщения лежит на панели во всю ширину внизу, с кнопками канала и выбора. Когда выключено, поле — плавающая «таблетка».
+be: Поле паведамлення ляжыць на панэлі на ўсю шырыню ўнізе, з кнопкамі канала і вылучэння. Калі выключана, поле — плаваючая «пігулка».
+kk: Хабар өрісі төменде арна және таңдау түймелері бар толық енді панельде тұрады. Өшірулі болса, өріс — қалқымалы «таблетка».
+ar: يقع حقل الرسالة على شريط بعرض كامل في الأسفل مع زري القناة والتحديد. عند الإيقاف يكون الحقل كبسولة عائمة.
 
 ## md3Loading
 scene: cap|cap(i=retry)
 en: Loading circles look like in Material 3: a thick arc on a light track.
 uk: Кружечки завантаження виглядають як у Material 3: товста дуга на світлій доріжці.
+es: Los círculos de carga se ven como en Material 3: un arco grueso sobre una pista clara.
+de: Ladekreise sehen aus wie in Material 3: ein dicker Bogen auf heller Spur.
+fr: Les cercles de chargement ont le style Material 3 : un arc épais sur une piste claire.
+pt: Os círculos de carregamento ficam como no Material 3: um arco grosso sobre uma trilha clara.
+pl: Kółka ładowania wyglądają jak w Material 3: gruby łuk na jasnej ścieżce.
+tr: Yükleme daireleri Material 3'teki gibi görünür: açık bir iz üzerinde kalın bir yay.
+ru: Круги загрузки выглядят как в Material 3: толстая дуга на светлой дорожке.
+be: Кругі загрузкі выглядаюць як у Material 3: тоўстая дуга на светлай дарожцы.
+kk: Жүктелу шеңберлері Material 3-тегідей: ашық жолақ үстіндегі қалың доға.
+ar: دوائر التحميل تبدو كما في Material 3: قوس سميك على مسار فاتح.
 
 ## md3Slider
 scene: cap|cap(i=customize)
 en: Sliders, for example for text size or sticker size, look like in Material 3: a thick track and a tall handle.
 uk: Повзунки, наприклад розміру тексту чи стікерів, виглядають як у Material 3: товста доріжка й висока ручка.
+es: Los controles deslizantes, por ejemplo de tamaño de texto o de stickers, se ven como en Material 3: una pista gruesa y un tirador alto.
+de: Schieberegler, etwa für Text- oder Stickergröße, sehen aus wie in Material 3: dicke Spur und hoher Griff.
+fr: Les curseurs, par exemple de taille du texte ou des stickers, ont le style Material 3 : une piste épaisse et une poignée haute.
+pt: Controles deslizantes, por exemplo de tamanho do texto ou dos stickers, ficam como no Material 3: trilha grossa e alça alta.
+pl: Suwaki, np. rozmiaru tekstu czy naklejek, wyglądają jak w Material 3: gruba ścieżka i wysoki uchwyt.
+tr: Örneğin yazı veya çıkartma boyutu kaydırıcıları Material 3'teki gibi görünür: kalın iz ve uzun tutamaç.
+ru: Ползунки, например размера текста или стикеров, выглядят как в Material 3: толстая дорожка и высокий захват.
+be: Паўзункі, напрыклад памеру тэксту ці стыкераў, выглядаюць як у Material 3: тоўстая дарожка і высокі захоп.
+kk: Мысалы мәтін не стикер өлшемінің сырғытпалары Material 3-тегідей: қалың жолақ пен биік тұтқа.
+ar: المنزلقات، مثل حجم النص أو الملصقات، تبدو كما في Material 3: مسار سميك ومقبض طويل.
 
 ## md3Switch
 scene: settings|srow(i=settings,sw)|srow(i=bell,sw=0)|srow(i=data,sw)
 en: Switches look like in Material 3: a wide track with a round knob and a tick inside.
 uk: Перемикачі виглядають як у Material 3: широка доріжка з круглим повзунком і галочкою всередині.
+es: Los interruptores se ven como en Material 3: una pista ancha con un botón redondo y una marca dentro.
+de: Schalter sehen aus wie in Material 3: breite Spur mit rundem Knopf und Häkchen darin.
+fr: Les interrupteurs ont le style Material 3 : une piste large avec un bouton rond et une coche dedans.
+pt: Os interruptores ficam como no Material 3: trilha larga com um botão redondo e um visto dentro.
+pl: Przełączniki wyglądają jak w Material 3: szeroka ścieżka z okrągłą gałką i znaczkiem w środku.
+tr: Anahtarlar Material 3'teki gibi görünür: içinde onay işaretli yuvarlak düğmeli geniş iz.
+ru: Переключатели выглядят как в Material 3: широкая дорожка с круглой ручкой и галочкой внутри.
+be: Пераключальнікі выглядаюць як у Material 3: шырокая дарожка з круглай ручкай і птушкай унутры.
+kk: Қосқыштар Material 3-тегідей: ішінде белгісі бар дөңгелек түймелі кең жолақ.
+ar: المفاتيح تبدو كما في Material 3: مسار عريض بمقبض دائري وعلامة صح بداخله.
 
 ## md3ChatHeader
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)
 en: The top of a chat looks like in Material 3: bigger name and photo and plain icons.
 uk: Верх чату виглядає як у Material 3: більші ім’я й фото та прості іконки.
+es: La parte superior de un chat se ve como en Material 3: nombre y foto más grandes e iconos simples.
+de: Der Kopf eines Chats sieht aus wie in Material 3: größerer Name und größeres Bild, schlichte Symbole.
+fr: Le haut d’un chat a le style Material 3 : nom et photo plus grands, icônes simples.
+pt: O topo de um chat fica como no Material 3: nome e foto maiores e ícones simples.
+pl: Góra czatu wygląda jak w Material 3: większa nazwa i zdjęcie oraz proste ikony.
+tr: Sohbetin üstü Material 3'teki gibi görünür: daha büyük ad ve fotoğraf, sade simgeler.
+ru: Верх чата выглядит как в Material 3: крупнее имя и фото, простые значки.
+be: Верх чата выглядае як у Material 3: большыя імя і фота, простыя значкі.
+kk: Чаттың жоғарғы жағы Material 3-тегідей: үлкенірек аты мен фотосы, қарапайым белгішелер.
+ar: أعلى المحادثة يبدو كما في Material 3: اسم وصورة أكبر وأيقونات بسيطة.
 
 ## md3NavBar
 scene: list|hdr|search|row|row|row|nav(-ios)
 en: The bottom bar of the app looks like in Material 3: the open tab is marked with a coloured pill. It turns off the iOS bottom bar.
 uk: Нижня панель застосунку виглядає як у Material 3: відкрита вкладка позначена кольоровою «пігулкою». Вимикає нижню панель у стилі iOS.
+es: La barra inferior de la app se ve como en Material 3: la pestaña abierta se marca con una píldora de color. Desactiva la barra inferior estilo iOS.
+de: Die untere Leiste der App sieht aus wie in Material 3: Der offene Tab ist mit einer farbigen Pille markiert. Die iOS-Leiste unten wird ausgeschaltet.
+fr: La barre du bas de l’app a le style Material 3 : l’onglet ouvert est marqué d’une pilule colorée. Cela désactive la barre du bas façon iOS.
+pt: A barra inferior do app fica como no Material 3: a aba aberta é marcada com uma pílula colorida. Desliga a barra inferior estilo iOS.
+pl: Dolny pasek aplikacji wygląda jak w Material 3: otwarta karta jest oznaczona kolorową pigułką. Wyłącza dolny pasek w stylu iOS.
+tr: Uygulamanın alt çubuğu Material 3'teki gibi görünür: açık sekme renkli bir hapla işaretlenir. iOS alt çubuğunu kapatır.
+ru: Нижняя панель приложения выглядит как в Material 3: открытая вкладка отмечена цветной «таблеткой». Выключает нижнюю панель в стиле iOS.
+be: Ніжняя панэль праграмы выглядае як у Material 3: адкрытая ўкладка пазначана каляровай «пігулкай». Выключае ніжнюю панэль у стылі iOS.
+kk: Қолданбаның төменгі панелі Material 3-тегідей: ашық қойынды түсті «таблеткамен» белгіленеді. iOS төменгі панелін өшіреді.
+ar: الشريط السفلي للتطبيق يبدو كما في Material 3: يُعلَّم التبويب المفتوح بكبسولة ملونة. ويوقف شريط iOS السفلي.
 
 ## md3ListItems
 scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(*div=1,+div=2,sep)
 en: Rows in settings lists are separate rounded pieces with small gaps, and section titles are above them.
 uk: Рядки в списках налаштувань — окремі заокруглені частинки з невеликими проміжками, а назви розділів стоять над ними.
+es: Las filas de las listas de ajustes son piezas redondeadas separadas con pequeños huecos, y los títulos de sección van encima.
+de: Zeilen in Einstellungslisten sind einzelne abgerundete Stücke mit kleinen Abständen, die Abschnittstitel stehen darüber.
+fr: Les lignes des listes de réglages sont des blocs arrondis séparés par de petits espaces, avec les titres de section au-dessus.
+pt: As linhas das listas de configurações são peças arredondadas separadas por pequenos espaços, com os títulos de seção acima.
+pl: Wiersze list ustawień to osobne zaokrąglone kawałki z małymi odstępami, a tytuły sekcji są nad nimi.
+tr: Ayar listelerindeki satırlar küçük boşluklarla ayrılmış yuvarlak parçalardır, bölüm başlıkları üstlerindedir.
+ru: Строки в списках настроек — отдельные скруглённые блоки с небольшими промежутками, а заголовки разделов над ними.
+be: Радкі ў спісах налад — асобныя закругленыя блокі з невялікімі прамежкамі, а загалоўкі раздзелаў над імі.
+kk: Баптаулар тізімдеріндегі жолдар кішкене аралықтары бар бөлек дөңгеленген бөліктер, ал бөлім тақырыптары олардың үстінде.
+ar: صفوف قوائم الإعدادات قطع مستديرة منفصلة بفراغات صغيرة، وعناوين الأقسام فوقها.
 
 ## md3Player
 scene: cap|cap(i=music)
 en: The full music player looks like in Material 3: a big cover, a wide progress bar and round buttons.
 uk: Повний музичний плеєр виглядає як у Material 3: велика обкладинка, широка смуга прогресу й круглі кнопки.
+es: El reproductor de música completo se ve como en Material 3: una portada grande, una barra de progreso ancha y botones redondos.
+de: Der volle Musikplayer sieht aus wie in Material 3: großes Cover, breite Fortschrittsleiste und runde Tasten.
+fr: Le lecteur de musique complet a le style Material 3 : grande pochette, large barre de progression et boutons ronds.
+pt: O player de música completo fica como no Material 3: capa grande, barra de progresso larga e botões redondos.
+pl: Pełny odtwarzacz muzyki wygląda jak w Material 3: duża okładka, szeroki pasek postępu i okrągłe przyciski.
+tr: Tam müzik çalar Material 3'teki gibi görünür: büyük kapak, geniş ilerleme çubuğu ve yuvarlak düğmeler.
+ru: Полный музыкальный плеер выглядит как в Material 3: большая обложка, широкая полоса прогресса и круглые кнопки.
+be: Поўны музычны плэер выглядае як у Material 3: вялікая вокладка, шырокая паласа прагрэсу і круглыя кнопкі.
+kk: Толық музыка ойнатқышы Material 3-тегідей: үлкен мұқаба, кең үдеріс жолағы және дөңгелек түймелер.
+ar: مشغل الموسيقى الكامل يبدو كما في Material 3: غلاف كبير وشريط تقدم عريض وأزرار دائرية.
 
 ## md3MiniPlayer
 scene: chat|hdr|pinbar|in(l=2,t)|out(l=1,t,k)
 en: The small player at the top of the screen while music plays looks like in Material 3.
 uk: Маленький плеєр угорі екрана, коли грає музика, виглядає як у Material 3.
+es: El pequeño reproductor de arriba de la pantalla mientras suena la música se ve como en Material 3.
+de: Der kleine Player oben am Bildschirm während der Musikwiedergabe sieht aus wie in Material 3.
+fr: Le petit lecteur en haut de l’écran pendant la musique a le style Material 3.
+pt: O pequeno player no topo da tela enquanto toca música fica como no Material 3.
+pl: Mały odtwarzacz u góry ekranu podczas muzyki wygląda jak w Material 3.
+tr: Müzik çalarken ekranın üstündeki küçük oynatıcı Material 3'teki gibi görünür.
+ru: Маленький плеер вверху экрана во время музыки выглядит как в Material 3.
+be: Маленькі плэер уверсе экрана падчас музыкі выглядае як у Material 3.
+kk: Музыка ойнап тұрғанда экранның жоғарғы жағындағы шағын ойнатқыш Material 3-тегідей.
+ar: المشغل الصغير أعلى الشاشة أثناء تشغيل الموسيقى يبدو كما في Material 3.
 
 ## md3QrScanner
 scene: cap|cap(i=qr)
 en: The screen with your QR code and the code scanner gets plain Material 3 panels instead of glass.
 uk: Екран з вашим QR-кодом і сканер кодів отримують прості панелі Material 3 замість скляних.
+es: La pantalla con tu código QR y el escáner de códigos usa paneles simples de Material 3 en lugar de cristal.
+de: Der Bildschirm mit deinem QR-Code und dem Code-Scanner bekommt schlichte Material-3-Leisten statt Glas.
+fr: L’écran de votre code QR et le scanner de codes ont des panneaux Material 3 simples au lieu du verre.
+pt: A tela com seu código QR e o leitor de códigos ganha painéis simples do Material 3 em vez de vidro.
+pl: Ekran z twoim kodem QR i skanerem kodów dostaje proste panele Material 3 zamiast szkła.
+tr: QR kodunuzun ve kod tarayıcının ekranı cam yerine sade Material 3 panelleri alır.
+ru: Экран с вашим QR-кодом и сканером кодов получает простые панели Material 3 вместо стекла.
+be: Экран з вашым QR-кодам і сканерам кодаў атрымлівае простыя панэлі Material 3 замест шкла.
+kk: QR кодыңыз бен код сканері экраны шыны орнына қарапайым Material 3 панельдерін алады.
+ar: شاشة رمز QR الخاص بك وماسح الرموز تحصل على لوحات Material 3 بسيطة بدل الزجاج.
 
 ## iosStyles
 scene: list|hdr|search|row|row|row|nav(+ios)
 en: Parts of the app in the style of iPhone: the bottom bar and the chat header.
 uk: Частини застосунку в стилі iPhone: нижня панель і шапка чату.
+es: Partes de la app al estilo del iPhone: la barra inferior y la cabecera del chat.
+de: Teile der App im iPhone-Stil: die untere Leiste und der Chat-Kopf.
+fr: Des parties de l’app dans le style de l’iPhone : la barre du bas et l’en-tête du chat.
+pt: Partes do app no estilo do iPhone: a barra inferior e o cabeçalho do chat.
+pl: Części aplikacji w stylu iPhone’a: dolny pasek i nagłówek czatu.
+tr: Uygulamanın iPhone tarzındaki parçaları: alt çubuk ve sohbet başlığı.
+ru: Части приложения в стиле iPhone: нижняя панель и шапка чата.
+be: Часткі праграмы ў стылі iPhone: ніжняя панэль і шапка чата.
+kk: Қолданбаның iPhone стиліндегі бөліктері: төменгі панель және чат тақырыбы.
+ar: أجزاء من التطبيق بأسلوب iPhone: الشريط السفلي وترويسة المحادثة.
 
 ## iosNavBar
 scene: list|hdr|search|row|row|row|nav(+ios)
 en: The bottom bar is see-through, like on iPhone, and the open tab is shown only by colour. It turns off the Material 3 bottom bar.
 uk: Нижня панель прозора, як на iPhone, а відкрита вкладка позначена лише кольором. Вимикає нижню панель Material 3.
+es: La barra inferior es transparente, como en el iPhone, y la pestaña abierta solo se marca con color. Desactiva la barra inferior de Material 3.
+de: Die untere Leiste ist durchsichtig wie beim iPhone, und der offene Tab wird nur durch Farbe gezeigt. Die Material-3-Leiste unten wird ausgeschaltet.
+fr: La barre du bas est transparente, comme sur iPhone, et l’onglet ouvert n’est indiqué que par la couleur. Cela désactive la barre du bas Material 3.
+pt: A barra inferior é transparente, como no iPhone, e a aba aberta é mostrada só pela cor. Desliga a barra inferior do Material 3.
+pl: Dolny pasek jest przezroczysty jak w iPhonie, a otwarta karta jest pokazana tylko kolorem. Wyłącza dolny pasek Material 3.
+tr: Alt çubuk iPhone'daki gibi şeffaftır ve açık sekme yalnızca renkle gösterilir. Material 3 alt çubuğunu kapatır.
+ru: Нижняя панель прозрачная, как на iPhone, а открытая вкладка видна только по цвету. Выключает нижнюю панель Material 3.
+be: Ніжняя панэль празрыстая, як на iPhone, а адкрытая ўкладка бачная толькі па колеры. Выключае ніжнюю панэль Material 3.
+kk: Төменгі панель iPhone-дағыдай мөлдір, ал ашық қойынды тек түсімен көрсетіледі. Material 3 төменгі панелін өшіреді.
+ar: الشريط السفلي شفاف كما في iPhone، ويُعرض التبويب المفتوح باللون فقط. ويوقف شريط Material 3 السفلي.
 
 ## iosChatHeader
 scene: chat|hdr(+c)|in(l=2,t)|out(l=1,t,k)
 en: In the top of a chat the name is in the middle and the photo is on the right, like on iPhone.
 uk: У шапці чату ім’я посередині, а фото праворуч, як на iPhone.
+es: En la parte superior de un chat el nombre va en el centro y la foto a la derecha, como en el iPhone.
+de: Oben im Chat steht der Name in der Mitte und das Bild rechts, wie beim iPhone.
+fr: En haut d’un chat, le nom est au centre et la photo à droite, comme sur iPhone.
+pt: No topo de um chat o nome fica no centro e a foto à direita, como no iPhone.
+pl: Na górze czatu nazwa jest na środku, a zdjęcie po prawej, jak w iPhonie.
+tr: Sohbetin üstünde ad ortada, fotoğraf sağda durur; iPhone'daki gibi.
+ru: Вверху чата имя по центру, а фото справа, как на iPhone.
+be: Уверсе чата імя па цэнтры, а фота справа, як на iPhone.
+kk: Чаттың жоғарғы жағында аты ортада, фото оң жақта, iPhone-дағыдай.
+ar: في أعلى المحادثة يكون الاسم في الوسط والصورة على اليمين، كما في iPhone.
 
 ## gooeyAvatar
 scene: profile|phdr|pbtn(message,mute,calls)|prow(i=phone)|prow(i=info)
 en: When you scroll a profile up, the photo shrinks and flows into the top of the screen like a drop.
 uk: Коли ви гортаєте профіль угору, фото зменшується і перетікає у верх екрана, як крапля.
+es: Al desplazar un perfil hacia arriba, la foto se encoge y fluye hacia la parte superior de la pantalla como una gota.
+de: Wenn du ein Profil nach oben scrollst, schrumpft das Bild und fließt wie ein Tropfen in den oberen Bildschirmrand.
+fr: Quand vous faites défiler un profil vers le haut, la photo rétrécit et s’écoule vers le haut de l’écran comme une goutte.
+pt: Ao rolar um perfil para cima, a foto encolhe e escorre para o topo da tela como uma gota.
+pl: Gdy przewijasz profil w górę, zdjęcie maleje i spływa do góry ekranu jak kropla.
+tr: Bir profili yukarı kaydırınca fotoğraf küçülür ve bir damla gibi ekranın üstüne akar.
+ru: Когда вы прокручиваете профиль вверх, фото уменьшается и стекает в верх экрана, как капля.
+be: Калі вы пракручваеце профіль уверх, фота памяншаецца і сцякае ў верх экрана, як кропля.
+kk: Профильді жоғары айналдырғанда фото кішірейіп, тамшыдай экранның жоғарғы жағына ағып кетеді.
+ar: عند تمرير الملف الشخصي لأعلى تصغر الصورة وتنساب إلى أعلى الشاشة كقطرة.
 
 ## customThemes
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)
 en: Chats show the colour theme that was chosen for that chat. When this is off, all chats use your app theme.
 uk: Чати показують колірну тему, яку вибрали для цього чату. Коли це вимкнено, усі чати мають тему вашого застосунку.
+es: Los chats muestran el tema de color elegido para ese chat. Si está desactivado, todos los chats usan el tema de tu app.
+de: Chats zeigen das Farbdesign, das für diesen Chat gewählt wurde. Ist es aus, nutzen alle Chats dein App-Design.
+fr: Les chats affichent le thème de couleur choisi pour eux. Si c’est désactivé, tous les chats utilisent le thème de l’app.
+pt: Os chats mostram o tema de cor escolhido para eles. Desativado, todos os chats usam o tema do app.
+pl: Czaty pokazują motyw kolorów wybrany dla danego czatu. Gdy wyłączone, wszystkie czaty używają motywu aplikacji.
+tr: Sohbetler o sohbet için seçilen renk temasını gösterir. Kapalıyken tüm sohbetler uygulama temanızı kullanır.
+ru: Чаты показывают цветовую тему, выбранную для этого чата. Когда выключено, все чаты используют тему приложения.
+be: Чаты паказваюць каляровую тэму, выбраную для гэтага чата. Калі выключана, усе чаты выкарыстоўваюць тэму праграмы.
+kk: Чаттар сол чат үшін таңдалған түс тақырыбын көрсетеді. Өшірулі болса, барлық чат қолданба тақырыбын қолданады.
+ar: تعرض المحادثات سمة الألوان المختارة لها. عند الإيقاف تستخدم كل المحادثات سمة تطبيقك.
 
 ## sectionRadius
 scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(*r=0,+r=9)
@@ -211,11 +651,41 @@ labels.en: Off|Max
 labels.uk: Вимк.|Макс.
 en: How rounded the corners of sections in settings are. Move the slider to the left for square corners.
 uk: Наскільки заокруглені кути розділів у налаштуваннях. Посуньте повзунок ліворуч для прямих кутів.
+es: Cuánto se redondean las esquinas de las secciones en ajustes. Mueve el control a la izquierda para esquinas rectas.
+labels.es: Desactivado|Máx.
+de: Wie stark die Ecken von Abschnitten in den Einstellungen abgerundet sind. Schiebe den Regler nach links für eckige Ecken.
+labels.de: Aus|Max.
+fr: L’arrondi des coins des sections dans les réglages. Poussez le curseur à gauche pour des coins carrés.
+labels.fr: Désactivé|Max
+pt: O quanto os cantos das seções nas configurações são arredondados. Mova o controle para a esquerda para cantos retos.
+labels.pt: Desativado|Máx.
+pl: Jak mocno zaokrąglone są rogi sekcji w ustawieniach. Przesuń suwak w lewo, by rogi były kwadratowe.
+labels.pl: Wył.|Maks.
+tr: Ayarlardaki bölüm köşelerinin ne kadar yuvarlak olduğu. Köşeli köşeler için kaydırıcıyı sola çekin.
+labels.tr: Kapalı|Maks.
+ru: Насколько скруглены углы разделов в настройках. Сдвиньте ползунок влево для прямых углов.
+labels.ru: Выкл.|Макс.
+be: Наколькі закругленыя вуглы раздзелаў у наладах. Перасуньце паўзунок улева для простых вуглоў.
+labels.be: Выкл.|Макс.
+kk: Баптаулардағы бөлім бұрыштарының қаншалықты дөңгеленетіні. Тік бұрыштар үшін сырғытпаны солға жылжытыңыз.
+labels.kk: Өшірулі|Макс.
+ar: مدى استدارة زوايا الأقسام في الإعدادات. حرّك المؤشر يسارًا لزوايا حادة.
+labels.ar: إيقاف|أقصى
 
 ## separateHeaders
 scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(r=6,+sep)
 en: Section titles in settings stand above their section instead of inside it.
 uk: Назви розділів у налаштуваннях стоять над розділом, а не всередині нього.
+es: Los títulos de sección en ajustes van encima de su sección en lugar de dentro.
+de: Abschnittstitel in den Einstellungen stehen über ihrem Abschnitt statt darin.
+fr: Les titres de section dans les réglages sont au-dessus de leur section plutôt que dedans.
+pt: Os títulos de seção nas configurações ficam acima da seção em vez de dentro dela.
+pl: Tytuły sekcji w ustawieniach stoją nad sekcją zamiast w niej.
+tr: Ayarlardaki bölüm başlıkları bölümün içinde değil üstünde durur.
+ru: Заголовки разделов в настройках стоят над разделом, а не внутри него.
+be: Загалоўкі раздзелаў у наладах стаяць над раздзелам, а не ўнутры яго.
+kk: Баптаулардағы бөлім тақырыптары бөлімнің ішінде емес, үстінде тұрады.
+ar: تقف عناوين الأقسام في الإعدادات فوق القسم بدل داخله.
 
 ## dividerStyle
 scene: settings|shdr|srow(i=settings)|srow(i=bell)|srow(i=data)|sect(r=6,sep,*div=1,+div=2)
@@ -223,23 +693,83 @@ labels.en: Line|Segments
 labels.uk: Лінія|Сегменти
 en: What separates rows in settings: nothing (Hidden), a thin line (Line), or a small gap, so each row is its own rounded piece (Segments).
 uk: Що розділяє рядки в налаштуваннях: нічого («Приховані»), тонка лінія («Лінія») чи невеликий проміжок, тож кожен рядок — окрема заокруглена частинка («Сегменти»).
+es: Qué separa las filas en ajustes: nada (Oculto), una línea fina (Línea) o un pequeño hueco, de modo que cada fila es una pieza redondeada (Segmentos).
+labels.es: Línea|Segmentos
+de: Was Zeilen in den Einstellungen trennt: nichts (Ausgeblendet), eine dünne Linie (Linie) oder ein kleiner Abstand, sodass jede Zeile ein eigenes abgerundetes Stück ist (Segmente).
+labels.de: Linie|Segmente
+fr: Ce qui sépare les lignes des réglages : rien (Masqué), une fine ligne (Ligne) ou un petit espace, chaque ligne devenant un bloc arrondi (Segments).
+labels.fr: Ligne|Segments
+pt: O que separa as linhas nas configurações: nada (Oculto), uma linha fina (Linha) ou um pequeno espaço, para cada linha ser uma peça arredondada (Segmentos).
+labels.pt: Linha|Segmentos
+pl: Co oddziela wiersze w ustawieniach: nic (Ukryte), cienka linia (Linia) lub mały odstęp, by każdy wiersz był osobnym zaokrąglonym kawałkiem (Segmenty).
+labels.pl: Linia|Segmenty
+tr: Ayarlardaki satırları ayıran: hiçbir şey (Gizli), ince bir çizgi (Çizgi) veya her satırı ayrı yuvarlak parça yapan küçük bir boşluk (Parçalar).
+labels.tr: Çizgi|Parçalar
+ru: Что разделяет строки в настройках: ничего (Скрыто), тонкая линия (Линия) или небольшой зазор, так что каждая строка — отдельный скруглённый блок (Сегменты).
+labels.ru: Линия|Сегменты
+be: Што раздзяляе радкі ў наладах: нічога (Схавана), тонкая лінія (Лінія) або невялікі прамежак, каб кожны радок быў асобным закругленым блокам (Сегменты).
+labels.be: Лінія|Сегменты
+kk: Баптаулардағы жолдарды не бөледі: ештеңе (Жасырын), жіңішке сызық (Сызық) не әр жол бөлек дөңгеленген бөлік болатындай кішкене аралық (Сегменттер).
+labels.kk: Сызық|Сегменттер
+ar: ما يفصل الصفوف في الإعدادات: لا شيء (مخفي)، أو خط رفيع (خط)، أو فراغ صغير فيصبح كل صف قطعة مستديرة (مقاطع).
+labels.ar: خط|مقاطع
 
 ## glassOutline
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(react,glass,reply,copy,forward)
 en: The edge of glass panels and menus: a light glare, a solid line, or no edge (Hidden).
 uk: Край скляних панелей і меню: світлий відблиск, суцільна лінія або без краю («Приховане»).
+es: El borde de los paneles y menús de cristal: un brillo suave, una línea sólida o sin borde (Oculto).
+de: Der Rand von Glasleisten und Menüs: ein leichter Glanz, eine durchgehende Linie oder kein Rand (Ausgeblendet).
+fr: Le bord des panneaux et menus en verre : un léger reflet, une ligne pleine ou aucun bord (Masqué).
+pt: A borda dos painéis e menus de vidro: um brilho leve, uma linha sólida ou sem borda (Oculta).
+pl: Krawędź szklanych paneli i menu: lekki odblask, pełna linia lub brak krawędzi (Ukryta).
+tr: Cam panellerin ve menülerin kenarı: hafif bir parlama, düz bir çizgi veya kenarsız (Gizli).
+ru: Край стеклянных панелей и меню: лёгкий блик, сплошная линия или без края (Скрыт).
+be: Край шкляных панэляў і меню: лёгкі блік, суцэльная лінія або без краю (Схаваны).
+kk: Шыны панельдер мен мәзірлердің жиегі: жеңіл жылтыр, тұтас сызық не жиексіз (Жасырын).
+ar: حافة اللوحات والقوائم الزجاجية: لمعة خفيفة أو خط صلب أو دون حافة (مخفية).
 
 ## glassMessageMenu
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(react,+glass,reply,copy,forward,delete)
 en: The message menu and the reactions bar become frosted glass, so the chat shows through them. It needs blur to be on.
 uk: Меню повідомлення й панель реакцій стають матовим склом, крізь яке видно чат. Потрібне ввімкнене розмиття.
+es: El menú del mensaje y la barra de reacciones se vuelven cristal esmerilado, y el chat se ve a través. Necesita el desenfoque activado.
+de: Das Nachrichtenmenü und die Reaktionsleiste werden zu Milchglas, sodass der Chat durchscheint. Dafür muss der Weichzeichner an sein.
+fr: Le menu du message et la barre de réactions deviennent du verre dépoli, laissant voir le chat. Le flou doit être activé.
+pt: O menu da mensagem e a barra de reações viram vidro fosco, e o chat aparece através deles. Precisa do desfoque ativado.
+pl: Menu wiadomości i pasek reakcji stają się matowym szkłem, przez które widać czat. Wymaga włączonego rozmycia.
+tr: Mesaj menüsü ve tepki çubuğu buzlu cam olur; sohbet içlerinden görünür. Bulanıklığın açık olması gerekir.
+ru: Меню сообщения и панель реакций становятся матовым стеклом, сквозь которое виден чат. Нужно включённое размытие.
+be: Меню паведамлення і панэль рэакцый становяцца матавым шклом, праз якое відаць чат. Патрэбна ўключанае размыццё.
+kk: Хабар мәзірі мен реакция панелі күңгірт шыныға айналып, чат олар арқылы көрінеді. Бұлыңғырлау қосулы болуы керек.
+ar: تصبح قائمة الرسالة وشريط التفاعلات زجاجًا مصنفرًا تظهر المحادثة من خلاله. يتطلب تشغيل التمويه.
 
 ## forceBlur
 scene: list|hdr|search|tabs|row|row|row|nav(+ios)
 en: Panels are blurred in every theme, even in themes that are made without blur.
 uk: Панелі розмиваються в кожній темі, навіть у темах, зроблених без розмиття.
+es: Los paneles se desenfocan en todos los temas, incluso en los creados sin desenfoque.
+de: Leisten werden in jedem Design weichgezeichnet, auch in Designs ohne Weichzeichner.
+fr: Les panneaux sont floutés dans tous les thèmes, même ceux conçus sans flou.
+pt: Os painéis ficam desfocados em todo tema, até nos feitos sem desfoque.
+pl: Panele są rozmyte w każdym motywie, nawet w motywach zrobionych bez rozmycia.
+tr: Paneller her temada bulanıklaştırılır, bulanıklıksız yapılmış temalarda bile.
+ru: Панели размыты в любой теме, даже в темах, сделанных без размытия.
+be: Панэлі размытыя ў любой тэме, нават у тэмах, зробленых без размыцця.
+kk: Панельдер кез келген тақырыпта бұлыңғырланады, тіпті бұлыңғырлаусыз жасалған тақырыптарда да.
+ar: تُموَّه اللوحات في كل سمة، حتى السمات المصنوعة دون تمويه.
 
 ## disableAvatarBlur DisableAvatarBlur
 scene: profile|phdr|pbtn(message,mute,calls)|prow(i=phone)
 en: Removes the blurred copy of the photo behind the top of a profile. This makes profiles open faster on slow phones.
 uk: Прибирає розмиту копію фото за верхом профілю. Так профілі відкриваються швидше на повільних телефонах.
+es: Quita la copia desenfocada de la foto detrás de la parte superior de un perfil. Así los perfiles se abren más rápido en teléfonos lentos.
+de: Entfernt die weichgezeichnete Kopie des Fotos hinter dem Kopf eines Profils. So öffnen Profile auf langsamen Handys schneller.
+fr: Retire la copie floutée de la photo derrière le haut d’un profil. Les profils s’ouvrent ainsi plus vite sur les téléphones lents.
+pt: Remove a cópia desfocada da foto atrás do topo de um perfil. Assim os perfis abrem mais rápido em celulares lentos.
+pl: Usuwa rozmytą kopię zdjęcia za górą profilu. Dzięki temu profile otwierają się szybciej na wolnych telefonach.
+tr: Profilin üst kısmının arkasındaki fotoğrafın bulanık kopyasını kaldırır. Böylece profiller yavaş telefonlarda daha hızlı açılır.
+ru: Убирает размытую копию фото позади верха профиля. Так профили открываются быстрее на медленных телефонах.
+be: Прыбірае размытую копію фота за верхам профілю. Так профілі адкрываюцца хутчэй на павольных тэлефонах.
+kk: Профиль жоғарғы жағының артындағы фотоның бұлыңғыр көшірмесін алып тастайды. Сонда баяу телефондарда профильдер тезірек ашылады.
+ar: يزيل النسخة المموهة من الصورة خلف أعلى الملف الشخصي. فتفتح الملفات أسرع على الهواتف البطيئة.

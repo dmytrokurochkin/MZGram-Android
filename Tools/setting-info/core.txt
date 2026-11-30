@@ -4,153 +4,463 @@
 scene: chat|hdr|in(l=2,t)|out(l=1,t,*ew,k)
 en: Your own word instead of “edited” next to the time of a changed message, for example ✎ or “changed”. Leave the field empty to keep “edited”.
 uk: Ваше власне слово замість «відредаговано» біля часу зміненого повідомлення, наприклад ✎ або «змінено». Залиште поле порожнім, щоб лишилося «відредаговано».
+es: Tu propia palabra en lugar de «editado» junto a la hora de un mensaje cambiado, por ejemplo ✎ o «cambiado». Deja el campo vacío para mantener «editado».
+de: Dein eigenes Wort statt „bearbeitet“ neben der Uhrzeit einer geänderten Nachricht, zum Beispiel ✎ oder „geändert“. Lass das Feld leer, um „bearbeitet“ zu behalten.
+fr: Votre propre mot à la place de « modifié » à côté de l’heure d’un message changé, par exemple ✎ ou « changé ». Laissez le champ vide pour garder « modifié ».
+pt: Sua própria palavra no lugar de "editada" ao lado da hora de uma mensagem alterada, por exemplo ✎ ou "alterada". Deixe o campo vazio para manter "editada".
+pl: Twoje własne słowo zamiast „edytowano” obok godziny zmienionej wiadomości, na przykład ✎ lub „zmieniono”. Zostaw pole puste, by zachować „edytowano”.
+tr: Değiştirilmiş bir mesajın saatinin yanında "düzenlendi" yerine kendi kelimeniz, örneğin ✎ veya "değişti". "düzenlendi" kalsın istiyorsanız alanı boş bırakın.
+ru: Ваше слово вместо «изменено» рядом со временем изменённого сообщения, например ✎ или «правка». Оставьте поле пустым, чтобы было «изменено».
+be: Ваша слова замест «зменена» побач з часам змененага паведамлення, напрыклад ✎ або «праўка». Пакіньце поле пустым, каб было «зменена».
+kk: Өзгертілген хабардың уақытының жанында «өңделген» орнына өз сөзіңіз, мысалы ✎ не «түзетілді». «өңделген» қалсын десеңіз, өрісті бос қалдырыңыз.
+ar: كلمتك الخاصة بدل «معدّلة» بجانب وقت الرسالة المعدّلة، مثل ✎ أو «تم التغيير». اترك الحقل فارغًا لإبقاء «معدّلة».
 
 ## LeftBottomButtonAction
 scene: cap|cap(i=forward)
 en: When you select messages, the bar at the bottom has a button on the left. Choose what it does: forward without the author's name (the default), reply, save to Saved Messages, share, select all messages between the first and the last selected one, or forward without the caption.
 uk: Коли ви виділяєте повідомлення, на панелі внизу ліворуч є кнопка. Виберіть, що вона робить: пересилає без імені автора (так за замовчуванням), відповідає, зберігає в «Обране», ділиться, виділяє всі повідомлення між першим і останнім виділеним або пересилає без підпису.
+es: Al seleccionar mensajes, la barra inferior tiene un botón a la izquierda. Elige qué hace: reenviar sin el nombre del autor (predeterminado), responder, guardar en Mensajes guardados, compartir, seleccionar todos los mensajes entre el primero y el último elegidos, o reenviar sin el pie de foto.
+de: Wenn du Nachrichten auswählst, hat die Leiste unten links eine Taste. Wähle, was sie tut: ohne Namen des Autors weiterleiten (Standard), antworten, in Gespeicherte Nachrichten sichern, teilen, alle Nachrichten zwischen der ersten und der letzten ausgewählten auswählen oder ohne Bildunterschrift weiterleiten.
+fr: Quand vous sélectionnez des messages, la barre du bas a un bouton à gauche. Choisissez son action : transférer sans le nom de l’auteur (par défaut), répondre, enregistrer dans Messages enregistrés, partager, sélectionner tous les messages entre le premier et le dernier choisis, ou transférer sans la légende.
+pt: Ao selecionar mensagens, a barra de baixo tem um botão à esquerda. Escolha o que ele faz: encaminhar sem o nome do autor (padrão), responder, salvar em Mensagens Salvas, compartilhar, selecionar todas as mensagens entre a primeira e a última escolhidas, ou encaminhar sem a legenda.
+pl: Gdy zaznaczasz wiadomości, pasek na dole ma przycisk po lewej. Wybierz, co robi: przekaż bez nazwy autora (domyślnie), odpowiedz, zapisz w Zapisanych wiadomościach, udostępnij, zaznacz wszystkie wiadomości między pierwszą a ostatnią zaznaczoną lub przekaż bez podpisu.
+tr: Mesaj seçtiğinizde alttaki çubuğun solunda bir düğme olur. Ne yapacağını seçin: yazar adı olmadan ilet (varsayılan), yanıtla, Kayıtlı Mesajlar'a kaydet, paylaş, seçilen ilk ve son mesaj arasındaki tüm mesajları seç veya açıklama olmadan ilet.
+ru: Когда вы выделяете сообщения, на нижней панели слева есть кнопка. Выберите, что она делает: переслать без имени автора (по умолчанию), ответить, сохранить в Избранное, поделиться, выделить все сообщения между первым и последним выделенным или переслать без подписи.
+be: Калі вы вылучаеце паведамленні, на ніжняй панэлі злева ёсць кнопка. Выберыце, што яна робіць: пераслаць без імя аўтара (па змаўчанні), адказаць, захаваць у Абранае, падзяліцца, вылучыць усе паведамленні паміж першым і апошнім вылучаным або пераслаць без подпісу.
+kk: Хабарларды таңдағанда төменгі жолақтың сол жағында түйме болады. Оның не істейтінін таңдаңыз: автор атынсыз қайта жіберу (әдепкі), жауап беру, Сақталған хабарларға сақтау, бөлісу, таңдалған бірінші мен соңғы хабар арасындағы барлық хабарды таңдау не жазуынсыз қайта жіберу.
+ar: عند تحديد الرسائل يكون في الشريط السفلي زر على اليسار. اختر ما يفعله: إعادة التوجيه دون اسم الكاتب (الافتراضي)، أو الرد، أو الحفظ في الرسائل المحفوظة، أو المشاركة، أو تحديد كل الرسائل بين أول وآخر رسالة محددة، أو إعادة التوجيه دون التعليق.
 
 ## maxRecentStickerCount
 scene: cap|cap(i=sticker,t=20)
 en: How many recently used stickers the Recent row keeps. Telegram keeps 20. A bigger number keeps more, up to the limit Telegram allows.
 uk: Скільки недавно використаних стікерів тримає ряд «Недавні». Telegram тримає 20. Більше число зберігає більше, до межі, яку дозволяє Telegram.
+es: Cuántos stickers usados recientemente guarda la fila Recientes. Telegram guarda 20. Un número mayor guarda más, hasta el límite que permite Telegram.
+de: Wie viele zuletzt genutzte Sticker die Zeile „Zuletzt“ behält. Telegram behält 20. Eine größere Zahl behält mehr, bis zum Limit, das Telegram erlaubt.
+fr: Combien de stickers récents la ligne Récents garde. Telegram en garde 20. Un nombre plus grand en garde davantage, jusqu’à la limite permise par Telegram.
+pt: Quantos stickers usados recentemente a linha Recentes guarda. O Telegram guarda 20. Um número maior guarda mais, até o limite que o Telegram permite.
+pl: Ile ostatnio użytych naklejek trzyma wiersz Ostatnie. Telegram trzyma 20. Większa liczba trzyma więcej, do limitu, na który pozwala Telegram.
+tr: Son Kullanılanlar satırının kaç çıkartma tuttuğu. Telegram 20 tutar. Daha büyük bir sayı, Telegram'ın izin verdiği sınıra kadar daha fazlasını tutar.
+ru: Сколько недавних стикеров хранит строка «Недавние». Telegram хранит 20. Большее число хранит больше, до предела, который позволяет Telegram.
+be: Колькі нядаўніх стыкераў захоўвае радок «Нядаўнія». Telegram захоўвае 20. Большы лік захоўвае больш, да мяжы, якую дазваляе Telegram.
+kk: «Соңғылар» жолы қанша соңғы стикерді сақтайды. Telegram 20 сақтайды. Үлкенірек сан Telegram рұқсат ететін шекке дейін көбірек сақтайды.
+ar: كم ملصقًا مستخدمًا حديثًا يحتفظ به صف «الأخيرة». يحتفظ Telegram بـ20. الرقم الأكبر يحتفظ بالمزيد حتى الحد الذي يسمح به Telegram.
 
 ## DisableMarkdown
 scene: cap|cap(i=edit,t=**bold** · __italic__,+x)
 en: Marks like **bold**, __italic__ or `code` in your text stay as plain characters and are not turned into formatting when you send. For one message you can do it the other way: hold the Send button.
 uk: Позначки на кшталт **жирний**, __курсив__ чи `код` у вашому тексті лишаються звичайними символами й не перетворюються на форматування під час надсилання. Для одного повідомлення можна зробити навпаки: утримуйте кнопку «Надіслати».
+es: Marcas como **negrita**, __cursiva__ o `código` en tu texto quedan como caracteres normales y no se convierten en formato al enviar. Para un mensaje puedes hacerlo al revés: mantén pulsado el botón Enviar.
+de: Zeichen wie **fett**, __kursiv__ oder `Code` in deinem Text bleiben normale Zeichen und werden beim Senden nicht zu Formatierung. Für eine Nachricht geht es auch andersherum: Halte die Senden-Taste.
+fr: Les marques comme **gras**, __italique__ ou `code` dans votre texte restent des caractères ordinaires et ne deviennent pas une mise en forme à l’envoi. Pour un message, vous pouvez faire l’inverse : maintenez le bouton Envoyer.
+pt: Marcas como **negrito**, __itálico__ ou `código` no seu texto ficam como caracteres normais e não viram formatação ao enviar. Para uma mensagem você pode fazer o contrário: segure o botão Enviar.
+pl: Znaczniki jak **pogrubienie**, __kursywa__ czy `kod` w tekście zostają zwykłymi znakami i nie zamieniają się w formatowanie przy wysyłaniu. Dla jednej wiadomości możesz zrobić odwrotnie: przytrzymaj przycisk Wyślij.
+tr: Metninizdeki **kalın**, __italik__ veya `kod` gibi işaretler düz karakter olarak kalır ve gönderirken biçimlendirmeye dönüşmez. Tek bir mesaj için tersini yapabilirsiniz: Gönder düğmesine basılı tutun.
+ru: Знаки вроде **жирный**, __курсив__ или `код` в тексте остаются обычными символами и не превращаются в форматирование при отправке. Для одного сообщения можно наоборот: удерживайте кнопку «Отправить».
+be: Знакі накшталт **тлусты**, __курсіў__ або `код` у тэксце застаюцца звычайнымі сімваламі і не ператвараюцца ў фарматаванне пры адпраўцы. Для аднаго паведамлення можна наадварот: утрымлівайце кнопку «Адправіць».
+kk: Мәтініңіздегі **қалың**, __көлбеу__ не `код` сияқты белгілер қарапайым таңба болып қалады және жібергенде пішімдеуге айналмайды. Бір хабар үшін керісінше істеуге болады: Жіберу түймесін басып тұрыңыз.
+ar: تبقى العلامات مثل **عريض** و__مائل__ و`كود` في نصك أحرفًا عادية ولا تتحول إلى تنسيق عند الإرسال. لرسالة واحدة يمكنك فعل العكس: اضغط مطولًا على زر الإرسال.
 
 ## TypeMessageHintUseGroupName
 scene: chat|hdr|in(l=2,t)|inp(emo,*ph,att,mic)
 en: The empty message field shows the name of the group, or the name of the person in a private chat, instead of “Message”.
 uk: Порожнє поле повідомлення показує назву групи, а в особистому чаті — ім’я співрозмовника, замість «Повідомлення».
+es: El campo de mensaje vacío muestra el nombre del grupo, o el de la persona en un chat privado, en lugar de «Mensaje».
+de: Das leere Nachrichtenfeld zeigt den Namen der Gruppe oder im privaten Chat den Namen der Person statt „Nachricht“.
+fr: Le champ de message vide affiche le nom du groupe, ou celui de la personne dans un chat privé, au lieu de « Message ».
+pt: O campo de mensagem vazio mostra o nome do grupo, ou o da pessoa num chat privado, em vez de "Mensagem".
+pl: Puste pole wiadomości pokazuje nazwę grupy, a w prywatnym czacie imię osoby, zamiast „Wiadomość”.
+tr: Boş mesaj alanı "Mesaj" yerine grubun adını veya özel sohbette kişinin adını gösterir.
+ru: Пустое поле сообщения показывает название группы или имя собеседника в личном чате вместо «Сообщение».
+be: Пустое поле паведамлення паказвае назву групы або імя суразмоўцы ў асабістым чаце замест «Паведамленне».
+kk: Бос хабар өрісі «Хабар» орнына топтың атын не жеке чатта адамның атын көрсетеді.
+ar: يعرض حقل الرسالة الفارغ اسم المجموعة، أو اسم الشخص في المحادثة الخاصة، بدل «رسالة».
 
 ## ShowSendAsUnderMessageHint
 scene: chat|hdr|in(l=2,t)|inp(*sendas,emo,*ph,mic)
 en: In groups where you can write as a channel, the empty message field shows a second line with the name you are writing as.
 uk: У групах, де можна писати від імені каналу, порожнє поле повідомлення показує другий рядок з ім’ям, від якого ви пишете.
+es: En los grupos donde puedes escribir como canal, el campo de mensaje vacío muestra una segunda línea con el nombre con el que escribes.
+de: In Gruppen, in denen du als Kanal schreiben kannst, zeigt das leere Nachrichtenfeld eine zweite Zeile mit dem Namen, als der du schreibst.
+fr: Dans les groupes où vous pouvez écrire au nom d’une chaîne, le champ de message vide affiche une deuxième ligne avec le nom sous lequel vous écrivez.
+pt: Em grupos onde você pode escrever como canal, o campo de mensagem vazio mostra uma segunda linha com o nome com que você escreve.
+pl: W grupach, w których możesz pisać jako kanał, puste pole wiadomości pokazuje drugi wiersz z nazwą, jako którą piszesz.
+tr: Kanal olarak yazabildiğiniz gruplarda boş mesaj alanı, hangi adla yazdığınızı gösteren ikinci bir satır gösterir.
+ru: В группах, где вы можете писать от имени канала, пустое поле сообщения показывает вторую строку с именем, от которого вы пишете.
+be: У групах, дзе вы можаце пісаць ад імя канала, пустое поле паведамлення паказвае другі радок з імем, ад якога вы пішаце.
+kk: Арна атынан жаза алатын топтарда бос хабар өрісі кімнің атынан жазып жатқаныңызды көрсететін екінші жолды көрсетеді.
+ar: في المجموعات التي يمكنك الكتابة فيها باسم قناة، يعرض حقل الرسالة الفارغ سطرًا ثانيًا بالاسم الذي تكتب به.
 
 ## ShowQuickReplyInBotCommands
 scene: chat|hdr|in(l=2,t)|inp(emo,txt,+quickreply,mic)
 en: In private chats with people, a button next to the message field opens your quick replies, the same way bot commands open in chats with bots. The button appears only if you have quick replies.
 uk: В особистих чатах з людьми біля поля повідомлення з’являється кнопка, що відкриває ваші швидкі відповіді, так само як команди в чатах із ботами. Кнопка є лише тоді, коли у вас є швидкі відповіді.
+es: En los chats privados con personas, un botón junto al campo de mensaje abre tus respuestas rápidas, igual que los comandos de bot en los chats con bots. El botón aparece solo si tienes respuestas rápidas.
+de: In privaten Chats mit Personen öffnet eine Taste neben dem Nachrichtenfeld deine Schnellantworten, so wie Bot-Befehle in Chats mit Bots. Die Taste erscheint nur, wenn du Schnellantworten hast.
+fr: Dans les chats privés avec des personnes, un bouton à côté du champ de message ouvre vos réponses rapides, comme les commandes de bot dans les chats avec des bots. Le bouton n’apparaît que si vous avez des réponses rapides.
+pt: Em chats privados com pessoas, um botão ao lado do campo de mensagem abre suas respostas rápidas, como os comandos de bot nos chats com bots. O botão só aparece se você tiver respostas rápidas.
+pl: W prywatnych czatach z ludźmi przycisk obok pola wiadomości otwiera twoje szybkie odpowiedzi, tak jak polecenia bota w czatach z botami. Przycisk pojawia się tylko, jeśli masz szybkie odpowiedzi.
+tr: Kişilerle özel sohbetlerde mesaj alanının yanındaki bir düğme, botlarla sohbetlerdeki bot komutları gibi hızlı yanıtlarınızı açar. Düğme yalnızca hızlı yanıtlarınız varsa görünür.
+ru: В личных чатах с людьми кнопка рядом с полем сообщения открывает ваши быстрые ответы, так же как команды бота в чатах с ботами. Кнопка появляется, только если у вас есть быстрые ответы.
+be: У асабістых чатах з людзьмі кнопка побач з полем паведамлення адкрывае вашы хуткія адказы, гэтак жа як каманды бота ў чатах з ботамі. Кнопка з'яўляецца, толькі калі ў вас ёсць хуткія адказы.
+kk: Адамдармен жеке чаттарда хабар өрісінің жанындағы түйме боттармен чаттардағы бот командалары сияқты жылдам жауаптарыңызды ашады. Түйме тек жылдам жауаптарыңыз болса шығады.
+ar: في المحادثات الخاصة مع الأشخاص، يفتح زر بجانب حقل الرسالة ردودك السريعة، كما تُفتح أوامر البوت في المحادثات مع البوتات. يظهر الزر فقط إن كانت لديك ردود سريعة.
 
 ## UnlimitedFavoredStickers
 scene: cap|cap(i=sticker,*t=5,+t=∞)
 en: Telegram lets you keep 5 favourite stickers (10 with Premium). With this on, you can add any number. The extra ones are kept on this phone and may not appear on your other devices.
 uk: Telegram дозволяє мати 5 улюблених стікерів (10 з Premium). Коли це ввімкнено, можна додати скільки завгодно. Зайві зберігаються на цьому телефоні й можуть не з’явитися на інших ваших пристроях.
+es: Telegram te deja guardar 5 stickers favoritos (10 con Premium). Con esto activado puedes añadir cualquier número. Los extra se guardan en este teléfono y puede que no aparezcan en tus otros dispositivos.
+de: Telegram lässt dich 5 Lieblingssticker behalten (10 mit Premium). Ist dies an, kannst du beliebig viele hinzufügen. Die zusätzlichen bleiben auf diesem Telefon und erscheinen eventuell nicht auf deinen anderen Geräten.
+fr: Telegram vous permet de garder 5 stickers favoris (10 avec Premium). Avec ceci activé, vous pouvez en ajouter autant que vous voulez. Les supplémentaires restent sur ce téléphone et peuvent ne pas apparaître sur vos autres appareils.
+pt: O Telegram deixa você guardar 5 stickers favoritos (10 com Premium). Com isto ativado, você pode adicionar quantos quiser. Os extras ficam neste telefone e podem não aparecer nos seus outros aparelhos.
+pl: Telegram pozwala trzymać 5 ulubionych naklejek (10 z Premium). Gdy to włączone, możesz dodać dowolnie wiele. Dodatkowe są trzymane na tym telefonie i mogą nie pojawić się na innych urządzeniach.
+tr: Telegram 5 favori çıkartma tutmanıza izin verir (Premium ile 10). Bu açıkken istediğiniz kadar ekleyebilirsiniz. Fazlalar bu telefonda tutulur ve diğer cihazlarınızda görünmeyebilir.
+ru: Telegram позволяет хранить 5 избранных стикеров (10 с Premium). Когда это включено, можно добавить сколько угодно. Лишние хранятся на этом телефоне и могут не появиться на других ваших устройствах.
+be: Telegram дазваляе захоўваць 5 абраных стыкераў (10 з Premium). Калі гэта ўключана, можна дадаць колькі заўгодна. Лішнія захоўваюцца на гэтым тэлефоне і могуць не з'явіцца на іншых вашых прыладах.
+kk: Telegram 5 таңдаулы стикер сақтауға мүмкіндік береді (Premium-мен 10). Бұл қосулы болса, кез келген санды қоса аласыз. Артығы осы телефонда сақталады және басқа құрылғыларыңызда шықпауы мүмкін.
+ar: يتيح Telegram الاحتفاظ بـ5 ملصقات مفضلة (10 مع Premium). مع تفعيل هذا يمكنك إضافة أي عدد. تُحفظ الإضافية على هذا الهاتف وقد لا تظهر على أجهزتك الأخرى.
 
 ## SpringAnimationCrossfade
 scene: cap|cap(i=back,-x)
 en: Works with the Spring back animation. When you open or leave a screen, the top bar smoothly fades from one screen into the other instead of moving with the page. Takes effect after MZGram restarts.
 uk: Працює з анімацією повернення «Пружина». Коли ви відкриваєте чи закриваєте екран, верхня панель плавно перетікає з одного екрана в інший, а не їде разом зі сторінкою. Діє після перезапуску MZGram.
+es: Funciona con la animación Rebote. Al abrir o salir de una pantalla, la barra superior se funde suavemente de una pantalla a otra en lugar de moverse con la página. Se aplica tras reiniciar MZGram.
+de: Funktioniert mit der Animation Zurückfedern. Beim Öffnen oder Verlassen eines Bildschirms blendet die obere Leiste sanft von einem Bildschirm in den anderen über, statt sich mit der Seite zu bewegen. Wirkt nach einem Neustart von MZGram.
+fr: Fonctionne avec l’animation Rebond. Quand vous ouvrez ou quittez un écran, la barre du haut passe en fondu d’un écran à l’autre au lieu de bouger avec la page. Prend effet après le redémarrage de MZGram.
+pt: Funciona com a animação Ricochete. Ao abrir ou sair de uma tela, a barra superior passa suavemente de uma tela para outra em vez de se mover com a página. Vale depois de reiniciar o MZGram.
+pl: Działa z animacją Odbicie. Gdy otwierasz lub opuszczasz ekran, górny pasek płynnie przechodzi z jednego ekranu w drugi zamiast przesuwać się ze stroną. Działa po ponownym uruchomieniu MZGram.
+tr: Geri yaylanma animasyonuyla çalışır. Bir ekranı açarken veya kapatırken üst çubuk sayfayla birlikte kaymak yerine bir ekrandan diğerine yumuşakça geçer. MZGram yeniden başlatılınca etkili olur.
+ru: Работает с анимацией «Пружина». Когда вы открываете или покидаете экран, верхняя панель плавно перетекает с одного экрана на другой, а не едет вместе со страницей. Действует после перезапуска MZGram.
+be: Працуе з анімацыяй «Спружына». Калі вы адкрываеце ці пакідаеце экран, верхняя панэль плаўна пераходзіць з аднаго экрана на другі, а не едзе разам са старонкай. Дзейнічае пасля перазапуску MZGram.
+kk: «Серіппе» анимациясымен жұмыс істейді. Экранды ашқанда не жапқанда жоғарғы жолақ бетпен бірге жылжудың орнына бір экраннан екіншісіне біркелкі ауысады. MZGram қайта іске қосылғаннан кейін әсер етеді.
+ar: يعمل مع حركة «الارتداد». عند فتح شاشة أو مغادرتها، ينتقل الشريط العلوي بسلاسة من شاشة إلى أخرى بدل أن يتحرك مع الصفحة. يسري بعد إعادة تشغيل MZGram.
 
 ## SendMp4DocumentAsVideo
 scene: chat|hdr|in(l=2,t)|out(-file,+img,t,k)
 en: A video you send as a file, without compression, arrives as a video that plays right in the chat instead of a file to download.
 uk: Відео, яке ви надсилаєте файлом, без стиснення, приходить як відео, що грає просто в чаті, а не як файл для завантаження.
+es: Un vídeo que envías como archivo, sin compresión, llega como un vídeo que se reproduce en el chat en lugar de un archivo para descargar.
+de: Ein Video, das du als Datei ohne Komprimierung sendest, kommt als Video an, das direkt im Chat abspielt, statt als Datei zum Herunterladen.
+fr: Une vidéo envoyée comme fichier, sans compression, arrive comme une vidéo lisible directement dans le chat au lieu d’un fichier à télécharger.
+pt: Um vídeo que você envia como arquivo, sem compressão, chega como vídeo que toca direto no chat, e não como arquivo para baixar.
+pl: Film wysłany jako plik, bez kompresji, dociera jako film odtwarzany od razu w czacie, a nie jako plik do pobrania.
+tr: Sıkıştırmadan dosya olarak gönderdiğiniz bir video, indirilecek bir dosya yerine doğrudan sohbette oynayan bir video olarak ulaşır.
+ru: Видео, отправленное файлом без сжатия, приходит как видео, которое играет прямо в чате, а не как файл для скачивания.
+be: Відэа, адпраўленае файлам без сціскання, прыходзіць як відэа, якое іграе проста ў чаце, а не як файл для спампоўвання.
+kk: Сығусыз файл ретінде жіберген бейнеңіз жүктеп алатын файл емес, чатта бірден ойнайтын бейне болып келеді.
+ar: الفيديو الذي ترسله كملف دون ضغط يصل كفيديو يعمل مباشرة في المحادثة بدل ملف للتنزيل.
 
 ## customGroupVoipAudioBitrate
 scene: cap|cap(i=mic,t=32 – 320 kbps)
 en: The sound quality of your voice in group calls, from 32 to 320 kbps. Telegram uses 32. Higher sounds better but uses more traffic.
 uk: Якість звуку вашого голосу в групових дзвінках, від 32 до 320 кбіт/с. Telegram використовує 32. Вище — краще звучить, але витрачає більше трафіку.
+es: La calidad del sonido de tu voz en las llamadas de grupo, de 32 a 320 kbps. Telegram usa 32. Más alto suena mejor pero gasta más datos.
+de: Die Klangqualität deiner Stimme in Gruppenanrufen, von 32 bis 320 kbps. Telegram nutzt 32. Höher klingt besser, verbraucht aber mehr Datenvolumen.
+fr: La qualité du son de votre voix dans les appels de groupe, de 32 à 320 kbit/s. Telegram utilise 32. Plus haut sonne mieux mais consomme plus de données.
+pt: A qualidade do som da sua voz em chamadas de grupo, de 32 a 320 kbps. O Telegram usa 32. Mais alto soa melhor, mas gasta mais dados.
+pl: Jakość dźwięku twojego głosu w rozmowach grupowych, od 32 do 320 kb/s. Telegram używa 32. Wyżej brzmi lepiej, ale zużywa więcej danych.
+tr: Grup aramalarında sesinizin kalitesi, 32 ile 320 kbps arası. Telegram 32 kullanır. Daha yüksek daha iyi duyulur ama daha çok veri harcar.
+ru: Качество звука вашего голоса в групповых звонках, от 32 до 320 кбит/с. Telegram использует 32. Выше звучит лучше, но тратит больше трафика.
+be: Якасць гуку вашага голасу ў групавых званках, ад 32 да 320 кбіт/с. Telegram выкарыстоўвае 32. Вышэй гучыць лепш, але расходуе больш трафіку.
+kk: Топтық қоңыраулардағы дауысыңыздың дыбыс сапасы, 32-ден 320 кбит/с-ке дейін. Telegram 32 қолданады. Жоғарырақ жақсырақ естіледі, бірақ көбірек трафик жұмсайды.
+ar: جودة صوتك في المكالمات الجماعية، من 32 إلى 320 كيلوبت/ث. يستخدم Telegram القيمة 32. الأعلى أوضح صوتًا لكنه يستهلك بيانات أكثر.
 
 ## ShowRPCError
 scene: cap|cap(i=info,t=400 · FLOOD_WAIT)
 en: When Telegram's server refuses a request, a short pop-up shows the server's error, for example FLOOD_WAIT. Helps to find out why something did not work.
 uk: Коли сервер Telegram відхиляє запит, коротке спливне повідомлення показує помилку сервера, наприклад FLOOD_WAIT. Допомагає зрозуміти, чому щось не спрацювало.
+es: Cuando el servidor de Telegram rechaza una solicitud, una pequeña ventana muestra el error del servidor, por ejemplo FLOOD_WAIT. Ayuda a saber por qué algo no funcionó.
+de: Wenn der Telegram-Server eine Anfrage ablehnt, zeigt ein kleines Pop-up den Serverfehler, zum Beispiel FLOOD_WAIT. Hilft herauszufinden, warum etwas nicht funktioniert hat.
+fr: Quand le serveur de Telegram refuse une requête, une petite fenêtre affiche l’erreur du serveur, par exemple FLOOD_WAIT. Aide à comprendre pourquoi quelque chose n’a pas marché.
+pt: Quando o servidor do Telegram recusa um pedido, um pequeno aviso mostra o erro do servidor, por exemplo FLOOD_WAIT. Ajuda a descobrir por que algo não funcionou.
+pl: Gdy serwer Telegrama odrzuca żądanie, małe okienko pokazuje błąd serwera, na przykład FLOOD_WAIT. Pomaga ustalić, dlaczego coś nie zadziałało.
+tr: Telegram sunucusu bir isteği reddettiğinde küçük bir açılır pencere sunucu hatasını gösterir, örneğin FLOOD_WAIT. Bir şeyin neden çalışmadığını anlamaya yardım eder.
+ru: Когда сервер Telegram отклоняет запрос, маленькое окно показывает ошибку сервера, например FLOOD_WAIT. Помогает понять, почему что-то не сработало.
+be: Калі сервер Telegram адхіляе запыт, маленькае акно паказвае памылку сервера, напрыклад FLOOD_WAIT. Дапамагае зразумець, чаму нешта не спрацавала.
+kk: Telegram сервері сұрауды қабылдамаса, кішкентай терезе сервер қатесін көрсетеді, мысалы FLOOD_WAIT. Бір нәрсенің неге істемегенін анықтауға көмектеседі.
+ar: حين يرفض خادم Telegram طلبًا، تعرض نافذة صغيرة خطأ الخادم، مثل FLOOD_WAIT. يساعد على معرفة سبب فشل شيء ما.
 
 ## disableChoosingSticker
 scene: chat|hdr(*typing)|in(l=2,t)|out(l=1,t,k)
 en: While you pick a sticker, the other person sees “typing…” instead of “choosing a sticker…”.
 uk: Поки ви вибираєте стікер, співрозмовник бачить «друкує…», а не «вибирає стікер…».
+es: Mientras eliges un sticker, la otra persona ve «escribiendo…» en lugar de «eligiendo un sticker…».
+de: Während du einen Sticker auswählst, sieht die andere Person „schreibt…“ statt „wählt einen Sticker…“.
+fr: Pendant que vous choisissez un sticker, l’autre personne voit « écrit… » au lieu de « choisit un sticker… ».
+pt: Enquanto você escolhe um sticker, a outra pessoa vê "digitando…" em vez de "escolhendo um sticker…".
+pl: Gdy wybierasz naklejkę, druga osoba widzi „pisze…” zamiast „wybiera naklejkę…”.
+tr: Siz çıkartma seçerken karşı taraf "çıkartma seçiyor…" yerine "yazıyor…" görür.
+ru: Пока вы выбираете стикер, собеседник видит «печатает…» вместо «выбирает стикер…».
+be: Пакуль вы выбіраеце стыкер, суразмоўца бачыць «піша…» замест «выбірае стыкер…».
+kk: Сіз стикер таңдап жатқанда, екінші адам «стикер таңдап жатыр…» орнына «жазып жатыр…» көреді.
+ar: أثناء اختيارك ملصقًا يرى الطرف الآخر «يكتب…» بدل «يختار ملصقًا…».
 
 ## PerformanceClass
 scene: cap|cap(i=speedicon)
 en: MZGram turns animations, blur and other effects on or off by how powerful your phone is. Auto measures your phone, its class is in brackets. High, Average or Low sets it yourself: Low makes MZGram lighter on a weak phone, High turns every effect on. Takes effect after MZGram restarts.
 uk: MZGram вмикає чи вимикає анімації, розмиття та інші ефекти залежно від того, наскільки потужний ваш телефон. «Авто» вимірює телефон, його клас указано в дужках. «Високий», «Середній» чи «Низький» задають клас вручну: «Низький» полегшує MZGram на слабкому телефоні, «Високий» вмикає всі ефекти. Діє після перезапуску MZGram.
+es: MZGram activa o desactiva animaciones, desenfoque y otros efectos según la potencia de tu teléfono. Automático mide tu teléfono; su clase va entre paréntesis. Alto, Medio o Bajo la fijan a mano: Bajo aligera MZGram en un teléfono débil, Alto activa todos los efectos. Se aplica tras reiniciar MZGram.
+de: MZGram schaltet Animationen, Unschärfe und andere Effekte je nach Leistung deines Telefons ein oder aus. Automatisch misst dein Telefon, seine Klasse steht in Klammern. Hoch, Mittel oder Niedrig legst du selbst fest: Niedrig macht MZGram auf einem schwachen Telefon leichter, Hoch schaltet alle Effekte ein. Wirkt nach einem Neustart von MZGram.
+fr: MZGram active ou désactive les animations, le flou et d’autres effets selon la puissance de votre téléphone. Automatique mesure votre téléphone, sa classe est entre parenthèses. Élevé, Moyen ou Faible la fixent vous-même : Faible allège MZGram sur un téléphone peu puissant, Élevé active tous les effets. Prend effet après le redémarrage de MZGram.
+pt: O MZGram liga ou desliga animações, desfoque e outros efeitos conforme a potência do seu telefone. Automático mede o telefone; a classe dele aparece entre parênteses. Alto, Médio ou Baixo você define: Baixo deixa o MZGram mais leve num telefone fraco, Alto liga todos os efeitos. Vale depois de reiniciar o MZGram.
+pl: MZGram włącza lub wyłącza animacje, rozmycie i inne efekty zależnie od mocy telefonu. Automatycznie mierzy telefon, jego klasa jest w nawiasie. Wysoka, Średnia lub Niska ustawiasz sam: Niska odciąża MZGram na słabym telefonie, Wysoka włącza wszystkie efekty. Działa po ponownym uruchomieniu MZGram.
+tr: MZGram animasyonları, bulanıklığı ve diğer efektleri telefonunuzun gücüne göre açar veya kapatır. Otomatik telefonunuzu ölçer, sınıfı parantez içindedir. Yüksek, Orta veya Düşük'ü kendiniz seçersiniz: Düşük zayıf telefonda MZGram'ı hafifletir, Yüksek tüm efektleri açar. MZGram yeniden başlatılınca etkili olur.
+ru: MZGram включает или выключает анимации, размытие и другие эффекты по мощности телефона. «Авто» измеряет телефон, его класс в скобках. Высокая, Средняя или Низкая задаются вручную: Низкая облегчает MZGram на слабом телефоне, Высокая включает все эффекты. Действует после перезапуска MZGram.
+be: MZGram уключае або выключае анімацыі, размыццё і іншыя эфекты па магутнасці тэлефона. «Аўта» вымярае тэлефон, яго клас у дужках. Высокая, Сярэдняя або Нізкая задаюцца ўручную: Нізкая палягчае MZGram на слабым тэлефоне, Высокая ўключае ўсе эфекты. Дзейнічае пасля перазапуску MZGram.
+kk: MZGram анимацияларды, бұлдырлауды және басқа әсерлерді телефоныңыздың қуатына қарай қосады не өшіреді. «Авто» телефоныңызды өлшейді, оның сыныбы жақшада. Жоғары, Орташа не Төменді өзіңіз қоясыз: Төмен әлсіз телефонда MZGram-ды жеңілдетеді, Жоғары барлық әсерді қосады. MZGram қайта іске қосылғаннан кейін әсер етеді.
+ar: يشغّل MZGram الحركات والتمويه والتأثيرات الأخرى أو يوقفها حسب قوة هاتفك. «تلقائي» يقيس هاتفك، وفئته بين قوسين. عالٍ أو متوسط أو منخفض تحددها بنفسك: منخفض يخفف MZGram على هاتف ضعيف، وعالٍ يشغّل كل التأثيرات. يسري بعد إعادة تشغيل MZGram.
 
 ## DisableStories
 scene: list|hdr|-stories|row|row|row
 en: Turns stories off in the whole app: no stories row above the chats, no story rings around photos and no stories in profiles. Stories are not loaded at all. Takes full effect after MZGram restarts.
 uk: Вимикає історії в усьому застосунку: немає ряду історій над чатами, кілець історій навколо фото й історій у профілях. Історії взагалі не завантажуються. Повністю діє після перезапуску MZGram.
+es: Desactiva las historias en toda la app: sin fila de historias sobre los chats, sin anillos de historias en las fotos y sin historias en los perfiles. Las historias no se cargan en absoluto. Se aplica del todo tras reiniciar MZGram.
+de: Schaltet Storys in der ganzen App aus: keine Story-Zeile über den Chats, keine Story-Ringe um Fotos und keine Storys in Profilen. Storys werden gar nicht geladen. Wirkt vollständig nach einem Neustart von MZGram.
+fr: Désactive les stories dans toute l’app : pas de rangée de stories au-dessus des chats, pas d’anneaux de stories autour des photos et pas de stories dans les profils. Les stories ne sont pas chargées du tout. Prend pleinement effet après le redémarrage de MZGram.
+pt: Desliga os stories no app inteiro: sem fileira de stories acima dos chats, sem anéis de stories nas fotos e sem stories nos perfis. Os stories nem são carregados. Vale por completo depois de reiniciar o MZGram.
+pl: Wyłącza relacje w całej aplikacji: bez paska relacji nad czatami, bez pierścieni relacji wokół zdjęć i bez relacji w profilach. Relacje w ogóle nie są ładowane. W pełni działa po ponownym uruchomieniu MZGram.
+tr: Hikâyeleri tüm uygulamada kapatır: sohbetlerin üstünde hikâye satırı, fotoğrafların etrafında hikâye halkaları ve profillerde hikâyeler olmaz. Hikâyeler hiç yüklenmez. MZGram yeniden başlatılınca tam etkili olur.
+ru: Выключает истории во всём приложении: нет ряда историй над чатами, колец историй вокруг фото и историй в профилях. Истории вообще не загружаются. Полностью действует после перезапуска MZGram.
+be: Выключае гісторыі ва ўсёй праграме: няма рада гісторый над чатамі, кольцаў гісторый вакол фота і гісторый у профілях. Гісторыі наогул не загружаюцца. Цалкам дзейнічае пасля перазапуску MZGram.
+kk: Бүкіл қолданбада стористерді өшіреді: чаттар үстінде сторис қатары, фотолар айналасында сторис сақиналары және профильдерде сторис болмайды. Стористер мүлде жүктелмейді. MZGram қайта іске қосылғаннан кейін толық әсер етеді.
+ar: يوقف القصص في التطبيق كله: لا صف قصص فوق المحادثات، ولا حلقات قصص حول الصور، ولا قصص في الملفات الشخصية. لا تُحمَّل القصص إطلاقًا. يسري بالكامل بعد إعادة تشغيل MZGram.
 
 ## EnablePanguOnSending
 scene: cap|cap(i=edit,*t=MZGram很好,+t=MZGram 很好)
 en: Before sending, adds a space between Chinese, Japanese or Korean characters and Latin letters or digits, for example “MZGram很好” becomes “MZGram 很好”. Forwarded messages are not changed. For one message you can do it the other way: hold the Send button.
 uk: Перед надсиланням додає пробіл між китайськими, японськими чи корейськими символами та латинськими літерами або цифрами, наприклад «MZGram很好» стає «MZGram 很好». Переслані повідомлення не змінюються. Для одного повідомлення можна зробити навпаки: утримуйте кнопку «Надіслати».
+es: Antes de enviar, añade un espacio entre caracteres chinos, japoneses o coreanos y letras latinas o cifras; por ejemplo «MZGram很好» pasa a «MZGram 很好». Los mensajes reenviados no se cambian. Para un mensaje puedes hacerlo al revés: mantén pulsado el botón Enviar.
+de: Fügt vor dem Senden ein Leerzeichen zwischen chinesischen, japanischen oder koreanischen Zeichen und lateinischen Buchstaben oder Ziffern ein, zum Beispiel wird „MZGram很好“ zu „MZGram 很好“. Weitergeleitete Nachrichten bleiben unverändert. Für eine Nachricht geht es auch andersherum: Halte die Senden-Taste.
+fr: Avant l’envoi, ajoute une espace entre les caractères chinois, japonais ou coréens et les lettres latines ou les chiffres, par exemple « MZGram很好 » devient « MZGram 很好 ». Les messages transférés ne sont pas modifiés. Pour un message, vous pouvez faire l’inverse : maintenez le bouton Envoyer.
+pt: Antes de enviar, adiciona um espaço entre caracteres chineses, japoneses ou coreanos e letras latinas ou dígitos; por exemplo "MZGram很好" vira "MZGram 很好". Mensagens encaminhadas não mudam. Para uma mensagem você pode fazer o contrário: segure o botão Enviar.
+pl: Przed wysłaniem dodaje spację między znakami chińskimi, japońskimi lub koreańskimi a literami łacińskimi lub cyframi, na przykład „MZGram很好” staje się „MZGram 很好”. Przekazane wiadomości się nie zmieniają. Dla jednej wiadomości możesz zrobić odwrotnie: przytrzymaj przycisk Wyślij.
+tr: Göndermeden önce Çince, Japonca veya Korece karakterlerle Latin harfleri ya da rakamlar arasına boşluk ekler; örneğin "MZGram很好" "MZGram 很好" olur. İletilen mesajlar değişmez. Tek bir mesaj için tersini yapabilirsiniz: Gönder düğmesine basılı tutun.
+ru: Перед отправкой добавляет пробел между китайскими, японскими или корейскими символами и латинскими буквами или цифрами, например «MZGram很好» становится «MZGram 很好». Пересланные сообщения не меняются. Для одного сообщения можно наоборот: удерживайте кнопку «Отправить».
+be: Перад адпраўкай дадае прабел паміж кітайскімі, японскімі ці карэйскімі сімваламі і лацінскімі літарамі ці лічбамі, напрыклад «MZGram很好» становіцца «MZGram 很好». Перасланыя паведамленні не мяняюцца. Для аднаго паведамлення можна наадварот: утрымлівайце кнопку «Адправіць».
+kk: Жібермес бұрын қытай, жапон не корей таңбалары мен латын әріптері не цифрлар арасына бос орын қосады, мысалы «MZGram很好» «MZGram 很好» болады. Қайта жіберілген хабарлар өзгермейді. Бір хабар үшін керісінше істеуге болады: Жіберу түймесін басып тұрыңыз.
+ar: قبل الإرسال يضيف مسافة بين الأحرف الصينية أو اليابانية أو الكورية والحروف اللاتينية أو الأرقام، مثلًا «MZGram很好» تصبح «MZGram 很好». لا تتغير الرسائل المعاد توجيهها. لرسالة واحدة يمكنك فعل العكس: اضغط مطولًا على زر الإرسال.
 
 ## SwitchStyle
 scene: settings|srow(i=settings,sw)|srow(i=bell,sw=0)|srow(i=data,sw)
 en: The look of switches in the whole app: Default as in Telegram, Ring, or Material Design 3 with a wide track and a tick inside, the same as the Material 3 switch in MZGram › Appearance. Modern turns into Ring the next time MZGram starts.
 uk: Вигляд перемикачів у всьому застосунку: «За замовчуванням», як у Telegram, «Кільце» або Material Design 3 із широкою доріжкою й галочкою всередині, як перемикач Material 3 у MZGram › Вигляд. «Сучасний» стає «Кільцем» під час наступного запуску MZGram.
+es: El aspecto de los interruptores en toda la app: Predeterminado como en Telegram, Anillo o Material Design 3 con pista ancha y una marca dentro, igual que el interruptor Material 3 en MZGram › Apariencia. Moderno pasa a Anillo la próxima vez que se inicie MZGram.
+de: Das Aussehen von Schaltern in der ganzen App: Standard wie in Telegram, Ring oder Material Design 3 mit breiter Spur und Häkchen darin, genau wie der Material-3-Schalter in MZGram › Darstellung. Modern wird beim nächsten Start von MZGram zu Ring.
+fr: L’apparence des interrupteurs dans toute l’app : Par défaut comme dans Telegram, Anneau, ou Material Design 3 avec une piste large et une coche dedans, comme l’interrupteur Material 3 dans MZGram › Apparence. Moderne devient Anneau au prochain démarrage de MZGram.
+pt: A aparência dos interruptores no app inteiro: Padrão como no Telegram, Anel, ou Material Design 3 com trilho largo e um visto dentro, igual ao interruptor Material 3 em MZGram › Aparência. Moderno vira Anel na próxima vez que o MZGram abrir.
+pl: Wygląd przełączników w całej aplikacji: Domyślny jak w Telegramie, Pierścień lub Material Design 3 z szeroką ścieżką i znaczkiem w środku, taki sam jak przełącznik Material 3 w MZGram › Wygląd. Nowoczesny zmienia się w Pierścień przy następnym uruchomieniu MZGram.
+tr: Tüm uygulamada anahtarların görünümü: Telegram'daki gibi Varsayılan, Halka veya geniş izli ve içinde onay işareti olan Material Design 3 (MZGram › Görünüm'deki Material 3 anahtarıyla aynı). Modern, MZGram bir sonraki açılışta Halka'ya dönüşür.
+ru: Вид переключателей во всём приложении: «По умолчанию», как в Telegram, «Кольцо» или Material Design 3 с широкой дорожкой и галочкой внутри — как переключатель Material 3 в MZGram › Оформление. «Современный» станет «Кольцом» при следующем запуске MZGram.
+be: Выгляд пераключальнікаў ва ўсёй праграме: «Па змаўчанні», як у Telegram, «Кольца» або Material Design 3 з шырокай дарожкай і птушкай унутры — як пераключальнік Material 3 у MZGram › Афармленне. «Сучасны» стане «Кольцам» пры наступным запуску MZGram.
+kk: Бүкіл қолданбадағы ауыстырғыштардың көрінісі: Telegram-дағыдай «Әдепкі», «Сақина» не кең жолы және ішінде белгісі бар Material Design 3 — MZGram › Безендірудегі Material 3 ауыстырғышымен бірдей. «Заманауи» MZGram келесі рет іске қосылғанда «Сақинаға» айналады.
+ar: شكل المفاتيح في التطبيق كله: «افتراضي» كما في Telegram، أو «حلقة»، أو Material Design 3 بمسار عريض وعلامة صح بداخله، مثل مفتاح Material 3 في MZGram › المظهر. يتحول «عصري» إلى «حلقة» عند تشغيل MZGram التالي.
 
 ## AlwaysShowDownloadIcon
 scene: list|hdr(+download)|search|row|row|row
 en: The download icon at the top of the chat list is always there, not only while files are downloading. Tap it to see your downloads.
 uk: Значок завантажень угорі списку чатів є завжди, а не лише поки щось завантажується. Натисніть його, щоб побачити свої завантаження.
+es: El icono de descargas arriba de la lista de chats está siempre, no solo mientras se descargan archivos. Tócalo para ver tus descargas.
+de: Das Download-Symbol oben in der Chatliste ist immer da, nicht nur während Dateien geladen werden. Tippe darauf, um deine Downloads zu sehen.
+fr: L’icône de téléchargement en haut de la liste des chats est toujours là, pas seulement pendant les téléchargements. Touchez-la pour voir vos téléchargements.
+pt: O ícone de downloads no topo da lista de chats fica sempre lá, não só enquanto arquivos baixam. Toque nele para ver seus downloads.
+pl: Ikona pobierania u góry listy czatów jest zawsze widoczna, nie tylko w trakcie pobierania plików. Dotknij jej, by zobaczyć swoje pobrania.
+tr: Sohbet listesinin üstündeki indirme simgesi yalnızca dosyalar inerken değil, her zaman görünür. İndirdiklerinizi görmek için dokunun.
+ru: Значок загрузок вверху списка чатов виден всегда, а не только пока качаются файлы. Коснитесь его, чтобы увидеть загрузки.
+be: Значок спампоўванняў уверсе спіса чатаў бачны заўсёды, а не толькі пакуль спампоўваюцца файлы. Націсніце на яго, каб убачыць спампоўванні.
+kk: Чаттар тізімінің жоғарғы жағындағы жүктеу белгішесі файлдар жүктелген кезде ғана емес, әрқашан көрінеді. Жүктеулеріңізді көру үшін түртіңіз.
+ar: أيقونة التنزيلات أعلى قائمة المحادثات ظاهرة دائمًا، لا أثناء تنزيل الملفات فقط. اضغط عليها لترى تنزيلاتك.
 
 ## ShowStickersRowToplevel
 scene: settings|shdr|srow(i=settings)|+srow(i=sticker)|srow(i=policy)|srow(i=bell)
 en: The main Settings page gets a Stickers row right under Chat Settings, so stickers and emoji are one tap away.
 uk: На головній сторінці налаштувань з’являється рядок «Стікери» одразу під «Налаштуваннями чатів», тож стікери й емодзі на відстані одного дотику.
+es: La página principal de Ajustes recibe una fila Stickers justo debajo de Ajustes de chat, así stickers y emoji están a un toque.
+de: Die Hauptseite der Einstellungen bekommt direkt unter Chat-Einstellungen eine Zeile Sticker, sodass Sticker und Emoji nur ein Tippen entfernt sind.
+fr: La page principale des Réglages reçoit une ligne Stickers juste sous Réglages des chats, pour avoir stickers et emoji à un toucher.
+pt: A página principal das Configurações ganha uma linha Stickers logo abaixo de Configurações de chat, para stickers e emoji ficarem a um toque.
+pl: Główna strona Ustawień dostaje wiersz Naklejki tuż pod Ustawieniami czatu, więc naklejki i emoji są o jedno dotknięcie.
+tr: Ana Ayarlar sayfasına Sohbet Ayarları'nın hemen altına bir Çıkartmalar satırı eklenir; böylece çıkartmalar ve emojiler bir dokunuş uzaklıkta olur.
+ru: На главной странице Настроек появляется строка «Стикеры» сразу под «Настройками чатов», так что стикеры и эмодзи в одном касании.
+be: На галоўнай старонцы Налад з'яўляецца радок «Стыкеры» адразу пад «Наладамі чатаў», так што стыкеры і эмодзі ў адным націску.
+kk: Негізгі Баптаулар бетіне «Чат баптаулары» астына бірден «Стикерлер» жолы қосылады, сонда стикерлер мен эмодзи бір түрту жерде.
+ar: تحصل صفحة الإعدادات الرئيسية على صف «الملصقات» أسفل «إعدادات المحادثة» مباشرة، فتكون الملصقات والرموز على بُعد ضغطة.
 
 ## NotificationIcon
 scene: cap|cap(i=bell)
 en: The small icon of MZGram notifications in the status bar: Telegram's paper plane or the MZGram icon.
 uk: Маленький значок сповіщень MZGram у рядку стану: паперовий літачок Telegram або значок MZGram.
+es: El pequeño icono de las notificaciones de MZGram en la barra de estado: el avión de papel de Telegram o el icono de MZGram.
+de: Das kleine Symbol der MZGram-Benachrichtigungen in der Statusleiste: Telegrams Papierflieger oder das MZGram-Symbol.
+fr: La petite icône des notifications MZGram dans la barre d’état : l’avion en papier de Telegram ou l’icône MZGram.
+pt: O pequeno ícone das notificações do MZGram na barra de status: o avião de papel do Telegram ou o ícone do MZGram.
+pl: Mała ikona powiadomień MZGram na pasku stanu: papierowy samolot Telegrama lub ikona MZGram.
+tr: Durum çubuğundaki küçük MZGram bildirim simgesi: Telegram'ın kâğıt uçağı veya MZGram simgesi.
+ru: Маленький значок уведомлений MZGram в строке состояния: бумажный самолётик Telegram или значок MZGram.
+be: Маленькі значок апавяшчэнняў MZGram у радку стану: папяровы самалёцік Telegram або значок MZGram.
+kk: Күй жолағындағы MZGram хабарландыруларының кішкентай белгішесі: Telegram-ның қағаз ұшағы не MZGram белгішесі.
+ar: الأيقونة الصغيرة لإشعارات MZGram في شريط الحالة: طائرة Telegram الورقية أو أيقونة MZGram.
 
 ## MainTabsHideTitles
 scene: list|hdr|search|row|row|row|nav(+nolbl)
 en: The bottom tab bar shows only icons, without their names, and becomes lower.
 uk: Нижня панель вкладок показує лише значки без назв і стає нижчою.
+es: La barra de pestañas inferior muestra solo iconos, sin sus nombres, y se vuelve más baja.
+de: Die untere Tableiste zeigt nur Symbole ohne Namen und wird niedriger.
+fr: La barre d’onglets du bas n’affiche que des icônes, sans leurs noms, et devient moins haute.
+pt: A barra de abas inferior mostra só ícones, sem os nomes, e fica mais baixa.
+pl: Dolny pasek kart pokazuje tylko ikony, bez nazw, i staje się niższy.
+tr: Alt sekme çubuğu adları olmadan yalnızca simgeleri gösterir ve alçalır.
+ru: Нижняя панель вкладок показывает только значки, без названий, и становится ниже.
+be: Ніжняя панэль укладак паказвае толькі значкі, без назваў, і становіцца ніжэйшай.
+kk: Төменгі қойынды жолағы атауларсыз тек белгішелерді көрсетеді және аласарады.
+ar: يعرض شريط التبويبات السفلي الأيقونات فقط دون أسمائها، ويصبح أقل ارتفاعًا.
 
 ## MainTabsHideContacts
 scene: cap|cap(i=contacts,+x)
 en: Removes the Contacts tab from the bottom tab bar. Your contacts are not touched.
 uk: Прибирає вкладку «Контакти» з нижньої панелі. Ваші контакти не зачіпаються.
+es: Quita la pestaña Contactos de la barra inferior. Tus contactos no se tocan.
+de: Entfernt den Tab Kontakte aus der unteren Tableiste. Deine Kontakte bleiben unberührt.
+fr: Retire l’onglet Contacts de la barre du bas. Vos contacts ne sont pas touchés.
+pt: Remove a aba Contatos da barra inferior. Seus contatos não são tocados.
+pl: Usuwa kartę Kontakty z dolnego paska. Twoje kontakty pozostają nietknięte.
+tr: Kişiler sekmesini alt çubuktan kaldırır. Kişilerinize dokunulmaz.
+ru: Убирает вкладку «Контакты» с нижней панели. Ваши контакты не затрагиваются.
+be: Прыбірае ўкладку «Кантакты» з ніжняй панэлі. Вашы кантакты не закранаюцца.
+kk: Төменгі жолақтан «Контактілер» қойындысын алып тастайды. Контактілеріңізге тиіспейді.
+ar: يزيل تبويب جهات الاتصال من الشريط السفلي. لا تُمس جهات اتصالك.
 
 ## MainTabsHideCallsSettings
 scene: cap|cap(i=calls,+x)
 en: Removes the Calls tab from the bottom tab bar. Your calls are not touched.
 uk: Прибирає вкладку «Дзвінки» з нижньої панелі. Ваші дзвінки не зачіпаються.
+es: Quita la pestaña Llamadas de la barra inferior. Tus llamadas no se tocan.
+de: Entfernt den Tab Anrufe aus der unteren Tableiste. Deine Anrufe bleiben unberührt.
+fr: Retire l’onglet Appels de la barre du bas. Vos appels ne sont pas touchés.
+pt: Remove a aba Chamadas da barra inferior. Suas chamadas não são tocadas.
+pl: Usuwa kartę Połączenia z dolnego paska. Twoje połączenia pozostają nietknięte.
+tr: Aramalar sekmesini alt çubuktan kaldırır. Aramalarınıza dokunulmaz.
+ru: Убирает вкладку «Звонки» с нижней панели. Ваши звонки не затрагиваются.
+be: Прыбірае ўкладку «Званкі» з ніжняй панэлі. Вашы званкі не закранаюцца.
+kk: Төменгі жолақтан «Қоңыраулар» қойындысын алып тастайды. Қоңырауларыңызға тиіспейді.
+ar: يزيل تبويب المكالمات من الشريط السفلي. لا تُمس مكالماتك.
 
 ## MainTabsHideProfile
 scene: cap|cap(i=settings,+x)
 en: Removes the Profile tab from the bottom tab bar.
 uk: Прибирає вкладку «Профіль» з нижньої панелі.
+es: Quita la pestaña Perfil de la barra inferior.
+de: Entfernt den Tab Profil aus der unteren Tableiste.
+fr: Retire l’onglet Profil de la barre du bas.
+pt: Remove a aba Perfil da barra inferior.
+pl: Usuwa kartę Profil z dolnego paska.
+tr: Profil sekmesini alt çubuktan kaldırır.
+ru: Убирает вкладку «Профиль» с нижней панели.
+be: Прыбірае ўкладку «Профіль» з ніжняй панэлі.
+kk: Төменгі жолақтан «Профиль» қойындысын алып тастайды.
+ar: يزيل تبويب الملف الشخصي من الشريط السفلي.
 
 ## DisableSystemAccount
 scene: cap|cap(i=contacts,+x)
 en: MZGram does not add its account to the phone's list of accounts (Android Settings › Accounts) and removes the one it added before. Through that account the phone's Contacts app shows MZGram for your contacts; with this on, it does not.
 uk: MZGram не додає свій акаунт до списку акаунтів телефона (Налаштування Android › Акаунти) і видаляє той, що додав раніше. Через цей акаунт застосунок «Контакти» показує MZGram у ваших контактах; коли це ввімкнено, не показує.
+es: MZGram no añade su cuenta a la lista de cuentas del teléfono (Ajustes de Android › Cuentas) y quita la que añadió antes. Con esa cuenta la app Contactos del teléfono muestra MZGram para tus contactos; con esto activado, no.
+de: MZGram fügt sein Konto nicht zur Kontenliste des Telefons hinzu (Android-Einstellungen › Konten) und entfernt das früher hinzugefügte. Über dieses Konto zeigt die Kontakte-App des Telefons MZGram bei deinen Kontakten; ist dies an, nicht mehr.
+fr: MZGram n’ajoute pas son compte à la liste des comptes du téléphone (Paramètres Android › Comptes) et retire celui ajouté avant. Par ce compte, l’app Contacts du téléphone affiche MZGram pour vos contacts ; avec ceci activé, non.
+pt: O MZGram não adiciona sua conta à lista de contas do telefone (Configurações do Android › Contas) e remove a que adicionou antes. Por essa conta o app Contatos do telefone mostra o MZGram para seus contatos; com isto ativado, não mostra.
+pl: MZGram nie dodaje swojego konta do listy kont telefonu (Ustawienia Androida › Konta) i usuwa to, które dodał wcześniej. Przez to konto aplikacja Kontakty telefonu pokazuje MZGram przy twoich kontaktach; gdy to włączone, nie pokazuje.
+tr: MZGram, hesabını telefonun hesap listesine (Android Ayarları › Hesaplar) eklemez ve daha önce eklediğini kaldırır. O hesap üzerinden telefonun Kişiler uygulaması kişileriniz için MZGram'ı gösterir; bu açıkken göstermez.
+ru: MZGram не добавляет свой аккаунт в список аккаунтов телефона (Настройки Android › Аккаунты) и удаляет добавленный раньше. Через этот аккаунт приложение «Контакты» телефона показывает MZGram у ваших контактов; когда это включено — нет.
+be: MZGram не дадае свой акаўнт у спіс акаўнтаў тэлефона (Налады Android › Акаўнты) і выдаляе дададзены раней. Праз гэты акаўнт праграма «Кантакты» тэлефона паказвае MZGram у вашых кантактаў; калі гэта ўключана — не.
+kk: MZGram өз тіркелгісін телефонның тіркелгілер тізіміне (Android баптаулары › Тіркелгілер) қоспайды және бұрын қосқанын жояды. Сол тіркелгі арқылы телефонның «Контактілер» қолданбасы контактілеріңізде MZGram-ды көрсетеді; бұл қосулы болса — көрсетпейді.
+ar: لا يضيف MZGram حسابه إلى قائمة حسابات الهاتف (إعدادات Android › الحسابات) ويزيل الحساب الذي أضافه سابقًا. عبر ذلك الحساب يعرض تطبيق جهات الاتصال في الهاتف MZGram لجهات اتصالك؛ ومع تفعيل هذا لا يعرضه.
 
 ## Win32ExecutableFiles
 scene: cap|cap(i=download,t=.exe · .bat · .msi,+x)
 en: Windows programs and scripts (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk and similar) are never downloaded by themselves, even where auto-download is on. Tap such a file to download it on purpose.
 uk: Програми й скрипти Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk тощо) ніколи не завантажуються самі, навіть там, де ввімкнено автозавантаження. Щоб завантажити такий файл, натисніть на нього.
+es: Los programas y scripts de Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk y similares) nunca se descargan solos, aunque la descarga automática esté activada. Toca el archivo para descargarlo a propósito.
+de: Windows-Programme und -Skripte (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk und ähnliche) werden nie von selbst geladen, auch wo automatischer Download an ist. Tippe auf eine solche Datei, um sie bewusst zu laden.
+fr: Les programmes et scripts Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk et similaires) ne sont jamais téléchargés tout seuls, même là où le téléchargement auto est activé. Touchez un tel fichier pour le télécharger exprès.
+pt: Programas e scripts do Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk e semelhantes) nunca baixam sozinhos, mesmo onde o download automático está ativado. Toque no arquivo para baixá-lo de propósito.
+pl: Programy i skrypty Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk i podobne) nigdy nie pobierają się same, nawet gdy automatyczne pobieranie jest włączone. Dotknij takiego pliku, by pobrać go celowo.
+tr: Windows programları ve betikleri (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk ve benzerleri), otomatik indirme açık olsa bile asla kendiliğinden inmez. Bilerek indirmek için böyle bir dosyaya dokunun.
+ru: Программы и скрипты Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk и подобные) никогда не скачиваются сами, даже где включена автозагрузка. Коснитесь такого файла, чтобы скачать его намеренно.
+be: Праграмы і скрыпты Windows (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk і падобныя) ніколі не спампоўваюцца самі, нават дзе ўключана аўтаспампоўванне. Націсніце на такі файл, каб спампаваць яго наўмысна.
+kk: Windows бағдарламалары мен скрипттері (.exe, .msi, .bat, .cmd, .ps1, .reg, .vbs, .lnk және ұқсас) автожүктеу қосулы жерде де ешқашан өздігінен жүктелмейді. Әдейі жүктеу үшін мұндай файлды түртіңіз.
+ar: برامج Windows ونصوصها (.exe و.msi و.bat و.cmd و.ps1 و.reg و.vbs و.lnk وما يشبهها) لا تُنزَّل وحدها أبدًا، حتى حيث يكون التنزيل التلقائي مفعّلًا. اضغط على الملف لتنزيله عن قصد.
 
 ## ArchiveFiles
 scene: cap|cap(i=download,t=.zip · .7z · .apk,+x)
 en: Archives and app packages (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk and similar) are never downloaded by themselves, even where auto-download is on. Tap such a file to download it on purpose.
 uk: Архіви та пакети застосунків (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk тощо) ніколи не завантажуються самі, навіть там, де ввімкнено автозавантаження. Щоб завантажити такий файл, натисніть на нього.
+es: Los archivos comprimidos y paquetes de apps (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk y similares) nunca se descargan solos, aunque la descarga automática esté activada. Toca el archivo para descargarlo a propósito.
+de: Archive und App-Pakete (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk und ähnliche) werden nie von selbst geladen, auch wo automatischer Download an ist. Tippe auf eine solche Datei, um sie bewusst zu laden.
+fr: Les archives et paquets d’app (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk et similaires) ne sont jamais téléchargés tout seuls, même là où le téléchargement auto est activé. Touchez un tel fichier pour le télécharger exprès.
+pt: Arquivos compactados e pacotes de app (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk e semelhantes) nunca baixam sozinhos, mesmo onde o download automático está ativado. Toque no arquivo para baixá-lo de propósito.
+pl: Archiwa i pakiety aplikacji (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk i podobne) nigdy nie pobierają się same, nawet gdy automatyczne pobieranie jest włączone. Dotknij takiego pliku, by pobrać go celowo.
+tr: Arşivler ve uygulama paketleri (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk ve benzerleri), otomatik indirme açık olsa bile asla kendiliğinden inmez. Bilerek indirmek için böyle bir dosyaya dokunun.
+ru: Архивы и пакеты приложений (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk и подобные) никогда не скачиваются сами, даже где включена автозагрузка. Коснитесь такого файла, чтобы скачать его намеренно.
+be: Архівы і пакеты праграм (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk і падобныя) ніколі не спампоўваюцца самі, нават дзе ўключана аўтаспампоўванне. Націсніце на такі файл, каб спампаваць яго наўмысна.
+kk: Архивтер мен қолданба бумалары (.zip, .7z, .tar, .gz, .xz, .zst, .iso, .apk және ұқсас) автожүктеу қосулы жерде де ешқашан өздігінен жүктелмейді. Әдейі жүктеу үшін мұндай файлды түртіңіз.
+ar: الأرشيفات وحزم التطبيقات (.zip و.7z و.tar و.gz و.xz و.zst و.iso و.apk وما يشبهها) لا تُنزَّل وحدها أبدًا، حتى حيث يكون التنزيل التلقائي مفعّلًا. اضغط على الملف لتنزيله عن قصد.
 
 ## DefaultHlsVideoQuality
 scene: media|mtop|photo(video)|ctrl(*hd)
 en: The quality in which streamed videos start: long videos, mostly in channels, that Telegram keeps in several qualities. Auto lets the player choose by your connection, Original plays the video as it was uploaded. If a video does not have the chosen quality, a lower one is used. A quality you pick in the player for one video is kept for that video, and “Prefer original quality” in MZGram › Chats comes first.
 uk: Якість, у якій починаються потокові відео: довгі відео, здебільшого в каналах, які Telegram зберігає в кількох якостях. «Авто» дає програвачу вибрати за вашим з’єднанням, «Оригінал» вмикає відео таким, яким його завантажили. Якщо відео не має вибраної якості, береться нижча. Якість, яку ви вибрали в програвачі для одного відео, зберігається для нього, а «Оригінальна якість» у MZGram › Чати має перевагу.
+es: La calidad con la que empiezan los vídeos en streaming: vídeos largos, sobre todo en canales, que Telegram guarda en varias calidades. Automático deja que el reproductor elija según tu conexión; Original reproduce el vídeo tal como se subió. Si un vídeo no tiene la calidad elegida, se usa una menor. La calidad que elijas en el reproductor para un vídeo se mantiene para ese vídeo, y «Preferir la calidad original» en MZGram › Chats va primero.
+de: Die Qualität, in der gestreamte Videos starten: lange Videos, meist in Kanälen, die Telegram in mehreren Qualitäten hat. Automatisch lässt den Player nach deiner Verbindung wählen, Original spielt das Video wie hochgeladen. Hat ein Video die gewählte Qualität nicht, wird eine niedrigere genutzt. Eine im Player für ein Video gewählte Qualität bleibt für dieses Video, und „Originalqualität bevorzugen“ in MZGram › Chats hat Vorrang.
+fr: La qualité de départ des vidéos en streaming : les longues vidéos, surtout dans les chaînes, que Telegram garde en plusieurs qualités. Automatique laisse le lecteur choisir selon votre connexion, Originale lit la vidéo telle qu’elle a été envoyée. Si une vidéo n’a pas la qualité choisie, une plus basse est utilisée. Une qualité choisie dans le lecteur pour une vidéo est gardée pour celle-ci, et « Préférer la qualité d’origine » dans MZGram › Chats passe en premier.
+pt: A qualidade em que vídeos em streaming começam: vídeos longos, principalmente em canais, que o Telegram guarda em várias qualidades. Automático deixa o player escolher pela sua conexão; Original toca o vídeo como foi enviado. Se o vídeo não tiver a qualidade escolhida, usa-se uma menor. A qualidade que você escolher no player para um vídeo fica para esse vídeo, e "Preferir qualidade original" em MZGram › Chats vem primeiro.
+pl: Jakość, w jakiej startują filmy strumieniowane: długie filmy, głównie w kanałach, które Telegram trzyma w kilku jakościach. Automatycznie pozwala odtwarzaczowi wybrać według połączenia, Oryginał odtwarza film tak, jak został wgrany. Jeśli film nie ma wybranej jakości, używana jest niższa. Jakość wybrana w odtwarzaczu dla jednego filmu zostaje dla tego filmu, a „Preferuj oryginalną jakość” w MZGram › Czaty ma pierwszeństwo.
+tr: Akışla oynatılan videoların hangi kalitede başlayacağı: çoğunlukla kanallardaki, Telegram'ın birkaç kalitede tuttuğu uzun videolar. Otomatik, oynatıcının bağlantınıza göre seçmesine izin verir; Orijinal videoyu yüklendiği gibi oynatır. Videoda seçilen kalite yoksa daha düşüğü kullanılır. Oynatıcıda bir video için seçtiğiniz kalite o video için korunur ve MZGram › Sohbetler'deki "Orijinal kaliteyi tercih et" önceliklidir.
+ru: Качество, в котором начинаются потоковые видео: длинные видео, в основном в каналах, которые Telegram хранит в нескольких качествах. «Авто» даёт плееру выбрать по вашему соединению, «Оригинал» играет видео как загружено. Если у видео нет выбранного качества, используется более низкое. Качество, выбранное в плеере для одного видео, сохраняется для этого видео, а «Предпочитать оригинальное качество» в MZGram › Чаты имеет приоритет.
+be: Якасць, у якой пачынаюцца струменевыя відэа: доўгія відэа, у асноўным у каналах, якія Telegram захоўвае ў некалькіх якасцях. «Аўта» дае плееру выбраць па вашым злучэнні, «Арыгінал» іграе відэа, як загружана. Калі ў відэа няма выбранай якасці, ужываецца ніжэйшая. Якасць, выбраная ў плееры для аднаго відэа, захоўваецца для гэтага відэа, а «Арыгінальная якасць, калі ёсць» ў MZGram › Чаты мае прыярытэт.
+kk: Ағынмен ойнатылатын бейнелер қай сапада басталады: Telegram бірнеше сапада сақтайтын, көбіне арналардағы ұзын бейнелер. «Авто» ойнатқышқа байланысыңызға қарай таңдауға мүмкіндік береді, «Түпнұсқа» бейнені жүктелгендей ойнатады. Бейнеде таңдалған сапа болмаса, төменірегі қолданылады. Ойнатқышта бір бейне үшін таңдаған сапа сол бейнеге сақталады, ал MZGram › Чаттардағы «Түпнұсқа сапаны таңдау» басым.
+ar: الجودة التي تبدأ بها الفيديوهات المتدفقة: الفيديوهات الطويلة، غالبًا في القنوات، التي يحتفظ بها Telegram بعدة جودات. «تلقائي» يترك المشغّل يختار حسب اتصالك، و«الأصلية» تشغّل الفيديو كما رُفع. إن لم تتوفر الجودة المختارة تُستخدم جودة أقل. الجودة التي تختارها في المشغّل لفيديو ما تبقى لذلك الفيديو، و«تفضيل الجودة الأصلية» في MZGram › المحادثات لها الأولوية.
 
 ## useSystemEmoji
 scene: chat|hdr|in(l=2,t,e)|out(l=1,t,e,k)
 en: Emoji in the whole app are drawn with your phone's own emoji instead of MZGram's set. The emoji sets below then cannot be chosen.
 uk: Емодзі в усьому застосунку малюються власними емодзі вашого телефона, а не набором MZGram. Тоді набори емодзі нижче вибрати не можна.
+es: Los emoji de toda la app se dibujan con los emoji propios de tu teléfono en lugar del conjunto de MZGram. Entonces no se pueden elegir los conjuntos de emoji de abajo.
+de: Emoji in der ganzen App werden mit den eigenen Emoji deines Telefons statt mit dem MZGram-Set gezeichnet. Die Emoji-Sets darunter lassen sich dann nicht wählen.
+fr: Les emoji de toute l’app sont dessinés avec les emoji de votre téléphone au lieu du jeu de MZGram. Les jeux d’emoji ci-dessous ne peuvent alors pas être choisis.
+pt: Os emoji do app inteiro são desenhados com os emoji do próprio telefone em vez do conjunto do MZGram. Os conjuntos de emoji abaixo então não podem ser escolhidos.
+pl: Emoji w całej aplikacji są rysowane własnymi emoji telefonu zamiast zestawu MZGram. Zestawów emoji poniżej nie można wtedy wybrać.
+tr: Tüm uygulamadaki emojiler MZGram seti yerine telefonunuzun kendi emojileriyle çizilir. Bu durumda aşağıdaki emoji setleri seçilemez.
+ru: Эмодзи во всём приложении рисуются собственными эмодзи телефона вместо набора MZGram. Наборы эмодзи ниже тогда нельзя выбрать.
+be: Эмодзі ва ўсёй праграме малююцца ўласнымі эмодзі тэлефона замест набору MZGram. Наборы эмодзі ніжэй тады нельга выбраць.
+kk: Бүкіл қолданбадағы эмодзи MZGram жинағының орнына телефоныңыздың өз эмодзиімен салынады. Сонда төмендегі эмодзи жинақтарын таңдау мүмкін емес.
+ar: تُرسم الرموز التعبيرية في التطبيق كله برموز هاتفك بدل مجموعة MZGram. عندها لا يمكن اختيار مجموعات الرموز أدناه.
 
 ## customEmojiAdd
 scene: cap|cap(i=emo)
 en: Add your own emoji set from a font file (.ttf) on your phone. It then appears in the list and can be chosen like the others.
 uk: Додайте власний набір емодзі з файла шрифту (.ttf) на телефоні. Після цього він з’явиться в списку, і його можна вибрати, як інші.
+es: Añade tu propio conjunto de emoji desde un archivo de fuente (.ttf) del teléfono. Luego aparece en la lista y se puede elegir como los demás.
+de: Füge dein eigenes Emoji-Set aus einer Schriftdatei (.ttf) auf deinem Telefon hinzu. Es erscheint dann in der Liste und lässt sich wie die anderen wählen.
+fr: Ajoutez votre propre jeu d’emoji depuis un fichier de police (.ttf) du téléphone. Il apparaît ensuite dans la liste et se choisit comme les autres.
+pt: Adicione seu próprio conjunto de emoji a partir de um arquivo de fonte (.ttf) do telefone. Ele aparece na lista e pode ser escolhido como os outros.
+pl: Dodaj własny zestaw emoji z pliku czcionki (.ttf) na telefonie. Pojawi się na liście i można go wybrać jak inne.
+tr: Telefonunuzdaki bir yazı tipi dosyasından (.ttf) kendi emoji setinizi ekleyin. Ardından listede görünür ve diğerleri gibi seçilebilir.
+ru: Добавьте свой набор эмодзи из файла шрифта (.ttf) на телефоне. Затем он появится в списке и выбирается как остальные.
+be: Дадайце свой набор эмодзі з файла шрыфту (.ttf) на тэлефоне. Потым ён з'явіцца ў спісе і выбіраецца як астатнія.
+kk: Телефоныңыздағы қаріп файлынан (.ttf) өз эмодзи жинағыңызды қосыңыз. Содан кейін ол тізімде шығып, басқалар сияқты таңдалады.
+ar: أضف مجموعة رموز تعبيرية خاصة بك من ملف خط (.ttf) على هاتفك. بعدها تظهر في القائمة ويمكن اختيارها كغيرها.
 
 ## downloadEmojiPacks
 scene: cap|cap(i=download,-x)
 en: Shows extra emoji sets you can download. Their list comes from MZGram's Telegram channel, and a set is downloaded through Telegram when you choose it. While it is off, the list is hidden and nothing is loaded.
 uk: Показує додаткові набори емодзі, які можна завантажити. Їхній список береться з Telegram-каналу MZGram, а набір завантажується через Telegram, коли ви його вибираєте. Поки вимкнено, список схований і нічого не завантажується.
+es: Muestra conjuntos de emoji extra que puedes descargar. Su lista viene del canal de Telegram de MZGram, y un conjunto se descarga por Telegram al elegirlo. Mientras está desactivado, la lista se oculta y no se carga nada.
+de: Zeigt zusätzliche Emoji-Sets, die du herunterladen kannst. Ihre Liste kommt aus dem Telegram-Kanal von MZGram, und ein Set wird beim Auswählen über Telegram geladen. Solange es aus ist, ist die Liste verborgen und nichts wird geladen.
+fr: Affiche des jeux d’emoji en plus à télécharger. Leur liste vient de la chaîne Telegram de MZGram, et un jeu est téléchargé via Telegram quand vous le choisissez. Tant que c’est désactivé, la liste est masquée et rien n’est chargé.
+pt: Mostra conjuntos de emoji extras para baixar. A lista vem do canal do MZGram no Telegram, e um conjunto é baixado pelo Telegram quando você o escolhe. Desativado, a lista fica oculta e nada é carregado.
+pl: Pokazuje dodatkowe zestawy emoji do pobrania. Ich lista pochodzi z kanału MZGram w Telegramie, a zestaw jest pobierany przez Telegram, gdy go wybierzesz. Gdy wyłączone, lista jest ukryta i nic się nie ładuje.
+tr: İndirebileceğiniz ek emoji setlerini gösterir. Listeleri MZGram'ın Telegram kanalından gelir ve bir set seçtiğinizde Telegram üzerinden indirilir. Kapalıyken liste gizlenir ve hiçbir şey yüklenmez.
+ru: Показывает дополнительные наборы эмодзи для скачивания. Их список приходит из Telegram-канала MZGram, а набор скачивается через Telegram, когда вы его выбираете. Пока выключено, список скрыт и ничего не загружается.
+be: Паказвае дадатковыя наборы эмодзі для спампоўвання. Іх спіс прыходзіць з Telegram-канала MZGram, а набор спампоўваецца праз Telegram, калі вы яго выбіраеце. Пакуль выключана, спіс схаваны і нічога не загружаецца.
+kk: Жүктеуге болатын қосымша эмодзи жинақтарын көрсетеді. Олардың тізімі MZGram-ның Telegram арнасынан келеді, ал жинақты таңдағанда ол Telegram арқылы жүктеледі. Өшірулі кезде тізім жасырылады және ештеңе жүктелмейді.
+ar: يعرض مجموعات رموز تعبيرية إضافية يمكنك تنزيلها. تأتي قائمتها من قناة MZGram على Telegram، وتُنزَّل المجموعة عبر Telegram حين تختارها. ما دام هذا متوقفًا تبقى القائمة مخفية ولا يُحمَّل شيء.

@@ -4,53 +4,163 @@
 scene: cap|cap(i=repeat,-x)
 en: You switch between the items in the search bar by swiping up or down. With this on, the last item is followed by the first one again, round and round. While it is off, swiping stops at the first and at the last item.
 uk: Між пунктами в рядку пошуку ви перемикаєтеся гортанням угору чи вниз. Коли це ввімкнено, за останнім пунктом знову йде перший, по колу. Поки вимкнено, гортання зупиняється на першому й на останньому пункті.
+es: Cambias entre los elementos de la barra de búsqueda deslizando arriba o abajo. Con esto activado, tras el último elemento vuelve el primero, en círculo. Si está desactivado, el deslizamiento se detiene en el primero y en el último.
+de: Du wechselst zwischen den Elementen der Suchleiste durch Wischen nach oben oder unten. Ist dies an, folgt auf das letzte Element wieder das erste, immer im Kreis. Ist es aus, stoppt das Wischen beim ersten und beim letzten Element.
+fr: Vous passez d’un élément à l’autre de la barre de recherche en glissant vers le haut ou le bas. Si c’est activé, après le dernier élément revient le premier, en boucle. Sinon, le glissement s’arrête au premier et au dernier élément.
+pt: Você alterna entre os itens da barra de pesquisa deslizando para cima ou para baixo. Ativado, depois do último item vem o primeiro de novo, em círculo. Desativado, o deslize para no primeiro e no último item.
+pl: Między elementami paska wyszukiwania przełączasz się przesuwając w górę lub w dół. Gdy to włączone, po ostatnim elemencie znów jest pierwszy, w kółko. Gdy wyłączone, przesuwanie zatrzymuje się na pierwszym i ostatnim elemencie.
+tr: Arama çubuğundaki öğeler arasında yukarı veya aşağı kaydırarak geçersiniz. Bu açıkken son öğeden sonra yine ilk öğe gelir, döngü halinde. Kapalıyken kaydırma ilk ve son öğede durur.
+ru: Вы переключаетесь между элементами строки поиска свайпом вверх или вниз. Когда включено, за последним элементом снова идёт первый, по кругу. Когда выключено, свайп останавливается на первом и последнем элементе.
+be: Вы пераключаецеся паміж элементамі радка пошуку свайпам уверх або ўніз. Калі ўключана, за апошнім элементам зноў ідзе першы, па крузе. Калі выключана, свайп спыняецца на першым і апошнім элеменце.
+kk: Іздеу жолағының элементтері арасында жоғары не төмен сырғыту арқылы ауысасыз. Бұл қосулы болса, соңғы элементтен кейін қайтадан бірінші келеді, шеңбер бойымен. Өшірулі болса, сырғыту бірінші және соңғы элементте тоқтайды.
+ar: تنتقل بين عناصر شريط البحث بالسحب لأعلى أو لأسفل. مع التفعيل يأتي العنصر الأول مجددًا بعد الأخير، في دوران. مع الإيقاف يتوقف السحب عند العنصر الأول والأخير.
 
 ## activePills
 scene: cap|cap(i=list)
 en: The items the search bar shows, in this order. Tap an item to hide it; hold and drag it to change the order.
 uk: Пункти, які показує рядок пошуку, у такому порядку. Торкніться пункту, щоб сховати його; утримуйте й перетягуйте, щоб змінити порядок.
+es: Los elementos que muestra la barra de búsqueda, en este orden. Toca un elemento para ocultarlo; mantenlo pulsado y arrástralo para cambiar el orden.
+de: Die Elemente, die die Suchleiste zeigt, in dieser Reihenfolge. Tippe auf ein Element, um es auszublenden; halte und ziehe es, um die Reihenfolge zu ändern.
+fr: Les éléments affichés par la barre de recherche, dans cet ordre. Touchez un élément pour le masquer ; maintenez-le et glissez-le pour changer l’ordre.
+pt: Os itens que a barra de pesquisa mostra, nesta ordem. Toque num item para ocultá-lo; segure e arraste para mudar a ordem.
+pl: Elementy, które pokazuje pasek wyszukiwania, w tej kolejności. Dotknij elementu, by go ukryć; przytrzymaj i przeciągnij, by zmienić kolejność.
+tr: Arama çubuğunun gösterdiği öğeler, bu sırayla. Gizlemek için bir öğeye dokunun; sırayı değiştirmek için basılı tutup sürükleyin.
+ru: Элементы, которые показывает строка поиска, в этом порядке. Коснитесь элемента, чтобы скрыть его; удерживайте и перетащите, чтобы изменить порядок.
+be: Элементы, якія паказвае радок пошуку, у гэтым парадку. Націсніце на элемент, каб схаваць яго; утрымлівайце і перацягніце, каб змяніць парадак.
+kk: Іздеу жолағы көрсететін элементтер, осы ретпен. Жасыру үшін элементті түртіңіз; ретін өзгерту үшін басып тұрып, сүйреңіз.
+ar: العناصر التي يعرضها شريط البحث، بهذا الترتيب. اضغط على عنصر لإخفائه؛ اضغط مطولًا واسحبه لتغيير الترتيب.
 
 ## hiddenPills
 scene: cap|cap(i=hide)
 en: Items the search bar does not show. Tap one to show it again.
 uk: Пункти, яких рядок пошуку не показує. Торкніться пункту, щоб знову його показати.
+es: Elementos que la barra de búsqueda no muestra. Toca uno para volver a mostrarlo.
+de: Elemente, die die Suchleiste nicht zeigt. Tippe auf eines, um es wieder zu zeigen.
+fr: Les éléments que la barre de recherche n’affiche pas. Touchez-en un pour l’afficher de nouveau.
+pt: Itens que a barra de pesquisa não mostra. Toque num para mostrá-lo de novo.
+pl: Elementy, których pasek wyszukiwania nie pokazuje. Dotknij jednego, by znów go pokazać.
+tr: Arama çubuğunun göstermediği öğeler. Yeniden göstermek için birine dokunun.
+ru: Элементы, которые строка поиска не показывает. Коснитесь одного, чтобы снова показать его.
+be: Элементы, якія радок пошуку не паказвае. Націсніце на адзін, каб зноў паказаць яго.
+kk: Іздеу жолағы көрсетпейтін элементтер. Қайта көрсету үшін біреуін түртіңіз.
+ar: العناصر التي لا يعرضها شريط البحث. اضغط على أحدها لعرضه مجددًا.
 
 ## addRate
 scene: cap|cap(i=stats,t=USD · EUR · BTC · XAU)
 en: Adds one more exchange rate item to the search bar: a currency, a cryptocurrency or gold. Tap the item in the search bar to choose the currencies; hold it here in the list to delete it. The rates come from Coinbase and gold-api.com, at most once every 15 minutes while the chat list is open.
 uk: Додає в рядок пошуку ще один пункт із курсом: валюти, криптовалюти або золота. Торкніться пункту в рядку пошуку, щоб вибрати валюти; утримуйте його тут у списку, щоб видалити. Курси беруться з Coinbase та gold-api.com, не частіше ніж раз на 15 хвилин, поки відкритий список чатів.
+es: Añade a la barra de búsqueda un elemento más de tipo de cambio: una moneda, una criptomoneda o el oro. Toca el elemento en la barra de búsqueda para elegir las monedas; mantenlo pulsado aquí en la lista para eliminarlo. Los tipos vienen de Coinbase y gold-api.com, como mucho una vez cada 15 minutos mientras la lista de chats está abierta.
+de: Fügt der Suchleiste ein weiteres Wechselkurs-Element hinzu: eine Währung, eine Kryptowährung oder Gold. Tippe auf das Element in der Suchleiste, um die Währungen zu wählen; halte es hier in der Liste, um es zu löschen. Die Kurse kommen von Coinbase und gold-api.com, höchstens einmal alle 15 Minuten, solange die Chatliste offen ist.
+fr: Ajoute à la barre de recherche un élément de taux de change de plus : une devise, une cryptomonnaie ou l’or. Touchez l’élément dans la barre de recherche pour choisir les devises ; maintenez-le ici dans la liste pour le supprimer. Les taux viennent de Coinbase et gold-api.com, au plus une fois toutes les 15 minutes tant que la liste des chats est ouverte.
+pt: Adiciona mais um item de cotação à barra de pesquisa: uma moeda, uma criptomoeda ou o ouro. Toque no item na barra de pesquisa para escolher as moedas; segure-o aqui na lista para excluí-lo. As cotações vêm da Coinbase e de gold-api.com, no máximo uma vez a cada 15 minutos enquanto a lista de chats está aberta.
+pl: Dodaje do paska wyszukiwania jeszcze jeden element kursu walut: walutę, kryptowalutę lub złoto. Dotknij elementu w pasku wyszukiwania, by wybrać waluty; przytrzymaj go tutaj na liście, by go usunąć. Kursy pochodzą z Coinbase i gold-api.com, najwyżej raz na 15 minut, gdy lista czatów jest otwarta.
+tr: Arama çubuğuna bir döviz kuru öğesi daha ekler: bir para birimi, bir kripto para veya altın. Para birimlerini seçmek için arama çubuğundaki öğeye dokunun; silmek için burada listede basılı tutun. Kurlar Coinbase ve gold-api.com'dan, sohbet listesi açıkken en fazla 15 dakikada bir gelir.
+ru: Добавляет в строку поиска ещё один элемент курса: валюту, криптовалюту или золото. Коснитесь элемента в строке поиска, чтобы выбрать валюты; удерживайте его здесь в списке, чтобы удалить. Курсы приходят от Coinbase и gold-api.com, не чаще раза в 15 минут, пока открыт список чатов.
+be: Дадае ў радок пошуку яшчэ адзін элемент курсу: валюту, крыптавалюту або золата. Націсніце на элемент у радку пошуку, каб выбраць валюты; утрымлівайце яго тут у спісе, каб выдаліць. Курсы прыходзяць ад Coinbase і gold-api.com, не часцей за раз на 15 хвілін, пакуль адкрыты спіс чатаў.
+kk: Іздеу жолағына тағы бір валюта бағамы элементін қосады: валюта, криптовалюта не алтын. Валюталарды таңдау үшін іздеу жолағындағы элементті түртіңіз; жою үшін оны осы жерде тізімде басып тұрыңыз. Бағамдар Coinbase пен gold-api.com-нан чат тізімі ашық тұрғанда 15 минутта бір реттен жиі емес келеді.
+ar: يضيف إلى شريط البحث عنصر سعر صرف آخر: عملة أو عملة مشفرة أو الذهب. اضغط على العنصر في شريط البحث لاختيار العملات؛ واضغط عليه مطولًا هنا في القائمة لحذفه. تأتي الأسعار من Coinbase وgold-api.com، مرة كل 15 دقيقة على الأكثر ما دامت قائمة المحادثات مفتوحة.
 
 ## weather
 scene: cap|cap(i=location)
 en: Opens the settings of the weather item: for which place it shows the weather.
 uk: Відкриває налаштування пункту погоди: для якого місця він показує погоду.
+es: Abre los ajustes del elemento del tiempo: de qué lugar muestra el tiempo.
+de: Öffnet die Einstellungen des Wetter-Elements: für welchen Ort es das Wetter zeigt.
+fr: Ouvre les réglages de l’élément météo : pour quel lieu il affiche la météo.
+pt: Abre as configurações do item de clima: para qual lugar ele mostra o clima.
+pl: Otwiera ustawienia elementu pogody: dla którego miejsca pokazuje pogodę.
+tr: Hava durumu öğesinin ayarlarını açar: hangi yerin hava durumunu gösterdiği.
+ru: Открывает настройки элемента погоды: для какого места он показывает погоду.
+be: Адкрывае налады элемента надвор'я: для якога месца ён паказвае надвор'е.
+kk: Ауа райы элементінің баптауларын ашады: ол қай жердің ауа райын көрсетеді.
+ar: يفتح إعدادات عنصر الطقس: لأي مكان يعرض الطقس.
 
 ## reset
 scene: cap|cap(i=retry)
 en: Puts the search bar items back as they were at first: the default items in the default order. Exchange rate items you added are removed.
 uk: Повертає пункти рядка пошуку такими, якими вони були спочатку: типові пункти в типовому порядку. Додані вами пункти з курсами прибираються.
+es: Devuelve los elementos de la barra de búsqueda a como estaban al principio: los elementos predeterminados en el orden predeterminado. Los elementos de tipo de cambio que añadiste se quitan.
+de: Setzt die Elemente der Suchleiste auf den Anfangszustand zurück: die Standardelemente in der Standardreihenfolge. Hinzugefügte Wechselkurs-Elemente werden entfernt.
+fr: Remet les éléments de la barre de recherche comme au début : les éléments par défaut dans l’ordre par défaut. Les éléments de taux de change ajoutés sont retirés.
+pt: Volta os itens da barra de pesquisa a como eram no início: os itens padrão na ordem padrão. Os itens de cotação que você adicionou são removidos.
+pl: Przywraca elementy paska wyszukiwania do stanu początkowego: domyślne elementy w domyślnej kolejności. Dodane elementy kursów walut są usuwane.
+tr: Arama çubuğu öğelerini ilk hallerine döndürür: varsayılan öğeler varsayılan sırayla. Eklediğiniz döviz kuru öğeleri kaldırılır.
+ru: Возвращает элементы строки поиска к исходному виду: стандартные элементы в стандартном порядке. Добавленные элементы курсов удаляются.
+be: Вяртае элементы радка пошуку да пачатковага выгляду: стандартныя элементы ў стандартным парадку. Дададзеныя элементы курсаў выдаляюцца.
+kk: Іздеу жолағының элементтерін бастапқы күйіне қайтарады: әдепкі элементтер әдепкі ретпен. Сіз қосқан бағам элементтері алынады.
+ar: يعيد عناصر شريط البحث كما كانت في البداية: العناصر الافتراضية بالترتيب الافتراضي. تُزال عناصر أسعار الصرف التي أضفتها.
 
 ## pills
 scene: cap|cap(i=list)
 en: Opens the list of items in the search bar, where you can show, hide or move the weather item.
 uk: Відкриває список пунктів рядка пошуку, де пункт погоди можна показати, сховати або пересунути.
+es: Abre la lista de elementos de la barra de búsqueda, donde puedes mostrar, ocultar o mover el elemento del tiempo.
+de: Öffnet die Liste der Elemente in der Suchleiste, wo du das Wetter-Element zeigen, ausblenden oder verschieben kannst.
+fr: Ouvre la liste des éléments de la barre de recherche, où vous pouvez afficher, masquer ou déplacer l’élément météo.
+pt: Abre a lista de itens da barra de pesquisa, onde você pode mostrar, ocultar ou mover o item de clima.
+pl: Otwiera listę elementów paska wyszukiwania, gdzie możesz pokazać, ukryć lub przesunąć element pogody.
+tr: Hava durumu öğesini gösterebileceğiniz, gizleyebileceğiniz veya taşıyabileceğiniz arama çubuğu öğeleri listesini açar.
+ru: Открывает список элементов строки поиска, где можно показать, скрыть или переместить элемент погоды.
+be: Адкрывае спіс элементаў радка пошуку, дзе можна паказаць, схаваць або перамясціць элемент надвор'я.
+kk: Ауа райы элементін көрсетуге, жасыруға не жылжытуға болатын іздеу жолағы элементтерінің тізімін ашады.
+ar: يفتح قائمة عناصر شريط البحث، حيث يمكنك إظهار عنصر الطقس أو إخفاؤه أو نقله.
 
 ## weatherCurrentLocation
 scene: cap|cap(i=location)
 en: The weather is shown for the place where your phone is now. MZGram needs access to your location for it. The place is sent to Telegram's weather service, the same one that serves the weather sticker in stories.
 uk: Погода показується для місця, де зараз ваш телефон. Для цього MZGram потрібен доступ до місцезнаходження. Місце надсилається погодному сервісу Telegram, тому самому, що й для наліпки погоди в історіях.
+es: El tiempo se muestra para el lugar donde está ahora tu teléfono. Para eso MZGram necesita acceso a tu ubicación. El lugar se envía al servicio del tiempo de Telegram, el mismo que sirve el sticker del tiempo en las historias.
+de: Das Wetter wird für den Ort gezeigt, an dem dein Telefon gerade ist. Dafür braucht MZGram Zugriff auf deinen Standort. Der Ort wird an Telegrams Wetterdienst gesendet, denselben, der den Wetter-Sticker in Storys liefert.
+fr: La météo est affichée pour le lieu où se trouve votre téléphone. MZGram a besoin pour cela d’accéder à votre position. Le lieu est envoyé au service météo de Telegram, le même qui fournit le sticker météo des stories.
+pt: O clima é mostrado para o lugar onde seu telefone está agora. Para isso o MZGram precisa de acesso à sua localização. O lugar é enviado ao serviço de clima do Telegram, o mesmo que fornece o sticker de clima nos stories.
+pl: Pogoda jest pokazywana dla miejsca, w którym jest teraz twój telefon. MZGram potrzebuje do tego dostępu do twojej lokalizacji. Miejsce jest wysyłane do usługi pogody Telegrama, tej samej, która dostarcza naklejkę pogody w relacjach.
+tr: Hava durumu, telefonunuzun şu an bulunduğu yer için gösterilir. Bunun için MZGram'ın konumunuza erişmesi gerekir. Yer, hikâyelerdeki hava durumu çıkartmasını sağlayan aynı Telegram hava durumu hizmetine gönderilir.
+ru: Погода показывается для места, где сейчас ваш телефон. Для этого MZGram нужен доступ к вашей геопозиции. Место отправляется в погодный сервис Telegram — тот же, что даёт погодный стикер в историях.
+be: Надвор'е паказваецца для месца, дзе зараз ваш тэлефон. Для гэтага MZGram патрэбны доступ да вашай геапазіцыі. Месца адпраўляецца ў сэрвіс надвор'я Telegram — той жа, што дае стыкер надвор'я ў гісторыях.
+kk: Ауа райы телефоныңыз қазір тұрған жер үшін көрсетіледі. Ол үшін MZGram-ға орналасуыңызға қол жеткізу керек. Орын Telegram-ның ауа райы қызметіне жіберіледі — әңгімелердегі ауа райы стикерін беретін сол қызмет.
+ar: يُعرض الطقس للمكان الذي يوجد فيه هاتفك الآن. يحتاج MZGram لذلك إلى الوصول إلى موقعك. يُرسَل المكان إلى خدمة الطقس في Telegram، وهي نفسها التي تقدم ملصق الطقس في القصص.
 
 ## weatherCustomLocation
 scene: cap|cap(i=location,t=Kyiv)
 en: The weather is shown for a point you choose on the map. MZGram then does not need your location. The point is sent to Telegram's weather service, the same one that serves the weather sticker in stories.
 uk: Погода показується для точки, яку ви вибрали на карті. Тоді MZGram не потрібне ваше місцезнаходження. Точка надсилається погодному сервісу Telegram, тому самому, що й для наліпки погоди в історіях.
+es: El tiempo se muestra para un punto que eliges en el mapa. Así MZGram no necesita tu ubicación. El punto se envía al servicio del tiempo de Telegram, el mismo que sirve el sticker del tiempo en las historias.
+de: Das Wetter wird für einen Punkt gezeigt, den du auf der Karte wählst. MZGram braucht dann deinen Standort nicht. Der Punkt wird an Telegrams Wetterdienst gesendet, denselben, der den Wetter-Sticker in Storys liefert.
+fr: La météo est affichée pour un point que vous choisissez sur la carte. MZGram n’a alors pas besoin de votre position. Le point est envoyé au service météo de Telegram, le même qui fournit le sticker météo des stories.
+pt: O clima é mostrado para um ponto que você escolhe no mapa. Assim o MZGram não precisa da sua localização. O ponto é enviado ao serviço de clima do Telegram, o mesmo que fornece o sticker de clima nos stories.
+pl: Pogoda jest pokazywana dla punktu wybranego przez ciebie na mapie. MZGram nie potrzebuje wtedy twojej lokalizacji. Punkt jest wysyłany do usługi pogody Telegrama, tej samej, która dostarcza naklejkę pogody w relacjach.
+tr: Hava durumu, haritada seçtiğiniz bir nokta için gösterilir. Bu durumda MZGram'ın konumunuza ihtiyacı olmaz. Nokta, hikâyelerdeki hava durumu çıkartmasını sağlayan aynı Telegram hava durumu hizmetine gönderilir.
+ru: Погода показывается для точки, выбранной вами на карте. Тогда MZGram не нужна ваша геопозиция. Точка отправляется в погодный сервис Telegram — тот же, что даёт погодный стикер в историях.
+be: Надвор'е паказваецца для пункта, выбранага вамі на карце. Тады MZGram не патрэбна ваша геапазіцыя. Пункт адпраўляецца ў сэрвіс надвор'я Telegram — той жа, што дае стыкер надвор'я ў гісторыях.
+kk: Ауа райы картадан өзіңіз таңдаған нүкте үшін көрсетіледі. Сонда MZGram-ға орналасуыңыз керек емес. Нүкте Telegram-ның ауа райы қызметіне жіберіледі — әңгімелердегі ауа райы стикерін беретін сол қызмет.
+ar: يُعرض الطقس لنقطة تختارها على الخريطة. عندها لا يحتاج MZGram إلى موقعك. تُرسَل النقطة إلى خدمة الطقس في Telegram، وهي نفسها التي تقدم ملصق الطقس في القصص.
 
 ## weatherPermission
 scene: cap|cap(i=location)
 en: Lets MZGram see your location, so the weather item can show the weather where you are.
 uk: Дозволяє MZGram бачити ваше місцезнаходження, щоб пункт погоди показував погоду там, де ви.
+es: Deja que MZGram vea tu ubicación, para que el elemento del tiempo muestre el tiempo donde estás.
+de: Lässt MZGram deinen Standort sehen, damit das Wetter-Element das Wetter dort zeigt, wo du bist.
+fr: Laisse MZGram voir votre position, pour que l’élément météo affiche la météo là où vous êtes.
+pt: Deixa o MZGram ver sua localização, para o item de clima mostrar o clima onde você está.
+pl: Pozwala MZGram widzieć twoją lokalizację, by element pogody pokazywał pogodę tam, gdzie jesteś.
+tr: Hava durumu öğesinin bulunduğunuz yerin hava durumunu gösterebilmesi için MZGram'ın konumunuzu görmesine izin verir.
+ru: Разрешает MZGram видеть вашу геопозицию, чтобы элемент погоды показывал погоду там, где вы.
+be: Дазваляе MZGram бачыць вашу геапазіцыю, каб элемент надвор'я паказваў надвор'е там, дзе вы.
+kk: Ауа райы элементі сіз тұрған жердің ауа райын көрсетуі үшін MZGram-ға орналасуыңызды көруге рұқсат береді.
+ar: يسمح لـ MZGram برؤية موقعك، كي يعرض عنصر الطقس الطقس حيث أنت.
 
 ## weatherLocationServices
 scene: cap|cap(i=location,+x)
 en: Location is turned off on your phone, so your current place is not known. Opens the phone's settings, where you can turn it on.
 uk: На телефоні вимкнено визначення місцезнаходження, тому ваше поточне місце невідоме. Відкриває налаштування телефона, де його можна ввімкнути.
+es: La ubicación está desactivada en tu teléfono, así que no se conoce tu lugar actual. Abre los ajustes del teléfono, donde puedes activarla.
+de: Der Standort ist auf deinem Telefon ausgeschaltet, daher ist dein aktueller Ort unbekannt. Öffnet die Telefoneinstellungen, wo du ihn einschalten kannst.
+fr: La localisation est désactivée sur votre téléphone, votre lieu actuel est donc inconnu. Ouvre les réglages du téléphone, où vous pouvez l’activer.
+pt: A localização está desativada no seu telefone, então seu lugar atual não é conhecido. Abre as configurações do telefone, onde você pode ativá-la.
+pl: Lokalizacja jest wyłączona na telefonie, więc twoje obecne miejsce nie jest znane. Otwiera ustawienia telefonu, gdzie możesz ją włączyć.
+tr: Telefonunuzda konum kapalı, bu yüzden şu anki yeriniz bilinmiyor. Açabileceğiniz telefon ayarlarını açar.
+ru: Геолокация на телефоне выключена, поэтому ваше текущее место неизвестно. Открывает настройки телефона, где её можно включить.
+be: Геалакацыя на тэлефоне выключана, таму ваша бягучае месца невядомае. Адкрывае налады тэлефона, дзе яе можна ўключыць.
+kk: Телефоныңызда орналасу өшірулі, сондықтан қазіргі орныңыз белгісіз. Оны қосуға болатын телефон баптауларын ашады.
+ar: خدمة الموقع متوقفة في هاتفك، لذا مكانك الحالي غير معروف. يفتح إعدادات الهاتف حيث يمكنك تشغيلها.

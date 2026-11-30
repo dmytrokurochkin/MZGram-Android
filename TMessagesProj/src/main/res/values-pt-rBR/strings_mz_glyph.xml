@@ -7,4 +7,6 @@
     <string name="MZGlyphPreview">Prévia</string>
     <string name="MZGlyphUnsupported">A Glyph Interface só existe em telefones Nothing</string>
     <string name="MZGlyphInfo">Acende a Glyph Interface na traseira do seu Nothing: um piscar para mensagens recebidas, o logo do MZGram na Glyph Matrix do Phone (3) e um brilho pulsante ao gravar voz ou receber uma chamada. Conversas silenciadas nunca acionam o piscar.</string>
+    <string name="MZGlyphEnable">Glyph Interface</string>
+    <string name="MZGlyphTitle">Nothing Glyph</string>
 </resources>

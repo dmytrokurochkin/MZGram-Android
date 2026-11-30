@@ -4,98 +4,298 @@
 scene: cap|cap(i=ai)
 en: The AI service that answers MZGram's AI features: AI Editor, Summaries, the AI review of plugins and plugins that ask AI. Gemini, OpenAI, OpenRouter and DeepSeek are ready to use; Custom works with any other service that speaks the OpenAI API.
 uk: AI-сервіс, який відповідає на AI-функції MZGram: AI-редактор, підсумки, AI-перевірку плагінів і плагіни, що звертаються до AI. Gemini, OpenAI, OpenRouter і DeepSeek готові до роботи; «Власний» підходить для будь-якого іншого сервісу з API як в OpenAI.
+es: El servicio de IA que responde a las funciones de IA de MZGram: Editor de IA, Resúmenes, la revisión de plugins con IA y los plugins que consultan a la IA. Gemini, OpenAI, OpenRouter y DeepSeek están listos para usar; Personalizado funciona con cualquier otro servicio compatible con la API de OpenAI.
+de: Der KI-Dienst, der die KI-Funktionen von MZGram beantwortet: KI-Editor, Zusammenfassungen, die KI-Prüfung von Plugins und Plugins, die die KI fragen. Gemini, OpenAI, OpenRouter und DeepSeek sind sofort nutzbar; Benutzerdefiniert funktioniert mit jedem anderen Dienst, der die OpenAI-API spricht.
+fr: Le service d’IA qui répond aux fonctions IA de MZGram : Éditeur IA, Résumés, la vérification des plugins par l’IA et les plugins qui interrogent l’IA. Gemini, OpenAI, OpenRouter et DeepSeek sont prêts à l’emploi ; Personnalisé fonctionne avec tout autre service compatible avec l’API OpenAI.
+pt: O serviço de IA que responde aos recursos de IA do MZGram: Editor de IA, Resumos, a revisão de plugins por IA e os plugins que consultam a IA. Gemini, OpenAI, OpenRouter e DeepSeek já vêm prontos; Personalizado funciona com qualquer outro serviço compatível com a API da OpenAI.
+pl: Usługa AI, która obsługuje funkcje AI w MZGram: Edytor AI, Podsumowania, sprawdzanie wtyczek przez AI i wtyczki pytające AI. Gemini, OpenAI, OpenRouter i DeepSeek są gotowe do użycia; Własna działa z każdą inną usługą zgodną z API OpenAI.
+tr: MZGram'ın yapay zekâ özelliklerine yanıt veren yapay zekâ hizmeti: Yapay Zekâ Düzenleyici, Özetler, eklentilerin yapay zekâ ile incelenmesi ve yapay zekâya soran eklentiler. Gemini, OpenAI, OpenRouter ve DeepSeek kullanıma hazırdır; Özel, OpenAI API'sini konuşan diğer her hizmetle çalışır.
+ru: ИИ-сервис, который отвечает на ИИ-функции MZGram: ИИ-редактор, Пересказы, ИИ-проверка плагинов и плагины, которые обращаются к ИИ. Gemini, OpenAI, OpenRouter и DeepSeek готовы к работе; Свой работает с любым другим сервисом, совместимым с API OpenAI.
+be: ІІ-сэрвіс, які адказвае на ІІ-функцыі MZGram: ІІ-рэдактар, Пераказы, ІІ-праверка плагінаў і плагіны, што звяртаюцца да ІІ. Gemini, OpenAI, OpenRouter і DeepSeek гатовыя да працы; Свой працуе з любым іншым сэрвісам, сумяшчальным з API OpenAI.
+kk: MZGram-ның ЖИ мүмкіндіктеріне жауап беретін ЖИ қызметі: ЖИ редакторы, Түйіндемелер, плагиндерді ЖИ тексеруі және ЖИ-ден сұрайтын плагиндер. Gemini, OpenAI, OpenRouter және DeepSeek дайын тұр; Өзіндік OpenAI API-мен үйлесетін кез келген басқа қызметпен жұмыс істейді.
+ar: خدمة الذكاء الاصطناعي التي تجيب ميزات الذكاء الاصطناعي في MZGram: محرر الذكاء الاصطناعي والملخصات وفحص الإضافات بالذكاء الاصطناعي والإضافات التي تسأل الذكاء الاصطناعي. Gemini وOpenAI وOpenRouter وDeepSeek جاهزة للاستخدام؛ ويعمل «مخصص» مع أي خدمة أخرى متوافقة مع واجهة OpenAI البرمجية.
 
 ## aiUrl
 scene: cap|cap(i=link,t=URL)
 en: The address MZGram sends AI requests to. A ready-made service fills it in by itself; change it only for Custom or your own server.
 uk: Адреса, на яку MZGram надсилає запити до AI. Для готового сервісу вона заповнюється сама; змінюйте її лише для «Власного» або свого сервера.
+es: La dirección a la que MZGram envía las solicitudes de IA. Un servicio preparado la rellena solo; cámbiala solo para Personalizado o tu propio servidor.
+de: Die Adresse, an die MZGram KI-Anfragen sendet. Ein fertiger Dienst trägt sie selbst ein; ändere sie nur für Benutzerdefiniert oder deinen eigenen Server.
+fr: L’adresse à laquelle MZGram envoie les requêtes IA. Un service prêt à l’emploi la remplit tout seul ; ne la changez que pour Personnalisé ou votre propre serveur.
+pt: O endereço para onde o MZGram envia as solicitações de IA. Um serviço pronto preenche sozinho; mude só para Personalizado ou seu próprio servidor.
+pl: Adres, na który MZGram wysyła zapytania AI. Gotowa usługa wpisuje go sama; zmieniaj go tylko dla usługi Własnej lub własnego serwera.
+tr: MZGram'ın yapay zekâ isteklerini gönderdiği adres. Hazır bir hizmet bunu kendisi doldurur; yalnızca Özel veya kendi sunucunuz için değiştirin.
+ru: Адрес, на который MZGram отправляет ИИ-запросы. Готовый сервис заполняет его сам; меняйте его только для Своего сервиса или собственного сервера.
+be: Адрас, на які MZGram адпраўляе ІІ-запыты. Гатовы сэрвіс запаўняе яго сам; мяняйце яго толькі для Свайго сэрвісу ці ўласнага сервера.
+kk: MZGram ЖИ сұрауларын жіберетін мекенжай. Дайын қызмет оны өзі толтырады; оны тек Өзіндік қызмет не өз серверіңіз үшін өзгертіңіз.
+ar: العنوان الذي يرسل إليه MZGram طلبات الذكاء الاصطناعي. الخدمة الجاهزة تملؤه بنفسها؛ غيّره فقط لـ«مخصص» أو لخادمك الخاص.
 
 ## aiModel
 scene: cap|cap(i=ai)
 en: Which model of the service answers. Pick it from the list or type its name. Bigger models usually answer better, but more slowly and at a higher price.
 uk: Яка модель сервісу відповідає. Виберіть її зі списку або введіть назву. Більші моделі зазвичай відповідають краще, але повільніше й дорожче.
+es: Qué modelo del servicio responde. Elígelo de la lista o escribe su nombre. Los modelos más grandes suelen responder mejor, pero más despacio y a mayor precio.
+de: Welches Modell des Dienstes antwortet. Wähle es aus der Liste oder gib seinen Namen ein. Größere Modelle antworten meist besser, aber langsamer und teurer.
+fr: Quel modèle du service répond. Choisissez-le dans la liste ou tapez son nom. Les grands modèles répondent souvent mieux, mais plus lentement et plus cher.
+pt: Qual modelo do serviço responde. Escolha na lista ou digite o nome. Modelos maiores costumam responder melhor, mas mais devagar e por um preço maior.
+pl: Który model usługi odpowiada. Wybierz go z listy lub wpisz nazwę. Większe modele zwykle odpowiadają lepiej, ale wolniej i drożej.
+tr: Hizmetin hangi modelinin yanıt verdiği. Listeden seçin veya adını yazın. Büyük modeller genelde daha iyi yanıt verir ama daha yavaş ve daha pahalıdır.
+ru: Какая модель сервиса отвечает. Выберите её из списка или введите название. Большие модели обычно отвечают лучше, но медленнее и дороже.
+be: Якая мадэль сэрвісу адказвае. Выберыце яе са спіса або ўвядзіце назву. Большыя мадэлі звычайна адказваюць лепш, але павольней і даражэй.
+kk: Қызметтің қай моделі жауап береді. Оны тізімнен таңдаңыз не атауын жазыңыз. Үлкен модельдер әдетте жақсырақ жауап береді, бірақ баяуырақ әрі қымбатырақ.
+ar: أي نموذج من الخدمة يجيب. اختره من القائمة أو اكتب اسمه. النماذج الأكبر تجيب عادة أفضل، لكن أبطأ وبسعر أعلى.
 
 ## aiKey
 scene: cap|cap(i=ai,t=API)
 en: Your key from the AI service. Without it, MZGram's AI features do not work. Requests are paid from your account at that service, if it charges.
 uk: Ваш ключ від AI-сервісу. Без нього AI-функції MZGram не працюють. Запити оплачуються з вашого рахунку в цьому сервісі, якщо він бере плату.
+es: Tu clave del servicio de IA. Sin ella, las funciones de IA de MZGram no funcionan. Las solicitudes se pagan desde tu cuenta en ese servicio, si cobra.
+de: Dein Schlüssel vom KI-Dienst. Ohne ihn funktionieren die KI-Funktionen von MZGram nicht. Anfragen werden über dein Konto bei diesem Dienst bezahlt, falls er Geld verlangt.
+fr: Votre clé du service d’IA. Sans elle, les fonctions IA de MZGram ne marchent pas. Les requêtes sont payées depuis votre compte chez ce service, s’il est payant.
+pt: Sua chave do serviço de IA. Sem ela, os recursos de IA do MZGram não funcionam. As solicitações são pagas pela sua conta nesse serviço, se ele cobrar.
+pl: Twój klucz z usługi AI. Bez niego funkcje AI w MZGram nie działają. Zapytania są opłacane z twojego konta w tej usłudze, jeśli jest płatna.
+tr: Yapay zekâ hizmetinden aldığınız anahtar. Onsuz MZGram'ın yapay zekâ özellikleri çalışmaz. Hizmet ücretliyse istekler oradaki hesabınızdan ödenir.
+ru: Ваш ключ от ИИ-сервиса. Без него ИИ-функции MZGram не работают. Запросы оплачиваются с вашего аккаунта в этом сервисе, если он платный.
+be: Ваш ключ ад ІІ-сэрвісу. Без яго ІІ-функцыі MZGram не працуюць. Запыты аплачваюцца з вашага акаўнта ў гэтым сэрвісе, калі ён платны.
+kk: ЖИ қызметінен алған кілтіңіз. Онсыз MZGram-ның ЖИ мүмкіндіктері жұмыс істемейді. Қызмет ақылы болса, сұраулар сондағы аккаунтыңыздан төленеді.
+ar: مفتاحك من خدمة الذكاء الاصطناعي. بدونه لا تعمل ميزات الذكاء الاصطناعي في MZGram. تُدفع الطلبات من حسابك في تلك الخدمة إن كانت مدفوعة.
 
 ## aiGetKey
 scene: cap|cap(i=openin)
 en: Opens the page of the chosen service where you can create an API key. Then copy the key into the API key row.
 uk: Відкриває сторінку вибраного сервісу, де можна створити API-ключ. Потім скопіюйте ключ у рядок «API-ключ».
+es: Abre la página del servicio elegido donde puedes crear una clave API. Después copia la clave en la fila Clave API.
+de: Öffnet die Seite des gewählten Dienstes, auf der du einen API-Schlüssel erstellen kannst. Kopiere den Schlüssel dann in die Zeile API-Schlüssel.
+fr: Ouvre la page du service choisi où vous pouvez créer une clé API. Copiez ensuite la clé dans la ligne Clé API.
+pt: Abre a página do serviço escolhido onde você pode criar uma chave de API. Depois copie a chave para a linha Chave de API.
+pl: Otwiera stronę wybranej usługi, na której możesz utworzyć klucz API. Potem skopiuj klucz do wiersza Klucz API.
+tr: Seçili hizmetin API anahtarı oluşturabileceğiniz sayfasını açar. Sonra anahtarı API anahtarı satırına kopyalayın.
+ru: Открывает страницу выбранного сервиса, где можно создать API-ключ. Потом скопируйте ключ в строку API-ключ.
+be: Адкрывае старонку выбранага сэрвісу, дзе можна стварыць API-ключ. Потым скапіюйце ключ у радок API-ключ.
+kk: Таңдалған қызметтің API кілтін жасауға болатын бетін ашады. Содан кейін кілтті API кілті жолына көшіріңіз.
+ar: يفتح صفحة الخدمة المختارة حيث يمكنك إنشاء مفتاح API. ثم انسخ المفتاح إلى صف مفتاح API.
 
 ## aiReasoning
 scene: cap|cap(i=ai)
 en: The model thinks before it answers: Off, Low, Medium or High. More thinking gives better answers to hard questions, but they come later and use more tokens. Not every model supports it.
 uk: Модель думає, перш ніж відповісти: «Вимк.», «Низьке», «Середнє» або «Високе». Більше міркувань — кращі відповіді на складні питання, але вони приходять пізніше й витрачають більше токенів. Не кожна модель це підтримує.
+es: El modelo piensa antes de responder: Desactivado, Bajo, Medio o Alto. Pensar más da mejores respuestas a preguntas difíciles, pero llegan más tarde y gastan más tokens. No todos los modelos lo admiten.
+de: Das Modell denkt vor der Antwort nach: Aus, Niedrig, Mittel oder Hoch. Mehr Nachdenken liefert bessere Antworten auf schwierige Fragen, die aber später kommen und mehr Tokens verbrauchen. Nicht jedes Modell unterstützt das.
+fr: Le modèle réfléchit avant de répondre : Désactivé, Faible, Moyen ou Élevé. Plus de réflexion donne de meilleures réponses aux questions difficiles, mais elles arrivent plus tard et consomment plus de tokens. Tous les modèles ne le prennent pas en charge.
+pt: O modelo pensa antes de responder: Desativado, Baixo, Médio ou Alto. Pensar mais dá respostas melhores a perguntas difíceis, mas elas chegam depois e gastam mais tokens. Nem todo modelo suporta isso.
+pl: Model myśli przed odpowiedzią: Wył., Niskie, Średnie lub Wysokie. Więcej myślenia daje lepsze odpowiedzi na trudne pytania, ale przychodzą później i zużywają więcej tokenów. Nie każdy model to obsługuje.
+tr: Model yanıt vermeden önce düşünür: Kapalı, Düşük, Orta veya Yüksek. Daha çok düşünmek zor sorulara daha iyi yanıt verir ama yanıtlar geç gelir ve daha çok token harcar. Her model desteklemez.
+ru: Модель думает перед ответом: Выкл., Низкий, Средний или Высокий. Больше размышлений даёт лучшие ответы на сложные вопросы, но они приходят позже и тратят больше токенов. Не все модели это поддерживают.
+be: Мадэль думае перад адказам: Выкл., Нізкі, Сярэдні або Высокі. Больш разважанняў дае лепшыя адказы на складаныя пытанні, але яны прыходзяць пазней і траціць больш токенаў. Не ўсе мадэлі гэта падтрымліваюць.
+kk: Модель жауап бермес бұрын ойланады: Өшірулі, Төмен, Орташа не Жоғары. Көбірек ойлау күрделі сұрақтарға жақсырақ жауап береді, бірақ жауап кешірек келеді және көбірек токен жұмсайды. Барлық модель оны қолдамайды.
+ar: يفكر النموذج قبل أن يجيب: إيقاف أو منخفض أو متوسط أو مرتفع. التفكير الأكثر يعطي إجابات أفضل للأسئلة الصعبة، لكنها تتأخر وتستهلك رموزًا أكثر. لا تدعمه كل النماذج.
 
 ## aiPresets
 scene: cap|cap(i=list)
 en: Saved pairs of an address and a model. Save the current pair under a name, and later switch to it with one tap instead of typing both again.
 uk: Збережені пари «адреса + модель». Збережіть поточну пару під назвою, а потім перемикайтеся на неї одним дотиком, а не вводьте обидва поля знову.
+es: Pares guardados de dirección y modelo. Guarda el par actual con un nombre y después cambia a él con un toque en lugar de escribir ambos otra vez.
+de: Gespeicherte Paare aus Adresse und Modell. Speichere das aktuelle Paar unter einem Namen und wechsle später mit einem Tippen dorthin, statt beides neu einzugeben.
+fr: Paires enregistrées d’une adresse et d’un modèle. Enregistrez la paire actuelle sous un nom, puis passez-y d’un seul toucher au lieu de tout retaper.
+pt: Pares salvos de endereço e modelo. Salve o par atual com um nome e depois mude para ele com um toque em vez de digitar tudo de novo.
+pl: Zapisane pary adresu i modelu. Zapisz bieżącą parę pod nazwą i potem przełączaj się na nią jednym dotknięciem zamiast wpisywać oba od nowa.
+tr: Kaydedilmiş adres ve model çiftleri. Geçerli çifti bir adla kaydedin, sonra ikisini yeniden yazmak yerine tek dokunuşla ona geçin.
+ru: Сохранённые пары адреса и модели. Сохраните текущую пару под названием и потом переключайтесь на неё одним касанием, не вводя всё заново.
+be: Захаваныя пары адраса і мадэлі. Захавайце бягучую пару пад назвай і потым пераключайцеся на яе адным націскам, не ўводзячы ўсё зноў.
+kk: Мекенжай мен модельдің сақталған жұптары. Ағымдағы жұпты атаумен сақтап, кейін екеуін қайта жазбай, бір түртумен соған ауысыңыз.
+ar: أزواج محفوظة من عنوان ونموذج. احفظ الزوج الحالي باسم، ثم انتقل إليه لاحقًا بلمسة واحدة بدل كتابة الاثنين من جديد.
 
 ## aiTest
 scene: cap|cap(i=check)
 en: Sends one short request to the service. The row then says “works”, or “Request failed” with the error code of the service, for example 401 for a wrong key.
 uk: Надсилає сервісу один короткий запит. Потім у рядку видно «працює» або «Запит не вдався» з кодом помилки сервісу, наприклад 401 для неправильного ключа.
+es: Envía una solicitud corta al servicio. La fila mostrará «funciona» o «La solicitud falló» con el código de error del servicio, por ejemplo 401 si la clave es incorrecta.
+de: Sendet eine kurze Anfrage an den Dienst. Die Zeile zeigt dann „funktioniert“ oder „Anfrage fehlgeschlagen“ mit dem Fehlercode des Dienstes, zum Beispiel 401 bei falschem Schlüssel.
+fr: Envoie une courte requête au service. La ligne indique alors « fonctionne » ou « Échec de la requête » avec le code d’erreur du service, par exemple 401 pour une clé erronée.
+pt: Envia uma solicitação curta ao serviço. A linha então mostra "funciona" ou "Falha na solicitação" com o código de erro do serviço, por exemplo 401 para uma chave errada.
+pl: Wysyła jedno krótkie zapytanie do usługi. Wiersz pokaże wtedy „działa” lub „Zapytanie nieudane” z kodem błędu usługi, na przykład 401 przy złym kluczu.
+tr: Hizmete kısa bir istek gönderir. Satırda "çalışıyor" ya da hizmetin hata koduyla "İstek başarısız" yazar; örneğin yanlış anahtar için 401.
+ru: Отправляет сервису один короткий запрос. Строка покажет «работает» или «Запрос не удался» с кодом ошибки сервиса, например 401 при неверном ключе.
+be: Адпраўляе сэрвісу адзін кароткі запыт. Радок пакажа «працуе» або «Запыт не ўдаўся» з кодам памылкі сэрвісу, напрыклад 401 пры няправільным ключы.
+kk: Қызметке бір қысқа сұрау жібереді. Жолда «жұмыс істейді» не қызметтің қате кодымен «Сұрау сәтсіз» жазылады, мысалы қате кілт үшін 401.
+ar: يرسل طلبًا قصيرًا واحدًا إلى الخدمة. يعرض الصف بعدها «يعمل» أو «فشل الطلب» مع رمز خطأ الخدمة، مثل 401 لمفتاح خاطئ.
 
 ## aiRole
 scene: cap|cap(i=aichat)
 en: How the AI behaves: Assistant, Proofreader, Summarizer, or a role of your own with your instruction for the model.
 uk: Як поводиться AI: «Асистент», «Коректор», «Підсумки» або ваша власна роль із вашою інструкцією для моделі.
+es: Cómo se comporta la IA: Asistente, Corrector, Resumidor o un rol propio con tus instrucciones para el modelo.
+de: Wie sich die KI verhält: Assistent, Korrektor, Zusammenfasser oder eine eigene Rolle mit deiner Anweisung an das Modell.
+fr: Comment l’IA se comporte : Assistant, Correcteur, Résumeur ou un rôle à vous avec votre consigne pour le modèle.
+pt: Como a IA se comporta: Assistente, Revisor, Resumidor ou um papel seu com sua instrução para o modelo.
+pl: Jak zachowuje się AI: Asystent, Korektor, Streszczacz lub własna rola z twoją instrukcją dla modelu.
+tr: Yapay zekânın davranışı: Asistan, Düzeltmen, Özetleyici veya modele kendi talimatınızla kendi rolünüz.
+ru: Как ведёт себя ИИ: Ассистент, Корректор, Пересказчик или своя роль с вашей инструкцией для модели.
+be: Як паводзіць сябе ІІ: Асістэнт, Карэктар, Пераказчык або свая роля з вашай інструкцыяй для мадэлі.
+kk: ЖИ қалай әрекет етеді: Көмекші, Түзетуші, Түйіндеуші не модельге өз нұсқауыңыз бар өз рөліңіз.
+ar: كيف يتصرف الذكاء الاصطناعي: مساعد أو مدقق أو ملخِّص أو دور خاص بك مع تعليماتك للنموذج.
 
 ## aiTemperature
 scene: cap|cap(i=ai,t=0.0 – 2.0)
 en: How free the AI is with words, from 0.0 to 2.0. Low values give exact and steady answers, high values freer ones that change from time to time.
 uk: Наскільки вільно AI добирає слова, від 0.0 до 2.0. Низькі значення дають точні й сталі відповіді, високі — вільніші, які щоразу трохи відрізняються.
+es: Cuánta libertad tiene la IA con las palabras, de 0.0 a 2.0. Los valores bajos dan respuestas exactas y estables; los altos, respuestas más libres que cambian de vez en cuando.
+de: Wie frei die KI mit Worten umgeht, von 0.0 bis 2.0. Niedrige Werte geben genaue und gleichbleibende Antworten, hohe freiere, die sich ab und zu ändern.
+fr: La liberté de l’IA avec les mots, de 0.0 à 2.0. Les valeurs basses donnent des réponses précises et constantes, les hautes des réponses plus libres qui varient.
+pt: O quanto a IA é livre com as palavras, de 0.0 a 2.0. Valores baixos dão respostas exatas e estáveis; altos, respostas mais livres que mudam de vez em quando.
+pl: Jak swobodnie AI dobiera słowa, od 0.0 do 2.0. Niskie wartości dają dokładne i stałe odpowiedzi, wysokie swobodniejsze, które czasem się zmieniają.
+tr: Yapay zekânın sözcüklerde ne kadar serbest olduğu, 0.0 ile 2.0 arası. Düşük değerler kesin ve tutarlı, yüksek değerler zaman zaman değişen daha serbest yanıtlar verir.
+ru: Насколько свободно ИИ подбирает слова, от 0.0 до 2.0. Низкие значения дают точные и стабильные ответы, высокие — более свободные, которые иногда меняются.
+be: Наколькі свабодна ІІ падбірае словы, ад 0.0 да 2.0. Нізкія значэнні даюць дакладныя і стабільныя адказы, высокія — свабаднейшыя, якія часам мяняюцца.
+kk: ЖИ сөз таңдауда қаншалықты еркін, 0.0-ден 2.0-ге дейін. Төмен мәндер нақты әрі тұрақты жауап береді, жоғары мәндер кейде өзгеретін еркінірек жауап береді.
+ar: مدى حرية الذكاء الاصطناعي في الكلمات، من 0.0 إلى 2.0. القيم المنخفضة تعطي إجابات دقيقة وثابتة، والعالية إجابات أكثر حرية تتغير من حين لآخر.
 
 ## aiStreaming
 scene: cap|cap(i=aichat,-x)
 en: The answer appears word by word while the AI writes it. While it is off, you wait and then see the whole answer at once.
 uk: Відповідь з’являється слово за словом, поки AI її пише. Поки вимкнено, ви чекаєте й бачите всю відповідь одразу.
+es: La respuesta aparece palabra por palabra mientras la IA la escribe. Si está desactivado, esperas y luego ves la respuesta completa de una vez.
+de: Die Antwort erscheint Wort für Wort, während die KI sie schreibt. Ist es aus, wartest du und siehst dann die ganze Antwort auf einmal.
+fr: La réponse apparaît mot par mot pendant que l’IA l’écrit. Si c’est désactivé, vous attendez puis voyez toute la réponse d’un coup.
+pt: A resposta aparece palavra por palavra enquanto a IA escreve. Desativado, você espera e depois vê a resposta inteira de uma vez.
+pl: Odpowiedź pojawia się słowo po słowie, gdy AI ją pisze. Gdy wyłączone, czekasz i widzisz od razu całą odpowiedź.
+tr: Yanıt, yapay zekâ yazarken sözcük sözcük görünür. Kapalıyken beklersiniz ve sonra yanıtın tamamını bir kerede görürsünüz.
+ru: Ответ появляется слово за словом, пока ИИ его пишет. Когда выключено, вы ждёте и видите весь ответ сразу.
+be: Адказ з'яўляецца слова за словам, пакуль ІІ яго піша. Калі выключана, вы чакаеце і бачыце ўвесь адказ адразу.
+kk: ЖИ жазып жатқанда жауап сөз-сөзімен шығады. Өшірулі болса, күтесіз де, бүкіл жауапты бірден көресіз.
+ar: تظهر الإجابة كلمة كلمة أثناء كتابة الذكاء الاصطناعي لها. عند الإيقاف تنتظر ثم ترى الإجابة كاملة دفعة واحدة.
 
 ## aiSaveHistory
 scene: cap|cap(i=chats,-x)
 en: The AI remembers your earlier questions and its answers and gets them with every new request, so you can ask follow-up questions. This uses more tokens. While it is off, every question starts from scratch.
 uk: AI пам’ятає ваші попередні питання та свої відповіді й отримує їх із кожним новим запитом, тож можна ставити уточнювальні питання. Це витрачає більше токенів. Поки вимкнено, кожне питання починається з нуля.
+es: La IA recuerda tus preguntas anteriores y sus respuestas y las recibe con cada nueva solicitud, así puedes hacer preguntas de seguimiento. Esto gasta más tokens. Si está desactivado, cada pregunta empieza desde cero.
+de: Die KI merkt sich deine früheren Fragen und ihre Antworten und bekommt sie mit jeder neuen Anfrage, sodass du nachfragen kannst. Das verbraucht mehr Tokens. Ist es aus, beginnt jede Frage von vorn.
+fr: L’IA se souvient de vos questions précédentes et de ses réponses et les reçoit à chaque nouvelle requête, pour que vous puissiez poser des questions de suivi. Cela consomme plus de tokens. Si c’est désactivé, chaque question repart de zéro.
+pt: A IA lembra suas perguntas anteriores e as respostas dela e as recebe a cada nova solicitação, para você fazer perguntas de acompanhamento. Isso gasta mais tokens. Desativado, cada pergunta começa do zero.
+pl: AI pamięta twoje wcześniejsze pytania i swoje odpowiedzi i dostaje je z każdym nowym zapytaniem, więc możesz dopytywać. To zużywa więcej tokenów. Gdy wyłączone, każde pytanie zaczyna się od zera.
+tr: Yapay zekâ önceki sorularınızı ve yanıtlarını hatırlar ve her yeni istekte bunları alır; böylece devam soruları sorabilirsiniz. Bu daha çok token harcar. Kapalıyken her soru sıfırdan başlar.
+ru: ИИ помнит ваши прошлые вопросы и свои ответы и получает их с каждым новым запросом, так что можно задавать уточняющие вопросы. Это тратит больше токенов. Когда выключено, каждый вопрос начинается с нуля.
+be: ІІ памятае вашы ранейшыя пытанні і свае адказы і атрымлівае іх з кожным новым запытам, таму можна задаваць удакладняльныя пытанні. Гэта траціць больш токенаў. Калі выключана, кожнае пытанне пачынаецца з нуля.
+kk: ЖИ бұрынғы сұрақтарыңыз бен өз жауаптарын есте сақтап, әр жаңа сұраумен бірге алады, сондықтан нақтылау сұрақтарын қоя аласыз. Бұл көбірек токен жұмсайды. Өшірулі болса, әр сұрақ нөлден басталады.
+ar: يتذكر الذكاء الاصطناعي أسئلتك السابقة وإجاباته ويتلقاها مع كل طلب جديد، فيمكنك طرح أسئلة متابعة. هذا يستهلك رموزًا أكثر. عند الإيقاف يبدأ كل سؤال من الصفر.
 
 ## aiDisableTools
 scene: cap|cap(i=customize,-x)
 en: For the AI review of plugins. While it is off, the AI reads the plugin file in parts with its tools and decodes the data embedded in it. While it is on, the code goes in one request, as before: only the first 48 KB, and embedded data is not decoded. Turn it on if your model cannot use tools.
 uk: Для AI-перевірки плагінів. Поки вимкнено, AI читає файл плагіна частинами за допомогою інструментів і розшифровує вбудовані в нього дані. Поки увімкнено, код іде одним запитом, як раніше: лише перші 48 КБ, а вбудовані дані не розшифровуються. Увімкніть, якщо ваша модель не вміє користуватися інструментами.
+es: Para la revisión de plugins con IA. Si está desactivado, la IA lee el archivo del plugin por partes con sus herramientas y decodifica los datos incrustados. Si está activado, el código va en una sola solicitud, como antes: solo los primeros 48 KB y sin decodificar los datos incrustados. Actívalo si tu modelo no puede usar herramientas.
+de: Für die KI-Prüfung von Plugins. Ist es aus, liest die KI die Plugin-Datei stückweise mit ihren Werkzeugen und entschlüsselt die darin eingebetteten Daten. Ist es an, geht der Code wie früher in einer Anfrage: nur die ersten 48 KB, eingebettete Daten werden nicht entschlüsselt. Schalte es ein, wenn dein Modell keine Werkzeuge nutzen kann.
+fr: Pour la vérification des plugins par l’IA. Si c’est désactivé, l’IA lit le fichier du plugin par morceaux avec ses outils et décode les données intégrées. Si c’est activé, le code part en une seule requête, comme avant : seulement les 48 premiers Ko, sans décoder les données intégrées. Activez-le si votre modèle ne sait pas utiliser d’outils.
+pt: Para a revisão de plugins por IA. Desativado, a IA lê o arquivo do plugin em partes com suas ferramentas e decodifica os dados embutidos. Ativado, o código vai em uma única solicitação, como antes: só os primeiros 48 KB, sem decodificar dados embutidos. Ative se seu modelo não consegue usar ferramentas.
+pl: Do sprawdzania wtyczek przez AI. Gdy wyłączone, AI czyta plik wtyczki częściami za pomocą swoich narzędzi i dekoduje osadzone w nim dane. Gdy włączone, kod idzie jednym zapytaniem, jak wcześniej: tylko pierwsze 48 KB, bez dekodowania osadzonych danych. Włącz, jeśli twój model nie umie używać narzędzi.
+tr: Eklentilerin yapay zekâ ile incelenmesi için. Kapalıyken yapay zekâ eklenti dosyasını araçlarıyla parça parça okur ve içine gömülü verileri çözer. Açıkken kod eskisi gibi tek istekte gider: yalnızca ilk 48 KB ve gömülü veriler çözülmez. Modeliniz araç kullanamıyorsa açın.
+ru: Для ИИ-проверки плагинов. Когда выключено, ИИ читает файл плагина частями своими инструментами и расшифровывает встроенные в него данные. Когда включено, код уходит одним запросом, как раньше: только первые 48 КБ, встроенные данные не расшифровываются. Включите, если ваша модель не умеет пользоваться инструментами.
+be: Для ІІ-праверкі плагінаў. Калі выключана, ІІ чытае файл плагіна часткамі сваімі інструментамі і расшыфроўвае ўбудаваныя ў яго даныя. Калі ўключана, код ідзе адным запытам, як раней: толькі першыя 48 КБ, убудаваныя даныя не расшыфроўваюцца. Уключыце, калі ваша мадэль не ўмее карыстацца інструментамі.
+kk: Плагиндерді ЖИ тексеруі үшін. Өшірулі болса, ЖИ плагин файлын өз құралдарымен бөліктеп оқиды және ішіндегі кірістірілген деректерді шешеді. Қосулы болса, код бұрынғыдай бір сұраумен кетеді: тек алғашқы 48 КБ, кірістірілген деректер шешілмейді. Моделіңіз құралдарды қолдана алмаса, қосыңыз.
+ar: لفحص الإضافات بالذكاء الاصطناعي. عند الإيقاف يقرأ الذكاء الاصطناعي ملف الإضافة على أجزاء بأدواته ويفك البيانات المضمّنة فيه. عند التشغيل يُرسل الرمز في طلب واحد كما من قبل: أول 48 كيلوبايت فقط، ولا تُفك البيانات المضمّنة. فعّله إن كان نموذجك لا يستطيع استخدام الأدوات.
 
 ## aiClearHistory
 scene: cap|cap(i=delete)
 en: Deletes the saved conversation with the AI, so the next question starts from scratch.
 uk: Видаляє збережену розмову з AI, тож наступне питання почнеться з нуля.
+es: Borra la conversación guardada con la IA, así la siguiente pregunta empieza desde cero.
+de: Löscht die gespeicherte Unterhaltung mit der KI, sodass die nächste Frage von vorn beginnt.
+fr: Supprime la conversation enregistrée avec l’IA, pour que la question suivante reparte de zéro.
+pt: Apaga a conversa salva com a IA, para a próxima pergunta começar do zero.
+pl: Usuwa zapisaną rozmowę z AI, więc następne pytanie zaczyna się od zera.
+tr: Yapay zekâ ile kaydedilmiş sohbeti siler; böylece sonraki soru sıfırdan başlar.
+ru: Удаляет сохранённый разговор с ИИ, так что следующий вопрос начнётся с нуля.
+be: Выдаляе захаваную размову з ІІ, таму наступнае пытанне пачнецца з нуля.
+kk: ЖИ-мен сақталған әңгімені жояды, сондықтан келесі сұрақ нөлден басталады.
+ar: يحذف المحادثة المحفوظة مع الذكاء الاصطناعي، فيبدأ السؤال التالي من الصفر.
 
 ## aiReplaceEditor
 scene: cap|cap(i=edit,-x)
 en: Telegram's AI editor, which translates, restyles and proofreads your drafts, works through your AI service and key instead of Telegram's servers.
 uk: AI-редактор Telegram, який перекладає, змінює стиль і вичитує ваші чернетки, працює через ваш AI-сервіс і ключ, а не через сервери Telegram.
+es: El editor de IA de Telegram, que traduce, cambia el estilo y corrige tus borradores, funciona con tu servicio y tu clave de IA en lugar de los servidores de Telegram.
+de: Der KI-Editor von Telegram, der deine Entwürfe übersetzt, umformuliert und korrigiert, arbeitet über deinen KI-Dienst und Schlüssel statt über die Server von Telegram.
+fr: L’éditeur IA de Telegram, qui traduit, reformule et corrige vos brouillons, passe par votre service et votre clé d’IA au lieu des serveurs de Telegram.
+pt: O editor de IA do Telegram, que traduz, reescreve e revisa seus rascunhos, funciona com seu serviço e sua chave de IA em vez dos servidores do Telegram.
+pl: Edytor AI Telegrama, który tłumaczy, zmienia styl i poprawia twoje szkice, działa przez twoją usługę i klucz AI zamiast serwerów Telegrama.
+tr: Taslaklarınızı çeviren, üslubunu değiştiren ve düzelten Telegram yapay zekâ düzenleyicisi, Telegram sunucuları yerine sizin yapay zekâ hizmetiniz ve anahtarınızla çalışır.
+ru: ИИ-редактор Telegram, который переводит, меняет стиль и исправляет ваши черновики, работает через ваш ИИ-сервис и ключ вместо серверов Telegram.
+be: ІІ-рэдактар Telegram, які перакладае, мяняе стыль і выпраўляе вашы чарнавікі, працуе праз ваш ІІ-сэрвіс і ключ замест сервераў Telegram.
+kk: Жобаларыңызды аударатын, стилін өзгертетін және түзететін Telegram ЖИ редакторы Telegram серверлерінің орнына сіздің ЖИ қызметіңіз бен кілтіңіз арқылы жұмыс істейді.
+ar: محرر الذكاء الاصطناعي في Telegram، الذي يترجم مسوداتك ويعيد صياغتها ويدققها، يعمل عبر خدمتك ومفتاحك بدل خوادم Telegram.
 
 ## aiReplaceSummaries
 scene: cap|cap(i=list,-x)
 en: Telegram's short summaries of long messages and posts are made by your AI service and key instead of Telegram's servers.
 uk: Короткий зміст довгих повідомлень і дописів, як у Telegram, робить ваш AI-сервіс за вашим ключем, а не сервери Telegram.
+es: Los resúmenes cortos de mensajes y publicaciones largos de Telegram los hace tu servicio y tu clave de IA en lugar de los servidores de Telegram.
+de: Die kurzen Zusammenfassungen langer Nachrichten und Beiträge in Telegram erstellt dein KI-Dienst mit deinem Schlüssel statt der Server von Telegram.
+fr: Les courts résumés de longs messages et publications de Telegram sont faits par votre service et votre clé d’IA au lieu des serveurs de Telegram.
+pt: Os resumos curtos de mensagens e posts longos do Telegram são feitos pelo seu serviço e sua chave de IA em vez dos servidores do Telegram.
+pl: Krótkie podsumowania długich wiadomości i postów w Telegramie tworzy twoja usługa i klucz AI zamiast serwerów Telegrama.
+tr: Telegram'daki uzun mesaj ve gönderilerin kısa özetlerini Telegram sunucuları yerine sizin yapay zekâ hizmetiniz ve anahtarınız hazırlar.
+ru: Короткие пересказы длинных сообщений и постов Telegram делает ваш ИИ-сервис с вашим ключом вместо серверов Telegram.
+be: Кароткія пераказы доўгіх паведамленняў і допісаў Telegram робіць ваш ІІ-сэрвіс з вашым ключом замест сервераў Telegram.
+kk: Telegram-дағы ұзын хабарлар мен жазбалардың қысқа түйіндемелерін Telegram серверлерінің орнына сіздің ЖИ қызметіңіз бен кілтіңіз жасайды.
+ar: ملخصات Telegram القصيرة للرسائل والمنشورات الطويلة تصنعها خدمة الذكاء الاصطناعي ومفتاحك بدل خوادم Telegram.
 
 ## aiSitesShow
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(reply,copy,+bot)
 en: Adds Ask AI to the menu of a message. It opens the AI site you choose with the message text already in its input field; photos and files are added with the site's own button. You press Send on the site yourself. No API key is needed: you use the site with your own account.
 uk: Додає «Запитати ШІ» в меню повідомлення. Воно відкриває вибраний AI-сайт, де текст повідомлення вже стоїть у полі вводу; фото й файли додаються власною кнопкою сайту. «Надіслати» на сайті ви натискаєте самі. API-ключ не потрібен: ви користуєтеся сайтом через свій акаунт.
+es: Añade Preguntar a la IA al menú de un mensaje. Abre el sitio de IA que elijas con el texto del mensaje ya en su campo de entrada; las fotos y archivos se añaden con el botón del propio sitio. Tú mismo pulsas Enviar en el sitio. No hace falta clave API: usas el sitio con tu propia cuenta.
+de: Fügt „KI fragen“ zum Menü einer Nachricht hinzu. Es öffnet die gewählte KI-Seite mit dem Nachrichtentext schon im Eingabefeld; Fotos und Dateien fügst du mit der Schaltfläche der Seite hinzu. Auf Senden drückst du auf der Seite selbst. Kein API-Schlüssel nötig: Du nutzt die Seite mit deinem eigenen Konto.
+fr: Ajoute « Demander à l’IA » au menu d’un message. Il ouvre le site d’IA choisi avec le texte du message déjà dans son champ de saisie ; photos et fichiers s’ajoutent avec le bouton du site. Vous appuyez vous-même sur Envoyer sur le site. Pas besoin de clé API : vous utilisez le site avec votre propre compte.
+pt: Adiciona Perguntar à IA ao menu de uma mensagem. Abre o site de IA escolhido com o texto da mensagem já no campo de entrada; fotos e arquivos são adicionados pelo botão do próprio site. Você mesmo toca em Enviar no site. Não precisa de chave de API: você usa o site com sua própria conta.
+pl: Dodaje Zapytaj AI do menu wiadomości. Otwiera wybraną stronę AI z tekstem wiadomości już w polu wpisywania; zdjęcia i pliki dodajesz przyciskiem strony. Wyślij na stronie naciskasz sam. Klucz API nie jest potrzebny: korzystasz ze strony na własnym koncie.
+tr: Mesaj menüsüne Yapay Zekâya Sor ekler. Seçtiğiniz yapay zekâ sitesini mesaj metni giriş alanında hazır olarak açar; fotoğraf ve dosyalar sitenin kendi düğmesiyle eklenir. Sitede Gönder'e kendiniz basarsınız. API anahtarı gerekmez: siteyi kendi hesabınızla kullanırsınız.
+ru: Добавляет «Спросить ИИ» в меню сообщения. Открывает выбранный ИИ-сайт с текстом сообщения уже в поле ввода; фото и файлы добавляются кнопкой самого сайта. «Отправить» на сайте вы нажимаете сами. API-ключ не нужен: вы пользуетесь сайтом со своим аккаунтом.
+be: Дадае «Спытаць ІІ» у меню паведамлення. Адкрывае выбраны ІІ-сайт з тэкстам паведамлення ўжо ў полі ўводу; фота і файлы дадаюцца кнопкай самога сайта. «Адправіць» на сайце вы націскаеце самі. API-ключ не патрэбны: вы карыстаецеся сайтам са сваім акаўнтам.
+kk: Хабар мәзіріне «ЖИ-ден сұрау» қосады. Таңдалған ЖИ сайтын хабар мәтіні енгізу өрісінде тұрған күйде ашады; фото мен файлдар сайттың өз түймесімен қосылады. Сайтта «Жіберу» түймесін өзіңіз басасыз. API кілті керек емес: сайтты өз аккаунтыңызбен пайдаланасыз.
+ar: يضيف «اسأل الذكاء الاصطناعي» إلى قائمة الرسالة. يفتح موقع الذكاء الاصطناعي الذي تختاره ونص الرسالة جاهز في حقل الإدخال؛ وتُضاف الصور والملفات بزر الموقع نفسه. تضغط «إرسال» في الموقع بنفسك. لا حاجة لمفتاح API: تستخدم الموقع بحسابك.
 
 ## aiSitesDefault
 scene: cap|cap(i=bot)
 en: The AI site Ask AI opens first: Gemini, Claude, ChatGPT, DeepSeek or Grok. You can still pick another one in the Ask AI window.
 uk: AI-сайт, який «Запитати ШІ» відкриває першим: Gemini, Claude, ChatGPT, DeepSeek або Grok. В окні «Запитати ШІ» можна вибрати й інший.
+es: El sitio de IA que Preguntar a la IA abre primero: Gemini, Claude, ChatGPT, DeepSeek o Grok. Aun así puedes elegir otro en la ventana de Preguntar a la IA.
+de: Die KI-Seite, die „KI fragen“ zuerst öffnet: Gemini, Claude, ChatGPT, DeepSeek oder Grok. Im Fenster „KI fragen“ kannst du trotzdem eine andere wählen.
+fr: Le site d’IA que « Demander à l’IA » ouvre en premier : Gemini, Claude, ChatGPT, DeepSeek ou Grok. Vous pouvez toujours en choisir un autre dans la fenêtre « Demander à l’IA ».
+pt: O site de IA que Perguntar à IA abre primeiro: Gemini, Claude, ChatGPT, DeepSeek ou Grok. Você ainda pode escolher outro na janela Perguntar à IA.
+pl: Strona AI, którą Zapytaj AI otwiera najpierw: Gemini, Claude, ChatGPT, DeepSeek lub Grok. W oknie Zapytaj AI nadal możesz wybrać inną.
+tr: Yapay Zekâya Sor'un ilk açtığı yapay zekâ sitesi: Gemini, Claude, ChatGPT, DeepSeek veya Grok. Yapay Zekâya Sor penceresinde yine başka birini seçebilirsiniz.
+ru: ИИ-сайт, который «Спросить ИИ» открывает первым: Gemini, Claude, ChatGPT, DeepSeek или Grok. В окне «Спросить ИИ» всё равно можно выбрать другой.
+be: ІІ-сайт, які «Спытаць ІІ» адкрывае першым: Gemini, Claude, ChatGPT, DeepSeek або Grok. У акне «Спытаць ІІ» усё роўна можна выбраць іншы.
+kk: «ЖИ-ден сұрау» алдымен ашатын ЖИ сайты: Gemini, Claude, ChatGPT, DeepSeek не Grok. «ЖИ-ден сұрау» терезесінде бәрібір басқасын таңдай аласыз.
+ar: موقع الذكاء الاصطناعي الذي يفتحه «اسأل الذكاء الاصطناعي» أولًا: Gemini أو Claude أو ChatGPT أو DeepSeek أو Grok. ويمكنك مع ذلك اختيار غيره في نافذة «اسأل الذكاء الاصطناعي».
 
 ## aiSitesSignOut
 scene: cap|cap(i=delete)
 en: Signs you out of all AI sites opened in MZGram by deleting their cookies. Your Telegram sign-in is not touched: AI sites keep their sign-ins apart from Telegram.
 uk: Виходить з усіх AI-сайтів, відкритих у MZGram, видаляючи їхні cookies. Вхід у Telegram не зачіпається: AI-сайти зберігають свої входи окремо від Telegram.
+es: Cierra tu sesión en todos los sitios de IA abiertos en MZGram borrando sus cookies. Tu sesión de Telegram no se toca: los sitios de IA guardan sus sesiones aparte de Telegram.
+de: Meldet dich von allen in MZGram geöffneten KI-Seiten ab, indem ihre Cookies gelöscht werden. Deine Telegram-Anmeldung bleibt unberührt: KI-Seiten speichern ihre Anmeldungen getrennt von Telegram.
+fr: Vous déconnecte de tous les sites d’IA ouverts dans MZGram en supprimant leurs cookies. Votre connexion Telegram n’est pas touchée : les sites d’IA gardent leurs connexions à part.
+pt: Sai de todos os sites de IA abertos no MZGram apagando os cookies deles. Seu login no Telegram não é afetado: os sites de IA guardam seus logins separados do Telegram.
+pl: Wylogowuje cię ze wszystkich stron AI otwartych w MZGram, usuwając ich ciasteczka. Logowanie do Telegrama zostaje: strony AI trzymają swoje logowania osobno.
+tr: MZGram'da açılan tüm yapay zekâ sitelerinden çerezlerini silerek çıkış yapar. Telegram oturumunuza dokunulmaz: yapay zekâ siteleri oturumlarını Telegram'dan ayrı tutar.
+ru: Выходит из всех ИИ-сайтов, открытых в MZGram, удаляя их cookie. Вход в Telegram не затрагивается: ИИ-сайты хранят свои входы отдельно от Telegram.
+be: Выходзіць з усіх ІІ-сайтаў, адкрытых у MZGram, выдаляючы іх cookie. Уваход у Telegram не закранаецца: ІІ-сайты захоўваюць свае ўваходы асобна ад Telegram.
+kk: MZGram-да ашылған барлық ЖИ сайттарынан олардың cookie файлдарын жойып шығарады. Telegram-ға кіруіңізге тиіспейді: ЖИ сайттары кірулерін Telegram-нан бөлек сақтайды.
+ar: يسجّل خروجك من كل مواقع الذكاء الاصطناعي المفتوحة في MZGram بحذف ملفات تعريف الارتباط الخاصة بها. لا يُمس تسجيل دخولك إلى Telegram: تحفظ المواقع تسجيلاتها بمعزل عنه.
 
 ## aiSitesButton
 scene: cap|cap(i=bot,-x)
 en: Puts a button for this AI site into the ⋮ menu of the chat list, so you can open the site without picking a message first.
 uk: Додає кнопку цього AI-сайту в меню ⋮ списку чатів, щоб відкрити сайт, не вибираючи спершу повідомлення.
+es: Pone un botón de este sitio de IA en el menú ⋮ de la lista de chats, para abrir el sitio sin elegir antes un mensaje.
+de: Legt eine Schaltfläche für diese KI-Seite ins ⋮-Menü der Chatliste, damit du die Seite öffnen kannst, ohne zuerst eine Nachricht zu wählen.
+fr: Place un bouton pour ce site d’IA dans le menu ⋮ de la liste des chats, pour ouvrir le site sans choisir d’abord un message.
+pt: Coloca um botão deste site de IA no menu ⋮ da lista de chats, para abrir o site sem escolher uma mensagem antes.
+pl: Dodaje przycisk tej strony AI do menu ⋮ listy czatów, by otwierać ją bez wybierania wiadomości.
+tr: Bu yapay zekâ sitesi için sohbet listesinin ⋮ menüsüne bir düğme koyar; böylece önce mesaj seçmeden siteyi açabilirsiniz.
+ru: Ставит кнопку этого ИИ-сайта в меню ⋮ списка чатов, чтобы открыть сайт, не выбирая сначала сообщение.
+be: Ставіць кнопку гэтага ІІ-сайта ў меню ⋮ спіса чатаў, каб адкрыць сайт, не выбіраючы спачатку паведамленне.
+kk: Осы ЖИ сайтының түймесін чаттар тізімінің ⋮ мәзіріне қояды, сонда сайтты алдымен хабар таңдамай-ақ ашасыз.
+ar: يضع زرًا لهذا الموقع في قائمة ⋮ لقائمة المحادثات، لتفتح الموقع دون اختيار رسالة أولًا.

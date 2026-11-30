@@ -204,4 +204,5 @@
     <string name="PluginRequiredDownload">Спампаваць</string>
     <string name="PluginRequiredUpdate">Абнавіць</string>
     <string name="PluginRequiredInstalled">Усталяваны</string>
+    <string name="PluginsAiReview">Праверка з ШІ</string>
 </resources>

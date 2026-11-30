@@ -338,4 +338,12 @@
     <string name="ImportArcDB">Importuj bazę danych</string>
     <string name="ImportArcDBAlert">Obecna baza danych wiadomości zostanie zastąpiona. Po zaimportowaniu aplikacja uruchomi się ponownie.</string>
     <string name="DisableSwipeToNext">Wyłącz gest przechodzenia</string>
+    <string name="DeletedMarkColor">Kolor znacznika usunięcia</string>
+    <string name="DeletedMarkColorDefault">Domyślny</string>
+    <string name="ForceFontWeightFallback">Wymuś zastępczą grubość czcionki</string>
+    <string name="IconReplacementRemix">Ikony liniowe</string>
+    <string name="IconReplacementSolar">Ikony zaokrąglone</string>
+    <string name="ResetSettingsAlert">Czy na pewno zresetować wszystkie ustawienia zaawansowane?</string>
+    <string name="UnifiedPushLastReceivedNotification">Ostatnie powiadomienie przez UnifiedPush przyszło %1$d s temu.\n\nOd uruchomienia aplikacji otrzymano powiadomień: %2$d.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Od uruchomienia aplikacji nie otrzymano żadnego powiadomienia przez UnifiedPush.</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="MZGlyphPreview">Vorschau</string>
     <string name="MZGlyphUnsupported">Glyph Interface gibt es nur auf Nothing-Telefonen</string>
     <string name="MZGlyphInfo">Lässt das Glyph Interface auf der Rückseite deines Nothing-Telefons leuchten: ein Blitz bei eingehenden Nachrichten, das MZGram-Logo auf der Glyph Matrix des Phone (3) und ein atmendes Leuchten beim Aufnehmen von Sprachnachrichten oder bei einem Anruf. Stummgeschaltete Chats lösen nie einen Blitz aus.</string>
+    <string name="MZGlyphTitle">Nothing Glyph</string>
+    <string name="MZGlyphEnable">Glyph Interface</string>
 </resources>

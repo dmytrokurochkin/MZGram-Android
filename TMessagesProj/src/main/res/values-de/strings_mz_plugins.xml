@@ -204,4 +204,5 @@
     <string name="PluginRequiredDownload">Herunterladen</string>
     <string name="PluginRequiredUpdate">Aktualisieren</string>
     <string name="PluginRequiredInstalled">Installiert</string>
+    <string name="PluginsAiReview">KI-Prüfung</string>
 </resources>

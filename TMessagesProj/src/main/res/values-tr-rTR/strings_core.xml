@@ -261,4 +261,8 @@
     <string name="Chat">Sohbetler</string>
     <string name="Appearance">Görünüm</string>
     <string name="UnknownCoreSettingsOption">Gelişmiş ayarlarda böyle bir seçenek yok.</string>
+    <string name="CloudConfigAutoSyncDesc">Gelişmiş ayarlarda değişiklik yaptıktan sonra bulutla otomatik eşitle.</string>
+    <string name="CloudConfigDesc">Gelişmiş ayarlarınızı Telegram bulutuna kaydedin.</string>
+    <string name="GoogleCloudTransKey">Google Cloud Translate Anahtarı</string>
+    <string name="PasscodeShowInSettings">Gelişmiş ayarlarda göster</string>
 </resources>

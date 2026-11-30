@@ -327,4 +327,23 @@
     <string name="ExportArcDB">Veritabanını dışa aktar</string>
     <string name="ImportArcDB">Veritabanını içe aktar</string>
     <string name="ImportArcDBAlert">Mevcut mesaj veritabanı değiştirilecek. İçe aktarmanın ardından uygulama yeniden başlayacak.</string>
+    <string name="DeepLTranslateKey">DeepL API Anahtarı</string>
+    <string name="DeepLTranslateKeyNotice">DeepL API anahtarını ayarlayın. Anahtar olmadan Google Çeviri kullanılır.</string>
+    <string name="DefaultScheduleDelay">Varsayılan gecikme</string>
+    <string name="DeletedMarkColor">Silindi işaretinin rengi</string>
+    <string name="DeletedMarkColorDefault">Varsayılan</string>
+    <string name="DisableSwipeToNext">Sonrakine kaydırmayı kapat</string>
+    <string name="ForceFontWeightFallback">Yazı tipi kalınlığı yedeğini zorla</string>
+    <string name="IconReplacementRemix">Çizgi simgeler</string>
+    <string name="IconReplacementSolar">Yuvarlak simgeler</string>
+    <string name="NoCaptionForwardShort">Açıklamasız</string>
+    <string name="ResetSettingsAlert">Tüm gelişmiş ayarları sıfırlamak istediğinizden emin misiniz?</string>
+    <string name="SaveDeletedExceptionsMode">Silinen mesaj istisnaları</string>
+    <string name="SaveEditedExceptionsMode">Düzenleme geçmişi istisnaları</string>
+    <string name="SaveEditedExclusionMenu">Düzenlemeleri Kaydet</string>
+    <string name="SaveExceptionsAllExceptSelected">Seçilenler hariç tümü</string>
+    <string name="SaveExceptionsIncluded">Kaydet</string>
+    <string name="SaveExceptionsOnlySelected">Yalnızca seçilenler</string>
+    <string name="UnifiedPushLastReceivedNotification">UnifiedPush ile alınan son bildirim %1$d saniye önceydi.\n\nUygulama başladığından beri %2$d bildirim aldınız.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Uygulama başladığından beri UnifiedPush ile hiç bildirim almadınız.</string>
 </resources>

@@ -190,4 +190,6 @@
     <string name="MZCrossAccountForwardDone">Encaminhado via %1$s</string>
     <string name="MZCrossAccountForwardFailed">Não foi possível encaminhar via %1$s: %2$s</string>
     <string name="MZCrossAccountForwardNotDelivered">as mensagens não chegaram à outra conta</string>
+    <string name="MZChatsCameraTypeCamera2">Camera2</string>
+    <string name="MZChatsCameraTypeCameraX">CameraX</string>
 </resources>

@@ -138,7 +138,11 @@ public final class SectionGuides {
      * of the screen lit up, because that is where the guide comes back from any time.
      */
     static GuideStep intro(String id, BaseFragment screen) {
-        String name = LocaleController.getString(titleRes(id));
+        // The title of the open screen: one guide may cover a screen with a wider name (Ghost Mode and Archive)
+        CharSequence name = screen.getActionBar() == null ? null : screen.getActionBar().getTitle();
+        if (name == null || name.length() == 0) {
+            name = LocaleController.getString(titleRes(id));
+        }
         return new GuideStep(GuideStep.SCREEN_WELCOME,
                 LocaleController.formatString(R.string.MZGuideIntroTitle, name),
                 LocaleController.getString(R.string.MZGuideIntroText), iconRes(id),

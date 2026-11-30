@@ -188,4 +188,20 @@
     <string name="PluginsImportInvalid">Цей файл не є резервною копією плагінів</string>
     <string name="PluginsRetryHooks">Повторити хуки</string>
     <string name="PluginsHooksBrokenInfo">Застосунок двічі впав під час запуску рушія хуків, тому хуки плагінів вимкнено. Торкніться, щоб спробувати знову, — діятиме після перезапуску.</string>
+    <string name="PluginsInstalledOpenSettings">Налаштування</string>
+    <string name="PluginsNewBadge">Новий</string>
+    <string name="PluginsSort">Сортування</string>
+    <string name="PluginsSortByName">За назвою</string>
+    <string name="PluginsSortByInstallDate">За датою встановлення</string>
+    <string name="PluginsSortBySize">За розміром</string>
+    <string name="PluginsSortByStatus">За станом</string>
+    <string name="PluginVersionValue">Версія %1$s</string>
+    <string name="PluginRequired">Потрібні плагіни</string>
+    <string name="PluginRequiredMissing">Не встановлено</string>
+    <string name="PluginRequiredVersion">Потрібна версія %1$s</string>
+    <string name="PluginRequiredDisabled">Встановлено, але вимкнено</string>
+    <string name="PluginRequiredOutdated">Версія %1$s, потрібна %2$s</string>
+    <string name="PluginRequiredDownload">Завантажити</string>
+    <string name="PluginRequiredUpdate">Оновити</string>
+    <string name="PluginRequiredInstalled">Встановлено</string>
 </resources>

@@ -183,4 +183,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Toque para carregar</string>
     <string name="MZChatsWidgetPlaceholderLoading">Carregando…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Prévia desativada</string>
+    <string name="EnableMarkdown">Ativar Markdown</string>
+    <string name="MZCrossAccountForwardDone">Encaminhado via %1$s</string>
+    <string name="MZCrossAccountForwardFailed">Não foi possível encaminhar via %1$s: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">as mensagens não chegaram à outra conta</string>
 </resources>

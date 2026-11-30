@@ -183,4 +183,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Жүктеу үшін түртіңіз</string>
     <string name="MZChatsWidgetPlaceholderLoading">Жүктелуде…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Алдын ала қарау өшірулі</string>
+    <string name="EnableMarkdown">Markdown қосу</string>
+    <string name="MZCrossAccountForwardDone">%1$s арқылы қайта жіберілді</string>
+    <string name="MZCrossAccountForwardFailed">%1$s арқылы қайта жіберу мүмкін болмады: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">хабарламалар басқа аккаунтқа жетпеді</string>
 </resources>

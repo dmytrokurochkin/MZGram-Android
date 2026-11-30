@@ -185,4 +185,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Торкніться, щоб завантажити</string>
     <string name="MZChatsWidgetPlaceholderLoading">Завантаження…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Попередній перегляд вимкнено</string>
+    <string name="EnableMarkdown">Увімкнути Markdown</string>
+    <string name="MZCrossAccountForwardDone">Переслано через %1$s</string>
+    <string name="MZCrossAccountForwardFailed">Не вдалося переслати через %1$s: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">повідомлення не дійшли до іншого акаунта</string>
 </resources>

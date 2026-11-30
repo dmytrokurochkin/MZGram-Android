@@ -4400,8 +4400,12 @@ public class AndroidUtilities {
     }
 
     public static boolean openForView(File f, String fileName, String mimeType, final Activity activity, Theme.ResourcesProvider resourcesProvider, boolean restrict) {
+        return openForView(f, fileName, mimeType, null, activity, resourcesProvider, restrict);
+    }
+
+    private static boolean openForView(File f, String fileName, String mimeType, MessageObject message, final Activity activity, Theme.ResourcesProvider resourcesProvider, boolean restrict) {
         if (f != null && f.exists()) {
-            if (org.mzgram.plugins.files.FilesControllerJava.dispatchOpenFile(f, fileName, mimeType, null, activity, null, UserConfig.selectedAccount)) {
+            if (org.mzgram.plugins.files.FilesControllerJava.dispatchOpenFile(f, fileName, mimeType, message, activity, null, message != null ? message.currentAccount : UserConfig.selectedAccount)) {
                 return true;
             }
             String realMimeType = null;
@@ -4462,7 +4466,7 @@ public class AndroidUtilities {
             f = FileLoader.getInstance(message.currentAccount).getPathToMessage(message.messageOwner);
         }
         String mimeType = message.type == MessageObject.TYPE_FILE || message.type == MessageObject.TYPE_TEXT ? message.getMimeType() : null;
-        return openForView(f, message.getFileName(), mimeType, activity, resourcesProvider, restrict);
+        return openForView(f, message.getFileName(), mimeType, message, activity, resourcesProvider, restrict);
     }
 
     public static boolean openForView(TLRPC.Document document, boolean forceCache, Activity activity) {

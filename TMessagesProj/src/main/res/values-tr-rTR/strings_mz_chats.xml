@@ -183,4 +183,8 @@
     <string name="MZChatsWidgetPlaceholderTap">Yüklemek için dokunun</string>
     <string name="MZChatsWidgetPlaceholderLoading">Yükleniyor…</string>
     <string name="MZChatsWidgetPlaceholderPreview">Önizleme kapalı</string>
+    <string name="EnableMarkdown">Markdown\'ı etkinleştir</string>
+    <string name="MZCrossAccountForwardDone">%1$s üzerinden iletildi</string>
+    <string name="MZCrossAccountForwardFailed">%1$s üzerinden iletilemedi: %2$s</string>
+    <string name="MZCrossAccountForwardNotDelivered">mesajlar diğer hesaba ulaşmadı</string>
 </resources>

@@ -276,7 +276,7 @@ import org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet;
 import org.telegram.ui.Components.Premium.PremiumGradient;
 import org.telegram.ui.Components.Premium.PremiumPreviewBottomSheet;
 import org.telegram.ui.Components.Premium.ProfilePremiumCell;
-import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
+import org.telegram.ui.Gifts.GiftRecipientSheet;
 import org.telegram.ui.Components.ProfileGalleryView;
 import org.telegram.ui.Components.ProfileGooeyView;
 import org.telegram.ui.Components.ProfileMusicView;
@@ -335,6 +335,7 @@ import org.telegram.ui.TON.TONIntroActivity;
 import org.telegram.ui.bots.AffiliateProgramFragment;
 import org.telegram.ui.bots.BotBiometry;
 import org.telegram.ui.bots.BotDownloads;
+import org.telegram.ui.bots.BotInvite;
 import org.telegram.ui.bots.BotLocation;
 import org.telegram.ui.bots.BotWebViewAttachedSheet;
 import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
@@ -570,6 +571,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private boolean ignoreScrollOnFullExpand = false;
 
     private float extraHeight;
+    private float headerTitlesAlpha = 1f;
     private float initialAnimationExtraHeight;
     private float avatarAnimationProgress;
 
@@ -751,6 +753,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int reportReactionRow;
     private int reportDividerRow;
     private int addToContactsRow;
+    private int inviteToBotRow;
+    private int inviteToBotDividerRow;
     private int addToGroupButtonRow;
     private int addToGroupInfoRow;
     private int premiumRow;
@@ -2453,6 +2457,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
+        if (miniPlayer != null) {
+            miniPlayer.setOffsetListener(null);
+        }
         if (sharedMediaLayout != null) {
             sharedMediaLayout.onDestroy();
         }
@@ -4539,6 +4546,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (BulletinFactory.canShowBulletin(ProfileActivity.this)) {
                     BulletinFactory.createBanBulletin(ProfileActivity.this, false).show();
                 }
+            } else if (position == inviteToBotRow) {
+                BotInvite.open(ProfileActivity.this, currentAccount, getMessagesController().getUser(userId));
             } else if (position == addToGroupButtonRow) {
                 try {
                     actionBar.getActionBarMenuOnItemClick().onItemClick(invite_to_group);
@@ -4862,7 +4871,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             } else if (position == businessRow) {
                 presentFragment(new PremiumPreviewFragment(PremiumPreviewFragment.FEATURES_BUSINESS, "settings"));
             } else if (position == premiumGiftingRow) {
-                UserSelectorBottomSheet.open(0, BirthdayController.getInstance(currentAccount).getState());
+                GiftRecipientSheet.open(BirthdayController.getInstance(currentAccount).getState());
             } else if (position == botPermissionLocation) {
                 if (botLocation != null) {
                     botLocation.setGranted(!botLocation.granted(), () -> {
@@ -5568,6 +5577,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
 
             @Override
+            protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
+                // the selection of the media hides the profile's titles, the buttons under them stay
+                if (headerTitlesAlpha < 1f && child != actionsView && child != musicView && child != balanceView) {
+                    if (headerTitlesAlpha <= 0f) {
+                        return false;
+                    }
+                    canvas.saveLayerAlpha(0, 0, getWidth(), getHeight(), (int) (0xFF * headerTitlesAlpha), Canvas.ALL_SAVE_FLAG);
+                    final boolean result = super.drawChild(canvas, child, drawingTime);
+                    canvas.restore();
+                    return result;
+                }
+                return super.drawChild(canvas, child, drawingTime);
+            }
+
+            @Override
             public boolean onInterceptTouchEvent(MotionEvent ev) {
                 return (customAvatarProgress == 0 && canvasButton != null && canvasButton.checkTouchEvent(ev)) || super.onInterceptTouchEvent(ev);
             }
@@ -6229,6 +6253,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             captureHeaderImage(avatarsBlurView, c, p, root);
         };
         setupHeaderGlass();
+        createMiniPlayer(context);
 
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
         return fragmentView;
@@ -6283,6 +6308,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             .translationY(0)
             .setDuration(180)
             .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
+            .setUpdateListener(a -> updateMiniPlayerPosition())
             .start();
     }
 
@@ -6294,7 +6320,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             .translationY(dp(69))
             .setDuration(180)
             .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
-            .withEndAction(() -> bottomButton2Container.setVisibility(View.GONE))
+            .setUpdateListener(a -> updateMiniPlayerPosition())
+            .withEndAction(() -> {
+                bottomButton2Container.setVisibility(View.GONE);
+                updateMiniPlayerPosition();
+            })
             .start();
 
         BulletinFactory.of(this)
@@ -6545,6 +6575,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         bottomButtonsContainer.setTranslationY(lerp(dp(60), 0, factor));
         bottomButtonsContainer.setAlpha(factor);
         bottomButtonsContainer.setVisibility(factor > 0 ? View.VISIBLE : View.INVISIBLE);
+        updateMiniPlayerPosition();
         final Bulletin bulletin = Bulletin.getVisibleBulletin();
         if (bulletin != null) {
             bulletin.updatePosition();
@@ -8418,7 +8449,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    /** The old action bar only keeps the geometry of the header; the selection of the media hides the profile's titles. */
+    /**
+     * The old action bar only keeps the geometry of the header; the selection of the media hides the profile's titles
+     * where they are under it, in the collapsed header: the expanded header stays.
+     */
     private void updateHeaderBar() {
         if (simpleActionBar == null) {
             return;
@@ -8426,9 +8460,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (actionBar != null && actionBar.getVisibility() != View.INVISIBLE) {
             actionBar.setVisibility(View.INVISIBLE);
         }
-        final float actionMode = simpleActionBar.getActionModeFactor();
-        if (avatarContainer2 != null && avatarContainer2.getAlpha() != 1f - actionMode) {
-            avatarContainer2.setAlpha(1f - actionMode);
+        final float alpha = 1f - simpleActionBar.getActionModeFactor() * (1f - calculateHeaderExtraDiff());
+        if (avatarContainer2 != null && headerTitlesAlpha != alpha) {
+            headerTitlesAlpha = alpha;
+            avatarContainer2.invalidate();
         }
     }
 
@@ -9090,6 +9125,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         final int newTop = (actionBar.getOccupyStatusBar() ? AndroidUtilities.statusBarHeight : 0) + ActionBar.getCurrentActionBarHeight();
         final float diff = calculateHeaderExtraDiff();
         boolean textMeasured = false;
+        updateHeaderBar();
 
         FrameLayout.LayoutParams layoutParams;
         if (listView != null && !openAnimationInProgress) {
@@ -10247,6 +10283,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        if (miniPlayer != null) {
+            miniPlayer.update(true);
+        }
         if (pendingInterfaceUpdateMask != 0) {
             final int mask = pendingInterfaceUpdateMask;
             pendingInterfaceUpdateMask = 0;
@@ -11364,6 +11403,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         infoAffiliateRow = -1;
         secretSettingsSectionRow = -1;
         bottomPaddingRow = -1;
+        inviteToBotRow = -1;
+        inviteToBotDividerRow = -1;
         addToGroupButtonRow = -1;
         addToGroupInfoRow = -1;
         infoStartRow = -1;
@@ -11655,6 +11696,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
 
                 boolean divider = false;
+                if (isBot && BotInvite.canInvite(user)) {
+                    // a card of its own, before the balances and Add to Group: the divider closes it
+                    inviteToBotRow = rowCount++;
+                    inviteToBotDividerRow = rowCount++;
+                }
                 if (user != null && user.bot) {
                     if (userInfo != null && userInfo.can_view_revenue && BotStarsController.getInstance(currentAccount).getTONBalance(userId) > 0) {
                         botTonBalanceRow = rowCount++;
@@ -11994,8 +12040,19 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             MediaController.getInstance().currentSavedMusicList = savedMusicList;
             MediaController.getInstance().getPlaylist().clear();
             MediaController.getInstance().getPlaylist().addAll(savedMusicList.list);
-            if (!sameList) MediaController.getInstance().playMessage(savedMusicList.list.get(0));
-            showDialog(org.mzgram.player.Md3Player.create(getContext(), getResourceProvider()));
+            final boolean started = !sameList && MediaController.getInstance().playMessage(savedMusicList.list.get(0));
+            if (!org.mzgram.player.Md3Player.miniEnabled() || !sameList && !started) {
+                showDialog(org.mzgram.player.Md3Player.create(getContext(), getResourceProvider()));
+                return;
+            }
+            if (!sameList) {
+                return;
+            }
+            if (MediaController.getInstance().isMessagePaused()) {
+                MediaController.getInstance().playMessage(playingMessage);
+                return;
+            }
+            org.mzgram.player.Md3Player.open(this, getMiniPlayerTransitionSource());
         }
     }
 
@@ -13328,7 +13385,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void createCustomForumTabsItem() {
-        var customForumTabsPopupWrapper = new CustomForumTabsPopupWrapper(ProfileActivity.this, otherItem.getPopupLayout().getSwipeBack(), -chatId, getResourceProvider());
+        var customForumTabsPopupWrapper = new CustomForumTabsPopupWrapper(ProfileActivity.this, otherItem.getPopupLayout().getSwipeBack(), -chatId, getResourceProvider(), otherItem::toggleSubMenu);
         otherItem.addSwipeBackItem(R.drawable.msg_topics, null, LocaleController.getString(R.string.Topics), customForumTabsPopupWrapper.windowLayout);
     }
 
@@ -14814,6 +14871,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         textCell.getImageView().setPadding(0, 0, 0, AndroidUtilities.dp(8));
                         textCell.setImageLeft(12);
                         setAvatarCell = textCell;
+                    } else if (position == inviteToBotRow) {
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.BotInviteToBot), R.drawable.msg_contact_add, false);
+                        textCell.setColors(Theme.key_windowBackgroundWhiteBlueIcon, Theme.key_windowBackgroundWhiteBlueButton);
                     } else if (position == addToGroupButtonRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.AddToGroupOrChannel), R.drawable.msg_groups_create, false);
                     } else if (position == premiumRow) {
@@ -14919,7 +14979,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         TLObject obj = getMessagesController().getUserOrChat(did);
                         TL_bots.BotVerification bot_verification = userInfo != null ? userInfo.bot_verification : chatInfo != null ? chatInfo.bot_verification : null;
                         Long bot_manager_id = userInfo != null && TLObject.hasFlag(userInfo.flags2, TLObject.FLAG_25) ? userInfo.bot_manager_id : null;
-                        if (botAppRow >= 0 || bot_verification != null || bot_manager_id != null) {
+                        final TLRPC.PeerSettings peerSettings = userInfo != null ? userInfo.settings : null;
+                        final TLRPC.User invitedByUser = peerSettings != null && peerSettings.bot_inviter_id != 0 ? getMessagesController().getUser(peerSettings.bot_inviter_id) : null;
+                        final TLRPC.User ownerUser = peerSettings != null && peerSettings.bot_owner_id != 0 ? getMessagesController().getUser(peerSettings.bot_owner_id) : null;
+                        if (botAppRow >= 0 || bot_verification != null || bot_manager_id != null || invitedByUser != null || ownerUser != null) {
                             cell.setFixedSize(0);
                             final TLRPC.User user = getMessagesController().getUser(userId);
                             final boolean botOwner = user != null && user.bot && user.bot_can_edit;
@@ -14975,6 +15038,30 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                         formatString(R.string.ProfileBotManagedBy, UserObject.getPublicUsername(manager)),
                                         Theme.key_chat_messageLinkIn, ProfileActivity.this.resourcesProvider,
                                         () -> presentFragment(ProfileActivity.of(bot_manager_id))
+                                    ));
+                                }
+                            }
+                            if (invitedByUser != null || ownerUser != null) {
+                                if (sb.length() > 0) {
+                                    sb.append("\n\n");
+                                }
+                                if (invitedByUser != null) {
+                                    final long inviterId = invitedByUser.id;
+                                    sb.append(AndroidUtilities.replaceSingleLinkKey(
+                                        formatString(R.string.ProfileBotInvitedBy, UserObject.getUserName(invitedByUser)),
+                                        Theme.key_chat_messageLinkIn, ProfileActivity.this.resourcesProvider,
+                                        () -> presentFragment(ProfileActivity.of(inviterId))
+                                    ));
+                                }
+                                if (ownerUser != null) {
+                                    if (invitedByUser != null) {
+                                        sb.append("\n");
+                                    }
+                                    final long ownerId = ownerUser.id;
+                                    sb.append(AndroidUtilities.replaceSingleLinkKey(
+                                        formatString(R.string.ProfileBotCurrentOwner, UserObject.getUserName(ownerUser)),
+                                        Theme.key_chat_messageLinkIn, ProfileActivity.this.resourcesProvider,
+                                        () -> presentFragment(ProfileActivity.of(ownerId))
                                     ));
                                 }
                             }
@@ -15287,7 +15374,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     position == languageRow || position == dataRow || position == chatRow ||
                     position == questionRow || position == devicesRow || position == filtersRow ||
                     position == faqRow || position == policyRow || position == sendLogsRow || position == sendLastLogsRow ||
-                    position == clearLogsRow || position == switchBackendRow || position == setAvatarRow || position == addToGroupButtonRow ||
+                    position == clearLogsRow || position == switchBackendRow || position == setAvatarRow || position == addToGroupButtonRow || position == inviteToBotRow ||
                     position == addToContactsRow || position == liteModeRow || position == premiumGiftingRow || position == businessRow ||
                     position == botStarsBalanceRow || position == botTonBalanceRow || position == channelBalanceRow || position == botPermissionLocation ||
                     position == botPermissionBiometry || position == botPermissionEmojiStatus || position == tonRow
@@ -15302,7 +15389,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             } else if (position == lastSectionRow || position == membersSectionRow || position == linkedCommunityDividerRow ||
                     position == secretSettingsSectionRow || position == settingsSectionRow || position == devicesSectionRow ||
                     position == helpSectionCell || position == setAvatarSectionRow || position == passwordSuggestionSectionRow ||
-                    position == phoneSuggestionSectionRow || position == premiumSectionsRow || position == reportDividerRow ||
+                    position == phoneSuggestionSectionRow || position == premiumSectionsRow || position == reportDividerRow || position == inviteToBotDividerRow ||
                     position == channelDividerRow || position == graceSuggestionSectionRow || position == balanceDividerRow ||
                     position == botPermissionsDivider || position == channelBalanceSectionRow || position == unofficialSecurityRiskDividerRow || position == musicCardSectionRow
             ) {
@@ -16820,6 +16907,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, channelBalanceSectionRow, sparseIntArray);
             put(++pointer, sharedMediaRow, sparseIntArray);
             put(++pointer, unblockRow, sparseIntArray);
+            put(++pointer, inviteToBotRow, sparseIntArray);
+            put(++pointer, inviteToBotDividerRow, sparseIntArray);
             put(++pointer, addToGroupButtonRow, sparseIntArray);
             put(++pointer, addToGroupInfoRow, sparseIntArray);
             put(++pointer, joinRow, sparseIntArray);
@@ -17962,6 +18051,58 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int additionFloatingButtonOffset;
     private int navigationBarHeight;
     private int miniPlayerPadding;
+    private org.mzgram.player.PlayerMiniView miniPlayer;
+
+    private void createMiniPlayer(Context context) {
+        if (hasMainTabs || inPreviewMode || contentView == null) {
+            miniPlayer = null;
+            return;
+        }
+        miniPlayer = new org.mzgram.player.PlayerMiniView(context, this, resourcesProvider);
+        miniPlayer.setBottomOnly(true);
+        miniPlayer.setOffsetListener(this::onMiniPlayerOffsetChanged);
+        final FrameLayout.LayoutParams lp = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, org.mzgram.player.PlayerMiniView.HEIGHT_DP + 16, Gravity.BOTTOM);
+        contentView.addView(miniPlayer, lp);
+        updateMiniPlayerPosition();
+        miniPlayer.update(false);
+    }
+
+    private void updateMiniPlayerPosition() {
+        if (miniPlayer == null) {
+            return;
+        }
+        float offset = navigationBarHeight;
+        if (bottomButtonsContainer != null && bottomButtonsContainer.getParent() == contentView && bottomButtonsContainer.getVisibility() == View.VISIBLE) {
+            offset = Math.max(offset, navigationBarHeight + additionFloatingButtonOffset + dp(60) * bottomButtonsContainer.getAlpha());
+        }
+        if (bottomButton2Container != null && bottomButton2Container.getVisibility() == View.VISIBLE) {
+            offset = Math.max(offset, bottomButton2Container.getHeight() - bottomButton2Container.getTranslationY());
+        }
+        miniPlayer.setHostPosition(-offset, 1f);
+    }
+
+    private void onMiniPlayerOffsetChanged() {
+        if (miniPlayer == null) {
+            return;
+        }
+        setMiniPlayerInset(miniPlayer.getVisibleOffset(), miniPlayer.getTargetOffset(false));
+        updateGiftsButtonOffset();
+    }
+
+    private void updateGiftsButtonOffset() {
+        if (sharedMediaLayout == null || sharedMediaLayout.giftsContainer == null) {
+            return;
+        }
+        final int miniPlayerOffset = miniPlayer != null ? miniPlayer.getTargetOffset(false) : 0;
+        sharedMediaLayout.giftsContainer.setButtonOffset(navigationBarHeight + additionFloatingButtonOffset + miniPlayerOffset);
+    }
+
+    private org.mzgram.player.PlayerMiniView getMiniPlayerTransitionSource() {
+        if (miniPlayer != null && miniPlayer.canTransition()) {
+            return miniPlayer;
+        }
+        return hasMainTabs ? org.mzgram.player.PlayerMiniView.findTransitionSource(getParentActivity()) : null;
+    }
 
     @Override
     public void setMiniPlayerInset(float inset, int padding) {
@@ -17991,10 +18132,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (sharedMediaLayout != null) {
             applyPagesInsets();
 
-            if (sharedMediaLayout.giftsContainer != null) {
-                sharedMediaLayout.giftsContainer.setButtonOffset(navigationBarHeight + additionFloatingButtonOffset);
-            }
+            updateGiftsButtonOffset();
         }
+        updateMiniPlayerPosition();
 
         // listView.setPadding(0, 0, 0, navigationBarHeight + additionNavigationBarHeight);
         return WindowInsetsCompat.CONSUMED;

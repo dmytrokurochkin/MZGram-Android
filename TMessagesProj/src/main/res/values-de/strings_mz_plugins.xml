@@ -188,4 +188,20 @@
     <string name="PluginsImportInvalid">Diese Datei ist keine Plugin-Sicherung</string>
     <string name="PluginsRetryHooks">Hooks erneut versuchen</string>
     <string name="PluginsHooksBrokenInfo">Die App ist beim Start der Hook-Engine zweimal abgestürzt, daher wurden Plugin-Hooks abgeschaltet. Tippe, um es erneut zu versuchen – wirkt nach einem Neustart.</string>
+    <string name="PluginsInstalledOpenSettings">Einstellungen</string>
+    <string name="PluginsNewBadge">Neu</string>
+    <string name="PluginsSort">Sortieren</string>
+    <string name="PluginsSortByName">Nach Name</string>
+    <string name="PluginsSortByInstallDate">Nach Installationsdatum</string>
+    <string name="PluginsSortBySize">Nach Größe</string>
+    <string name="PluginsSortByStatus">Nach Status</string>
+    <string name="PluginVersionValue">Version %1$s</string>
+    <string name="PluginRequired">Benötigte Plugins</string>
+    <string name="PluginRequiredMissing">Nicht installiert</string>
+    <string name="PluginRequiredVersion">Benötigt Version %1$s</string>
+    <string name="PluginRequiredDisabled">Installiert, aber deaktiviert</string>
+    <string name="PluginRequiredOutdated">Version %1$s, benötigt %2$s</string>
+    <string name="PluginRequiredDownload">Herunterladen</string>
+    <string name="PluginRequiredUpdate">Aktualisieren</string>
+    <string name="PluginRequiredInstalled">Installiert</string>
 </resources>

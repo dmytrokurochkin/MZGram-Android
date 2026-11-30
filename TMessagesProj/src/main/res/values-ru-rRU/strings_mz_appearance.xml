@@ -28,6 +28,9 @@
     <string name="MZAppearanceTabTitleStyleTextWithIcons">Названия с иконками</string>
     <string name="MZAppearanceTabCounter">Счётчик уведомлений</string>
     <string name="MZAppearanceHideAllChats">Скрыть вкладку «%1$s»</string>
+    <string name="MZAppearanceLocalPremiumFolderIcons">Разрешить премиум-эмодзи для папок</string>
+    <string name="MZLocalFolderIconChoose">Выбрать свой эмодзи</string>
+    <string name="MZLocalFolderIconDeviceOnly">Значки папок с выбранными эмодзи видны только на этом устройстве.</string>
     <string name="MZAppearanceFoldersInfo">Иконки папок синхронизируются с вашим аккаунтом.</string>
 
     <string name="MZAppearanceNavigation">Навигация</string>
@@ -111,6 +114,7 @@
     <string name="MZAppearanceNewChatHeaderStyle">Шапка чата</string>
     <string name="MZAppearanceNewNavigationBarStyle">Панель навигации</string>
     <string name="MZAppearanceM3ListItems">Элементы списков</string>
+    <string name="MZAppearanceMd3QrScanner">QR-код и сканер MD3</string>
     <string name="MZAppearanceIosDesign" translatable="false">iOS Design</string>
     <string name="MZAppearanceIosNavigationBarStyle">Панель навигации</string>
     <string name="MZAppearanceIosChatHeader">Шапка чата в стиле iOS</string>

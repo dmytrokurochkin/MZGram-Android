@@ -21,6 +21,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.LiteMode;
+import org.telegram.messenger.UserConfig;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.TextCell;
@@ -115,6 +116,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
     private int md3DialogsRow = -1;
     private int md3BarsRow = -1;
     private int md3InputRow = -1;
+    private int md3QrScannerRow;
     private boolean md3Expanded;
     private int headerHeaderRow = -1;
     private int headerStyleRow = -1;
@@ -135,6 +137,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
     private int tabTitleStyleRow;
     private int startupFolderRow;
     private int tabCounterRow;
+    private int localPremiumFolderIconsRow;
     private int foldersDividerRow;
 
     // Links
@@ -194,6 +197,8 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         tabTitleStyleRow = addRow("tabTitleStyle");
         startupFolderRow = getMessagesController().getDialogFilters().size() > 1 ? addRow("startupFolder") : -1;
         tabCounterRow = addRow("tabCounter");
+        // MZGram: not offered. It unlocks a Premium feature on this device, and MZGram has no local Premium.
+        localPremiumFolderIconsRow = -1;
         foldersDividerRow = addRow();
 
         linksHeaderRow = addRow("linksHeader");
@@ -222,9 +227,10 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
             md3ListItemsRow = addRow("md3ListItems");
             md3PlayerRow = addRow("md3Player");
             md3MiniPlayerRow = addRow("md3MiniPlayer");
+            md3QrScannerRow = addRow("md3QrScanner");
         } else {
             md3LoadingRow = md3SliderRow = md3SwitchRow = md3ChatHeaderRow = md3NavBarRow = md3ListItemsRow = -1;
-            md3PlayerRow = md3MiniPlayerRow = -1;
+            md3PlayerRow = md3MiniPlayerRow = md3QrScannerRow = -1;
             md3SurfacesRow = md3DialogsRow = md3BarsRow = md3InputRow = -1;
         }
         iosGroupRow = addRow("iosStyles");
@@ -795,6 +801,10 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
             AppearanceConfig.md3MiniPlayer.setConfigBool(!AppearanceConfig.md3MiniPlayer.Bool());
             rebuildAllAndSelf(view, AppearanceConfig.md3MiniPlayer.Bool());
             return;
+        } else if (position == md3QrScannerRow) {
+            AppearanceConfig.md3QrScanner.setConfigBool(!AppearanceConfig.md3QrScanner.Bool());
+            rebuildAllAndSelf(view, AppearanceConfig.md3QrScanner.Bool());
+            return;
         } else if (position == iosGroupRow) {
             iosExpanded = !iosExpanded;
             rebuildRowsAndNotify();
@@ -958,6 +968,8 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
             rebuild = true;
         } else if (position == senderMiniAvatarsRow) {
             item = AppearanceConfig.senderMiniAvatars;
+        } else if (position == localPremiumFolderIconsRow) {
+            item = AppearanceConfig.localPremiumFolderIcons;
         }
 
         if (item == null) {
@@ -965,6 +977,14 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         }
 
         boolean value = item.toggleConfigBool();
+        if (position == localPremiumFolderIconsRow) {
+            for (int account = 0; account < UserConfig.MAX_ACCOUNT_COUNT; account++) {
+                if (UserConfig.isValidAccount(account)) {
+                    NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.localFolderIconsChanged);
+                }
+            }
+            notifyRow(foldersDividerRow);
+        }
         if (clearTypefaces) {
             AndroidUtilities.clearTypefaceCache();
         }
@@ -1100,6 +1120,9 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                         cell.setTextAndCheck(getString(R.string.MZAppearanceSingleCornerRadius), AppearanceConfig.singleCornerRadius.Bool(), false);
                     } else if (position == forceSnowRow) {
                         cell.setTextAndValueAndCheck(getString(R.string.MZAppearanceForceSnow), getString(R.string.MZAppearanceForceSnowInfo), CoreConfig.actionBarDecoration.Int() == 1, true, true);
+                    } else if (position == localPremiumFolderIconsRow) {
+                        cell.setTextAndCheck(getString(R.string.MZAppearanceLocalPremiumFolderIcons),
+                                AppearanceConfig.localPremiumFolderIcons(), false);
                     } else if (position == senderMiniAvatarsRow) {
                         cell.setTextAndValueAndCheck(getString(R.string.MZAppearanceSenderMiniAvatars),
                                 getString(R.string.MZAppearanceSenderMiniAvatarsInfo), AppearanceConfig.senderMiniAvatars.Bool(), true, false);
@@ -1161,7 +1184,10 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                                 AppearanceConfig.md3Player.Bool(), true, true);
                     } else if (position == md3MiniPlayerRow) {
                         cell.setText(getString(R.string.MZAppearanceMd3MiniPlayer), "",
-                                AppearanceConfig.md3MiniPlayer.Bool(), false, true);
+                                AppearanceConfig.md3MiniPlayer.Bool(), true, true);
+                    } else if (position == md3QrScannerRow) {
+                        cell.setText(getString(R.string.MZAppearanceMd3QrScanner), "",
+                                AppearanceConfig.md3QrScanner.Bool(), false, true);
                     } else if (position == iosNavBarRow) {
                         cell.setText(getString(R.string.MZAppearanceIosNavigationBarStyle), "",
                                 AppearanceConfig.iosNavigationBarStyle.Bool(), true, true);
@@ -1196,7 +1222,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                         String[] v = {getString(R.string.MZAppearanceTabCounterAll),
                                 getString(R.string.MZAppearanceTabCounterUnmuted),
                                 getString(R.string.MZAppearanceTabCounterOff)};
-                        cell.setTextAndValue(getString(R.string.MZAppearanceTabCounter), v[clamp(ExtConfig.INSTANCE.getIgnoreUnreadCount().Int(), v.length)], false);
+                        cell.setTextAndValue(getString(R.string.MZAppearanceTabCounter), v[clamp(ExtConfig.INSTANCE.getIgnoreUnreadCount().Int(), v.length)], true);
                     } else if (position == titleTextRow) {
                         CharSequence[] v = titleTextOptions();
                         int titleText = clamp(AppearanceConfig.titleText.Int(), v.length);
@@ -1245,7 +1271,8 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                     } else if (position == chatListDividerRow) {
                         cell.setText(getString(R.string.MZAppearanceChatListInfo));
                     } else if (position == foldersDividerRow) {
-                        cell.setText(getString(R.string.MZAppearanceFoldersInfo));
+                        cell.setText(getString(AppearanceConfig.localPremiumFolderIcons()
+                                ? R.string.MZLocalFolderIconDeviceOnly : R.string.MZAppearanceFoldersInfo));
                     } else if (position == headerDividerRow) {
                         cell.setText(getString(R.string.MZHeaderInfo));
                     } else {
@@ -1305,6 +1332,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                     || position == md3PlayerRow || position == md3MiniPlayerRow
                     || position == md3SurfacesRow || position == md3DialogsRow || position == md3BarsRow
                     || position == md3InputRow
+                    || position == md3QrScannerRow
                     || position == iosNavBarRow || position == iosChatHeaderRow) {
                 return TYPE_ROUND_CHECK;
             } else if (position == dividerStyleRow || position == glassOutlineRow
@@ -1318,7 +1346,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         }
     }
 
-    private static final int MD3_STYLE_COUNT = 12;
+    private static final int MD3_STYLE_COUNT = 13;
     private static final int STYLE_MD3 = 2;
 
     private static final int SWITCH_STYLE_M3 = org.telegram.ui.Components.Switch.SWITCH_STYLE_M3;
@@ -1345,6 +1373,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         if (AppearanceConfig.materialDialogs.Bool()) n++;
         if (AppearanceConfig.materialBars.Bool()) n++;
         if (AppearanceConfig.materialInput.Bool()) n++;
+        if (AppearanceConfig.md3QrScanner.Bool()) n++;
         return n;
     }
 
@@ -1410,6 +1439,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         AppearanceConfig.materialDialogs.setConfigBool(enable);
         AppearanceConfig.materialBars.setConfigBool(enable);
         AppearanceConfig.materialInput.setConfigBool(enable);
+        AppearanceConfig.md3QrScanner.setConfigBool(enable);
         onM3ListItemsChanged();
         if (enable) {
             AppearanceConfig.iosNavigationBarStyle.setConfigBool(false);

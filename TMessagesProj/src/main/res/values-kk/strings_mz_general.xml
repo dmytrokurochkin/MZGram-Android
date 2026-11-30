@@ -257,4 +257,8 @@
     <string name="MZGuideHowPlugins">Плагин қосу</string>
     <string name="MZGuideHowLanguage">Тілді өзгерту</string>
     <string name="MZGuideHowUpdate">MZGram-ды жаңарту</string>
+    <string name="MZQrNotFoundInImage">Бұл суретте QR-код жоқ</string>
+    <string name="MZClearIncompleteDownloads">Аяқталмаған жүктеулерді тазалау</string>
+    <string name="MZClearIncompleteDownloadsTitle">Аяқталмаған жүктеулерді тазалау керек пе?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Белсенді және кідіртілген жүктеулер тоқтатылып, олардың аяқталмаған файлдары жойылады.</string>
 </resources>

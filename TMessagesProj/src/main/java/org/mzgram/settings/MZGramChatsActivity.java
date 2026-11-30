@@ -5,9 +5,13 @@ import static org.telegram.messenger.LocaleController.getString;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,6 +67,7 @@ import kotlin.Unit;
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.config.ConfigItem;
 import org.mzgram.core.helpers.AppRestartHelper;
+import org.mzgram.core.helpers.PopupHelper;
 import org.mzgram.core.helpers.TranscribeHelper;
 import org.mzgram.core.settings.BaseCoreSettingsActivity;
 import org.mzgram.core.ui.PopupBuilder;
@@ -260,9 +265,6 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private int actionBarForwardRow = -1;
     private int premiumElementsGroupRow = -1;
     private int premiumEmojiStatusRow = -1;
-    private int premiumEmojiInRepliesRow = -1;
-    private int premiumColorsInRepliesRow = -1;
-    private int premiumWallpapersRow = -1;
     private int premiumVideoAvatarsRow = -1;
     private int premiumStarReactionsRow = -1;
     private int premiumStickerEffectsRow = -1;
@@ -354,6 +356,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private int geminiApiKeyRow = -1;
     private int openAiCredentialsRow = -1;
     private int voskModelsRow = -1;
+    private int systemSttServiceRow = -1;
+    private List<ResolveInfo> cachedSttServices;
     private int transcribeDividerRow = -1;
 
     private int hidingChatListHeaderRow = -1;
@@ -389,6 +393,12 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         if (screen == SCREEN_HIDING) {
             AppearanceConfig.ensureLoaded();
         }
+    }
+
+    @Override
+    public void onFragmentDestroy() {
+        DoubleTapCell.SetReactionCell.dismissPopup();
+        super.onFragmentDestroy();
     }
 
     @Override
@@ -716,6 +726,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 ? addRow("transcribeProviderOpenAI", "TranscribeProviderOpenAI") : -1;
         voskModelsRow = ExtConfig.INSTANCE.getTranscribeProvider().Int() == TranscribeHelper.TRANSCRIBE_VOSK
                 ? addRow("voskModels", "VoskModelsShort") : -1;
+        systemSttServiceRow = ExtConfig.INSTANCE.getTranscribeProvider().Int() == TranscribeHelper.TRANSCRIBE_SYSTEM
+                ? addRow("systemSttService", "SystemSttService") : -1;
         transcribeDividerRow = addRow();
     }
 
@@ -766,21 +778,17 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         premiumElementsGroupRow = addRow("premiumElements", "PremiumElements");
         if (premiumElementsExpanded) {
             premiumEmojiStatusRow = addRow();
-            premiumEmojiInRepliesRow = addRow();
-            premiumColorsInRepliesRow = addRow();
-            premiumWallpapersRow = addRow();
             premiumVideoAvatarsRow = addRow();
             premiumStarReactionsRow = addRow();
             premiumStickerEffectsRow = addRow();
             premiumBoostsRow = addRow();
         } else {
-            premiumEmojiStatusRow = premiumEmojiInRepliesRow = premiumColorsInRepliesRow = premiumWallpapersRow = -1;
-            premiumVideoAvatarsRow = premiumStarReactionsRow = premiumStickerEffectsRow = premiumBoostsRow = -1;
+            premiumEmojiStatusRow = premiumVideoAvatarsRow = premiumStarReactionsRow = premiumStickerEffectsRow = premiumBoostsRow = -1;
         }
         hidingAiDividerRow = addRow();
 
         hidingSettingsHeaderRow = addRow("hidingSettingsHeader");
-        hideSettingsGroupRow = addRow("hideSettingsSections", "HideRowWallet", "HideRowPremium", "HideRowStars", "HideRowEarnings", "HideRowBusiness", "HideRowGift", "HideRowAsk", "HideRowFaq", "HideRowFeatures", "HideRowPolicy");
+        hideSettingsGroupRow = addRow("hideSettingsSections", "HideAccountsSection", "HideRowWallet", "HideRowPremium", "HideRowStars", "HideRowEarnings", "HideRowBusiness", "HideRowGift", "HideRowAsk", "HideRowFaq", "HideRowFeatures", "HideRowPolicy");
         if (hideSettingsExpanded) {
             final ConfigItem[] hideItems = HiddenSettingsRows.items();
             for (int i = 0; i < hideSettingsRows.length; i++) {
@@ -1257,9 +1265,6 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private static ConfigItem[] premiumElementItems() {
         return new ConfigItem[]{
                 ExtConfig.INSTANCE.getPremiumItemEmojiStatus(),
-                ExtConfig.INSTANCE.getPremiumItemEmojiInReplies(),
-                ExtConfig.INSTANCE.getPremiumItemCustomColorInReplies(),
-                ExtConfig.INSTANCE.getPremiumItemCustomWallpaper(),
                 ExtConfig.INSTANCE.getPremiumItemVideoAvatar(),
                 ExtConfig.INSTANCE.getPremiumItemStarInReactions(),
                 ExtConfig.INSTANCE.getPremiumItemStickerEffects(),
@@ -1553,8 +1558,67 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 getString(R.string.TranscribeProviderWorkersAI),
                 getString(R.string.TranscribeProviderGemini),
                 getString(R.string.TranscribeProviderOpenAI),
-                getString(R.string.TranscribeProviderVosk)
+                getString(R.string.TranscribeProviderVosk),
+                getString(R.string.TranscribeProviderSystem)
         };
+    }
+
+    private List<ResolveInfo> getInstalledSttServices(Context context) {
+        if (cachedSttServices == null) {
+            cachedSttServices = org.mzgram.speech.SystemSttTranscriber.getInstalledServices(context);
+        }
+        return cachedSttServices;
+    }
+
+    private void showSystemSttServiceDialog() {
+        Context context = getParentActivity();
+        if (context == null) return;
+        PackageManager pm = context.getPackageManager();
+        cachedSttServices = null;
+        List<ResolveInfo> services = getInstalledSttServices(context);
+        ArrayList<CharSequence> names = new ArrayList<>();
+        List<String> values = new ArrayList<>();
+
+        names.add(getString(R.string.SystemSttServiceDefault));
+        values.add("");
+
+        String currentService = ExtConfig.INSTANCE.getTranscribeProviderSystemService().String();
+        int selectedIndex = 0;
+
+        for (int i = 0; i < services.size(); i++) {
+            ResolveInfo info = services.get(i);
+            String label = info.loadLabel(pm).toString();
+            String comp = new ComponentName(info.serviceInfo.packageName, info.serviceInfo.name).flattenToString();
+            names.add(label);
+            values.add(comp);
+            if (comp.equals(currentService)) {
+                selectedIndex = i + 1;
+            }
+        }
+
+        PopupHelper.show(names, getString(R.string.SystemSttService), selectedIndex, context, which -> {
+            ExtConfig.INSTANCE.getTranscribeProviderSystemService().setConfigString(values.get(which));
+            reloadList();
+        }, getResourceProvider());
+    }
+
+    private String getSystemSttServiceLabel() {
+        String current = ExtConfig.INSTANCE.getTranscribeProviderSystemService().String();
+        if (TextUtils.isEmpty(current)) {
+            return getString(R.string.SystemSttServiceDefault);
+        }
+        Context context = getParentActivity();
+        if (context != null) {
+            PackageManager pm = context.getPackageManager();
+            List<ResolveInfo> services = getInstalledSttServices(context);
+            for (ResolveInfo info : services) {
+                String comp = new ComponentName(info.serviceInfo.packageName, info.serviceInfo.name).flattenToString();
+                if (comp.equals(current)) {
+                    return info.loadLabel(pm).toString();
+                }
+            }
+        }
+        return current;
     }
 
     private CharSequence[] cameraTypeOptions() {
@@ -1934,6 +1998,9 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         } else if (position == voskModelsRow) {
             presentFragment(new org.mzgram.speech.VoskSettingsActivity());
             return;
+        } else if (position == systemSttServiceRow) {
+            showSystemSttServiceDialog();
+            return;
         }
 
         if (position == tapToSwitchRecordRow) {
@@ -2082,8 +2149,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             return extendedSettingsGroupRow;
         } else if (position == pauseVideoRow || position == pauseVoiceRow || position == pauseRoundRow) {
             return pauseGroupRow;
-        } else if (position == premiumEmojiStatusRow || position == premiumEmojiInRepliesRow
-                || position == premiumColorsInRepliesRow || position == premiumWallpapersRow
+        } else if (position == premiumEmojiStatusRow
                 || position == premiumVideoAvatarsRow || position == premiumStarReactionsRow
                 || position == premiumStickerEffectsRow || position == premiumBoostsRow) {
             return premiumElementsGroupRow;
@@ -2242,9 +2308,6 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         if (position == hideBotOpenButtonRow) return ExtConfig.INSTANCE.getDisableBotOpenButton();
         if (position == rememberAllRepliesRow) return CoreConfig.rememberAllBackMessages;
         if (position == premiumEmojiStatusRow) return ExtConfig.INSTANCE.getPremiumItemEmojiStatus();
-        if (position == premiumEmojiInRepliesRow) return ExtConfig.INSTANCE.getPremiumItemEmojiInReplies();
-        if (position == premiumColorsInRepliesRow) return ExtConfig.INSTANCE.getPremiumItemCustomColorInReplies();
-        if (position == premiumWallpapersRow) return ExtConfig.INSTANCE.getPremiumItemCustomWallpaper();
         if (position == premiumVideoAvatarsRow) return ExtConfig.INSTANCE.getPremiumItemVideoAvatar();
         if (position == premiumStarReactionsRow) return ExtConfig.INSTANCE.getPremiumItemStarInReactions();
         if (position == premiumStickerEffectsRow) return ExtConfig.INSTANCE.getPremiumItemStickerEffects();
@@ -2798,12 +2861,6 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 cell.setText(getString(R.string.MZChatsPauseRound), "", ChatsConfig.pauseOnMinimizeRound.Bool(), false, true);
             } else if (position == premiumEmojiStatusRow) {
                 cell.setText(getString(R.string.PremiumItemEmojiStatus), "", ExtConfig.INSTANCE.getPremiumItemEmojiStatus().Bool(), true, true);
-            } else if (position == premiumEmojiInRepliesRow) {
-                cell.setText(getString(R.string.PremiumItemEmojiInReplies), "", ExtConfig.INSTANCE.getPremiumItemEmojiInReplies().Bool(), true, true);
-            } else if (position == premiumColorsInRepliesRow) {
-                cell.setText(getString(R.string.PremiumItemCustomColorInReplies), "", ExtConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool(), true, true);
-            } else if (position == premiumWallpapersRow) {
-                cell.setText(getString(R.string.PremiumItemCustomWallpaper), "", ExtConfig.INSTANCE.getPremiumItemCustomWallpaper().Bool(), true, true);
             } else if (position == premiumVideoAvatarsRow) {
                 cell.setText(getString(R.string.PremiumItemVideoAvatar), "", ExtConfig.INSTANCE.getPremiumItemVideoAvatar().Bool(), true, true);
             } else if (position == premiumStarReactionsRow) {
@@ -3083,11 +3140,13 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 cell.setText(getString(R.string.CloudflareCredentials), true);
             } else if (position == geminiApiKeyRow) {
                 cell.setText(getString(R.string.LlmProviderGeminiKey),
-                        openAiCredentialsRow != -1 || voskModelsRow != -1);
+                        openAiCredentialsRow != -1 || voskModelsRow != -1 || systemSttServiceRow != -1);
             } else if (position == openAiCredentialsRow) {
                 cell.setText(getString(R.string.TranscribeProviderOpenAI), false);
             } else if (position == voskModelsRow) {
                 cell.setText(getString(R.string.VoskModelsShort), false);
+            } else if (position == systemSttServiceRow) {
+                cell.setTextAndValue(getString(R.string.SystemSttService), getSystemSttServiceLabel(), false);
             } else if (position == hideStoriesRow) {
                 cell.setTextAndValue(getString(R.string.MZAppearanceStories), storiesOptions()[storiesIndex()], true);
             }
@@ -3196,6 +3255,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                     || position == openLinkConfirmationRow || position == transcribeProviderRow
                     || position == cloudflareCredentialsRow || position == geminiApiKeyRow
                     || position == openAiCredentialsRow || position == voskModelsRow
+                    || position == systemSttServiceRow
                     || position == textStyleRow || position == trackingFilterRow
                     || position == hideStoriesRow;
         }

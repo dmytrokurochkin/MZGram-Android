@@ -249,4 +249,8 @@
     <string name="MZGuideHowPlugins">Добавить плагины</string>
     <string name="MZGuideHowLanguage">Изменить язык</string>
     <string name="MZGuideHowUpdate">Обновить MZGram</string>
+    <string name="MZQrNotFoundInImage">QR-код на изображении не найден</string>
+    <string name="MZClearIncompleteDownloads">Очистить недокачанные файлы</string>
+    <string name="MZClearIncompleteDownloadsTitle">Очистить недокачанные файлы?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Активные и приостановленные загрузки будут отменены, а недокачанные файлы удалены.</string>
 </resources>

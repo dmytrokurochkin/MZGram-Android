@@ -41,6 +41,8 @@ _EXACT = {
         "org.mzgram.sdk.ai.ui.GenerateFromMessageBottomSheet",
     "org.mzgram.sdk.plugins.ui.components.InstallPluginBottomSheet":
         "org.mzgram.sdk.plugins.ui.components.InstallPluginBottomSheet",
+    "org.mzgram.sdk.plugins.utils.ClassProxy":
+        "org.mzgram.plugins.utils.ClassProxyFactory",
     "org.mzgram.sdk.utils.system.SystemUtils":
         "org.mzgram.sdk.utils.system.SystemUtils",
     "org.mzgram.sdk.utils.SystemUtils":

@@ -17,4 +17,9 @@
     <string name="TranscribeSetupAction">Ayarla</string>
     <string name="TranscribeSetupCredentials">STT kimlik bilgisi ayarlanmadı</string>
     <string name="TranscribeSetupVosk">Çevrimdışı model indirilmedi</string>
+    <string name="TranscribeProviderSystem">Sistem tanıma</string>
+    <string name="SystemSttService">Tanıma hizmeti</string>
+    <string name="SystemSttServiceDefault">Sistem varsayılanı</string>
+    <string name="SystemSttServiceNone">Tanıma hizmeti bulunamadı</string>
+    <string name="SystemSttRequiresAndroid13">Ses dosyalarının sistem tarafından tanınması Android 13 veya üstünü gerektirir</string>
 </resources>

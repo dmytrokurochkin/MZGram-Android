@@ -4507,6 +4507,17 @@ public class QrShareView extends View {
             c.drawPath(p, fill);
             return;
         }
+        if (QrGlass.isFlat()) {
+            QrGlass.applyFlatFill(fill, alpha);
+            c.drawPath(p, fill);
+            return;
+        }
+        if (org.mzgram.appearance.AppearanceConfig.md3QrScanner()) {
+            fill.setColor(light ? 0x1F000000 : 0x33FFFFFF);
+            fill.setAlpha((int) (Color.alpha(fill.getColor()) * alpha));
+            c.drawPath(p, fill);
+            return;
+        }
         c.save();
         c.clipPath(p);
         if (QrRender.hasEffects() && hasBlur(c)) {
@@ -4546,6 +4557,17 @@ public class QrShareView extends View {
             }
             fill.setColor(col);
             fill.setAlpha((int) (255 * Utilities.clamp01(alpha)));
+            c.drawRoundRect(r, radius, radius, fill);
+            return;
+        }
+        if (QrGlass.isFlat()) {
+            QrGlass.applyFlatFill(fill, alpha);
+            c.drawRoundRect(r, radius, radius, fill);
+            return;
+        }
+        if (org.mzgram.appearance.AppearanceConfig.md3QrScanner()) {
+            fill.setColor(light ? 0x1F000000 : 0x33FFFFFF);
+            fill.setAlpha((int) (Color.alpha(fill.getColor()) * alpha));
             c.drawRoundRect(r, radius, radius, fill);
             return;
         }

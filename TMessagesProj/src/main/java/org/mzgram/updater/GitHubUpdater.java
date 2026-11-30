@@ -45,6 +45,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import org.mzgram.core.helpers.remote.UpdateHelper;
+import org.mzgram.core.utils.HttpClient;
 import org.mzgram.ext.ExtConfig;
 
 public final class GitHubUpdater {
@@ -105,7 +106,8 @@ public final class GitHubUpdater {
         if (client == null) {
             synchronized (GitHubUpdater.class) {
                 if (client == null) {
-                    client = new OkHttpClient.Builder()
+                    client = HttpClient.INSTANCE.getInstance().newBuilder()
+                            .callTimeout(0, TimeUnit.SECONDS)
                             .connectTimeout(20, TimeUnit.SECONDS)
                             .readTimeout(60, TimeUnit.SECONDS)
                             .build();

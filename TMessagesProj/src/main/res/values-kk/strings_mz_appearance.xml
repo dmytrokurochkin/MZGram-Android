@@ -134,4 +134,5 @@
     <string name="MZStartupFolderSet">Іске қосқанда **%1$s** ашылады</string>
     <string name="MZStartupFolderReset">Іске қосқанда бірінші қалта ашылады</string>
     <string name="MZAppearanceIosDesign">iOS дизайны</string>
+    <string name="MZAppearanceMd3QrScanner">QR-код және сканер (MD3)</string>
 </resources>

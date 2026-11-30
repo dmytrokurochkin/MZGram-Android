@@ -54,7 +54,6 @@
     <string name="PluginsPythonSdkInfo">حزمة SDK مضمّنة في التطبيق، فلا حاجة إلى تنزيل أو تحديث أي شيء.</string>
     <string name="PluginsLinks">الروابط</string>
     <string name="PluginsDocumentation">التوثيق</string>
-    <string name="PluginsTrusted">الإضافات الموثوقة</string>
     <string name="PluginsPoweredBy">مدعوم بواسطة Chaquopy.</string>
     <string name="PluginsNotFound">لم يُعثر على إضافات</string>
     <string name="EnablePluginsEngine">تفعيل محرك الإضافات</string>
@@ -201,4 +200,20 @@
     <string name="PluginsDexLoaded">%1$s. تحمّله الإضافة وتشغّله؛ ما يستدعيه محسوب في الأذونات أدناه ومعلَّم بـ«DEX».</string>
     <string name="PluginsDexUnused">%1$s، لكن لا شيء في الإضافة يحمّله — هذه الشيفرة لا تعمل أبدًا.</string>
     <string name="PluginsDexClasses">الأصناف: %1$s</string>
+    <string name="PluginsInstalledOpenSettings">الإعدادات</string>
+    <string name="PluginsNewBadge">جديدة</string>
+    <string name="PluginsSort">الترتيب</string>
+    <string name="PluginsSortByName">حسب الاسم</string>
+    <string name="PluginsSortByInstallDate">حسب تاريخ التثبيت</string>
+    <string name="PluginsSortBySize">حسب الحجم</string>
+    <string name="PluginsSortByStatus">حسب الحالة</string>
+    <string name="PluginVersionValue">الإصدار %1$s</string>
+    <string name="PluginRequired">الإضافات المطلوبة</string>
+    <string name="PluginRequiredMissing">غير مثبّتة</string>
+    <string name="PluginRequiredVersion">يتطلب الإصدار %1$s</string>
+    <string name="PluginRequiredDisabled">مثبّتة لكنها معطّلة</string>
+    <string name="PluginRequiredOutdated">الإصدار %1$s، والمطلوب %2$s</string>
+    <string name="PluginRequiredDownload">تنزيل</string>
+    <string name="PluginRequiredUpdate">تحديث</string>
+    <string name="PluginRequiredInstalled">مثبّتة</string>
 </resources>

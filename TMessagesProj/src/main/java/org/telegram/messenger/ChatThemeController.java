@@ -41,8 +41,6 @@ import java.util.Map;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
-import org.mzgram.ext.ExtConfig;
-
 public class ChatThemeController extends BaseController {
 
     private final long reloadTimeoutMs = 2 * 60 * 60 * 1000;
@@ -376,9 +374,6 @@ public class ChatThemeController extends BaseController {
 
     public TLRPC.WallPaper getDialogWallpaper(long dialogId) {
         if (!AppearanceConfig.customThemes()) {
-            return null;
-        }
-        if (!ExtConfig.INSTANCE.getPremiumItemCustomWallpaper().Bool()) {
             return null;
         }
         if (dialogId >= 0) {

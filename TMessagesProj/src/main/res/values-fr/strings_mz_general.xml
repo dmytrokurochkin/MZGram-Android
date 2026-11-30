@@ -257,4 +257,8 @@
     <string name="MZGuideHowPlugins">Ajouter des plugins</string>
     <string name="MZGuideHowLanguage">Changer la langue</string>
     <string name="MZGuideHowUpdate">Mettre à jour MZGram</string>
+    <string name="MZQrNotFoundInImage">Aucun code QR dans cette image</string>
+    <string name="MZClearIncompleteDownloads">Effacer les téléchargements incomplets</string>
+    <string name="MZClearIncompleteDownloadsTitle">Effacer les téléchargements incomplets ?</string>
+    <string name="MZClearIncompleteDownloadsMessage">Les téléchargements actifs et en pause seront annulés et leurs fichiers incomplets supprimés.</string>
 </resources>

@@ -265,4 +265,6 @@
     <string name="MZClearIncompleteDownloads">Effacer les téléchargements incomplets</string>
     <string name="MZClearIncompleteDownloadsTitle">Effacer les téléchargements incomplets ?</string>
     <string name="MZClearIncompleteDownloadsMessage">Les téléchargements actifs et en pause seront annulés et leurs fichiers incomplets supprimés.</string>
+    <string name="MZGeneralDisableNumberRoundingValue">1,23 k → 1 234</string>
+    <string name="MZGeneralFormatTimeWithSecondsValue">12:34 → 12:34:56</string>
 </resources>

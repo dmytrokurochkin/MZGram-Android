@@ -331,4 +331,19 @@
     <string name="ImportArcDB">Importar banco de dados</string>
     <string name="ImportArcDBAlert">O banco de dados de mensagens atual será substituído. O aplicativo será reiniciado após a importação.</string>
     <string name="DisableSwipeToNext">Desativar deslizar para o próximo</string>
+    <string name="DeletedMarkColor">Cor da marca de excluído</string>
+    <string name="DeletedMarkColorDefault">Padrão</string>
+    <string name="ForceFontWeightFallback">Forçar alternativa de espessura da fonte</string>
+    <string name="IconReplacementRemix">Ícones de linha</string>
+    <string name="IconReplacementSolar">Ícones arredondados</string>
+    <string name="ResetSettingsAlert">Tem certeza de que deseja redefinir todas as configurações avançadas?</string>
+    <string name="SaveDeletedExceptionsMode">Exceções de mensagens apagadas</string>
+    <string name="SaveEditedExceptionsMode">Exceções do histórico de edições</string>
+    <string name="SaveEditedExclusionMenu">Salvar edições</string>
+    <string name="SaveExceptionsAllExceptSelected">Todos exceto os selecionados</string>
+    <string name="SaveExceptionsIncluded">Salvar</string>
+    <string name="SaveExceptionsOnlySelected">Somente os selecionados</string>
+    <string name="ShadowBan">Banimento oculto</string>
+    <string name="UnifiedPushLastReceivedNotification">A última notificação recebida via UnifiedPush foi há %1$d segundos.\n\nVocê recebeu %2$d notificações desde que o app foi iniciado.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Você não recebeu notificações via UnifiedPush desde que o app foi iniciado.</string>
 </resources>

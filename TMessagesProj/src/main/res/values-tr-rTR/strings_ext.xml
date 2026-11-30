@@ -102,4 +102,6 @@
     <string name="VideoPlayerDecoderHardware">Sadece Donanım (HW)</string>
     <string name="VideoPlayerDecoderPreferHW">Donanım (HW) Tercih Et</string>
     <string name="NeedChangeCoreSettings">Gelişmiş ayarları değiştirmeniz gerekiyor</string>
+    <string name="CustomTitleHint">MZGram kullanmak için boş bırakın</string>
+    <string name="PushServiceTypeUnifiedGateway">Unified Push ağ geçidi</string>
 </resources>

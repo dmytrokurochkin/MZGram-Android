@@ -136,4 +136,5 @@
     <string name="MZStartupFolderReset">Başlangıçta ilk klasör açılacak</string>
     <string name="MZAppearanceIosDesign">iOS tasarımı</string>
     <string name="MZAppearanceMd3QrScanner">QR kodu ve tarayıcı</string>
+    <string name="MonetStyleTelemone">Telemone</string>
 </resources>

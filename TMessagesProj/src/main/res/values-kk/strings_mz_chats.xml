@@ -190,4 +190,6 @@
     <string name="MZCrossAccountForwardDone">%1$s арқылы қайта жіберілді</string>
     <string name="MZCrossAccountForwardFailed">%1$s арқылы қайта жіберу мүмкін болмады: %2$s</string>
     <string name="MZCrossAccountForwardNotDelivered">хабарламалар басқа аккаунтқа жетпеді</string>
+    <string name="MZChatsCameraTypeCamera2">Camera2</string>
+    <string name="MZChatsCameraTypeCameraX">CameraX</string>
 </resources>

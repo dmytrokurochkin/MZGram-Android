@@ -263,4 +263,7 @@
     <string name="Chat">Chats</string>
     <string name="Appearance">Aparência</string>
     <string name="UnknownCoreSettingsOption">Essa opção não existe nas configurações avançadas.</string>
+    <string name="CloudConfigAutoSyncDesc">Sincronizar com a nuvem automaticamente após alterar as configurações avançadas.</string>
+    <string name="CloudConfigDesc">Salve suas configurações avançadas na nuvem do Telegram.</string>
+    <string name="PasscodeShowInSettings">Mostrar nas configurações avançadas</string>
 </resources>

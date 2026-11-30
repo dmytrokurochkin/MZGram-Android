@@ -204,4 +204,5 @@
     <string name="PluginRequiredDownload">Baixar</string>
     <string name="PluginRequiredUpdate">Atualizar</string>
     <string name="PluginRequiredInstalled">Instalado</string>
+    <string name="PluginsAiReview">Revisão por IA</string>
 </resources>

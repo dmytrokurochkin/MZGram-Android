@@ -4,28 +4,88 @@
 scene: cap|cap(i=palette)
 en: The basic look of the icons in the whole app: Default as in Telegram, Rounded or Line icons. Packs you install below are laid on top of it. Restart MZGram so the new icons appear everywhere.
 uk: Основний вигляд іконок у всьому застосунку: «За замовчуванням», як у Telegram, «Округлі» або «Лінійні» іконки. Набори, які ви встановите нижче, накладаються поверх нього. Перезапустіть MZGram, щоб нові іконки з’явилися всюди.
+es: El aspecto básico de los iconos de toda la app: Predeterminado como en Telegram, Redondeados o de Línea. Los paquetes que instales abajo se ponen encima. Reinicia MZGram para que los nuevos iconos aparezcan en todas partes.
+de: Das Grundaussehen der Symbole in der ganzen App: Standard wie in Telegram, Abgerundet oder Linie. Packs, die du unten installierst, werden darübergelegt. Starte MZGram neu, damit die neuen Symbole überall erscheinen.
+fr: L’aspect de base des icônes dans toute l’app : Par défaut comme dans Telegram, Arrondies ou Trait. Les packs que vous installez ci-dessous se posent par-dessus. Redémarrez MZGram pour que les nouvelles icônes apparaissent partout.
+pt: A aparência básica dos ícones no app inteiro: Padrão como no Telegram, Arredondados ou de Linha. Os pacotes que você instalar abaixo ficam por cima. Reinicie o MZGram para os novos ícones aparecerem em todo lugar.
+pl: Podstawowy wygląd ikon w całej aplikacji: Domyślne jak w Telegramie, Zaokrąglone lub Liniowe. Pakiety, które instalujesz poniżej, są nakładane na wierzch. Uruchom MZGram ponownie, by nowe ikony pojawiły się wszędzie.
+tr: Tüm uygulamadaki simgelerin temel görünümü: Telegram'daki gibi Varsayılan, Yuvarlak veya Çizgi simgeler. Aşağıda yüklediğiniz paketler bunun üstüne konur. Yeni simgelerin her yerde görünmesi için MZGram'ı yeniden başlatın.
+ru: Базовый вид значков во всём приложении: «По умолчанию», как в Telegram, «Скруглённые» или «Линейные». Пакеты, которые вы установите ниже, кладутся поверх. Перезапустите MZGram, чтобы новые значки появились везде.
+be: Базавы выгляд значкоў ва ўсёй праграме: «Па змаўчанні», як у Telegram, «Закругленыя» або «Лінейныя». Пакеты, якія вы ўсталюеце ніжэй, кладуцца паверх. Перазапусціце MZGram, каб новыя значкі з'явіліся паўсюль.
+kk: Бүкіл қолданбадағы белгішелердің негізгі түрі: Telegram-дағыдай «Әдепкі», «Дөңгелектенген» не «Сызықты». Төменде орнатқан бумаларыңыз оның үстіне қойылады. Жаңа белгішелер барлық жерде шығуы үшін MZGram-ды қайта іске қосыңыз.
+ar: الشكل الأساسي للأيقونات في التطبيق كله: «افتراضي» كما في Telegram، أو «مستديرة» أو «خطية». الحزم التي تثبتها أدناه توضع فوقه. أعد تشغيل MZGram لتظهر الأيقونات الجديدة في كل مكان.
 
 ## iconPacksEnabled
 scene: cap|cap(i=palette,-x)
 en: Icons from the packs you installed replace the app's icons. While it is off, the packs stay installed but are not used.
 uk: Іконки зі встановлених вами наборів замінюють іконки застосунку. Поки вимкнено, набори лишаються встановленими, але не використовуються.
+es: Los iconos de los paquetes que instalaste sustituyen a los de la app. Mientras está desactivado, los paquetes siguen instalados pero no se usan.
+de: Symbole aus deinen installierten Packs ersetzen die Symbole der App. Solange es aus ist, bleiben die Packs installiert, werden aber nicht genutzt.
+fr: Les icônes des packs installés remplacent celles de l’app. Tant que c’est désactivé, les packs restent installés mais ne sont pas utilisés.
+pt: Os ícones dos pacotes que você instalou substituem os do app. Desativado, os pacotes continuam instalados, mas não são usados.
+pl: Ikony z zainstalowanych pakietów zastępują ikony aplikacji. Gdy wyłączone, pakiety zostają zainstalowane, ale nie są używane.
+tr: Yüklediğiniz paketlerdeki simgeler uygulamanın simgelerinin yerini alır. Kapalıyken paketler yüklü kalır ama kullanılmaz.
+ru: Значки из установленных пакетов заменяют значки приложения. Пока выключено, пакеты остаются установленными, но не используются.
+be: Значкі з усталяваных пакетаў замяняюць значкі праграмы. Пакуль выключана, пакеты застаюцца ўсталяванымі, але не выкарыстоўваюцца.
+kk: Орнатылған бумалардағы белгішелер қолданба белгішелерін ауыстырады. Өшірулі кезде бумалар орнатулы қалады, бірақ қолданылмайды.
+ar: أيقونات الحزم التي ثبّتّها تحل محل أيقونات التطبيق. ما دام هذا متوقفًا تبقى الحزم مثبتة لكنها لا تُستخدم.
 
 ## iconPacksList
 scene: cap|cap(i=list)
 en: Your installed packs. Tap a pack to turn it on or off. Hold it for more: move it up or down (when two packs replace the same icon, the higher one wins), rename, edit, replace icons, share or delete it.
 uk: Ваші встановлені набори. Торкніться набору, щоб увімкнути чи вимкнути його. Утримуйте для інших дій: пересунути вище чи нижче (коли два набори замінюють ту саму іконку, перемагає вищий), перейменувати, редагувати, замінити іконки, поділитися або видалити.
+es: Tus paquetes instalados. Toca un paquete para activarlo o desactivarlo. Mantenlo pulsado para más: subirlo o bajarlo (cuando dos paquetes sustituyen el mismo icono, gana el de arriba), renombrarlo, editarlo, sustituir iconos, compartirlo o eliminarlo.
+de: Deine installierten Packs. Tippe auf ein Pack, um es an- oder auszuschalten. Halte es für mehr: nach oben oder unten schieben (ersetzen zwei Packs dasselbe Symbol, gewinnt das höhere), umbenennen, bearbeiten, Symbole ersetzen, teilen oder löschen.
+fr: Vos packs installés. Touchez un pack pour l’activer ou le désactiver. Maintenez-le pour plus : le monter ou le descendre (quand deux packs remplacent la même icône, le plus haut gagne), le renommer, le modifier, remplacer des icônes, le partager ou le supprimer.
+pt: Seus pacotes instalados. Toque num pacote para ativá-lo ou desativá-lo. Segure-o para mais: movê-lo para cima ou para baixo (quando dois pacotes substituem o mesmo ícone, vence o de cima), renomear, editar, substituir ícones, compartilhar ou excluir.
+pl: Twoje zainstalowane pakiety. Dotknij pakietu, by go włączyć lub wyłączyć. Przytrzymaj go, by zobaczyć więcej: przesunąć w górę lub w dół (gdy dwa pakiety zastępują tę samą ikonę, wygrywa wyższy), zmienić nazwę, edytować, zastąpić ikony, udostępnić lub usunąć.
+tr: Yüklü paketleriniz. Açmak veya kapatmak için bir pakete dokunun. Daha fazlası için basılı tutun: yukarı veya aşağı taşıyın (iki paket aynı simgeyi değiştirirse üstteki kazanır), yeniden adlandırın, düzenleyin, simgeleri değiştirin, paylaşın veya silin.
+ru: Ваши установленные пакеты. Коснитесь пакета, чтобы включить или выключить его. Удерживайте для большего: переместить выше или ниже (когда два пакета заменяют один значок, побеждает верхний), переименовать, изменить, заменить значки, поделиться или удалить.
+be: Вашы ўсталяваныя пакеты. Націсніце на пакет, каб уключыць або выключыць яго. Утрымлівайце для большага: перамясціць вышэй або ніжэй (калі два пакеты замяняюць адзін значок, перамагае верхні), перайменаваць, змяніць, замяніць значкі, падзяліцца або выдаліць.
+kk: Орнатылған бумаларыңыз. Буманы қосу не өшіру үшін оны түртіңіз. Көбірек әрекет үшін басып тұрыңыз: жоғары не төмен жылжыту (екі бума бір белгішені ауыстырса, жоғарғысы жеңеді), атын өзгерту, өңдеу, белгішелерді ауыстыру, бөлісу не жою.
+ar: حزمك المثبتة. اضغط على حزمة لتفعيلها أو إيقافها. اضغط مطولًا للمزيد: نقلها لأعلى أو لأسفل (حين تستبدل حزمتان الأيقونة نفسها تفوز الأعلى)، أو إعادة تسميتها، أو تعديلها، أو استبدال الأيقونات، أو مشاركتها، أو حذفها.
 
 ## iconPacksInstall
 scene: cap|cap(i=files,t=.icons)
 en: Installs a pack from an .icons file on your phone.
 uk: Встановлює набір із файла .icons на вашому телефоні.
+es: Instala un paquete desde un archivo .icons de tu teléfono.
+de: Installiert ein Pack aus einer .icons-Datei auf deinem Telefon.
+fr: Installe un pack depuis un fichier .icons de votre téléphone.
+pt: Instala um pacote a partir de um arquivo .icons do seu telefone.
+pl: Instaluje pakiet z pliku .icons na telefonie.
+tr: Telefonunuzdaki bir .icons dosyasından paket yükler.
+ru: Устанавливает пакет из файла .icons на телефоне.
+be: Усталёўвае пакет з файла .icons на тэлефоне.
+kk: Телефоныңыздағы .icons файлынан буманы орнатады.
+ar: يثبّت حزمة من ملف ‎.icons على هاتفك.
 
 ## iconPacksCreate
 scene: cap|cap(i=edit)
 en: Makes a new pack of your own. Then hold it in the list and choose Replace Icons: open any screen and tap the floating button to replace the icons you see with your pictures.
 uk: Створює новий власний набір. Потім утримуйте його в списку й виберіть «Замінити іконки»: відкрийте будь-який екран і торкніться плаваючої кнопки, щоб замінити видимі іконки своїми картинками.
+es: Crea un paquete propio nuevo. Luego mantenlo pulsado en la lista y elige «Sustituir iconos»: abre cualquier pantalla y toca el botón flotante para sustituir los iconos que ves por tus imágenes.
+de: Erstellt ein neues eigenes Pack. Halte es dann in der Liste und wähle „Symbole ersetzen“: Öffne einen beliebigen Bildschirm und tippe auf die schwebende Taste, um die sichtbaren Symbole durch deine Bilder zu ersetzen.
+fr: Crée un nouveau pack à vous. Maintenez-le ensuite dans la liste et choisissez « Remplacer les icônes » : ouvrez n’importe quel écran et touchez le bouton flottant pour remplacer les icônes visibles par vos images.
+pt: Cria um novo pacote seu. Depois segure-o na lista e escolha "Substituir ícones": abra qualquer tela e toque no botão flutuante para substituir os ícones que você vê pelas suas imagens.
+pl: Tworzy nowy własny pakiet. Potem przytrzymaj go na liście i wybierz „Zastąp ikony”: otwórz dowolny ekran i dotknij pływającego przycisku, by zastąpić widoczne ikony swoimi obrazkami.
+tr: Kendinize ait yeni bir paket yapar. Sonra listede basılı tutup "Simgeleri değiştir"i seçin: herhangi bir ekranı açın ve gördüğünüz simgeleri resimlerinizle değiştirmek için yüzen düğmeye dokunun.
+ru: Создаёт новый собственный пакет. Затем удерживайте его в списке и выберите «Заменить иконки»: откройте любой экран и коснитесь плавающей кнопки, чтобы заменить видимые значки своими картинками.
+be: Стварае новы ўласны пакет. Потым утрымлівайце яго ў спісе і выберыце «Замяніць значкі»: адкрыйце любы экран і націсніце плаваючую кнопку, каб замяніць бачныя значкі сваімі выявамі.
+kk: Өзіңіздің жаңа бумаңызды жасайды. Содан кейін оны тізімде басып тұрып, «Белгішелерді ауыстыру» таңдаңыз: кез келген экранды ашып, көріп тұрған белгішелерді өз суреттеріңізбен ауыстыру үшін қалқымалы түймені түртіңіз.
+ar: ينشئ حزمة جديدة خاصة بك. ثم اضغط عليها مطولًا في القائمة واختر «استبدال الأيقونات»: افتح أي شاشة واضغط على الزر العائم لاستبدال الأيقونات التي تراها بصورك.
 
 ## iconPacksEditing
 scene: cap|cap(i=check)
 en: You are replacing icons in a pack. Tap to finish: the floating button goes away, and the icons you replaced stay in the pack.
 uk: Ви замінюєте іконки в наборі. Торкніться, щоб завершити: плаваюча кнопка зникне, а замінені іконки лишаться в наборі.
+es: Estás sustituyendo iconos en un paquete. Toca para terminar: el botón flotante desaparece y los iconos que sustituiste se quedan en el paquete.
+de: Du ersetzt Symbole in einem Pack. Tippe, um fertig zu werden: Die schwebende Taste verschwindet, und die ersetzten Symbole bleiben im Pack.
+fr: Vous remplacez des icônes dans un pack. Touchez pour terminer : le bouton flottant disparaît et les icônes remplacées restent dans le pack.
+pt: Você está substituindo ícones num pacote. Toque para terminar: o botão flutuante some e os ícones que você substituiu ficam no pacote.
+pl: Zastępujesz ikony w pakiecie. Dotknij, by skończyć: pływający przycisk znika, a zastąpione ikony zostają w pakiecie.
+tr: Bir pakette simgeleri değiştiriyorsunuz. Bitirmek için dokunun: yüzen düğme kaybolur ve değiştirdiğiniz simgeler pakette kalır.
+ru: Вы заменяете значки в пакете. Коснитесь, чтобы закончить: плавающая кнопка исчезнет, а заменённые значки останутся в пакете.
+be: Вы замяняеце значкі ў пакеце. Націсніце, каб скончыць: плаваючая кнопка знікне, а замененыя значкі застануцца ў пакеце.
+kk: Сіз бумадағы белгішелерді ауыстырып жатырсыз. Аяқтау үшін түртіңіз: қалқымалы түйме жоғалады, ал ауыстырған белгішелеріңіз бумада қалады.
+ar: أنت تستبدل أيقونات في حزمة. اضغط للإنهاء: يختفي الزر العائم وتبقى الأيقونات التي استبدلتها في الحزمة.

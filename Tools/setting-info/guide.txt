@@ -4,8 +4,28 @@
 scene: settings|shdr|srow(i=bell,sw=1,+info)|srow(i=theme,+info)|srow(i=language,sub,+info)|sgap|srow(i=folders,+info)
 en: Puts a small “i” after the names of settings. Tap it to see a picture of what the setting changes and a short explanation. When this is off, the explanations are hidden everywhere.
 uk: Додає маленьке «і» після назв налаштувань. Натисніть на нього, щоб побачити на картинці, що змінює налаштування, і коротке пояснення. Коли це вимкнено, пояснення сховані всюди.
+es: Pone una pequeña «i» tras los nombres de los ajustes. Tócala para ver una imagen de lo que cambia el ajuste y una breve explicación. Si está desactivado, las explicaciones se ocultan en todas partes.
+de: Setzt ein kleines „i“ hinter die Namen der Einstellungen. Tippe darauf, um ein Bild davon zu sehen, was die Einstellung ändert, und eine kurze Erklärung. Ist dies aus, sind die Erklärungen überall verborgen.
+fr: Place un petit « i » après le nom des réglages. Touchez-le pour voir une image de ce que change le réglage et une courte explication. Si c’est désactivé, les explications sont masquées partout.
+pt: Coloca um pequeno "i" depois dos nomes das configurações. Toque nele para ver uma imagem do que a configuração muda e uma breve explicação. Desativado, as explicações ficam ocultas em todo lugar.
+pl: Stawia małe „i” po nazwach ustawień. Dotknij go, by zobaczyć obrazek tego, co zmienia ustawienie, i krótkie wyjaśnienie. Gdy wyłączone, wyjaśnienia są wszędzie ukryte.
+tr: Ayar adlarının arkasına küçük bir "i" koyar. Ayarın neyi değiştirdiğinin resmini ve kısa bir açıklamayı görmek için ona dokunun. Kapalıyken açıklamalar her yerde gizlenir.
+ru: Ставит маленькую «i» после названий настроек. Коснитесь её, чтобы увидеть картинку того, что меняет настройка, и короткое пояснение. Когда выключено, пояснения скрыты везде.
+be: Ставіць маленькую «i» пасля назваў налад. Націсніце на яе, каб убачыць выяву таго, што мяняе налада, і кароткае тлумачэнне. Калі выключана, тлумачэнні схаваны паўсюль.
+kk: Баптаулар атауларынан кейін кішкентай «i» қояды. Баптаудың нені өзгертетінін көрсететін суретті және қысқа түсіндірмені көру үшін оны түртіңіз. Өшірулі болса, түсіндірмелер барлық жерде жасырылады.
+ar: يضع حرف «i» صغيرًا بعد أسماء الإعدادات. اضغط عليه لترى صورة لما يغيّره الإعداد وشرحًا قصيرًا. عند الإيقاف تُخفى الشروح في كل مكان.
 
 ## tour
 scene: cap|cap(i=help)
 en: Starts the tour again: step by step it lights up the chat list, Settings and the MZGram sections and tells what each part is for. Next goes to the following step, Skip ends the tour at any moment.
 uk: Знову запускає екскурсію: крок за кроком вона підсвічує список чатів, налаштування й розділи MZGram і розповідає, для чого кожна частина. «Далі» переходить до наступного кроку, «Пропустити» завершує екскурсію будь-коли.
+es: Inicia de nuevo el recorrido: paso a paso ilumina la lista de chats, los Ajustes y las secciones de MZGram y cuenta para qué sirve cada parte. Siguiente pasa al paso siguiente; Omitir termina el recorrido en cualquier momento.
+de: Startet die Tour erneut: Schritt für Schritt hebt sie die Chatliste, die Einstellungen und die MZGram-Bereiche hervor und erklärt, wofür jeder Teil da ist. Weiter geht zum nächsten Schritt, Überspringen beendet die Tour jederzeit.
+fr: Relance la visite : pas à pas, elle met en lumière la liste des chats, les Réglages et les sections MZGram et explique à quoi sert chaque partie. Suivant passe à l’étape suivante, Passer termine la visite à tout moment.
+pt: Inicia o tour de novo: passo a passo, ele destaca a lista de chats, as Configurações e as seções do MZGram e conta para que serve cada parte. Próximo vai ao passo seguinte; Pular termina o tour a qualquer momento.
+pl: Uruchamia przewodnik od nowa: krok po kroku podświetla listę czatów, Ustawienia i sekcje MZGram i mówi, do czego służy każda część. Dalej przechodzi do następnego kroku, Pomiń kończy przewodnik w dowolnej chwili.
+tr: Turu yeniden başlatır: adım adım sohbet listesini, Ayarlar'ı ve MZGram bölümlerini aydınlatır ve her parçanın ne işe yaradığını anlatır. İleri sonraki adıma geçer, Atla turu istediğiniz an bitirir.
+ru: Запускает обзор заново: шаг за шагом он подсвечивает список чатов, Настройки и разделы MZGram и рассказывает, для чего каждая часть. «Далее» переходит к следующему шагу, «Пропустить» завершает обзор в любой момент.
+be: Запускае агляд нанова: крок за крокам ён падсвечвае спіс чатаў, Налады і раздзелы MZGram і расказвае, для чаго кожная частка. «Далей» пераходзіць да наступнага кроку, «Прапусціць» завяршае агляд у любы момант.
+kk: Шолуды қайта бастайды: қадам-қадаммен чат тізімін, Баптауларды және MZGram бөлімдерін жарықтандырып, әр бөліктің не үшін екенін айтады. «Келесі» келесі қадамға өтеді, «Өткізу» шолуды кез келген сәтте аяқтайды.
+ar: يبدأ الجولة من جديد: خطوة بخطوة تُبرز قائمة المحادثات والإعدادات وأقسام MZGram وتشرح فائدة كل جزء. «التالي» ينتقل إلى الخطوة التالية، و«تخطٍّ» ينهي الجولة في أي لحظة.

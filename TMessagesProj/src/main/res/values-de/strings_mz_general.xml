@@ -265,4 +265,6 @@
     <string name="MZClearIncompleteDownloads">Unvollständige Downloads löschen</string>
     <string name="MZClearIncompleteDownloadsTitle">Unvollständige Downloads löschen?</string>
     <string name="MZClearIncompleteDownloadsMessage">Aktive und pausierte Downloads werden abgebrochen und ihre unvollständigen Dateien gelöscht.</string>
+    <string name="MZGeneralDisableNumberRoundingValue">1,23K → 1.234</string>
+    <string name="MZGeneralFormatTimeWithSecondsValue">12:34 → 12:34:56</string>
 </resources>

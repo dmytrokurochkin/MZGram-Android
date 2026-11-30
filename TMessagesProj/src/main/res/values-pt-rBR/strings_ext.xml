@@ -102,4 +102,6 @@
     <string name="VideoPlayerDecoderHardware">Apenas HW</string>
     <string name="VideoPlayerDecoderPreferHW">Preferir HW</string>
     <string name="NeedChangeCoreSettings">Você precisa alterar as configurações avançadas</string>
+    <string name="CustomTitleHint">Deixe em branco para usar MZGram</string>
+    <string name="PushServiceTypeUnifiedGateway">Gateway Unified Push</string>
 </resources>

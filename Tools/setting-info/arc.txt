@@ -4,173 +4,523 @@
 scene: cap|cap(i=ghost)
 en: Opens ghost mode: others do not see that you read their messages, watched their stories, are online or typing.
 uk: Відкриває режим привида: інші не бачать, що ви прочитали їхні повідомлення, переглянули історії, що ви в мережі чи пишете.
+es: Abre el modo fantasma: los demás no ven que leíste sus mensajes, viste sus historias, estás en línea o escribiendo.
+de: Öffnet den Geistermodus: Andere sehen nicht, dass du ihre Nachrichten gelesen, ihre Storys angesehen hast, online bist oder tippst.
+fr: Ouvre le mode fantôme : les autres ne voient pas que vous avez lu leurs messages, vu leurs stories, êtes en ligne ou en train d’écrire.
+pt: Abre o modo fantasma: os outros não veem que você leu as mensagens, viu os stories, está online ou digitando.
+pl: Otwiera tryb ducha: inni nie widzą, że przeczytałeś ich wiadomości, obejrzałeś relacje, jesteś online lub piszesz.
+tr: Hayalet modu açar: diğerleri mesajlarını okuduğunuzu, hikâyelerini izlediğinizi, çevrimiçi olduğunuzu veya yazdığınızı görmez.
+ru: Открывает режим призрака: другие не видят, что вы прочитали их сообщения, посмотрели истории, в сети или печатаете.
+be: Адкрывае рэжым прывіда: іншыя не бачаць, што вы прачыталі іх паведамленні, паглядзелі гісторыі, у сетцы ці пішаце.
+kk: Елес режимін ашады: басқалар хабарларын оқығаныңызды, әңгімелерін көргеніңізді, желіде екеніңізді не жазып жатқаныңызды көрмейді.
+ar: يفتح وضع الشبح: لا يرى الآخرون أنك قرأت رسائلهم أو شاهدت قصصهم أو أنك متصل أو تكتب.
 
 ## AskBeforeOpeningStory
 scene: cap|cap(i=story)
 en: Before a story opens, MZGram asks how to watch it: in ghost mode (the author does not see you watched it), normally, or not at all.
 uk: Перед тим як відкрити історію, MZGram питає, як її переглянути: як привид (автор не побачить перегляду), звичайно або не відкривати зовсім.
+es: Antes de abrir una historia, MZGram pregunta cómo verla: en modo fantasma (el autor no ve que la viste), normalmente o no verla.
+de: Bevor eine Story öffnet, fragt MZGram, wie du sie ansehen willst: im Geistermodus (der Autor sieht es nicht), normal oder gar nicht.
+fr: Avant d’ouvrir une story, MZGram demande comment la voir : en mode fantôme (l’auteur ne voit pas que vous l’avez vue), normalement ou pas du tout.
+pt: Antes de abrir um story, o MZGram pergunta como ver: no modo fantasma (o autor não vê que você viu), normalmente ou não ver.
+pl: Przed otwarciem relacji MZGram pyta, jak ją obejrzeć: w trybie ducha (autor nie widzi, że oglądałeś), normalnie albo wcale.
+tr: Bir hikâye açılmadan önce MZGram nasıl izleneceğini sorar: hayalet modda (yazar izlediğinizi görmez), normal şekilde veya hiç.
+ru: Перед открытием истории MZGram спрашивает, как её смотреть: в режиме призрака (автор не видит просмотр), обычно или не смотреть.
+be: Перад адкрыццём гісторыі MZGram пытае, як яе глядзець: у рэжыме прывіда (аўтар не бачыць прагляд), звычайна або не глядзець.
+kk: Әңгіме ашылмас бұрын MZGram оны қалай көруді сұрайды: елес режимінде (автор көргеніңізді білмейді), әдеттегідей не мүлде көрмеу.
+ar: قبل فتح قصة يسأل MZGram كيف تشاهدها: بوضع الشبح (لا يرى الكاتب أنك شاهدتها)، أو عاديًا، أو لا تشاهدها.
 
 ## EnableSaveDeletedMessages
 scene: chat|hdr|in(l=2,t)|+in(l=1,t,dm,fade)|out(l=1,t,k)
 en: When someone deletes a message, it stays on your phone with a 🧹 mark instead of disappearing. Your own messages are never kept.
 uk: Коли хтось видаляє повідомлення, воно лишається на вашому телефоні з позначкою 🧹, а не зникає. Ваші власні повідомлення ніколи не зберігаються.
+es: Cuando alguien elimina un mensaje, se queda en tu teléfono con una marca 🧹 en lugar de desaparecer. Tus propios mensajes nunca se guardan.
+de: Löscht jemand eine Nachricht, bleibt sie mit einer 🧹-Markierung auf deinem Handy, statt zu verschwinden. Deine eigenen Nachrichten werden nie behalten.
+fr: Quand quelqu’un supprime un message, il reste sur votre téléphone avec une marque 🧹 au lieu de disparaître. Vos propres messages ne sont jamais gardés.
+pt: Quando alguém apaga uma mensagem, ela fica no seu celular com uma marca 🧹 em vez de sumir. Suas próprias mensagens nunca são guardadas.
+pl: Gdy ktoś usunie wiadomość, zostaje ona w twoim telefonie ze znakiem 🧹 zamiast zniknąć. Twoje własne wiadomości nigdy nie są zachowywane.
+tr: Biri bir mesajı silince mesaj kaybolmak yerine 🧹 işaretiyle telefonunuzda kalır. Kendi mesajlarınız asla saklanmaz.
+ru: Когда кто-то удаляет сообщение, оно остаётся у вас на телефоне с пометкой 🧹, а не исчезает. Ваши собственные сообщения не сохраняются никогда.
+be: Калі хтосьці выдаляе паведамленне, яно застаецца ў вас на тэлефоне з пазнакай 🧹, а не знікае. Вашы ўласныя паведамленні не захоўваюцца ніколі.
+kk: Біреу хабарды жойса, ол жоғалмай, телефоныңызда 🧹 белгісімен қалады. Өз хабарларыңыз ешқашан сақталмайды.
+ar: عندما يحذف أحدهم رسالة تبقى على هاتفك بعلامة 🧹 بدل أن تختفي. رسائلك أنت لا تُحفظ أبدًا.
 
 ## SaveDeletedExceptionsMode
 scene: cap|cap(i=list)
 en: In which chats deleted messages are kept: in all chats except the ones you mark, or only in the ones you mark. You mark a chat in the ⋮ menu of its profile.
 uk: У яких чатах зберігаються видалені повідомлення: в усіх, крім позначених вами, або лише в позначених. Чат позначається в меню ⋮ його профілю.
+es: En qué chats se guardan los mensajes eliminados: en todos menos los que marques, o solo en los que marques. Un chat se marca en el menú ⋮ de su perfil.
+de: In welchen Chats gelöschte Nachrichten behalten werden: in allen außer den markierten oder nur in den markierten. Einen Chat markierst du im ⋮-Menü seines Profils.
+fr: Dans quels chats les messages supprimés sont gardés : tous sauf ceux que vous marquez, ou seulement ceux que vous marquez. On marque un chat dans le menu ⋮ de son profil.
+pt: Em quais chats as mensagens apagadas são guardadas: em todos menos os que você marcar, ou só nos que você marcar. Um chat é marcado no menu ⋮ do perfil dele.
+pl: W których czatach zachowywane są usunięte wiadomości: we wszystkich poza oznaczonymi albo tylko w oznaczonych. Czat oznaczasz w menu ⋮ jego profilu.
+tr: Silinen mesajların hangi sohbetlerde saklandığı: işaretledikleriniz hariç hepsinde veya yalnızca işaretlediklerinizde. Bir sohbeti profilinin ⋮ menüsünden işaretlersiniz.
+ru: В каких чатах сохраняются удалённые сообщения: во всех, кроме отмеченных, или только в отмеченных. Чат отмечается в меню ⋮ его профиля.
+be: У якіх чатах захоўваюцца выдаленыя паведамленні: ва ўсіх, акрамя пазначаных, або толькі ў пазначаных. Чат пазначаецца ў меню ⋮ яго профілю.
+kk: Жойылған хабарлар қай чаттарда сақталады: белгілегендеріңізден басқасының бәрінде не тек белгілегендеріңізде. Чатты оның профилінің ⋮ мәзірінде белгілейсіз.
+ar: في أي المحادثات تُحفظ الرسائل المحذوفة: في كلها عدا ما تعلّمه، أو فقط فيما تعلّمه. تُعلَّم المحادثة من قائمة ⋮ في ملفها الشخصي.
 
 ## EnableSaveEditsHistory
 scene: chat|hdr|in(l=2,t,+em)|out(l=1,t,k)
 en: When someone edits a message, MZGram keeps the earlier versions. The message gets a ✏️ mark, and “Edits History” in its menu shows what it said before.
 uk: Коли хтось змінює повідомлення, MZGram зберігає попередні версії. Повідомлення отримує позначку ✏️, а «Історія редагувань» у його меню показує, що там було раніше.
+es: Cuando alguien edita un mensaje, MZGram guarda las versiones anteriores. El mensaje recibe una marca ✏️ y «Historial de ediciones» en su menú muestra lo que decía antes.
+de: Bearbeitet jemand eine Nachricht, behält MZGram die früheren Fassungen. Die Nachricht bekommt eine ✏️-Markierung, und „Bearbeitungsverlauf“ im Menü zeigt, was vorher dastand.
+fr: Quand quelqu’un modifie un message, MZGram garde les versions précédentes. Le message reçoit une marque ✏️ et « Historique des modifications » dans son menu montre ce qu’il disait avant.
+pt: Quando alguém edita uma mensagem, o MZGram guarda as versões anteriores. A mensagem ganha uma marca ✏️ e "Histórico de edições" no menu dela mostra o que dizia antes.
+pl: Gdy ktoś edytuje wiadomość, MZGram zachowuje wcześniejsze wersje. Wiadomość dostaje znak ✏️, a „Historia edycji” w jej menu pokazuje, co było wcześniej.
+tr: Biri bir mesajı düzenleyince MZGram önceki sürümleri saklar. Mesaj ✏️ işareti alır ve menüsündeki "Düzenleme geçmişi" daha önce ne yazdığını gösterir.
+ru: Когда кто-то редактирует сообщение, MZGram сохраняет прежние версии. Сообщение получает пометку ✏️, а «История правок» в его меню показывает, что было раньше.
+be: Калі хтосьці рэдагуе паведамленне, MZGram захоўвае ранейшыя версіі. Паведамленне атрымлівае пазнаку ✏️, а «Гісторыя правак» у яго меню паказвае, што было раней.
+kk: Біреу хабарды өзгертсе, MZGram бұрынғы нұсқаларын сақтайды. Хабар ✏️ белгісін алады, ал оның мәзіріндегі «Түзету тарихы» бұрын не жазылғанын көрсетеді.
+ar: عندما يعدّل أحدهم رسالة يحفظ MZGram النسخ السابقة. تحصل الرسالة على علامة ✏️، ويعرض «سجل التعديلات» في قائمتها ما كانت تقوله.
 
 ## SaveEditedExceptionsMode
 scene: cap|cap(i=list)
 en: In which chats edit history is kept: in all chats except the ones you mark, or only in the ones you mark. You mark a chat in the ⋮ menu of its profile.
 uk: У яких чатах зберігається історія редагувань: в усіх, крім позначених вами, або лише в позначених. Чат позначається в меню ⋮ його профілю.
+es: En qué chats se guarda el historial de ediciones: en todos menos los que marques, o solo en los que marques. Un chat se marca en el menú ⋮ de su perfil.
+de: In welchen Chats der Bearbeitungsverlauf behalten wird: in allen außer den markierten oder nur in den markierten. Einen Chat markierst du im ⋮-Menü seines Profils.
+fr: Dans quels chats l’historique des modifications est gardé : tous sauf ceux que vous marquez, ou seulement ceux que vous marquez. On marque un chat dans le menu ⋮ de son profil.
+pt: Em quais chats o histórico de edições é guardado: em todos menos os que você marcar, ou só nos que você marcar. Um chat é marcado no menu ⋮ do perfil dele.
+pl: W których czatach zachowywana jest historia edycji: we wszystkich poza oznaczonymi albo tylko w oznaczonych. Czat oznaczasz w menu ⋮ jego profilu.
+tr: Düzenleme geçmişinin hangi sohbetlerde saklandığı: işaretledikleriniz hariç hepsinde veya yalnızca işaretlediklerinizde. Bir sohbeti profilinin ⋮ menüsünden işaretlersiniz.
+ru: В каких чатах сохраняется история правок: во всех, кроме отмеченных, или только в отмеченных. Чат отмечается в меню ⋮ его профиля.
+be: У якіх чатах захоўваецца гісторыя правак: ва ўсіх, акрамя пазначаных, або толькі ў пазначаных. Чат пазначаецца ў меню ⋮ яго профілю.
+kk: Түзету тарихы қай чаттарда сақталады: белгілегендеріңізден басқасының бәрінде не тек белгілегендеріңізде. Чатты оның профилінің ⋮ мәзірінде белгілейсіз.
+ar: في أي المحادثات يُحفظ سجل التعديلات: في كلها عدا ما تعلّمه، أو فقط فيما تعلّمه. تُعلَّم المحادثة من قائمة ⋮ في ملفها الشخصي.
 
 ## saveInArchived
 scene: cap|cap(i=archive)
 en: Deleted and edited messages from chats in the archive are kept too. When this is off, archived chats are skipped.
 uk: Видалені й змінені повідомлення з чатів в архіві теж зберігаються. Коли це вимкнено, архівні чати пропускаються.
+es: También se guardan los mensajes eliminados y editados de los chats archivados. Si está desactivado, los chats archivados se omiten.
+de: Gelöschte und bearbeitete Nachrichten aus archivierten Chats werden auch behalten. Ist es aus, werden archivierte Chats übersprungen.
+fr: Les messages supprimés et modifiés des chats archivés sont aussi gardés. Si c’est désactivé, les chats archivés sont ignorés.
+pt: Mensagens apagadas e editadas de chats arquivados também são guardadas. Desativado, os chats arquivados são ignorados.
+pl: Zachowywane są też usunięte i edytowane wiadomości z czatów w archiwum. Gdy wyłączone, zarchiwizowane czaty są pomijane.
+tr: Arşivdeki sohbetlerin silinen ve düzenlenen mesajları da saklanır. Kapalıyken arşivlenmiş sohbetler atlanır.
+ru: Удалённые и изменённые сообщения из архивных чатов тоже сохраняются. Когда выключено, архивные чаты пропускаются.
+be: Выдаленыя і змененыя паведамленні з архіўных чатаў таксама захоўваюцца. Калі выключана, архіўныя чаты прапускаюцца.
+kk: Мұрағаттағы чаттардың жойылған және өзгертілген хабарлары да сақталады. Өшірулі болса, мұрағатталған чаттар өткізіледі.
+ar: تُحفظ أيضًا الرسائل المحذوفة والمعدّلة من المحادثات المؤرشفة. عند الإيقاف تُتخطى المحادثات المؤرشفة.
 
 ## MessageSavingSaveMedia
 scene: chat|hdr|in(img,t,*dm,fade)|out(l=1,t,k)
 en: Photos, videos and files of deleted messages are kept too, so they still open. Tap the row to choose in which kinds of chats.
 uk: Фото, відео й файли видалених повідомлень теж зберігаються, тож і далі відкриваються. Торкніться рядка, щоб вибрати, у яких типах чатів.
+es: También se guardan las fotos, vídeos y archivos de los mensajes eliminados, así se siguen abriendo. Toca la fila para elegir en qué tipos de chats.
+de: Fotos, Videos und Dateien gelöschter Nachrichten werden auch behalten, damit sie sich weiter öffnen lassen. Tippe auf die Zeile, um die Chatarten zu wählen.
+fr: Les photos, vidéos et fichiers des messages supprimés sont aussi gardés, pour qu’ils s’ouvrent encore. Touchez la ligne pour choisir les types de chats.
+pt: Fotos, vídeos e arquivos de mensagens apagadas também são guardados, para ainda abrirem. Toque na linha para escolher em quais tipos de chat.
+pl: Zachowywane są też zdjęcia, filmy i pliki usuniętych wiadomości, więc nadal się otwierają. Dotknij wiersza, by wybrać rodzaje czatów.
+tr: Silinen mesajların fotoğraf, video ve dosyaları da saklanır; böylece hâlâ açılırlar. Hangi sohbet türlerinde olacağını seçmek için satıra dokunun.
+ru: Фото, видео и файлы удалённых сообщений тоже сохраняются, чтобы их можно было открыть. Нажмите на строку, чтобы выбрать виды чатов.
+be: Фота, відэа і файлы выдаленых паведамленняў таксама захоўваюцца, каб іх можна было адкрыць. Націсніце на радок, каб выбраць віды чатаў.
+kk: Жойылған хабарлардың фото, бейне және файлдары да сақталады, сондықтан әлі де ашылады. Чат түрлерін таңдау үшін жолды түртіңіз.
+ar: تُحفظ أيضًا صور الرسائل المحذوفة وفيديوهاتها وملفاتها لتبقى قابلة للفتح. اضغط الصف لاختيار أنواع المحادثات.
 
 ## SaveLocalLastSeen
 scene: cap|cap(i=seen)
 en: When someone hides their last seen time, MZGram remembers when they last wrote or reacted and shows it as “last activity”. This is kept for 7 days.
 uk: Коли хтось ховає час «був у мережі», MZGram запам’ятовує, коли людина востаннє писала чи ставила реакцію, і показує це як «остання активність». Зберігається 7 днів.
+es: Cuando alguien oculta su última conexión, MZGram recuerda cuándo escribió o reaccionó por última vez y lo muestra como «última actividad». Se guarda 7 días.
+de: Verbirgt jemand seine Zuletzt-online-Zeit, merkt sich MZGram, wann er zuletzt schrieb oder reagierte, und zeigt das als „letzte Aktivität“. Das wird 7 Tage behalten.
+fr: Quand quelqu’un masque sa dernière connexion, MZGram retient quand il a écrit ou réagi pour la dernière fois et l’affiche comme « dernière activité ». C’est gardé 7 jours.
+pt: Quando alguém oculta o visto por último, o MZGram lembra quando a pessoa escreveu ou reagiu pela última vez e mostra como "última atividade". Isso é guardado por 7 dias.
+pl: Gdy ktoś ukrywa czas ostatniej aktywności, MZGram zapamiętuje, kiedy ostatnio pisał lub reagował, i pokazuje to jako „ostatnia aktywność”. Jest to przechowywane 7 dni.
+tr: Biri son görülme zamanını gizlediğinde MZGram son ne zaman yazdığını veya tepki verdiğini hatırlar ve bunu "son etkinlik" olarak gösterir. 7 gün saklanır.
+ru: Когда кто-то скрывает время последнего визита, MZGram запоминает, когда он последний раз писал или реагировал, и показывает это как «последняя активность». Хранится 7 дней.
+be: Калі хтосьці хавае час апошняга візіту, MZGram запамінае, калі ён апошні раз пісаў ці рэагаваў, і паказвае гэта як «апошняя актыўнасць». Захоўваецца 7 дзён.
+kk: Біреу соңғы кіру уақытын жасырса, MZGram оның соңғы рет қашан жазғанын не реакция бергенін есте сақтап, «соңғы белсенділік» ретінде көрсетеді. 7 күн сақталады.
+ar: عندما يخفي أحدهم آخر ظهور له يتذكر MZGram آخر مرة كتب فيها أو تفاعل ويعرضها كـ«آخر نشاط». يُحفظ ذلك 7 أيام.
 
 ## MZArcSaveReadDate
 scene: chat|hdr|in(l=1,t)|out(l=2,t,k)|menu(react,*seen,reply,copy)
 en: Remembers when your messages were read and listened to. The time shows in the message menu when Telegram does not give it.
 uk: Запам’ятовує, коли ваші повідомлення прочитали й прослухали. Час показується в меню повідомлення, коли Telegram його не надає.
+es: Recuerda cuándo se leyeron y escucharon tus mensajes. La hora aparece en el menú del mensaje cuando Telegram no la da.
+de: Merkt sich, wann deine Nachrichten gelesen und angehört wurden. Die Zeit steht im Nachrichtenmenü, wenn Telegram sie nicht liefert.
+fr: Retient quand vos messages ont été lus et écoutés. L’heure s’affiche dans le menu du message quand Telegram ne la donne pas.
+pt: Lembra quando suas mensagens foram lidas e ouvidas. A hora aparece no menu da mensagem quando o Telegram não informa.
+pl: Zapamiętuje, kiedy twoje wiadomości zostały przeczytane i odsłuchane. Czas pojawia się w menu wiadomości, gdy Telegram go nie podaje.
+tr: Mesajlarınızın ne zaman okunduğunu ve dinlendiğini hatırlar. Telegram vermediğinde zaman mesaj menüsünde görünür.
+ru: Запоминает, когда ваши сообщения прочитали и прослушали. Время показывается в меню сообщения, когда Telegram его не даёт.
+be: Запамінае, калі вашы паведамленні прачыталі і праслухалі. Час паказваецца ў меню паведамлення, калі Telegram яго не дае.
+kk: Хабарларыңыздың қашан оқылғанын және тыңдалғанын есте сақтайды. Telegram бермегенде уақыт хабар мәзірінде көрсетіледі.
+ar: يتذكر متى قُرئت رسائلك واستُمع إليها. يظهر الوقت في قائمة الرسالة حين لا يقدمه Telegram.
 
 ## keepPrivateChats SaveDeletedInPrivateChats
 scene: cap|cap(i=message)
 en: Deleted and edited messages are kept in private chats with people. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення зберігаються в особистих чатах з людьми. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+es: Se guardan los mensajes eliminados y editados en chats privados con personas. Al desactivarlo se dejan de guardar nuevos; lo ya guardado se queda.
+de: Gelöschte und bearbeitete Nachrichten werden in privaten Chats mit Personen behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.
+fr: Les messages supprimés et modifiés sont gardés dans les chats privés avec des personnes. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.
+pt: Mensagens apagadas e editadas são guardadas em chats privados com pessoas. Desativar para novos salvamentos; o que já foi guardado fica.
+pl: Usunięte i edytowane wiadomości są zachowywane w prywatnych czatach z ludźmi. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.
+tr: Kişilerle özel sohbetlerde silinen ve düzenlenen mesajlar saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.
+ru: Удалённые и изменённые сообщения сохраняются в личных чатах с людьми. Выключение останавливает новые сохранения; уже сохранённое остаётся.
+be: Выдаленыя і змененыя паведамленні захоўваюцца ў асабістых чатах з людзьмі. Выключэнне спыняе новыя захаванні; ужо захаванае застаецца.
+kk: Адамдармен жеке чаттарда жойылған және өзгертілген хабарлар сақталады. Өшіру жаңа сақтауды тоқтатады; сақталғаны қалады.
+ar: تُحفظ الرسائل المحذوفة والمعدّلة في المحادثات الخاصة مع الأشخاص. الإيقاف يوقف الحفظ الجديد؛ ويبقى ما حُفظ.
 
 ## keepPrivateGroups SaveDeletedInGroups
 scene: cap|cap(i=groups)
 en: Deleted and edited messages are kept in private groups, the ones without a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення зберігаються в приватних групах, тобто без публічного посилання. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+es: Se guardan los mensajes eliminados y editados en grupos privados, los que no tienen enlace público. Al desactivarlo se dejan de guardar nuevos; lo ya guardado se queda.
+de: Gelöschte und bearbeitete Nachrichten werden in privaten Gruppen ohne öffentlichen Link behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.
+fr: Les messages supprimés et modifiés sont gardés dans les groupes privés, sans lien public. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.
+pt: Mensagens apagadas e editadas são guardadas em grupos privados, sem link público. Desativar para novos salvamentos; o que já foi guardado fica.
+pl: Usunięte i edytowane wiadomości są zachowywane w grupach prywatnych, bez publicznego linku. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.
+tr: Herkese açık bağlantısı olmayan özel gruplarda silinen ve düzenlenen mesajlar saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.
+ru: Удалённые и изменённые сообщения сохраняются в частных группах, без публичной ссылки. Выключение останавливает новые сохранения; уже сохранённое остаётся.
+be: Выдаленыя і змененыя паведамленні захоўваюцца ў прыватных групах, без публічнай спасылкі. Выключэнне спыняе новыя захаванні; ужо захаванае застаецца.
+kk: Ашық сілтемесі жоқ жабық топтарда жойылған және өзгертілген хабарлар сақталады. Өшіру жаңа сақтауды тоқтатады; сақталғаны қалады.
+ar: تُحفظ الرسائل المحذوفة والمعدّلة في المجموعات الخاصة، التي بلا رابط عام. الإيقاف يوقف الحفظ الجديد؛ ويبقى ما حُفظ.
 
 ## keepPublicGroups
 scene: cap|cap(i=groups)
 en: Deleted and edited messages are kept in public groups, the ones with a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення зберігаються в публічних групах, тобто з публічним посиланням. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+es: Se guardan los mensajes eliminados y editados en grupos públicos, los que tienen enlace público. Al desactivarlo se dejan de guardar nuevos; lo ya guardado se queda.
+de: Gelöschte und bearbeitete Nachrichten werden in öffentlichen Gruppen mit öffentlichem Link behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.
+fr: Les messages supprimés et modifiés sont gardés dans les groupes publics, avec un lien public. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.
+pt: Mensagens apagadas e editadas são guardadas em grupos públicos, com link público. Desativar para novos salvamentos; o que já foi guardado fica.
+pl: Usunięte i edytowane wiadomości są zachowywane w grupach publicznych, z publicznym linkiem. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.
+tr: Herkese açık bağlantısı olan genel gruplarda silinen ve düzenlenen mesajlar saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.
+ru: Удалённые и изменённые сообщения сохраняются в публичных группах, с публичной ссылкой. Выключение останавливает новые сохранения; уже сохранённое остаётся.
+be: Выдаленыя і змененыя паведамленні захоўваюцца ў публічных групах, з публічнай спасылкай. Выключэнне спыняе новыя захаванні; ужо захаванае застаецца.
+kk: Ашық сілтемесі бар ашық топтарда жойылған және өзгертілген хабарлар сақталады. Өшіру жаңа сақтауды тоқтатады; сақталғаны қалады.
+ar: تُحفظ الرسائل المحذوفة والمعدّلة في المجموعات العامة، التي لها رابط عام. الإيقاف يوقف الحفظ الجديد؛ ويبقى ما حُفظ.
 
 ## keepPrivateChannels SaveDeletedInChannels
 scene: cap|cap(i=channel)
 en: Deleted and edited posts are kept in private channels, the ones without a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені дописи зберігаються в приватних каналах, тобто без публічного посилання. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+es: Se guardan las publicaciones eliminadas y editadas en canales privados, los que no tienen enlace público. Al desactivarlo se dejan de guardar nuevas; lo ya guardado se queda.
+de: Gelöschte und bearbeitete Beiträge werden in privaten Kanälen ohne öffentlichen Link behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.
+fr: Les publications supprimées et modifiées sont gardées dans les chaînes privées, sans lien public. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.
+pt: Posts apagados e editados são guardados em canais privados, sem link público. Desativar para novos salvamentos; o que já foi guardado fica.
+pl: Usunięte i edytowane posty są zachowywane w kanałach prywatnych, bez publicznego linku. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.
+tr: Herkese açık bağlantısı olmayan özel kanallarda silinen ve düzenlenen gönderiler saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.
+ru: Удалённые и изменённые посты сохраняются в частных каналах, без публичной ссылки. Выключение останавливает новые сохранения; уже сохранённое остаётся.
+be: Выдаленыя і змененыя допісы захоўваюцца ў прыватных каналах, без публічнай спасылкі. Выключэнне спыняе новыя захаванні; ужо захаванае застаецца.
+kk: Ашық сілтемесі жоқ жабық арналарда жойылған және өзгертілген жазбалар сақталады. Өшіру жаңа сақтауды тоқтатады; сақталғаны қалады.
+ar: تُحفظ المنشورات المحذوفة والمعدّلة في القنوات الخاصة، التي بلا رابط عام. الإيقاف يوقف الحفظ الجديد؛ ويبقى ما حُفظ.
 
 ## keepPublicChannels
 scene: cap|cap(i=channel)
 en: Deleted and edited posts are kept in public channels, the ones with a public link. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені дописи зберігаються в публічних каналах, тобто з публічним посиланням. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+es: Se guardan las publicaciones eliminadas y editadas en canales públicos, los que tienen enlace público. Al desactivarlo se dejan de guardar nuevas; lo ya guardado se queda.
+de: Gelöschte und bearbeitete Beiträge werden in öffentlichen Kanälen mit öffentlichem Link behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.
+fr: Les publications supprimées et modifiées sont gardées dans les chaînes publiques, avec un lien public. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.
+pt: Posts apagados e editados são guardados em canais públicos, com link público. Desativar para novos salvamentos; o que já foi guardado fica.
+pl: Usunięte i edytowane posty są zachowywane w kanałach publicznych, z publicznym linkiem. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.
+tr: Herkese açık bağlantısı olan genel kanallarda silinen ve düzenlenen gönderiler saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.
+ru: Удалённые и изменённые посты сохраняются в публичных каналах, с публичной ссылкой. Выключение останавливает новые сохранения; уже сохранённое остаётся.
+be: Выдаленыя і змененыя допісы захоўваюцца ў публічных каналах, з публічнай спасылкай. Выключэнне спыняе новыя захаванні; ужо захаванае застаецца.
+kk: Ашық сілтемесі бар ашық арналарда жойылған және өзгертілген жазбалар сақталады. Өшіру жаңа сақтауды тоқтатады; сақталғаны қалады.
+ar: تُحفظ المنشورات المحذوفة والمعدّلة في القنوات العامة، التي لها رابط عام. الإيقاف يوقف الحفظ الجديد؛ ويبقى ما حُفظ.
 
 ## keepBots
 scene: cap|cap(i=bot)
 en: Deleted and edited messages from bots are kept, in any chat. Turning it off stops new saves; what is already kept stays.
 uk: Видалені й змінені повідомлення ботів зберігаються в будь-якому чаті. Якщо вимкнути, нові не зберігаються; уже збережене лишається.
+es: Se guardan los mensajes eliminados y editados de bots, en cualquier chat. Al desactivarlo se dejan de guardar nuevos; lo ya guardado se queda.
+de: Gelöschte und bearbeitete Nachrichten von Bots werden in jedem Chat behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.
+fr: Les messages supprimés et modifiés des bots sont gardés, dans tous les chats. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.
+pt: Mensagens apagadas e editadas de bots são guardadas, em qualquer chat. Desativar para novos salvamentos; o que já foi guardado fica.
+pl: Usunięte i edytowane wiadomości od botów są zachowywane w każdym czacie. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.
+tr: Botların silinen ve düzenlenen mesajları her sohbette saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.
+ru: Удалённые и изменённые сообщения ботов сохраняются в любом чате. Выключение останавливает новые сохранения; уже сохранённое остаётся.
+be: Выдаленыя і змененыя паведамленні ботаў захоўваюцца ў любым чаце. Выключэнне спыняе новыя захаванні; ужо захаванае застаецца.
+kk: Боттардың жойылған және өзгертілген хабарлары кез келген чатта сақталады. Өшіру жаңа сақтауды тоқтатады; сақталғаны қалады.
+ar: تُحفظ رسائل البوتات المحذوفة والمعدّلة في أي محادثة. الإيقاف يوقف الحفظ الجديد؛ ويبقى ما حُفظ.
 
 ## limitUsers
 scene: cap|cap(i=download)
 en: Files from people up to this size are downloaded as soon as a message comes, so they stay if it is deleted. When a message is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
 uk: Файли від людей до цього розміру завантажуються одразу, щойно приходить повідомлення, тож лишаються, якщо його видалять. Коли повідомлення видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+es: Los archivos de personas hasta este tamaño se descargan en cuanto llega el mensaje, así se conservan si se elimina. Cuando se elimina un mensaje, se descarga entonces un archivo de hasta 100 MB más, si el servidor aún lo da.
+de: Dateien von Personen bis zu dieser Größe werden sofort beim Eintreffen der Nachricht geladen, damit sie bleiben, wenn sie gelöscht wird. Wird eine Nachricht gelöscht, wird dann eine bis zu 100 MB größere Datei geladen, wenn der Server sie noch liefert.
+fr: Les fichiers de personnes jusqu’à cette taille sont téléchargés dès l’arrivée du message, pour rester s’il est supprimé. Quand un message est supprimé, un fichier jusqu’à 100 Mo plus gros est alors téléchargé, si le serveur le donne encore.
+pt: Arquivos de pessoas até este tamanho são baixados assim que a mensagem chega, para ficarem se ela for apagada. Quando uma mensagem é apagada, um arquivo até 100 MB maior é baixado nessa hora, se o servidor ainda o fornecer.
+pl: Pliki od ludzi do tego rozmiaru są pobierane od razu, gdy przyjdzie wiadomość, by zostały po jej usunięciu. Gdy wiadomość zostanie usunięta, pobierany jest wtedy plik do 100 MB większy, jeśli serwer jeszcze go daje.
+tr: Kişilerden gelen bu boyuta kadar dosyalar mesaj gelir gelmez indirilir; böylece mesaj silinirse kalırlar. Bir mesaj silindiğinde, sunucu hâlâ veriyorsa 100 MB'a kadar daha büyük bir dosya o anda indirilir.
+ru: Файлы от людей до этого размера скачиваются сразу, как приходит сообщение, чтобы остаться после его удаления. Когда сообщение удаляют, тогда скачивается файл больше ещё до 100 МБ, если сервер его ещё отдаёт.
+be: Файлы ад людзей да гэтага памеру спампоўваюцца адразу, як прыходзіць паведамленне, каб застацца пасля яго выдалення. Калі паведамленне выдаляюць, тады спампоўваецца файл большы яшчэ да 100 МБ, калі сервер яго яшчэ аддае.
+kk: Адамдардан келген осы өлшемге дейінгі файлдар хабар келген бойда жүктеледі, сонда хабар жойылса да қалады. Хабар жойылғанда, сервер әлі берсе, 100 МБ-қа дейін үлкенірек файл сол сәтте жүктеледі.
+ar: تُنزَّل ملفات الأشخاص حتى هذا الحجم فور وصول الرسالة، لتبقى إن حُذفت. وعند حذف رسالة يُنزَّل حينها ملف أكبر بما يصل إلى 100 ميغابايت، إن كان الخادم لا يزال يقدمه.
 
 ## limitBots
 scene: cap|cap(i=download)
 en: Files from bots up to this size are downloaded as soon as a message comes, so they stay if it is deleted. When a message is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
 uk: Файли від ботів до цього розміру завантажуються одразу, щойно приходить повідомлення, тож лишаються, якщо його видалять. Коли повідомлення видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+es: Los archivos de bots hasta este tamaño se descargan en cuanto llega el mensaje, así se conservan si se elimina. Cuando se elimina un mensaje, se descarga entonces un archivo de hasta 100 MB más, si el servidor aún lo da.
+de: Dateien von Bots bis zu dieser Größe werden sofort beim Eintreffen der Nachricht geladen, damit sie bleiben, wenn sie gelöscht wird. Wird eine Nachricht gelöscht, wird dann eine bis zu 100 MB größere Datei geladen, wenn der Server sie noch liefert.
+fr: Les fichiers de bots jusqu’à cette taille sont téléchargés dès l’arrivée du message, pour rester s’il est supprimé. Quand un message est supprimé, un fichier jusqu’à 100 Mo plus gros est alors téléchargé, si le serveur le donne encore.
+pt: Arquivos de bots até este tamanho são baixados assim que a mensagem chega, para ficarem se ela for apagada. Quando uma mensagem é apagada, um arquivo até 100 MB maior é baixado nessa hora, se o servidor ainda o fornecer.
+pl: Pliki od botów do tego rozmiaru są pobierane od razu, gdy przyjdzie wiadomość, by zostały po jej usunięciu. Gdy wiadomość zostanie usunięta, pobierany jest wtedy plik do 100 MB większy, jeśli serwer jeszcze go daje.
+tr: Botlardan gelen bu boyuta kadar dosyalar mesaj gelir gelmez indirilir; böylece mesaj silinirse kalırlar. Bir mesaj silindiğinde, sunucu hâlâ veriyorsa 100 MB'a kadar daha büyük bir dosya o anda indirilir.
+ru: Файлы от ботов до этого размера скачиваются сразу, как приходит сообщение, чтобы остаться после его удаления. Когда сообщение удаляют, тогда скачивается файл больше ещё до 100 МБ, если сервер его ещё отдаёт.
+be: Файлы ад ботаў да гэтага памеру спампоўваюцца адразу, як прыходзіць паведамленне, каб застацца пасля яго выдалення. Калі паведамленне выдаляюць, тады спампоўваецца файл большы яшчэ да 100 МБ, калі сервер яго яшчэ аддае.
+kk: Боттардан келген осы өлшемге дейінгі файлдар хабар келген бойда жүктеледі, сонда хабар жойылса да қалады. Хабар жойылғанда, сервер әлі берсе, 100 МБ-қа дейін үлкенірек файл сол сәтте жүктеледі.
+ar: تُنزَّل ملفات البوتات حتى هذا الحجم فور وصول الرسالة، لتبقى إن حُذفت. وعند حذف رسالة يُنزَّل حينها ملف أكبر بما يصل إلى 100 ميغابايت، إن كان الخادم لا يزال يقدمه.
 
 ## limitGroups
 scene: cap|cap(i=download)
 en: Files in groups up to this size are downloaded as soon as a message comes, so they stay if it is deleted. When a message is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
 uk: Файли в групах до цього розміру завантажуються одразу, щойно приходить повідомлення, тож лишаються, якщо його видалять. Коли повідомлення видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+es: Los archivos en grupos hasta este tamaño se descargan en cuanto llega el mensaje, así se conservan si se elimina. Cuando se elimina un mensaje, se descarga entonces un archivo de hasta 100 MB más, si el servidor aún lo da.
+de: Dateien in Gruppen bis zu dieser Größe werden sofort beim Eintreffen der Nachricht geladen, damit sie bleiben, wenn sie gelöscht wird. Wird eine Nachricht gelöscht, wird dann eine bis zu 100 MB größere Datei geladen, wenn der Server sie noch liefert.
+fr: Les fichiers dans les groupes jusqu’à cette taille sont téléchargés dès l’arrivée du message, pour rester s’il est supprimé. Quand un message est supprimé, un fichier jusqu’à 100 Mo plus gros est alors téléchargé, si le serveur le donne encore.
+pt: Arquivos em grupos até este tamanho são baixados assim que a mensagem chega, para ficarem se ela for apagada. Quando uma mensagem é apagada, um arquivo até 100 MB maior é baixado nessa hora, se o servidor ainda o fornecer.
+pl: Pliki w grupach do tego rozmiaru są pobierane od razu, gdy przyjdzie wiadomość, by zostały po jej usunięciu. Gdy wiadomość zostanie usunięta, pobierany jest wtedy plik do 100 MB większy, jeśli serwer jeszcze go daje.
+tr: Gruplardaki bu boyuta kadar dosyalar mesaj gelir gelmez indirilir; böylece mesaj silinirse kalırlar. Bir mesaj silindiğinde, sunucu hâlâ veriyorsa 100 MB'a kadar daha büyük bir dosya o anda indirilir.
+ru: Файлы в группах до этого размера скачиваются сразу, как приходит сообщение, чтобы остаться после его удаления. Когда сообщение удаляют, тогда скачивается файл больше ещё до 100 МБ, если сервер его ещё отдаёт.
+be: Файлы ў групах да гэтага памеру спампоўваюцца адразу, як прыходзіць паведамленне, каб застацца пасля яго выдалення. Калі паведамленне выдаляюць, тады спампоўваецца файл большы яшчэ да 100 МБ, калі сервер яго яшчэ аддае.
+kk: Топтардағы осы өлшемге дейінгі файлдар хабар келген бойда жүктеледі, сонда хабар жойылса да қалады. Хабар жойылғанда, сервер әлі берсе, 100 МБ-қа дейін үлкенірек файл сол сәтте жүктеледі.
+ar: تُنزَّل الملفات في المجموعات حتى هذا الحجم فور وصول الرسالة، لتبقى إن حُذفت. وعند حذف رسالة يُنزَّل حينها ملف أكبر بما يصل إلى 100 ميغابايت، إن كان الخادم لا يزال يقدمه.
 
 ## limitChannels
 scene: cap|cap(i=download)
 en: Files in channels up to this size are downloaded as soon as a post comes, so they stay if it is deleted. When a post is deleted, a file up to 100 MB larger is downloaded then, if the server still gives it.
 uk: Файли в каналах до цього розміру завантажуються одразу, щойно приходить допис, тож лишаються, якщо його видалять. Коли допис видаляють, тоді завантажується файл, більший на 100 МБ, якщо сервер ще його віддає.
+es: Los archivos en canales hasta este tamaño se descargan en cuanto llega la publicación, así se conservan si se elimina. Cuando se elimina una publicación, se descarga entonces un archivo de hasta 100 MB más, si el servidor aún lo da.
+de: Dateien in Kanälen bis zu dieser Größe werden sofort beim Eintreffen des Beitrags geladen, damit sie bleiben, wenn er gelöscht wird. Wird ein Beitrag gelöscht, wird dann eine bis zu 100 MB größere Datei geladen, wenn der Server sie noch liefert.
+fr: Les fichiers dans les chaînes jusqu’à cette taille sont téléchargés dès l’arrivée de la publication, pour rester si elle est supprimée. Quand une publication est supprimée, un fichier jusqu’à 100 Mo plus gros est alors téléchargé, si le serveur le donne encore.
+pt: Arquivos em canais até este tamanho são baixados assim que o post chega, para ficarem se ele for apagado. Quando um post é apagado, um arquivo até 100 MB maior é baixado nessa hora, se o servidor ainda o fornecer.
+pl: Pliki w kanałach do tego rozmiaru są pobierane od razu, gdy przyjdzie post, by zostały po jego usunięciu. Gdy post zostanie usunięty, pobierany jest wtedy plik do 100 MB większy, jeśli serwer jeszcze go daje.
+tr: Kanallardaki bu boyuta kadar dosyalar gönderi gelir gelmez indirilir; böylece gönderi silinirse kalırlar. Bir gönderi silindiğinde, sunucu hâlâ veriyorsa 100 MB'a kadar daha büyük bir dosya o anda indirilir.
+ru: Файлы в каналах до этого размера скачиваются сразу, как приходит пост, чтобы остаться после его удаления. Когда пост удаляют, тогда скачивается файл больше ещё до 100 МБ, если сервер его ещё отдаёт.
+be: Файлы ў каналах да гэтага памеру спампоўваюцца адразу, як прыходзіць допіс, каб застацца пасля яго выдалення. Калі допіс выдаляюць, тады спампоўваецца файл большы яшчэ да 100 МБ, калі сервер яго яшчэ аддае.
+kk: Арналардағы осы өлшемге дейінгі файлдар жазба келген бойда жүктеледі, сонда жазба жойылса да қалады. Жазба жойылғанда, сервер әлі берсе, 100 МБ-қа дейін үлкенірек файл сол сәтте жүктеледі.
+ar: تُنزَّل الملفات في القنوات حتى هذا الحجم فور وصول المنشور، لتبقى إن حُذف. وعند حذف منشور يُنزَّل حينها ملف أكبر بما يصل إلى 100 ميغابايت، إن كان الخادم لا يزال يقدمه.
 
 ## counters
 scene: cap|cap(i=stats)
 en: How many files were saved in advance and when a message was deleted, and how many could not be downloaded, had an expired link or were deleted without content.
 uk: Скільки файлів збережено наперед і під час видалення повідомлення, а скільки не завантажилося, мало застаріле посилання чи було видалено без вмісту.
+es: Cuántos archivos se guardaron por adelantado y al eliminarse un mensaje, y cuántos no se pudieron descargar, tenían el enlace caducado o se eliminaron sin contenido.
+de: Wie viele Dateien vorab und beim Löschen einer Nachricht gespeichert wurden und wie viele sich nicht laden ließen, einen abgelaufenen Link hatten oder ohne Inhalt gelöscht wurden.
+fr: Combien de fichiers ont été enregistrés à l’avance et à la suppression d’un message, et combien n’ont pas pu être téléchargés, avaient un lien expiré ou ont été supprimés sans contenu.
+pt: Quantos arquivos foram salvos antecipadamente e ao apagar uma mensagem, e quantos não puderam ser baixados, tinham link expirado ou foram apagados sem conteúdo.
+pl: Ile plików zapisano z wyprzedzeniem i przy usunięciu wiadomości oraz ilu nie udało się pobrać, miało wygasły link lub zostało usuniętych bez treści.
+tr: Önceden ve bir mesaj silindiğinde kaç dosyanın kaydedildiği, kaçının indirilemediği, bağlantısının süresinin dolduğu veya içeriksiz silindiği.
+ru: Сколько файлов сохранено заранее и при удалении сообщения, а сколько не удалось скачать, со старой ссылкой или удалённых без содержимого.
+be: Колькі файлаў захавана загадзя і пры выдаленні паведамлення, а колькі не ўдалося спампаваць, са старой спасылкай або выдаленых без змесціва.
+kk: Алдын ала және хабар жойылғанда қанша файл сақталды, ал қаншасы жүктелмеді, сілтемесінің мерзімі өтті не мазмұнсыз жойылды.
+ar: كم ملفًا حُفظ مسبقًا وعند حذف رسالة، وكم لم يمكن تنزيله أو انتهت صلاحية رابطه أو حُذف دون محتوى.
 
 ## countersReset
 scene: cap|cap(i=retry)
 en: Sets these numbers back to zero. Saved files stay.
 uk: Повертає ці числа до нуля. Збережені файли лишаються.
+es: Pone estos números a cero. Los archivos guardados se quedan.
+de: Setzt diese Zahlen auf null zurück. Gespeicherte Dateien bleiben.
+fr: Remet ces nombres à zéro. Les fichiers enregistrés restent.
+pt: Zera esses números. Os arquivos salvos ficam.
+pl: Zeruje te liczby. Zapisane pliki zostają.
+tr: Bu sayıları sıfırlar. Kaydedilen dosyalar kalır.
+ru: Обнуляет эти числа. Сохранённые файлы остаются.
+be: Абнуляе гэтыя лічбы. Захаваныя файлы застаюцца.
+kk: Бұл сандарды нөлге қайтарады. Сақталған файлдар қалады.
+ar: يعيد هذه الأرقام إلى الصفر. تبقى الملفات المحفوظة.
 
 ## ReplyToDeletedAsQuote
 scene: cap|cap(i=reply)
 en: When the message you reply to is already deleted, its text goes into your message as a quote. Otherwise the server would drop the reply.
 uk: Якщо повідомлення, на яке ви відповідаєте, вже видалено, його текст піде у ваше повідомлення цитатою. Інакше сервер відкине відповідь.
+es: Si el mensaje al que respondes ya está eliminado, su texto va en tu mensaje como cita. Si no, el servidor descartaría la respuesta.
+de: Ist die Nachricht, auf die du antwortest, schon gelöscht, kommt ihr Text als Zitat in deine Nachricht. Sonst würde der Server die Antwort verwerfen.
+fr: Si le message auquel vous répondez est déjà supprimé, son texte entre dans votre message en citation. Sinon, le serveur rejetterait la réponse.
+pt: Se a mensagem que você responde já foi apagada, o texto dela entra na sua mensagem como citação. Senão, o servidor descartaria a resposta.
+pl: Gdy wiadomość, na którą odpowiadasz, jest już usunięta, jej tekst trafia do twojej wiadomości jako cytat. Inaczej serwer odrzuciłby odpowiedź.
+tr: Yanıtladığınız mesaj zaten silinmişse metni alıntı olarak mesajınıza girer. Aksi halde sunucu yanıtı düşürürdü.
+ru: Если сообщение, на которое вы отвечаете, уже удалено, его текст идёт в ваше сообщение цитатой. Иначе сервер отбросил бы ответ.
+be: Калі паведамленне, на якое вы адказваеце, ужо выдалена, яго тэкст ідзе ў ваша паведамленне цытатай. Інакш сервер адкінуў бы адказ.
+kk: Жауап беріп отырған хабарыңыз жойылып кетсе, оның мәтіні хабарыңызға дәйексөз ретінде кіреді. Әйтпесе сервер жауапты қабылдамас еді.
+ar: إذا كانت الرسالة التي ترد عليها محذوفة بالفعل، يدخل نصها في رسالتك كاقتباس. وإلا لأسقط الخادم الرد.
 
 ## TranslucentDeletedMessages
 scene: chat|hdr|in(l=2,t)|in(l=1,t,dm,+fade)|out(l=1,t,k)
 en: Deleted messages that MZGram kept are see-through, so you can tell them apart from the others at a glance.
 uk: Видалені повідомлення, які зберіг MZGram, напівпрозорі, тож їх одразу видно серед інших.
+es: Los mensajes eliminados que MZGram guardó son translúcidos, para distinguirlos de los demás de un vistazo.
+de: Von MZGram behaltene gelöschte Nachrichten sind durchscheinend, damit du sie auf einen Blick von anderen unterscheidest.
+fr: Les messages supprimés gardés par MZGram sont translucides, pour les distinguer d’un coup d’œil.
+pt: As mensagens apagadas que o MZGram guardou ficam translúcidas, para você distingui-las das outras num relance.
+pl: Usunięte wiadomości zachowane przez MZGram są półprzezroczyste, by od razu odróżnić je od innych.
+tr: MZGram'ın sakladığı silinmiş mesajlar yarı saydamdır; böylece onları bir bakışta diğerlerinden ayırırsınız.
+ru: Удалённые сообщения, сохранённые MZGram, полупрозрачны, чтобы сразу отличать их от других.
+be: Выдаленыя паведамленні, захаваныя MZGram, паўпразрыстыя, каб адразу адрозніваць іх ад іншых.
+kk: MZGram сақтаған жойылған хабарлар жартылай мөлдір, сондықтан оларды басқалардан бірден ажыратасыз.
+ar: الرسائل المحذوفة التي حفظها MZGram شبه شفافة، لتميزها عن غيرها بنظرة.
 
 ## UseDeletedIcon
 scene: chat|hdr|in(l=2,t)|in(l=1,t,-ew,+dm,fade)|out(l=1,t,k)
 en: Kept deleted messages show a small 🧹 icon instead of the word “deleted”.
 uk: Збережені видалені повідомлення показують маленький значок 🧹 замість слова «видалено».
+es: Los mensajes eliminados guardados muestran un pequeño icono 🧹 en lugar de la palabra «eliminado».
+de: Behaltene gelöschte Nachrichten zeigen ein kleines 🧹-Symbol statt des Wortes „gelöscht“.
+fr: Les messages supprimés gardés montrent une petite icône 🧹 au lieu du mot « supprimé ».
+pt: Mensagens apagadas guardadas mostram um pequeno ícone 🧹 em vez da palavra "apagada".
+pl: Zachowane usunięte wiadomości pokazują małą ikonę 🧹 zamiast słowa „usunięta”.
+tr: Saklanan silinmiş mesajlar "silindi" sözcüğü yerine küçük bir 🧹 simgesi gösterir.
+ru: Сохранённые удалённые сообщения показывают маленький значок 🧹 вместо слова «удалено».
+be: Захаваныя выдаленыя паведамленні паказваюць маленькі значок 🧹 замест слова «выдалена».
+kk: Сақталған жойылған хабарлар «жойылды» сөзінің орнына кішкентай 🧹 белгішесін көрсетеді.
+ar: تعرض الرسائل المحذوفة المحفوظة أيقونة 🧹 صغيرة بدل كلمة «محذوفة».
 
 ## CustomDeletedMark
 scene: chat|hdr|in(l=2,t)|in(l=1,t,*ew,fade)|out(l=1,t,k)
 en: Your own word instead of “deleted” on kept deleted messages. Leave it empty for the usual word.
 uk: Ваше власне слово замість «видалено» на збережених видалених повідомленнях. Залиште порожнім для звичайного слова.
+es: Tu propia palabra en lugar de «eliminado» en los mensajes eliminados guardados. Déjalo vacío para la palabra habitual.
+de: Dein eigenes Wort statt „gelöscht“ bei behaltenen gelöschten Nachrichten. Leer lassen für das übliche Wort.
+fr: Votre propre mot au lieu de « supprimé » sur les messages supprimés gardés. Laissez vide pour le mot habituel.
+pt: Sua própria palavra em vez de "apagada" nas mensagens apagadas guardadas. Deixe vazio para a palavra comum.
+pl: Twoje własne słowo zamiast „usunięta” na zachowanych usuniętych wiadomościach. Zostaw puste dla zwykłego słowa.
+tr: Saklanan silinmiş mesajlarda "silindi" yerine kendi sözcüğünüz. Olağan sözcük için boş bırakın.
+ru: Ваше слово вместо «удалено» на сохранённых удалённых сообщениях. Оставьте пустым для обычного слова.
+be: Ваша слова замест «выдалена» на захаваных выдаленых паведамленнях. Пакіньце пустым для звычайнага слова.
+kk: Сақталған жойылған хабарлардағы «жойылды» орнына өз сөзіңіз. Әдеттегі сөз үшін бос қалдырыңыз.
+ar: كلمتك الخاصة بدل «محذوفة» على الرسائل المحذوفة المحفوظة. اتركها فارغة للكلمة المعتادة.
 
 ## DeletedMarkColor
 scene: chat|hdr|in(l=2,t)|in(l=1,t,*dm,fade)|out(l=1,t,k)
 en: The colour of the mark on kept deleted messages.
 uk: Колір позначки на збережених видалених повідомленнях.
+es: El color de la marca en los mensajes eliminados guardados.
+de: Die Farbe der Markierung bei behaltenen gelöschten Nachrichten.
+fr: La couleur de la marque sur les messages supprimés gardés.
+pt: A cor da marca nas mensagens apagadas guardadas.
+pl: Kolor znaku na zachowanych usuniętych wiadomościach.
+tr: Saklanan silinmiş mesajlardaki işaretin rengi.
+ru: Цвет пометки на сохранённых удалённых сообщениях.
+be: Колер пазнакі на захаваных выдаленых паведамленнях.
+kk: Сақталған жойылған хабарлардағы белгінің түсі.
+ar: لون العلامة على الرسائل المحذوفة المحفوظة.
 
 ## RegexFilters
 scene: chat|hdr|in(l=2,t)|-in(l=1,t)|out(l=1,t,k)
 en: Hides messages that contain words you choose. Tap the text of the row to set the words; the switch turns filters on and off. A filter can also be reversed: then it hides messages without these words.
 uk: Ховає повідомлення зі словами, які ви оберете. Торкніться тексту рядка, щоб задати слова; перемикач вмикає й вимикає фільтри. Фільтр можна обернути: тоді він ховає повідомлення без цих слів.
+es: Oculta los mensajes que contienen palabras que eliges. Toca el texto de la fila para poner las palabras; el interruptor activa y desactiva los filtros. Un filtro también puede invertirse: entonces oculta los mensajes sin esas palabras.
+de: Blendet Nachrichten mit Wörtern aus, die du wählst. Tippe auf den Text der Zeile, um die Wörter festzulegen; der Schalter schaltet Filter ein und aus. Ein Filter lässt sich auch umkehren: Dann blendet er Nachrichten ohne diese Wörter aus.
+fr: Masque les messages contenant les mots que vous choisissez. Touchez le texte de la ligne pour définir les mots ; l’interrupteur active ou désactive les filtres. Un filtre peut aussi être inversé : il masque alors les messages sans ces mots.
+pt: Oculta mensagens que contêm palavras que você escolhe. Toque no texto da linha para definir as palavras; o interruptor liga e desliga os filtros. Um filtro também pode ser invertido: aí ele oculta mensagens sem essas palavras.
+pl: Ukrywa wiadomości zawierające wybrane słowa. Dotknij tekstu wiersza, by ustawić słowa; przełącznik włącza i wyłącza filtry. Filtr można też odwrócić: wtedy ukrywa wiadomości bez tych słów.
+tr: Seçtiğiniz sözcükleri içeren mesajları gizler. Sözcükleri belirlemek için satırın metnine dokunun; anahtar filtreleri açıp kapatır. Bir filtre tersine de çevrilebilir: o zaman bu sözcükleri içermeyen mesajları gizler.
+ru: Скрывает сообщения со словами, которые вы выберете. Нажмите на текст строки, чтобы задать слова; переключатель включает и выключает фильтры. Фильтр можно и обратить: тогда он скрывает сообщения без этих слов.
+be: Хавае паведамленні са словамі, якія вы выберыце. Націсніце на тэкст радка, каб задаць словы; пераключальнік уключае і выключае фільтры. Фільтр можна і адвярнуць: тады ён хавае паведамленні без гэтых слоў.
+kk: Өзіңіз таңдаған сөздері бар хабарларды жасырады. Сөздерді орнату үшін жол мәтінін түртіңіз; қосқыш сүзгілерді қосып-өшіреді. Сүзгіні керісінше де жасауға болады: сонда ол осы сөздері жоқ хабарларды жасырады.
+ar: يخفي الرسائل التي تحتوي كلمات تختارها. اضغط نص الصف لتحديد الكلمات؛ ويشغّل المفتاح عوامل التصفية ويوقفها. ويمكن عكس عامل التصفية: فيخفي حينها الرسائل الخالية من هذه الكلمات.
 
 ## ForwardProtectedAsCopy
 scene: cap|cap(i=forward)
 en: In chats where forwarding is not allowed, Forward sends a copy instead. Media must already be downloaded, and the copy does not show the author.
 uk: У чатах, де пересилання заборонене, «Переслати» надсилає копію. Медіа мають бути вже завантажені, а копія не показує автора.
+es: En chats donde no se permite reenviar, Reenviar envía una copia. Los archivos deben estar ya descargados y la copia no muestra al autor.
+de: In Chats, in denen Weiterleiten nicht erlaubt ist, sendet Weiterleiten stattdessen eine Kopie. Medien müssen schon geladen sein, und die Kopie zeigt den Autor nicht.
+fr: Dans les chats où le transfert est interdit, Transférer envoie une copie. Les médias doivent déjà être téléchargés et la copie ne montre pas l’auteur.
+pt: Em chats onde encaminhar não é permitido, Encaminhar envia uma cópia. A mídia já precisa estar baixada e a cópia não mostra o autor.
+pl: W czatach, gdzie przekazywanie jest zabronione, Przekaż wysyła kopię. Multimedia muszą być już pobrane, a kopia nie pokazuje autora.
+tr: İletmenin yasak olduğu sohbetlerde İlet bunun yerine bir kopya gönderir. Medya önceden indirilmiş olmalıdır ve kopya yazarı göstermez.
+ru: В чатах, где пересылка запрещена, «Переслать» отправляет копию. Медиа должны быть уже скачаны, а копия не показывает автора.
+be: У чатах, дзе перасылка забаронена, «Пераслаць» адпраўляе копію. Медыя павінны быць ужо спампаваныя, а копія не паказвае аўтара.
+kk: Қайта жіберуге тыйым салынған чаттарда «Қайта жіберу» оның орнына көшірме жібереді. Медиа алдын ала жүктелген болуы керек, ал көшірме авторды көрсетпейді.
+ar: في المحادثات التي تمنع إعادة التوجيه، يرسل «إعادة توجيه» نسخة بدلًا منها. يجب أن تكون الوسائط منزّلة، ولا تُظهر النسخة الكاتب.
 
 ## SaveProtectedContent
 scene: cap|cap(i=download)
 en: In chats and channels whose owner forbade saving, you can forward, save and copy messages and media and take screenshots, as anywhere else. Forwarded messages are sent as new ones, without the original sender.
 uk: У чатах і каналах, де власник заборонив збереження, можна пересилати, зберігати й копіювати повідомлення і медіа та робити знімки екрана, як і деінде. Переслані повідомлення надсилаються як нові, без початкового автора.
+es: En chats y canales cuyo dueño prohibió guardar, puedes reenviar, guardar y copiar mensajes y archivos y hacer capturas, como en cualquier otro sitio. Los mensajes reenviados se envían como nuevos, sin el remitente original.
+de: In Chats und Kanälen, deren Besitzer das Speichern verboten hat, kannst du wie überall Nachrichten und Medien weiterleiten, speichern, kopieren und Screenshots machen. Weitergeleitete Nachrichten gehen als neue raus, ohne den ursprünglichen Absender.
+fr: Dans les chats et chaînes dont le propriétaire a interdit l’enregistrement, vous pouvez transférer, enregistrer et copier messages et médias et faire des captures, comme ailleurs. Les messages transférés partent comme nouveaux, sans l’expéditeur d’origine.
+pt: Em chats e canais cujo dono proibiu salvar, você pode encaminhar, salvar e copiar mensagens e mídia e tirar prints, como em qualquer lugar. Mensagens encaminhadas vão como novas, sem o remetente original.
+pl: W czatach i kanałach, których właściciel zabronił zapisywania, możesz przekazywać, zapisywać i kopiować wiadomości i multimedia oraz robić zrzuty ekranu jak wszędzie. Przekazane wiadomości idą jako nowe, bez pierwotnego nadawcy.
+tr: Sahibinin kaydetmeyi yasakladığı sohbet ve kanallarda, her yerdeki gibi mesaj ve medyayı iletebilir, kaydedebilir, kopyalayabilir ve ekran görüntüsü alabilirsiniz. İletilen mesajlar asıl gönderen olmadan yeni mesaj olarak gider.
+ru: В чатах и каналах, владелец которых запретил сохранение, можно пересылать, сохранять и копировать сообщения и медиа и делать скриншоты, как везде. Пересланные сообщения уходят как новые, без исходного отправителя.
+be: У чатах і каналах, уладальнік якіх забараніў захаванне, можна перасылаць, захоўваць і капіяваць паведамленні і медыя і рабіць здымкі экрана, як усюды. Перасланыя паведамленні ідуць як новыя, без зыходнага адпраўніка.
+kk: Иесі сақтауға тыйым салған чаттар мен арналарда хабарлар мен медианы басқа жердегідей қайта жіберіп, сақтап, көшіріп, скриншот жасай аласыз. Қайта жіберілген хабарлар бастапқы жіберушісіз жаңа хабар ретінде кетеді.
+ar: في المحادثات والقنوات التي منع مالكها الحفظ، يمكنك إعادة توجيه الرسائل والوسائط وحفظها ونسخها والتقاط لقطات الشاشة كأي مكان آخر. تُرسل الرسائل المعاد توجيهها كرسائل جديدة دون المرسل الأصلي.
 
 ## databaseExport
 scene: cap|cap(i=shareout)
 en: Saves all kept deleted and edited messages to a file, so you can keep it or move it to another phone.
 uk: Зберігає всі збережені видалені й змінені повідомлення у файл, щоб тримати його в себе чи перенести на інший телефон.
+es: Guarda todos los mensajes eliminados y editados guardados en un archivo, para conservarlo o pasarlo a otro teléfono.
+de: Speichert alle behaltenen gelöschten und bearbeiteten Nachrichten in eine Datei, damit du sie aufheben oder auf ein anderes Handy bringen kannst.
+fr: Enregistre tous les messages supprimés et modifiés gardés dans un fichier, pour le conserver ou le passer sur un autre téléphone.
+pt: Salva todas as mensagens apagadas e editadas guardadas num arquivo, para guardar ou levar a outro celular.
+pl: Zapisuje wszystkie zachowane usunięte i edytowane wiadomości do pliku, by go przechować lub przenieść na inny telefon.
+tr: Saklanan tüm silinmiş ve düzenlenmiş mesajları bir dosyaya kaydeder; böylece saklayabilir veya başka telefona taşıyabilirsiniz.
+ru: Сохраняет все сохранённые удалённые и изменённые сообщения в файл, чтобы хранить его или перенести на другой телефон.
+be: Захоўвае ўсе захаваныя выдаленыя і змененыя паведамленні ў файл, каб трымаць яго ці перанесці на іншы тэлефон.
+kk: Сақталған барлық жойылған және өзгертілген хабарларды файлға сақтайды, оны сақтап қоюға не басқа телефонға көшіруге болады.
+ar: يحفظ كل الرسائل المحذوفة والمعدّلة المحفوظة في ملف، لتحتفظ به أو تنقله إلى هاتف آخر.
 
 ## databaseImport
 scene: cap|cap(i=download)
 en: Adds deleted and edited messages from a file to the ones already kept. Files from MZGram and other apps work; media from another app may be missing.
 uk: Додає видалені й змінені повідомлення з файлу до вже збережених. Підходять файли з MZGram та інших застосунків; медіа з іншого застосунку можуть бути недоступні.
+es: Añade mensajes eliminados y editados de un archivo a los ya guardados. Sirven archivos de MZGram y de otras apps; puede faltar contenido multimedia de otra app.
+de: Fügt gelöschte und bearbeitete Nachrichten aus einer Datei zu den schon behaltenen hinzu. Dateien von MZGram und anderen Apps gehen; Medien aus einer anderen App können fehlen.
+fr: Ajoute les messages supprimés et modifiés d’un fichier à ceux déjà gardés. Les fichiers de MZGram et d’autres apps fonctionnent ; les médias d’une autre app peuvent manquer.
+pt: Adiciona mensagens apagadas e editadas de um arquivo às já guardadas. Arquivos do MZGram e de outros apps funcionam; mídia de outro app pode faltar.
+pl: Dodaje usunięte i edytowane wiadomości z pliku do już zachowanych. Działają pliki z MZGram i innych aplikacji; multimediów z innej aplikacji może brakować.
+tr: Bir dosyadaki silinmiş ve düzenlenmiş mesajları zaten saklananlara ekler. MZGram'ın ve diğer uygulamaların dosyaları çalışır; başka uygulamadan medya eksik olabilir.
+ru: Добавляет удалённые и изменённые сообщения из файла к уже сохранённым. Подходят файлы MZGram и других приложений; медиа из другого приложения может не быть.
+be: Дадае выдаленыя і змененыя паведамленні з файла да ўжо захаваных. Падыходзяць файлы MZGram і іншых праграм; медыя з іншай праграмы можа не быць.
+kk: Файлдағы жойылған және өзгертілген хабарларды бұрыннан сақталғандарға қосады. MZGram және басқа қолданбалардың файлдары жарайды; басқа қолданбаның медиасы болмауы мүмкін.
+ar: يضيف الرسائل المحذوفة والمعدّلة من ملف إلى المحفوظة مسبقًا. تعمل ملفات MZGram والتطبيقات الأخرى؛ وقد تنقص وسائط من تطبيق آخر.
 
 ## sizeBar
 scene: cap|cap(i=storage)
 en: How much space the kept messages and their saved attachments take on this phone.
 uk: Скільки місця займають на цьому телефоні збережені повідомлення та їхні вкладення.
+es: Cuánto espacio ocupan en este teléfono los mensajes guardados y sus adjuntos.
+de: Wie viel Platz die behaltenen Nachrichten und ihre gespeicherten Anhänge auf diesem Handy belegen.
+fr: L’espace qu’occupent sur ce téléphone les messages gardés et leurs pièces jointes enregistrées.
+pt: Quanto espaço as mensagens guardadas e seus anexos salvos ocupam neste celular.
+pl: Ile miejsca zajmują na tym telefonie zachowane wiadomości i ich zapisane załączniki.
+tr: Saklanan mesajların ve kaydedilmiş eklerinin bu telefonda kapladığı yer.
+ru: Сколько места занимают на этом телефоне сохранённые сообщения и их вложения.
+be: Колькі месца займаюць на гэтым тэлефоне захаваныя паведамленні і іх укладанні.
+kk: Сақталған хабарлар мен олардың тіркемелері осы телефонда қанша орын алады.
+ar: المساحة التي تشغلها الرسائل المحفوظة ومرفقاتها على هذا الهاتف.
 
 ## arcDisableAll
 scene: cap|cap(i=cancel)
 en: Turns off at once: saving deleted and edited messages and their files, last activity, read time, message filters, the look of deleted messages, protected content options, asking before stories and ghost mode. What is already kept stays.
 uk: Одним натиском вимикає: збереження видалених і змінених повідомлень та їхніх файлів, останню активність, час прочитання, фільтри повідомлень, вигляд видалених повідомлень, налаштування захищеного вмісту, питання перед історіями і режим привида. Уже збережене лишається.
+es: Desactiva de una vez: guardar mensajes eliminados y editados y sus archivos, la última actividad, la hora de lectura, los filtros de mensajes, el aspecto de los mensajes eliminados, las opciones de contenido protegido, preguntar antes de las historias y el modo fantasma. Lo ya guardado se queda.
+de: Schaltet auf einmal aus: Speichern gelöschter und bearbeiteter Nachrichten und ihrer Dateien, letzte Aktivität, Lesezeit, Nachrichtenfilter, Aussehen gelöschter Nachrichten, Optionen für geschützte Inhalte, Nachfrage vor Storys und Geistermodus. Schon Behaltenes bleibt.
+fr: Désactive d’un coup : l’enregistrement des messages supprimés et modifiés et de leurs fichiers, la dernière activité, l’heure de lecture, les filtres de messages, l’aspect des messages supprimés, les options de contenu protégé, la demande avant les stories et le mode fantôme. Ce qui est déjà gardé reste.
+pt: Desativa de uma vez: salvar mensagens apagadas e editadas e seus arquivos, última atividade, hora de leitura, filtros de mensagens, aparência das mensagens apagadas, opções de conteúdo protegido, perguntar antes dos stories e modo fantasma. O que já foi guardado fica.
+pl: Wyłącza naraz: zapisywanie usuniętych i edytowanych wiadomości i ich plików, ostatnią aktywność, czas odczytu, filtry wiadomości, wygląd usuniętych wiadomości, opcje treści chronionych, pytanie przed relacjami i tryb ducha. To, co już zachowane, zostaje.
+tr: Tek seferde kapatır: silinmiş ve düzenlenmiş mesajların ve dosyalarının kaydı, son etkinlik, okunma zamanı, mesaj filtreleri, silinmiş mesajların görünümü, korumalı içerik seçenekleri, hikâyelerden önce sorma ve hayalet mod. Zaten saklananlar kalır.
+ru: Выключает разом: сохранение удалённых и изменённых сообщений и их файлов, последнюю активность, время прочтения, фильтры сообщений, вид удалённых сообщений, настройки защищённого контента, вопрос перед историями и режим призрака. Уже сохранённое остаётся.
+be: Выключае адразу: захаванне выдаленых і змененых паведамленняў і іх файлаў, апошнюю актыўнасць, час прачытання, фільтры паведамленняў, выгляд выдаленых паведамленняў, налады абароненага змесціва, пытанне перад гісторыямі і рэжым прывіда. Ужо захаванае застаецца.
+kk: Бірден өшіреді: жойылған және өзгертілген хабарлар мен файлдарын сақтау, соңғы белсенділік, оқылу уақыты, хабар сүзгілері, жойылған хабарлардың көрінісі, қорғалған мазмұн опциялары, әңгімелер алдында сұрау және елес режимі. Бұрын сақталғаны қалады.
+ar: يوقف دفعة واحدة: حفظ الرسائل المحذوفة والمعدّلة وملفاتها، وآخر نشاط، ووقت القراءة، وعوامل تصفية الرسائل، ومظهر الرسائل المحذوفة، وخيارات المحتوى المحمي، والسؤال قبل القصص، ووضع الشبح. ويبقى ما حُفظ.
 
 ## arcClearDatabase ClearMessageDatabase
 scene: cap|cap(i=delete)
 en: Deletes from this phone all kept deleted and edited messages and their saved attachments. This cannot be undone.
 uk: Видаляє з цього телефона всі збережені видалені й змінені повідомлення та їхні збережені вкладення. Це не можна скасувати.
+es: Borra de este teléfono todos los mensajes eliminados y editados guardados y sus adjuntos. No se puede deshacer.
+de: Löscht alle behaltenen gelöschten und bearbeiteten Nachrichten samt gespeicherten Anhängen von diesem Handy. Das lässt sich nicht rückgängig machen.
+fr: Supprime de ce téléphone tous les messages supprimés et modifiés gardés et leurs pièces jointes. Action irréversible.
+pt: Apaga deste celular todas as mensagens apagadas e editadas guardadas e seus anexos salvos. Não dá para desfazer.
+pl: Usuwa z tego telefonu wszystkie zachowane usunięte i edytowane wiadomości oraz ich zapisane załączniki. Tego nie da się cofnąć.
+tr: Saklanan tüm silinmiş ve düzenlenmiş mesajları ve kaydedilmiş eklerini bu telefondan siler. Geri alınamaz.
+ru: Удаляет с этого телефона все сохранённые удалённые и изменённые сообщения и их вложения. Это нельзя отменить.
+be: Выдаляе з гэтага тэлефона ўсе захаваныя выдаленыя і змененыя паведамленні і іх укладанні. Гэта нельга адрабіць.
+kk: Осы телефоннан сақталған барлық жойылған және өзгертілген хабарлар мен олардың тіркемелерін жояды. Мұны қайтару мүмкін емес.
+ar: يحذف من هذا الهاتف كل الرسائل المحذوفة والمعدّلة المحفوظة ومرفقاتها. لا يمكن التراجع عن ذلك.

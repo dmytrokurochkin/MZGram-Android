@@ -4,83 +4,253 @@
 scene: cap|cap(i=translate,-x)
 en: Lets the system read the text on screen: Pixel Live Translate and on-screen suggestions need it. While it is off, the system does not see chat text, and lists scroll more smoothly.
 uk: Дозволяє системі читати текст на екрані: це потрібно для Live Translate на Pixel і системних підказок. Поки вимкнено, система не бачить тексту чатів, а списки прокручуються плавніше.
+es: Deja que el sistema lea el texto de la pantalla: lo necesitan Traducción instantánea de Pixel y las sugerencias en pantalla. Mientras está desactivado, el sistema no ve el texto de los chats y las listas se desplazan con más fluidez.
+de: Erlaubt dem System, den Text auf dem Bildschirm zu lesen: Pixel-Live-Übersetzung und Vorschläge auf dem Bildschirm brauchen das. Solange es aus ist, sieht das System keinen Chattext, und Listen scrollen flüssiger.
+fr: Laisse le système lire le texte à l’écran : Traduction instantanée de Pixel et les suggestions à l’écran en ont besoin. Tant que c’est désactivé, le système ne voit pas le texte des chats et les listes défilent plus fluidement.
+pt: Deixa o sistema ler o texto da tela: a Tradução instantânea do Pixel e as sugestões na tela precisam disso. Desativado, o sistema não vê o texto dos chats e as listas rolam com mais suavidade.
+pl: Pozwala systemowi czytać tekst na ekranie: potrzebują tego Tłumaczenie na żywo w Pixelu i podpowiedzi na ekranie. Gdy wyłączone, system nie widzi tekstu czatów, a listy przewijają się płynniej.
+tr: Sistemin ekrandaki metni okumasına izin verir: Pixel Canlı Çeviri ve ekran önerileri buna ihtiyaç duyar. Kapalıyken sistem sohbet metnini görmez ve listeler daha akıcı kayar.
+ru: Позволяет системе читать текст на экране: это нужно для «Живого перевода» Pixel и подсказок на экране. Пока выключено, система не видит текст чатов, а списки прокручиваются плавнее.
+be: Дазваляе сістэме чытаць тэкст на экране: гэта патрэбна для «Жывога перакладу» Pixel і падказак на экране. Пакуль выключана, сістэма не бачыць тэкст чатаў, а спісы пракручваюцца плаўней.
+kk: Жүйеге экрандағы мәтінді оқуға рұқсат береді: бұл Pixel тікелей аудармасына және экрандағы ұсыныстарға керек. Өшірулі кезде жүйе чат мәтінін көрмейді, ал тізімдер тегісірек айналады.
+ar: يسمح للنظام بقراءة النص على الشاشة: تحتاجه الترجمة الفورية في Pixel والاقتراحات على الشاشة. ما دام متوقفًا لا يرى النظام نص المحادثات وتتمرر القوائم بسلاسة أكبر.
 
 ## sensitiveDisableFiltering SensitiveDisableFiltering
 scene: chat|hdr|in(img,-blur,t)|out(l=1,t,k)
 en: Shows media that Telegram marks as sensitive (18+) without blurring it. This is a setting of your Telegram account, so it applies on all your devices. If Telegram does not let your account change it, the switch does not react.
 uk: Показує медіа, які Telegram позначає як чутливі (18+), без розмиття. Це налаштування вашого акаунта Telegram, тож воно діє на всіх ваших пристроях. Якщо Telegram не дозволяє вашому акаунту його змінювати, перемикач не реагує.
+es: Muestra sin difuminar el contenido que Telegram marca como sensible (18+). Es un ajuste de tu cuenta de Telegram, así que se aplica en todos tus dispositivos. Si Telegram no deja a tu cuenta cambiarlo, el interruptor no reacciona.
+de: Zeigt Medien, die Telegram als heikel (18+) markiert, ohne sie zu verwischen. Das ist eine Einstellung deines Telegram-Kontos und gilt daher auf allen deinen Geräten. Lässt Telegram dein Konto sie nicht ändern, reagiert der Schalter nicht.
+fr: Affiche sans flou les médias que Telegram marque comme sensibles (18+). C’est un réglage de votre compte Telegram, il s’applique donc sur tous vos appareils. Si Telegram ne laisse pas votre compte le changer, l’interrupteur ne réagit pas.
+pt: Mostra sem desfoque as mídias que o Telegram marca como sensíveis (18+). É uma configuração da sua conta do Telegram, então vale em todos os seus aparelhos. Se o Telegram não deixar sua conta mudar isso, o interruptor não reage.
+pl: Pokazuje bez rozmycia multimedia, które Telegram oznacza jako wrażliwe (18+). To ustawienie twojego konta Telegram, więc działa na wszystkich twoich urządzeniach. Jeśli Telegram nie pozwala twojemu kontu go zmienić, przełącznik nie reaguje.
+tr: Telegram'ın hassas (18+) olarak işaretlediği medyayı bulanıklaştırmadan gösterir. Bu Telegram hesabınızın bir ayarıdır, bu yüzden tüm cihazlarınızda geçerlidir. Telegram hesabınızın bunu değiştirmesine izin vermezse anahtar tepki vermez.
+ru: Показывает без размытия медиа, которые Telegram отмечает как деликатные (18+). Это настройка вашего аккаунта Telegram, поэтому она действует на всех ваших устройствах. Если Telegram не даёт вашему аккаунту её менять, переключатель не реагирует.
+be: Паказвае без размыцця медыя, якія Telegram адзначае як далікатныя (18+). Гэта налада вашага акаўнта Telegram, таму яна дзейнічае на ўсіх вашых прыладах. Калі Telegram не дае вашаму акаўнту яе мяняць, пераключальнік не рэагуе.
+kk: Telegram нәзік (18+) деп белгілейтін медианы бұлдыратпай көрсетеді. Бұл Telegram тіркелгіңіздің баптауы, сондықтан барлық құрылғыларыңызда әрекет етеді. Telegram тіркелгіңізге оны өзгертуге рұқсат бермесе, ауыстырғыш әрекет етпейді.
+ar: يعرض الوسائط التي يعلّمها Telegram بأنها حساسة (+18) دون تمويه. هذا إعداد في حساب Telegram لديك، لذا يسري على كل أجهزتك. إن لم يسمح Telegram لحسابك بتغييره فلن يستجيب المفتاح.
 
 ## exportBackupSettings
 scene: cap|cap(i=shareout)
 en: Saves all MZGram settings into one .mzgram-settings.json file and opens the share menu, so you can keep it anywhere. Tick “Include API keys” if the AI and translation keys should go into the file too.
 uk: Зберігає всі налаштування MZGram в один файл .mzgram-settings.json і відкриває меню «Поділитися», щоб ви поклали його куди завгодно. Позначте «Включити ключі API», якщо в файл мають потрапити й ключі AI та перекладу.
+es: Guarda todos los ajustes de MZGram en un archivo .mzgram-settings.json y abre el menú de compartir, para que lo guardes donde quieras. Marca «Incluir claves API» si las claves de IA y de traducción deben ir también en el archivo.
+de: Speichert alle MZGram-Einstellungen in eine Datei .mzgram-settings.json und öffnet das Teilen-Menü, damit du sie überall aufbewahren kannst. Hake „API-Schlüssel einschließen“ an, wenn die KI- und Übersetzungsschlüssel auch in die Datei sollen.
+fr: Enregistre tous les réglages MZGram dans un fichier .mzgram-settings.json et ouvre le menu de partage, pour le garder où vous voulez. Cochez « Inclure les clés API » si les clés d’IA et de traduction doivent aussi aller dans le fichier.
+pt: Salva todas as configurações do MZGram num arquivo .mzgram-settings.json e abre o menu de compartilhar, para você guardá-lo onde quiser. Marque "Incluir chaves de API" se as chaves de IA e de tradução também devem ir no arquivo.
+pl: Zapisuje wszystkie ustawienia MZGram w jednym pliku .mzgram-settings.json i otwiera menu udostępniania, byś mógł go trzymać gdziekolwiek. Zaznacz „Dołącz klucze API”, jeśli klucze AI i tłumaczenia też mają trafić do pliku.
+tr: Tüm MZGram ayarlarını tek bir .mzgram-settings.json dosyasına kaydeder ve paylaşım menüsünü açar; böylece onu istediğiniz yerde saklayabilirsiniz. Yapay zekâ ve çeviri anahtarları da dosyaya girsin istiyorsanız "API anahtarlarını dahil et"i işaretleyin.
+ru: Сохраняет все настройки MZGram в один файл .mzgram-settings.json и открывает меню «Поделиться», чтобы хранить его где угодно. Отметьте «Включить API-ключи», если ключи ИИ и перевода тоже должны попасть в файл.
+be: Захоўвае ўсе налады MZGram у адзін файл .mzgram-settings.json і адкрывае меню «Падзяліцца», каб захоўваць яго дзе заўгодна. Адзначце «Уключыць API-ключы», калі ключы ІІ і перакладу таксама павінны трапіць у файл.
+kk: MZGram-ның барлық баптауларын бір .mzgram-settings.json файлына сақтап, бөлісу мәзірін ашады, сонда оны кез келген жерде сақтай аласыз. ЖИ және аударма кілттері де файлға кірсін десеңіз, «API кілттерін қосу» белгілеңіз.
+ar: يحفظ كل إعدادات MZGram في ملف واحد ‎.mzgram-settings.json ويفتح قائمة المشاركة لتحتفظ به أينما شئت. علّم «تضمين مفاتيح API» إن أردت أن تدخل مفاتيح الذكاء الاصطناعي والترجمة في الملف أيضًا.
 
 ## importBackupSettings
 scene: cap|cap(i=download)
 en: Opens a settings file saved earlier and replaces your current settings with it, then the app restarts. MZGram asks first. Open only files you made yourself: a file from someone else can change your passcode and lock the app.
 uk: Відкриває збережений раніше файл налаштувань і замінює ним поточні налаштування, після чого застосунок перезапускається. MZGram спершу перепитує. Відкривайте лише власні файли: чужий файл може змінити ваш код-пароль і заблокувати застосунок.
+es: Abre un archivo de ajustes guardado antes y sustituye con él tus ajustes actuales; luego la app se reinicia. MZGram pregunta primero. Abre solo archivos que hiciste tú: un archivo de otra persona puede cambiar tu código de acceso y bloquear la app.
+de: Öffnet eine früher gespeicherte Einstellungsdatei und ersetzt deine aktuellen Einstellungen damit, dann startet die App neu. MZGram fragt vorher. Öffne nur Dateien, die du selbst erstellt hast: Eine fremde Datei kann deinen Code ändern und die App sperren.
+fr: Ouvre un fichier de réglages enregistré avant et remplace vos réglages actuels par celui-ci, puis l’app redémarre. MZGram demande d’abord. N’ouvrez que des fichiers faits par vous : un fichier d’une autre personne peut changer votre code et verrouiller l’app.
+pt: Abre um arquivo de configurações salvo antes e substitui suas configurações atuais por ele; depois o app reinicia. O MZGram pergunta antes. Abra só arquivos feitos por você: um arquivo de outra pessoa pode mudar seu código de acesso e bloquear o app.
+pl: Otwiera zapisany wcześniej plik ustawień i zastępuje nim twoje obecne ustawienia, potem aplikacja uruchamia się ponownie. MZGram najpierw pyta. Otwieraj tylko pliki zrobione przez siebie: plik od kogoś innego może zmienić twój kod dostępu i zablokować aplikację.
+tr: Daha önce kaydedilmiş bir ayar dosyasını açar ve mevcut ayarlarınızı onunla değiştirir, ardından uygulama yeniden başlar. MZGram önce sorar. Yalnızca kendi yaptığınız dosyaları açın: başkasından gelen bir dosya parolanızı değiştirip uygulamayı kilitleyebilir.
+ru: Открывает сохранённый ранее файл настроек и заменяет им ваши текущие настройки, затем приложение перезапускается. MZGram сначала спрашивает. Открывайте только файлы, сделанные вами: чужой файл может сменить ваш код-пароль и заблокировать приложение.
+be: Адкрывае захаваны раней файл налад і замяняе ім вашы бягучыя налады, потым праграма перазапускаецца. MZGram спачатку пытае. Адкрывайце толькі файлы, зробленыя вамі: чужы файл можа змяніць ваш код-пароль і заблакаваць праграму.
+kk: Бұрын сақталған баптаулар файлын ашып, ағымдағы баптауларыңызды онымен ауыстырады, содан кейін қолданба қайта іске қосылады. MZGram алдымен сұрайды. Тек өзіңіз жасаған файлдарды ашыңыз: басқа біреудің файлы құпия кодыңызды өзгертіп, қолданбаны құлыптай алады.
+ar: يفتح ملف إعدادات محفوظًا سابقًا ويستبدل به إعداداتك الحالية، ثم يُعاد تشغيل التطبيق. يسأل MZGram أولًا. لا تفتح إلا ملفات صنعتها بنفسك: ملف من شخص آخر قد يغيّر رمز القفل ويقفل التطبيق.
 
 ## resetSettings
 scene: cap|cap(i=retry)
 en: All MZGram settings return to their default values, and the app restarts. Your chats, messages and account are not touched. MZGram asks first.
 uk: Усі налаштування MZGram повертаються до типових значень, а застосунок перезапускається. Чати, повідомлення й акаунт не зачіпаються. MZGram спершу перепитує.
+es: Todos los ajustes de MZGram vuelven a sus valores predeterminados y la app se reinicia. Tus chats, mensajes y cuenta no se tocan. MZGram pregunta primero.
+de: Alle MZGram-Einstellungen kehren zu ihren Standardwerten zurück, und die App startet neu. Deine Chats, Nachrichten und dein Konto bleiben unberührt. MZGram fragt vorher.
+fr: Tous les réglages MZGram reviennent à leurs valeurs par défaut et l’app redémarre. Vos chats, messages et compte ne sont pas touchés. MZGram demande d’abord.
+pt: Todas as configurações do MZGram voltam aos valores padrão e o app reinicia. Seus chats, mensagens e conta não são tocados. O MZGram pergunta antes.
+pl: Wszystkie ustawienia MZGram wracają do wartości domyślnych, a aplikacja uruchamia się ponownie. Twoje czaty, wiadomości i konto pozostają nietknięte. MZGram najpierw pyta.
+tr: Tüm MZGram ayarları varsayılan değerlerine döner ve uygulama yeniden başlar. Sohbetlerinize, mesajlarınıza ve hesabınıza dokunulmaz. MZGram önce sorar.
+ru: Все настройки MZGram возвращаются к значениям по умолчанию, и приложение перезапускается. Ваши чаты, сообщения и аккаунт не затрагиваются. MZGram сначала спрашивает.
+be: Усе налады MZGram вяртаюцца да значэнняў па змаўчанні, і праграма перазапускаецца. Вашы чаты, паведамленні і акаўнт не закранаюцца. MZGram спачатку пытае.
+kk: MZGram-ның барлық баптаулары әдепкі мәндеріне оралады және қолданба қайта іске қосылады. Чаттарыңызға, хабарларыңызға және тіркелгіңізге тиіспейді. MZGram алдымен сұрайды.
+ar: تعود كل إعدادات MZGram إلى قيمها الافتراضية ويُعاد تشغيل التطبيق. لا تُمس محادثاتك ورسائلك وحسابك. يسأل MZGram أولًا.
 
 ## deleteAccount
 scene: cap|cap(i=delete)
 en: Deletes your Telegram account for good, with all the data stored in the Telegram cloud. This cannot be undone. The Delete button in the warning becomes active only after 30 seconds, so you have time to change your mind.
 uk: Назавжди видаляє ваш акаунт Telegram разом з усіма даними в хмарі Telegram. Це не можна скасувати. Кнопка видалення в попередженні стає активною лише через 30 секунд, щоб ви встигли передумати.
+es: Elimina tu cuenta de Telegram para siempre, con todos los datos guardados en la nube de Telegram. No se puede deshacer. El botón Eliminar del aviso se activa solo tras 30 segundos, para que tengas tiempo de cambiar de idea.
+de: Löscht dein Telegram-Konto endgültig, mit allen in der Telegram-Cloud gespeicherten Daten. Das lässt sich nicht rückgängig machen. Die Löschen-Taste in der Warnung wird erst nach 30 Sekunden aktiv, damit du Zeit hast, es dir anders zu überlegen.
+fr: Supprime votre compte Telegram pour de bon, avec toutes les données stockées dans le cloud Telegram. C’est irréversible. Le bouton Supprimer de l’avertissement ne devient actif qu’après 30 secondes, pour vous laisser le temps de changer d’avis.
+pt: Exclui sua conta do Telegram para sempre, com todos os dados guardados na nuvem do Telegram. Não dá para desfazer. O botão Excluir do aviso só fica ativo depois de 30 segundos, para você ter tempo de mudar de ideia.
+pl: Usuwa twoje konto Telegram na zawsze, ze wszystkimi danymi w chmurze Telegrama. Tego nie da się cofnąć. Przycisk Usuń w ostrzeżeniu staje się aktywny dopiero po 30 sekundach, byś miał czas zmienić zdanie.
+tr: Telegram hesabınızı, Telegram bulutunda saklanan tüm verilerle birlikte kalıcı olarak siler. Bu geri alınamaz. Uyarıdaki Sil düğmesi yalnızca 30 saniye sonra etkin olur; böylece fikrinizi değiştirmeye vaktiniz olur.
+ru: Удаляет ваш аккаунт Telegram навсегда вместе со всеми данными в облаке Telegram. Это нельзя отменить. Кнопка «Удалить» в предупреждении становится активной лишь через 30 секунд, чтобы у вас было время передумать.
+be: Выдаляе ваш акаўнт Telegram назаўсёды разам з усімі данымі ў воблаку Telegram. Гэта нельга адмяніць. Кнопка «Выдаліць» у папярэджанні становіцца актыўнай толькі праз 30 секунд, каб у вас быў час перадумаць.
+kk: Telegram тіркелгіңізді Telegram бұлтындағы барлық деректерімен бірге біржола жояды. Мұны болдырмау мүмкін емес. Ескертудегі «Жою» түймесі тек 30 секундтан кейін белсенді болады, сонда ойыңызды өзгертуге уақыт болады.
+ar: يحذف حسابك في Telegram نهائيًا مع كل البيانات المخزنة في سحابة Telegram. لا يمكن التراجع عن هذا. يصبح زر «حذف» في التحذير نشطًا بعد 30 ثانية فقط، كي يكون لديك وقت لتغيير رأيك.
 
 ## cloudUpload
 scene: cap|cap(i=shareout)
 en: Uploads your MZGram settings to the cloud of this Telegram account. Then you can restore them on any device where you sign in to the same account.
 uk: Вивантажує налаштування MZGram у хмару цього акаунта Telegram. Потім їх можна відновити на будь-якому пристрої, де ви входите в той самий акаунт.
+es: Sube tus ajustes de MZGram a la nube de esta cuenta de Telegram. Después puedes restaurarlos en cualquier dispositivo donde inicies sesión con la misma cuenta.
+de: Lädt deine MZGram-Einstellungen in die Cloud dieses Telegram-Kontos hoch. Dann kannst du sie auf jedem Gerät wiederherstellen, auf dem du dich mit demselben Konto anmeldest.
+fr: Envoie vos réglages MZGram dans le cloud de ce compte Telegram. Vous pourrez ensuite les restaurer sur tout appareil où vous vous connectez avec le même compte.
+pt: Envia suas configurações do MZGram para a nuvem desta conta do Telegram. Depois você pode restaurá-las em qualquer aparelho onde entrar com a mesma conta.
+pl: Wysyła twoje ustawienia MZGram do chmury tego konta Telegram. Potem możesz je przywrócić na każdym urządzeniu, na którym zalogujesz się na to samo konto.
+tr: MZGram ayarlarınızı bu Telegram hesabının bulutuna yükler. Ardından aynı hesapla giriş yaptığınız her cihazda geri yükleyebilirsiniz.
+ru: Загружает ваши настройки MZGram в облако этого аккаунта Telegram. Потом их можно восстановить на любом устройстве, где вы войдёте в тот же аккаунт.
+be: Выгружае вашы налады MZGram у воблака гэтага акаўнта Telegram. Потым іх можна аднавіць на любой прыладзе, дзе вы ўвойдзеце ў той жа акаўнт.
+kk: MZGram баптауларыңызды осы Telegram тіркелгісінің бұлтына жүктейді. Содан кейін оларды сол тіркелгіге кіретін кез келген құрылғыда қалпына келтіруге болады.
+ar: يرفع إعدادات MZGram الخاصة بك إلى سحابة حساب Telegram هذا. بعدها يمكنك استعادتها على أي جهاز تسجّل فيه الدخول بالحساب نفسه.
 
 ## cloudRestore
 scene: cap|cap(i=download)
 en: Replaces the settings on this device with the copy from the cloud, then the app restarts. MZGram asks first.
 uk: Замінює налаштування на цьому пристрої копією з хмари, після чого застосунок перезапускається. MZGram спершу перепитує.
+es: Sustituye los ajustes de este dispositivo por la copia de la nube; luego la app se reinicia. MZGram pregunta primero.
+de: Ersetzt die Einstellungen auf diesem Gerät durch die Kopie aus der Cloud, dann startet die App neu. MZGram fragt vorher.
+fr: Remplace les réglages de cet appareil par la copie du cloud, puis l’app redémarre. MZGram demande d’abord.
+pt: Substitui as configurações deste aparelho pela cópia da nuvem; depois o app reinicia. O MZGram pergunta antes.
+pl: Zastępuje ustawienia na tym urządzeniu kopią z chmury, potem aplikacja uruchamia się ponownie. MZGram najpierw pyta.
+tr: Bu cihazdaki ayarları buluttaki kopyayla değiştirir, ardından uygulama yeniden başlar. MZGram önce sorar.
+ru: Заменяет настройки на этом устройстве копией из облака, затем приложение перезапускается. MZGram сначала спрашивает.
+be: Замяняе налады на гэтай прыладзе копіяй з воблака, потым праграма перазапускаецца. MZGram спачатку пытае.
+kk: Осы құрылғыдағы баптауларды бұлттағы көшірмемен ауыстырады, содан кейін қолданба қайта іске қосылады. MZGram алдымен сұрайды.
+ar: يستبدل الإعدادات على هذا الجهاز بالنسخة الموجودة في السحابة، ثم يُعاد تشغيل التطبيق. يسأل MZGram أولًا.
 
 ## cloudClear
 scene: cap|cap(i=clear)
 en: Deletes the copy of your settings from the cloud. The settings on this device stay as they are. MZGram asks first.
 uk: Видаляє копію налаштувань із хмари. Налаштування на цьому пристрої лишаються як є. MZGram спершу перепитує.
+es: Elimina de la nube la copia de tus ajustes. Los ajustes de este dispositivo se quedan como están. MZGram pregunta primero.
+de: Löscht die Kopie deiner Einstellungen aus der Cloud. Die Einstellungen auf diesem Gerät bleiben, wie sie sind. MZGram fragt vorher.
+fr: Supprime la copie de vos réglages dans le cloud. Les réglages de cet appareil restent tels quels. MZGram demande d’abord.
+pt: Exclui da nuvem a cópia das suas configurações. As configurações deste aparelho ficam como estão. O MZGram pergunta antes.
+pl: Usuwa kopię twoich ustawień z chmury. Ustawienia na tym urządzeniu zostają bez zmian. MZGram najpierw pyta.
+tr: Ayarlarınızın kopyasını buluttan siler. Bu cihazdaki ayarlar olduğu gibi kalır. MZGram önce sorar.
+ru: Удаляет копию ваших настроек из облака. Настройки на этом устройстве остаются как есть. MZGram сначала спрашивает.
+be: Выдаляе копію вашых налад з воблака. Налады на гэтай прыладзе застаюцца як ёсць. MZGram спачатку пытае.
+kk: Баптауларыңыздың көшірмесін бұлттан жояды. Осы құрылғыдағы баптаулар сол күйінде қалады. MZGram алдымен сұрайды.
+ar: يحذف نسخة إعداداتك من السحابة. تبقى الإعدادات على هذا الجهاز كما هي. يسأل MZGram أولًا.
 
 ## cloudAutoSync
 scene: cap|cap(i=repeat,-x)
 en: After every change of a setting, MZGram uploads the new settings to the cloud by itself, so you do not need to tap “Upload to cloud”.
 uk: Після кожної зміни налаштування MZGram сам вивантажує нові налаштування в хмару, тож не треба натискати «Вивантажити в хмару».
+es: Tras cada cambio de un ajuste, MZGram sube solo los nuevos ajustes a la nube, así no tienes que tocar «Subir a la nube».
+de: Nach jeder Änderung einer Einstellung lädt MZGram die neuen Einstellungen von selbst in die Cloud, sodass du nicht auf „In die Cloud hochladen“ tippen musst.
+fr: Après chaque changement de réglage, MZGram envoie de lui-même les nouveaux réglages dans le cloud, vous n’avez donc pas à toucher « Envoyer dans le cloud ».
+pt: Depois de cada mudança numa configuração, o MZGram envia sozinho as novas configurações para a nuvem, então você não precisa tocar em "Enviar para a nuvem".
+pl: Po każdej zmianie ustawienia MZGram sam wysyła nowe ustawienia do chmury, więc nie musisz dotykać „Wyślij do chmury”.
+tr: Bir ayarın her değişiminden sonra MZGram yeni ayarları kendiliğinden buluta yükler; böylece "Buluta yükle"ye dokunmanız gerekmez.
+ru: После каждого изменения настройки MZGram сам загружает новые настройки в облако, так что не нужно нажимать «Сохранить в облако».
+be: Пасля кожнай змены налады MZGram сам выгружае новыя налады ў воблака, так што не трэба націскаць «Выгрузіць у воблака».
+kk: Баптаудың әр өзгерісінен кейін MZGram жаңа баптауларды бұлтқа өзі жүктейді, сондықтан «Бұлтқа жүктеу» түймесін басудың қажеті жоқ.
+ar: بعد كل تغيير في إعداد يرفع MZGram الإعدادات الجديدة إلى السحابة بنفسه، فلا تحتاج إلى الضغط على «الرفع إلى السحابة».
 
 ## cloudApiKeys
 scene: cap|cap(i=ai,-x)
 en: The API keys of AI and translation services go to the cloud together with the settings. While it is off, the keys stay only on this device.
 uk: API-ключі сервісів AI і перекладу потрапляють у хмару разом із налаштуваннями. Поки вимкнено, ключі лишаються лише на цьому пристрої.
+es: Las claves API de los servicios de IA y de traducción van a la nube junto con los ajustes. Mientras está desactivado, las claves se quedan solo en este dispositivo.
+de: Die API-Schlüssel der KI- und Übersetzungsdienste gehen zusammen mit den Einstellungen in die Cloud. Solange es aus ist, bleiben die Schlüssel nur auf diesem Gerät.
+fr: Les clés API des services d’IA et de traduction vont dans le cloud avec les réglages. Tant que c’est désactivé, les clés restent seulement sur cet appareil.
+pt: As chaves de API dos serviços de IA e de tradução vão para a nuvem junto com as configurações. Desativado, as chaves ficam só neste aparelho.
+pl: Klucze API usług AI i tłumaczenia trafiają do chmury razem z ustawieniami. Gdy wyłączone, klucze zostają tylko na tym urządzeniu.
+tr: Yapay zekâ ve çeviri hizmetlerinin API anahtarları ayarlarla birlikte buluta gider. Kapalıyken anahtarlar yalnızca bu cihazda kalır.
+ru: API-ключи сервисов ИИ и перевода отправляются в облако вместе с настройками. Пока выключено, ключи остаются только на этом устройстве.
+be: API-ключы сэрвісаў ІІ і перакладу адпраўляюцца ў воблака разам з наладамі. Пакуль выключана, ключы застаюцца толькі на гэтай прыладзе.
+kk: ЖИ және аударма қызметтерінің API кілттері баптаулармен бірге бұлтқа кетеді. Өшірулі кезде кілттер тек осы құрылғыда қалады.
+ar: تذهب مفاتيح API لخدمات الذكاء الاصطناعي والترجمة إلى السحابة مع الإعدادات. ما دام هذا متوقفًا تبقى المفاتيح على هذا الجهاز فقط.
 
 ## MZGlyphEnabled
 scene: cap|cap(i=brightness,-x)
 en: Lights up the Glyph Interface on the back of a Nothing phone for MZGram events. The settings below choose which events. On other phones it does nothing.
 uk: Вмикає Glyph Interface на задній панелі телефону Nothing для подій MZGram. Які саме події, вибирається нижче. На інших телефонах нічого не робить.
+es: Enciende la Glyph Interface de la parte trasera de un teléfono Nothing con los eventos de MZGram. Los ajustes de abajo eligen qué eventos. En otros teléfonos no hace nada.
+de: Lässt das Glyph Interface auf der Rückseite eines Nothing-Telefons bei MZGram-Ereignissen leuchten. Die Einstellungen darunter wählen, bei welchen. Auf anderen Telefonen tut es nichts.
+fr: Allume la Glyph Interface au dos d’un téléphone Nothing pour les événements de MZGram. Les réglages ci-dessous choisissent lesquels. Sur les autres téléphones, cela ne fait rien.
+pt: Acende a Glyph Interface na traseira de um telefone Nothing nos eventos do MZGram. As configurações abaixo escolhem quais eventos. Em outros telefones não faz nada.
+pl: Zapala Glyph Interface z tyłu telefonu Nothing przy zdarzeniach MZGram. Ustawienia poniżej wybierają, przy których. Na innych telefonach nic nie robi.
+tr: MZGram olaylarında Nothing telefonunun arkasındaki Glyph Interface'i yakar. Aşağıdaki ayarlar hangi olaylar olduğunu seçer. Diğer telefonlarda hiçbir şey yapmaz.
+ru: Зажигает Glyph Interface на задней панели телефона Nothing при событиях MZGram. Настройки ниже выбирают, при каких. На других телефонах ничего не делает.
+be: Запальвае Glyph Interface на задняй панэлі тэлефона Nothing пры падзеях MZGram. Налады ніжэй выбіраюць, пры якіх. На іншых тэлефонах нічога не робіць.
+kk: MZGram оқиғаларында Nothing телефонының артқы жағындағы Glyph Interface-ті жағады. Төмендегі баптаулар қай оқиғалар екенін таңдайды. Басқа телефондарда ештеңе істемейді.
+ar: يضيء Glyph Interface في ظهر هاتف Nothing لأحداث MZGram. الإعدادات أدناه تختار أي الأحداث. لا يفعل شيئًا على الهواتف الأخرى.
 
 ## MZGlyphNewMessage
 scene: cap|cap(i=message,-x)
 en: The Glyph lights flash when a new message arrives. On the Phone (3), the Glyph Matrix also shows the MZGram logo.
 uk: Світлодіоди Glyph блимають, коли приходить нове повідомлення. На Phone (3) матриця Glyph Matrix також показує логотип MZGram.
+es: Las luces Glyph destellan cuando llega un mensaje nuevo. En el Phone (3), la Glyph Matrix también muestra el logo de MZGram.
+de: Die Glyph-Lichter blitzen, wenn eine neue Nachricht kommt. Auf dem Phone (3) zeigt die Glyph Matrix auch das MZGram-Logo.
+fr: Les lumières Glyph clignotent à l’arrivée d’un nouveau message. Sur le Phone (3), la Glyph Matrix affiche aussi le logo MZGram.
+pt: As luzes Glyph piscam quando chega uma nova mensagem. No Phone (3), a Glyph Matrix também mostra o logo do MZGram.
+pl: Światła Glyph błyskają, gdy przychodzi nowa wiadomość. Na Phone (3) Glyph Matrix pokazuje też logo MZGram.
+tr: Yeni bir mesaj geldiğinde Glyph ışıkları yanıp söner. Phone (3)'te Glyph Matrix ayrıca MZGram logosunu gösterir.
+ru: Огни Glyph вспыхивают, когда приходит новое сообщение. На Phone (3) Glyph Matrix также показывает логотип MZGram.
+be: Агні Glyph успыхваюць, калі прыходзіць новае паведамленне. На Phone (3) Glyph Matrix таксама паказвае лагатып MZGram.
+kk: Жаңа хабар келгенде Glyph шамдары жарқ етеді. Phone (3)-те Glyph Matrix MZGram логотипін де көрсетеді.
+ar: تومض أضواء Glyph عند وصول رسالة جديدة. على Phone (3) تعرض Glyph Matrix أيضًا شعار MZGram.
 
 ## MZGlyphCalls
 scene: cap|cap(i=phone,-x)
 en: The Glyph lights glow slowly, like breathing, while an MZGram call is ringing.
 uk: Світлодіоди Glyph повільно світяться, наче дихають, поки дзвонить вхідний дзвінок MZGram.
+es: Las luces Glyph brillan despacio, como respirando, mientras suena una llamada de MZGram.
+de: Die Glyph-Lichter leuchten langsam wie atmend, während ein MZGram-Anruf klingelt.
+fr: Les lumières Glyph s’allument lentement, comme une respiration, pendant qu’un appel MZGram sonne.
+pt: As luzes Glyph brilham devagar, como respirando, enquanto uma chamada do MZGram toca.
+pl: Światła Glyph świecą powoli, jakby oddychały, gdy dzwoni połączenie MZGram.
+tr: Bir MZGram araması çalarken Glyph ışıkları nefes alır gibi yavaşça parlar.
+ru: Огни Glyph медленно светятся, словно дышат, пока звонит вызов MZGram.
+be: Агні Glyph павольна свецяцца, нібы дыхаюць, пакуль звініць выклік MZGram.
+kk: MZGram қоңырауы шырылдап тұрғанда Glyph шамдары тыныс алғандай баяу жанады.
+ar: تتوهج أضواء Glyph ببطء كأنها تتنفس أثناء رنين مكالمة MZGram.
 
 ## MZGlyphRecording
 scene: cap|cap(i=mic,-x)
 en: The Glyph lights glow slowly, like breathing, while you record a message.
 uk: Світлодіоди Glyph повільно світяться, наче дихають, поки ви записуєте повідомлення.
+es: Las luces Glyph brillan despacio, como respirando, mientras grabas un mensaje.
+de: Die Glyph-Lichter leuchten langsam wie atmend, während du eine Nachricht aufnimmst.
+fr: Les lumières Glyph s’allument lentement, comme une respiration, pendant que vous enregistrez un message.
+pt: As luzes Glyph brilham devagar, como respirando, enquanto você grava uma mensagem.
+pl: Światła Glyph świecą powoli, jakby oddychały, gdy nagrywasz wiadomość.
+tr: Bir mesaj kaydederken Glyph ışıkları nefes alır gibi yavaşça parlar.
+ru: Огни Glyph медленно светятся, словно дышат, пока вы записываете сообщение.
+be: Агні Glyph павольна свецяцца, нібы дыхаюць, пакуль вы запісваеце паведамленне.
+kk: Хабар жазып жатқанда Glyph шамдары тыныс алғандай баяу жанады.
+ar: تتوهج أضواء Glyph ببطء كأنها تتنفس أثناء تسجيلك رسالة.
 
 ## MZGlyphScreenOff
 scene: cap|cap(i=bell)
 en: The flash for new messages works only while the screen is off. When you are looking at the phone, the lights stay dark.
 uk: Спалах на нові повідомлення працює лише при вимкненому екрані. Коли ви дивитеся на телефон, світлодіоди не світяться.
+es: El destello de los mensajes nuevos funciona solo con la pantalla apagada. Cuando miras el teléfono, las luces se quedan apagadas.
+de: Der Blitz bei neuen Nachrichten wirkt nur bei ausgeschaltetem Bildschirm. Wenn du aufs Telefon schaust, bleiben die Lichter dunkel.
+fr: Le flash des nouveaux messages ne marche que écran éteint. Quand vous regardez le téléphone, les lumières restent éteintes.
+pt: O piscar de novas mensagens só funciona com a tela desligada. Quando você está olhando o telefone, as luzes ficam apagadas.
+pl: Błysk przy nowych wiadomościach działa tylko przy wyłączonym ekranie. Gdy patrzysz na telefon, światła pozostają ciemne.
+tr: Yeni mesaj parlaması yalnızca ekran kapalıyken çalışır. Telefona bakarken ışıklar karanlık kalır.
+ru: Вспышка при новых сообщениях работает только при выключенном экране. Когда вы смотрите на телефон, огни остаются тёмными.
+be: Успышка пры новых паведамленнях працуе толькі пры выключаным экране. Калі вы глядзіце на тэлефон, агні застаюцца цёмнымі.
+kk: Жаңа хабарлар жарқылы тек экран өшірулі кезде жұмыс істейді. Телефонға қарап тұрғанда шамдар қараңғы қалады.
+ar: يعمل وميض الرسائل الجديدة فقط والشاشة مطفأة. حين تنظر إلى الهاتف تبقى الأضواء مطفأة.
 
 ## glyphPreview
 scene: cap|cap(i=brightness)
 en: Plays the Glyph lights once, so you can see how they look. Glyph Interface must be on.
 uk: Один раз вмикає світлодіоди Glyph, щоб ви побачили, як це виглядає. Glyph Interface має бути увімкнено.
+es: Reproduce una vez las luces Glyph para que veas cómo se ven. La Glyph Interface debe estar activada.
+de: Spielt die Glyph-Lichter einmal ab, damit du siehst, wie sie aussehen. Das Glyph Interface muss an sein.
+fr: Joue une fois les lumières Glyph pour que vous voyiez leur rendu. La Glyph Interface doit être activée.
+pt: Toca as luzes Glyph uma vez, para você ver como ficam. A Glyph Interface precisa estar ativada.
+pl: Odtwarza raz światła Glyph, byś zobaczył, jak wyglądają. Glyph Interface musi być włączony.
+tr: Nasıl göründüklerini görebilmeniz için Glyph ışıklarını bir kez oynatır. Glyph Interface açık olmalıdır.
+ru: Проигрывает огни Glyph один раз, чтобы вы увидели, как они выглядят. Glyph Interface должен быть включён.
+be: Прайгравае агні Glyph адзін раз, каб вы ўбачылі, як яны выглядаюць. Glyph Interface павінен быць уключаны.
+kk: Қалай көрінетінін көру үшін Glyph шамдарын бір рет ойнатады. Glyph Interface қосулы болуы керек.
+ar: يشغّل أضواء Glyph مرة واحدة لترى شكلها. يجب أن يكون Glyph Interface مفعّلًا.

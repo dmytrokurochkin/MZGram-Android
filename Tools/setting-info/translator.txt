@@ -4,21 +4,61 @@
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|menu(react,reply,copy,+translate)
 en: Adds a Translate button to the menu of a message and to the ⋮ menu of selected messages. While it is off, the button is not there.
 uk: Додає кнопку «Перекласти» в меню повідомлення та в меню ⋮ вибраних повідомлень. Поки вимкнено, цієї кнопки там немає.
+es: Añade un botón Traducir al menú de un mensaje y al menú ⋮ de los mensajes seleccionados. Mientras está desactivado, el botón no aparece.
+de: Fügt eine Übersetzen-Taste zum Menü einer Nachricht und zum ⋮-Menü ausgewählter Nachrichten hinzu. Solange es aus ist, gibt es die Taste nicht.
+fr: Ajoute un bouton Traduire au menu d’un message et au menu ⋮ des messages sélectionnés. Tant que c’est désactivé, le bouton n’y est pas.
+pt: Adiciona um botão Traduzir ao menu de uma mensagem e ao menu ⋮ das mensagens selecionadas. Desativado, o botão não aparece.
+pl: Dodaje przycisk Przetłumacz do menu wiadomości i do menu ⋮ zaznaczonych wiadomości. Gdy wyłączone, przycisku nie ma.
+tr: Bir mesajın menüsüne ve seçilen mesajların ⋮ menüsüne Çevir düğmesi ekler. Kapalıyken düğme yoktur.
+ru: Добавляет кнопку «Перевести» в меню сообщения и в меню ⋮ выбранных сообщений. Пока выключено, кнопки нет.
+be: Дадае кнопку «Перакласці» ў меню паведамлення і ў меню ⋮ выбраных паведамленняў. Пакуль выключана, кнопкі няма.
+kk: Хабар мәзіріне және таңдалған хабарлардың ⋮ мәзіріне «Аудару» түймесін қосады. Өшірулі кезде түйме жоқ.
+ar: يضيف زر ترجمة إلى قائمة الرسالة وإلى قائمة ⋮ للرسائل المحددة. ما دام هذا متوقفًا لا يوجد الزر.
 
 ## TelegramUIAutoTranslate
 scene: chat|hdr|in(l=2,t,+tr)|in(l=1,t,+tr)|out(l=1,t,k)
 en: Turns on Telegram's translation of a whole chat: a bar at the top of a chat in another language translates all its messages at once. It works with Telegram Premium, and without Premium when the translation service is not Telegram. While it is off, the bar does not appear.
 uk: Вмикає переклад усього чату, як у Telegram: панель угорі чату іншою мовою перекладає всі його повідомлення одразу. Працює з Telegram Premium, а без Premium — якщо сервіс перекладу не Telegram. Поки вимкнено, панель не з’являється.
+es: Activa la traducción de chats enteros de Telegram: una barra arriba en un chat en otro idioma traduce todos sus mensajes a la vez. Funciona con Telegram Premium, y sin Premium cuando el servicio de traducción no es Telegram. Mientras está desactivado, la barra no aparece.
+de: Schaltet Telegrams Übersetzung ganzer Chats ein: Eine Leiste oben in einem Chat in einer anderen Sprache übersetzt alle Nachrichten auf einmal. Das geht mit Telegram Premium und ohne Premium, wenn der Übersetzungsdienst nicht Telegram ist. Solange es aus ist, erscheint die Leiste nicht.
+fr: Active la traduction de chats entiers de Telegram : une barre en haut d’un chat dans une autre langue traduit tous ses messages d’un coup. Cela marche avec Telegram Premium, et sans Premium quand le service de traduction n’est pas Telegram. Tant que c’est désactivé, la barre n’apparaît pas.
+pt: Ativa a tradução de chats inteiros do Telegram: uma barra no topo de um chat em outro idioma traduz todas as mensagens de uma vez. Funciona com o Telegram Premium, e sem Premium quando o serviço de tradução não é o Telegram. Desativado, a barra não aparece.
+pl: Włącza tłumaczenie całych czatów Telegrama: pasek u góry czatu w innym języku tłumaczy naraz wszystkie jego wiadomości. Działa z Telegram Premium, a bez Premium, gdy usługą tłumaczenia nie jest Telegram. Gdy wyłączone, pasek się nie pojawia.
+tr: Telegram'ın tüm sohbeti çevirmesini açar: başka dildeki bir sohbetin üstündeki bir çubuk tüm mesajlarını bir kerede çevirir. Telegram Premium ile, Premium olmadan da çeviri hizmeti Telegram değilken çalışır. Kapalıyken çubuk görünmez.
+ru: Включает перевод целых чатов в Telegram: панель вверху чата на другом языке переводит все его сообщения сразу. Работает с Telegram Premium, а без Premium — когда сервис перевода не Telegram. Пока выключено, панель не появляется.
+be: Уключае пераклад цэлых чатаў у Telegram: панэль уверсе чата на іншай мове перакладае ўсе яго паведамленні адразу. Працуе з Telegram Premium, а без Premium — калі сэрвіс перакладу не Telegram. Пакуль выключана, панэль не з'яўляецца.
+kk: Telegram-да бүкіл чатты аударуды қосады: басқа тілдегі чаттың жоғарғы жағындағы жолақ оның барлық хабарын бірден аударады. Telegram Premium-мен, ал Premium-сіз — аударма қызметі Telegram болмаса жұмыс істейді. Өшірулі кезде жолақ шықпайды.
+ar: يشغّل ترجمة المحادثات كاملة في Telegram: شريط أعلى محادثة بلغة أخرى يترجم كل رسائلها دفعة واحدة. يعمل مع Telegram Premium، ودون Premium حين لا تكون خدمة الترجمة Telegram. ما دام هذا متوقفًا لا يظهر الشريط.
 
 ## TranslatorKeepMarkdown
 scene: cap|cap(i=edit,-x)
 en: The translation keeps bold, italic, spoilers and other formatting of the original. While it is off, the translated text comes without formatting.
 uk: Переклад зберігає жирний, курсив, спойлери та інше форматування оригіналу. Поки вимкнено, перекладений текст приходить без форматування.
+es: La traducción conserva la negrita, la cursiva, los spoilers y el resto del formato del original. Mientras está desactivado, el texto traducido llega sin formato.
+de: Die Übersetzung behält Fett, Kursiv, Spoiler und andere Formatierung des Originals. Solange es aus ist, kommt der übersetzte Text ohne Formatierung.
+fr: La traduction garde le gras, l’italique, les spoilers et les autres mises en forme de l’original. Tant que c’est désactivé, le texte traduit arrive sans mise en forme.
+pt: A tradução mantém negrito, itálico, spoilers e outras formatações do original. Desativado, o texto traduzido vem sem formatação.
+pl: Tłumaczenie zachowuje pogrubienie, kursywę, spoilery i inne formatowanie oryginału. Gdy wyłączone, przetłumaczony tekst przychodzi bez formatowania.
+tr: Çeviri, orijinaldeki kalın, italik, spoiler ve diğer biçimlendirmeleri korur. Kapalıyken çevrilen metin biçimlendirmesiz gelir.
+ru: Перевод сохраняет жирный, курсив, спойлеры и другое оформление оригинала. Пока выключено, переведённый текст приходит без оформления.
+be: Пераклад захоўвае тлусты, курсіў, спойлеры і іншае афармленне арыгінала. Пакуль выключана, перакладзены тэкст прыходзіць без афармлення.
+kk: Аударма түпнұсқаның қалың, курсив, спойлер және басқа пішімдеуін сақтайды. Өшірулі кезде аударылған мәтін пішімдеусіз келеді.
+ar: تحتفظ الترجمة بالخط العريض والمائل والمخفي وغيرها من تنسيق الأصل. ما دام هذا متوقفًا يأتي النص المترجم دون تنسيق.
 
 ## translationProvider
 scene: cap|cap(i=translate)
 en: The service that translates messages: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart or AI Translator, which works with the AI settings below. The text you translate is sent to the chosen service.
 uk: Сервіс, який перекладає повідомлення: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart або AI Translator, що працює за налаштуваннями AI нижче. Текст, який ви перекладаєте, надсилається вибраному сервісу.
+es: El servicio que traduce los mensajes: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart o Traductor IA, que funciona con los ajustes de IA de abajo. El texto que traduces se envía al servicio elegido.
+de: Der Dienst, der Nachrichten übersetzt: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart oder KI-Übersetzer, der mit den KI-Einstellungen darunter arbeitet. Der Text, den du übersetzt, wird an den gewählten Dienst gesendet.
+fr: Le service qui traduit les messages : Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart ou Traducteur IA, qui fonctionne avec les réglages d’IA ci-dessous. Le texte que vous traduisez est envoyé au service choisi.
+pt: O serviço que traduz as mensagens: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart ou Tradutor IA, que funciona com as configurações de IA abaixo. O texto que você traduz é enviado ao serviço escolhido.
+pl: Usługa tłumacząca wiadomości: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart lub Tłumacz AI, który działa z ustawieniami AI poniżej. Tłumaczony tekst jest wysyłany do wybranej usługi.
+tr: Mesajları çeviren hizmet: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart veya aşağıdaki yapay zekâ ayarlarıyla çalışan Yapay Zekâ Çevirmeni. Çevirdiğiniz metin seçilen hizmete gönderilir.
+ru: Сервис, который переводит сообщения: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart или ИИ-переводчик, работающий с настройками ИИ ниже. Переводимый текст отправляется в выбранный сервис.
+be: Сэрвіс, які перакладае паведамленні: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart або ІІ-перакладчык, які працуе з наладамі ІІ ніжэй. Тэкст, які вы перакладаеце, адпраўляецца ў выбраны сэрвіс.
+kk: Хабарларды аударатын қызмет: Google Translate, LingoCloud, Microsoft Translator, DeepL, Telegram, TranSmart не төмендегі ЖИ баптауларымен жұмыс істейтін ЖИ аудармашысы. Сіз аударатын мәтін таңдалған қызметке жіберіледі.
+ar: الخدمة التي تترجم الرسائل: Google Translate أو LingoCloud أو Microsoft Translator أو DeepL أو Telegram أو TranSmart أو مترجم الذكاء الاصطناعي الذي يعمل بإعدادات الذكاء الاصطناعي أدناه. يُرسَل النص الذي تترجمه إلى الخدمة المختارة.
 
 ## TranslatorMode
 scene: chat|hdr|in(*l=0,+l=2,tr,t)|out(l=1,t,k)
@@ -26,103 +66,323 @@ labels.en: Translation only|With original
 labels.uk: Лише переклад|З оригіналом
 en: Off: the translation replaces the text of the message. On: the original stays, and the translation is added under it. Manual Only: the original stays only when you tap Translate yourself, not in automatic translation.
 uk: «Вимкнено»: переклад замінює текст повідомлення. «Увімкнено»: оригінал лишається, а переклад додається під ним. «Тільки вручну»: оригінал лишається лише тоді, коли ви самі натискаєте «Перекласти», а не при автоматичному перекладі.
+es: Desactivado: la traducción sustituye el texto del mensaje. Activado: el original se queda y la traducción se añade debajo. Solo manual: el original se queda solo cuando tocas Traducir tú mismo, no en la traducción automática.
+labels.es: Solo traducción|Con el original
+de: Aus: Die Übersetzung ersetzt den Text der Nachricht. An: Das Original bleibt, und die Übersetzung wird darunter angefügt. Nur manuell: Das Original bleibt nur, wenn du selbst auf Übersetzen tippst, nicht bei automatischer Übersetzung.
+labels.de: Nur Übersetzung|Mit Original
+fr: Désactivé : la traduction remplace le texte du message. Activé : l’original reste et la traduction s’ajoute dessous. Manuel seulement : l’original reste seulement quand vous touchez Traduire vous-même, pas en traduction automatique.
+labels.fr: Traduction seule|Avec l’original
+pt: Desativado: a tradução substitui o texto da mensagem. Ativado: o original fica e a tradução é adicionada abaixo. Só manual: o original fica só quando você mesmo toca em Traduzir, não na tradução automática.
+labels.pt: Só a tradução|Com o original
+pl: Wyłączone: tłumaczenie zastępuje tekst wiadomości. Włączone: oryginał zostaje, a tłumaczenie jest dodawane pod nim. Tylko ręcznie: oryginał zostaje tylko, gdy sam dotkniesz Przetłumacz, nie przy automatycznym tłumaczeniu.
+labels.pl: Tylko tłumaczenie|Z oryginałem
+tr: Kapalı: çeviri mesaj metninin yerini alır. Açık: orijinal kalır ve çeviri altına eklenir. Yalnızca elle: orijinal yalnızca Çevir'e kendiniz dokunduğunuzda kalır, otomatik çeviride kalmaz.
+labels.tr: Yalnızca çeviri|Orijinalle birlikte
+ru: Выкл.: перевод заменяет текст сообщения. Вкл.: оригинал остаётся, а перевод добавляется под ним. Только вручную: оригинал остаётся, только когда вы сами нажимаете «Перевести», но не при автоматическом переводе.
+labels.ru: Только перевод|С оригиналом
+be: Выкл.: пераклад замяняе тэкст паведамлення. Укл.: арыгінал застаецца, а пераклад дадаецца пад ім. Толькі ўручную: арыгінал застаецца, толькі калі вы самі націскаеце «Перакласці», але не пры аўтаматычным перакладзе.
+labels.be: Толькі пераклад|З арыгіналам
+kk: Өшірулі: аударма хабар мәтінін ауыстырады. Қосулы: түпнұсқа қалады, ал аударма оның астына қосылады. Тек қолмен: түпнұсқа тек «Аудару» түймесін өзіңіз басқанда қалады, автоматты аудармада емес.
+labels.kk: Тек аударма|Түпнұсқамен
+ar: متوقف: تحل الترجمة محل نص الرسالة. مفعّل: يبقى الأصل وتُضاف الترجمة تحته. يدوي فقط: يبقى الأصل فقط حين تضغط ترجمة بنفسك، لا في الترجمة التلقائية.
+labels.ar: الترجمة فقط|مع الأصل
 
 ## TranslateTo
 scene: cap|cap(i=language)
 en: The language messages are translated into. If none is chosen, it is the language of the app.
 uk: Мова, на яку перекладаються повідомлення. Якщо не вибрано, це мова застосунку.
+es: El idioma al que se traducen los mensajes. Si no se elige ninguno, es el idioma de la app.
+de: Die Sprache, in die Nachrichten übersetzt werden. Ist keine gewählt, ist es die Sprache der App.
+fr: La langue dans laquelle les messages sont traduits. Si aucune n’est choisie, c’est la langue de l’app.
+pt: O idioma para o qual as mensagens são traduzidas. Se nenhum for escolhido, é o idioma do app.
+pl: Język, na który tłumaczone są wiadomości. Jeśli żaden nie jest wybrany, to język aplikacji.
+tr: Mesajların çevrildiği dil. Hiçbiri seçilmezse uygulamanın dilidir.
+ru: Язык, на который переводятся сообщения. Если не выбран, это язык приложения.
+be: Мова, на якую перакладаюцца паведамленні. Калі не выбрана, гэта мова праграмы.
+kk: Хабарлар аударылатын тіл. Ешқайсысы таңдалмаса, бұл қолданба тілі.
+ar: اللغة التي تُترجم إليها الرسائل. إن لم تُختر لغة فهي لغة التطبيق.
 
 ## DoNotTranslate
 scene: cap|cap(i=language)
 en: Languages you understand. For messages in these languages, MZGram does not offer a translation.
 uk: Мови, які ви розумієте. Для повідомлень цими мовами MZGram не пропонує перекладу.
+es: Idiomas que entiendes. Para los mensajes en estos idiomas, MZGram no ofrece traducción.
+de: Sprachen, die du verstehst. Für Nachrichten in diesen Sprachen bietet MZGram keine Übersetzung an.
+fr: Les langues que vous comprenez. Pour les messages dans ces langues, MZGram ne propose pas de traduction.
+pt: Idiomas que você entende. Para mensagens nesses idiomas, o MZGram não oferece tradução.
+pl: Języki, które rozumiesz. Dla wiadomości w tych językach MZGram nie proponuje tłumaczenia.
+tr: Anladığınız diller. Bu dillerdeki mesajlar için MZGram çeviri önermez.
+ru: Языки, которые вы понимаете. Для сообщений на этих языках MZGram не предлагает перевод.
+be: Мовы, якія вы разумееце. Для паведамленняў на гэтых мовах MZGram не прапануе перакладу.
+kk: Сіз түсінетін тілдер. Осы тілдердегі хабарлар үшін MZGram аударма ұсынбайды.
+ar: اللغات التي تفهمها. لا يعرض MZGram ترجمة للرسائل بهذه اللغات.
 
 ## PreferredTranslateTargetLang
 scene: cap|cap(i=language,t=uk · pl · zh_tw)
 en: Language codes separated by commas, for example uk, pl, zh_tw. These languages are shown at the top of the list when you choose a language to translate into.
 uk: Коди мов через кому, наприклад uk, pl, zh_tw. Ці мови показуються вгорі списку, коли ви вибираєте мову перекладу.
+es: Códigos de idioma separados por comas, por ejemplo uk, pl, zh_tw. Estos idiomas aparecen arriba en la lista al elegir el idioma de destino.
+de: Sprachcodes durch Kommas getrennt, zum Beispiel uk, pl, zh_tw. Diese Sprachen stehen oben in der Liste, wenn du die Zielsprache wählst.
+fr: Codes de langue séparés par des virgules, par exemple uk, pl, zh_tw. Ces langues s’affichent en haut de la liste quand vous choisissez la langue cible.
+pt: Códigos de idioma separados por vírgulas, por exemplo uk, pl, zh_tw. Esses idiomas aparecem no topo da lista quando você escolhe o idioma de destino.
+pl: Kody języków oddzielone przecinkami, na przykład uk, pl, zh_tw. Te języki są pokazywane na górze listy, gdy wybierasz język docelowy.
+tr: Virgülle ayrılmış dil kodları, örneğin uk, pl, zh_tw. Hedef dili seçerken bu diller listenin üstünde gösterilir.
+ru: Коды языков через запятую, например uk, pl, zh_tw. Эти языки показываются вверху списка, когда вы выбираете язык перевода.
+be: Коды моў праз коску, напрыклад uk, pl, zh_tw. Гэтыя мовы паказваюцца ўверсе спіса, калі вы выбіраеце мову перакладу.
+kk: Үтірмен бөлінген тіл кодтары, мысалы uk, pl, zh_tw. Аударма тілін таңдағанда бұл тілдер тізімнің басында көрсетіледі.
+ar: رموز لغات مفصولة بفواصل، مثلًا uk, pl, zh_tw. تظهر هذه اللغات أعلى القائمة حين تختار لغة الترجمة.
 
 ## GoogleCloudTransKey
 scene: cap|cap(i=translate,t=API)
 en: Your key for the paid Google Cloud Translation API: with it, Google translates faster and more reliably. Without a key, the free Google Translate is used. The row is shown only when the service is Google and Use New Google Translate is off.
 uk: Ваш ключ платного Google Cloud Translation API: з ним Google перекладає швидше й надійніше. Без ключа використовується безплатний Google Translate. Рядок показується лише тоді, коли сервіс — Google, а «Використовувати новий Google Translate» вимкнено.
+es: Tu clave de la API de pago Google Cloud Translation: con ella Google traduce más rápido y de forma más fiable. Sin clave se usa el Google Translate gratuito. La fila aparece solo cuando el servicio es Google y el nuevo Google Translate está desactivado.
+de: Dein Schlüssel für die kostenpflichtige Google Cloud Translation API: Damit übersetzt Google schneller und zuverlässiger. Ohne Schlüssel wird das kostenlose Google Translate genutzt. Die Zeile erscheint nur, wenn der Dienst Google ist und das neue Google Translate aus ist.
+fr: Votre clé de l’API payante Google Cloud Translation : avec elle, Google traduit plus vite et de façon plus fiable. Sans clé, le Google Translate gratuit est utilisé. La ligne n’apparaît que si le service est Google et que le nouveau Google Translate est désactivé.
+pt: Sua chave da API paga Google Cloud Translation: com ela o Google traduz mais rápido e com mais confiabilidade. Sem chave, usa-se o Google Translate gratuito. A linha só aparece quando o serviço é o Google e o novo Google Translate está desativado.
+pl: Twój klucz do płatnego Google Cloud Translation API: z nim Google tłumaczy szybciej i pewniej. Bez klucza używany jest darmowy Google Translate. Wiersz jest widoczny tylko, gdy usługą jest Google, a nowy Google Translate jest wyłączony.
+tr: Ücretli Google Cloud Translation API anahtarınız: onunla Google daha hızlı ve güvenilir çevirir. Anahtar olmadan ücretsiz Google Translate kullanılır. Satır yalnızca hizmet Google iken ve yeni Google Translate kapalıyken gösterilir.
+ru: Ваш ключ платного Google Cloud Translation API: с ним Google переводит быстрее и надёжнее. Без ключа используется бесплатный Google Translate. Строка видна, только когда сервис — Google и новый Google Translate выключен.
+be: Ваш ключ платнага Google Cloud Translation API: з ім Google перакладае хутчэй і надзейней. Без ключа выкарыстоўваецца бясплатны Google Translate. Радок бачны, толькі калі сэрвіс — Google і новы Google Translate выключаны.
+kk: Ақылы Google Cloud Translation API кілтіңіз: онымен Google жылдамырақ әрі сенімдірек аударады. Кілтсіз тегін Google Translate қолданылады. Жол тек қызмет Google болып, жаңа Google Translate өшірулі кезде көрінеді.
+ar: مفتاحك لواجهة Google Cloud Translation API المدفوعة: معه يترجم Google أسرع وبموثوقية أكبر. دون مفتاح يُستخدم Google Translate المجاني. يظهر الصف فقط حين تكون الخدمة Google ويكون Google Translate الجديد متوقفًا.
 
 ## DeepLTranslateKey
 scene: cap|cap(i=translate,t=API)
 en: Your DeepL API key; a free DeepL key is enough. DeepL translates only with a key: without it, the text goes to Google Translate.
 uk: Ваш ключ DeepL API; безплатного ключа DeepL достатньо. DeepL перекладає лише з ключем: без нього текст іде в Google Translate.
+es: Tu clave API de DeepL; basta una clave gratuita de DeepL. DeepL traduce solo con clave: sin ella, el texto va a Google Translate.
+de: Dein DeepL-API-Schlüssel; ein kostenloser DeepL-Schlüssel reicht. DeepL übersetzt nur mit Schlüssel: ohne ihn geht der Text an Google Translate.
+fr: Votre clé API DeepL ; une clé DeepL gratuite suffit. DeepL ne traduit qu’avec une clé : sans elle, le texte part vers Google Translate.
+pt: Sua chave de API do DeepL; uma chave gratuita do DeepL basta. O DeepL só traduz com chave: sem ela, o texto vai para o Google Translate.
+pl: Twój klucz API DeepL; wystarczy darmowy klucz DeepL. DeepL tłumaczy tylko z kluczem: bez niego tekst idzie do Google Translate.
+tr: DeepL API anahtarınız; ücretsiz bir DeepL anahtarı yeterlidir. DeepL yalnızca anahtarla çevirir: anahtar olmadan metin Google Translate'e gider.
+ru: Ваш API-ключ DeepL; хватит и бесплатного ключа DeepL. DeepL переводит только с ключом: без него текст уходит в Google Translate.
+be: Ваш API-ключ DeepL; хопіць і бясплатнага ключа DeepL. DeepL перакладае толькі з ключом: без яго тэкст ідзе ў Google Translate.
+kk: DeepL API кілтіңіз; тегін DeepL кілті жеткілікті. DeepL тек кілтпен аударады: кілтсіз мәтін Google Translate-ке кетеді.
+ar: مفتاح DeepL API الخاص بك؛ يكفي مفتاح DeepL مجاني. لا يترجم DeepL إلا بمفتاح: دونه يذهب النص إلى Google Translate.
 
 ## DeepLFormality
 scene: cap|cap(i=translate)
 en: How polite DeepL's translation sounds: As it comes, Informal or Formal. It matters in languages with a polite “you”, such as German or Ukrainian “ви”. Works only with a DeepL key.
 uk: Наскільки ввічливо звучить переклад DeepL: «Як є», «Неформальний» чи «Формальний». Це важливо в мовах із ввічливим звертанням, як «ви» в українській чи «Sie» в німецькій. Працює лише з ключем DeepL.
+es: Qué tan formal suena la traducción de DeepL: Tal cual, Informal o Formal. Importa en idiomas con un «usted» de cortesía, como el alemán o el ucraniano. Funciona solo con una clave de DeepL.
+de: Wie höflich DeepLs Übersetzung klingt: Wie es kommt, Informell oder Förmlich. Das zählt in Sprachen mit einer höflichen Anrede wie dem deutschen „Sie“. Geht nur mit einem DeepL-Schlüssel.
+fr: Le ton de politesse de la traduction DeepL : Tel quel, Informel ou Formel. Cela compte dans les langues avec un « vous » de politesse, comme le français ou l’allemand. Ne marche qu’avec une clé DeepL.
+pt: O quão formal soa a tradução do DeepL: Como vier, Informal ou Formal. Importa em idiomas com um tratamento de cortesia, como o "o senhor" ou o "Sie" alemão. Só funciona com uma chave do DeepL.
+pl: Jak grzecznie brzmi tłumaczenie DeepL: Jak wyjdzie, Nieformalnie lub Formalnie. Ma to znaczenie w językach z grzecznościową formą, jak polskie „Pan/Pani” czy niemieckie „Sie”. Działa tylko z kluczem DeepL.
+tr: DeepL çevirisinin ne kadar kibar duyulduğu: Olduğu gibi, Samimi veya Resmî. Almanca "Sie" ya da Türkçe "siz" gibi kibar hitabı olan dillerde önemlidir. Yalnızca DeepL anahtarıyla çalışır.
+ru: Насколько вежливо звучит перевод DeepL: Как есть, Неформально или Формально. Это важно в языках с вежливым «вы», как немецкое «Sie» или украинское «ви». Работает только с ключом DeepL.
+be: Наколькі ветліва гучыць пераклад DeepL: Як ёсць, Нефармальна або Фармальна. Гэта важна ў мовах з ветлівым «вы», як нямецкае «Sie» або ўкраінскае «ви». Працуе толькі з ключом DeepL.
+kk: DeepL аудармасы қаншалықты сыпайы естіледі: Қалай шықса, Бейресми не Ресми. Бұл неміс «Sie» не украин «ви» сияқты сыпайы «сіз» бар тілдерде маңызды. Тек DeepL кілтімен жұмыс істейді.
+ar: مدى تهذيب ترجمة DeepL: كما تأتي، أو غير رسمي، أو رسمي. يهم ذلك في اللغات التي فيها صيغة احترام مثل «Sie» الألمانية أو «ви» الأوكرانية. يعمل فقط مع مفتاح DeepL.
 
 ## LlmProviderPreset
 scene: cap|cap(i=ai)
 en: Which AI service AI Translator uses: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform, or your own service. Each one needs its own key, entered in the row below.
 uk: Яким AI-сервісом користується AI Translator: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform або ваш власний сервіс. Кожному потрібен свій ключ, який вводиться в рядку нижче.
+es: Qué servicio de IA usa el Traductor IA: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform o tu propio servicio. Cada uno necesita su propia clave, que se escribe en la fila de abajo.
+de: Welchen KI-Dienst der KI-Übersetzer nutzt: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform oder deinen eigenen Dienst. Jeder braucht seinen eigenen Schlüssel, der in der Zeile darunter eingetragen wird.
+fr: Quel service d’IA utilise le Traducteur IA : OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform ou votre propre service. Chacun demande sa propre clé, saisie dans la ligne ci-dessous.
+pt: Qual serviço de IA o Tradutor IA usa: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform ou seu próprio serviço. Cada um precisa da sua própria chave, inserida na linha abaixo.
+pl: Z jakiej usługi AI korzysta Tłumacz AI: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform lub twoja własna usługa. Każda potrzebuje własnego klucza, wpisywanego w wierszu poniżej.
+tr: Yapay Zekâ Çevirmeni'nin hangi yapay zekâ hizmetini kullandığı: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform veya kendi hizmetiniz. Her birinin aşağıdaki satıra girilen kendi anahtarı gerekir.
+ru: Какой ИИ-сервис использует ИИ-переводчик: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform или ваш собственный сервис. Каждому нужен свой ключ, который вводится в строке ниже.
+be: Які ІІ-сэрвіс выкарыстоўвае ІІ-перакладчык: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform або ваш уласны сэрвіс. Кожнаму патрэбны свой ключ, які ўводзіцца ў радку ніжэй.
+kk: ЖИ аудармашысы қай ЖИ қызметін қолданады: OpenAI, Google AI Studio, Groq, DeepSeek, xAI, Cerebras, Ollama Cloud, OpenRouter, Vercel AI Gateway, Google Agent Platform не өз қызметіңіз. Әрқайсысына төмендегі жолға енгізілетін өз кілті керек.
+ar: أي خدمة ذكاء اصطناعي يستخدمها مترجم الذكاء الاصطناعي: OpenAI أو Google AI Studio أو Groq أو DeepSeek أو xAI أو Cerebras أو Ollama Cloud أو OpenRouter أو Vercel AI Gateway أو Google Agent Platform أو خدمتك الخاصة. تحتاج كل منها إلى مفتاحها الخاص الذي يُدخل في الصف أدناه.
 
 ## LlmApiKey LlmProviderOpenAIKey LlmProviderGroqKey LlmProviderDeepSeekKey LlmProviderXAIKey LlmProviderCerebrasKey LlmProviderOllamaCloudKey LlmProviderOpenRouterKey LlmProviderVercelAIGatewayKey LlmProviderVertexKey
 scene: cap|cap(i=ai,t=API)
 en: Your key from the chosen AI service. AI Translator does not work without it.
 uk: Ваш ключ від вибраного AI-сервісу. Без нього AI Translator не працює.
+es: Tu clave del servicio de IA elegido. El Traductor IA no funciona sin ella.
+de: Dein Schlüssel vom gewählten KI-Dienst. Ohne ihn funktioniert der KI-Übersetzer nicht.
+fr: Votre clé du service d’IA choisi. Le Traducteur IA ne marche pas sans elle.
+pt: Sua chave do serviço de IA escolhido. O Tradutor IA não funciona sem ela.
+pl: Twój klucz z wybranej usługi AI. Tłumacz AI bez niego nie działa.
+tr: Seçilen yapay zekâ hizmetinden anahtarınız. Yapay Zekâ Çevirmeni onsuz çalışmaz.
+ru: Ваш ключ от выбранного ИИ-сервиса. Без него ИИ-переводчик не работает.
+be: Ваш ключ ад выбранага ІІ-сэрвісу. Без яго ІІ-перакладчык не працуе.
+kk: Таңдалған ЖИ қызметінен алған кілтіңіз. ЖИ аудармашысы онсыз жұмыс істемейді.
+ar: مفتاحك من خدمة الذكاء الاصطناعي المختارة. لا يعمل مترجم الذكاء الاصطناعي دونه.
 
 ## LlmApiUrl
 scene: cap|cap(i=link,t=URL)
 en: The address of your own AI service. It is used only when the provider is your own service.
 uk: Адреса вашого власного AI-сервісу. Використовується лише тоді, коли провайдер — ваш власний сервіс.
+es: La dirección de tu propio servicio de IA. Se usa solo cuando el proveedor es tu propio servicio.
+de: Die Adresse deines eigenen KI-Dienstes. Sie wird nur genutzt, wenn der Anbieter dein eigener Dienst ist.
+fr: L’adresse de votre propre service d’IA. Elle sert seulement quand le fournisseur est votre propre service.
+pt: O endereço do seu próprio serviço de IA. Só é usado quando o provedor é seu próprio serviço.
+pl: Adres twojej własnej usługi AI. Używany tylko, gdy dostawcą jest twoja własna usługa.
+tr: Kendi yapay zekâ hizmetinizin adresi. Yalnızca sağlayıcı kendi hizmetiniz olduğunda kullanılır.
+ru: Адрес вашего собственного ИИ-сервиса. Используется, только когда провайдер — ваш собственный сервис.
+be: Адрас вашага ўласнага ІІ-сэрвісу. Выкарыстоўваецца, толькі калі правайдар — ваш уласны сэрвіс.
+kk: Өз ЖИ қызметіңіздің мекенжайы. Провайдер өз қызметіңіз болғанда ғана қолданылады.
+ar: عنوان خدمة الذكاء الاصطناعي الخاصة بك. يُستخدم فقط حين يكون المزوّد خدمتك الخاصة.
 
 ## LlmModelName
 scene: cap|cap(i=ai)
 en: The AI model that translates. Type its name or pick one from the list the service sends. At first, the usual model of the service is set.
 uk: AI-модель, яка перекладає. Введіть її назву або виберіть зі списку, який надсилає сервіс. Спочатку стоїть типова модель сервісу.
+es: El modelo de IA que traduce. Escribe su nombre o elige uno de la lista que envía el servicio. Al principio está el modelo habitual del servicio.
+de: Das KI-Modell, das übersetzt. Gib seinen Namen ein oder wähle eins aus der Liste, die der Dienst sendet. Anfangs ist das übliche Modell des Dienstes eingestellt.
+fr: Le modèle d’IA qui traduit. Tapez son nom ou choisissez-en un dans la liste envoyée par le service. Au départ, c’est le modèle habituel du service.
+pt: O modelo de IA que traduz. Digite o nome ou escolha um da lista que o serviço envia. No início, fica o modelo comum do serviço.
+pl: Model AI, który tłumaczy. Wpisz jego nazwę lub wybierz z listy, którą przysyła usługa. Na początku ustawiony jest zwykły model usługi.
+tr: Çeviren yapay zekâ modeli. Adını yazın veya hizmetin gönderdiği listeden birini seçin. Başta hizmetin olağan modeli ayarlıdır.
+ru: ИИ-модель, которая переводит. Введите её название или выберите из списка, который присылает сервис. Сначала задана обычная модель сервиса.
+be: ІІ-мадэль, якая перакладае. Увядзіце яе назву або выберыце са спіса, які дасылае сэрвіс. Спачатку зададзена звычайная мадэль сэрвісу.
+kk: Аударатын ЖИ моделі. Атын жазыңыз не қызмет жіберетін тізімнен біреуін таңдаңыз. Басында қызметтің әдеттегі моделі қойылады.
+ar: نموذج الذكاء الاصطناعي الذي يترجم. اكتب اسمه أو اختر واحدًا من القائمة التي ترسلها الخدمة. في البداية يُضبط النموذج المعتاد للخدمة.
 
 ## LlmSystemPrompt
 scene: cap|cap(i=aichat)
 en: An instruction for the AI about its role and manner, for example “You are a careful translator, keep the tone of the original”. It is sent before every translation.
 uk: Вказівка для AI про його роль і манеру, наприклад «Ти уважний перекладач, зберігай тон оригіналу». Надсилається перед кожним перекладом.
+es: Una instrucción para la IA sobre su papel y su manera, por ejemplo «Eres un traductor cuidadoso, conserva el tono del original». Se envía antes de cada traducción.
+de: Eine Anweisung an die KI über ihre Rolle und Art, zum Beispiel „Du bist ein sorgfältiger Übersetzer, behalte den Ton des Originals“. Sie wird vor jeder Übersetzung gesendet.
+fr: Une consigne pour l’IA sur son rôle et sa manière, par exemple « Tu es un traducteur soigneux, garde le ton de l’original ». Elle est envoyée avant chaque traduction.
+pt: Uma instrução para a IA sobre seu papel e jeito, por exemplo "Você é um tradutor cuidadoso, mantenha o tom do original". É enviada antes de cada tradução.
+pl: Instrukcja dla AI o jego roli i sposobie, na przykład „Jesteś starannym tłumaczem, zachowaj ton oryginału”. Jest wysyłana przed każdym tłumaczeniem.
+tr: Yapay zekâya rolü ve tarzı hakkında bir talimat, örneğin "Dikkatli bir çevirmensin, orijinalin tonunu koru". Her çeviriden önce gönderilir.
+ru: Указание для ИИ о его роли и манере, например «Ты внимательный переводчик, сохраняй тон оригинала». Отправляется перед каждым переводом.
+be: Указанне для ІІ пра яго ролю і манеру, напрыклад «Ты ўважлівы перакладчык, захоўвай тон арыгінала». Адпраўляецца перад кожным перакладам.
+kk: ЖИ-ге оның рөлі мен мәнері туралы нұсқау, мысалы «Сен мұқият аудармашысың, түпнұсқаның әуенін сақта». Әр аударма алдында жіберіледі.
+ar: تعليمة للذكاء الاصطناعي عن دوره وأسلوبه، مثلًا «أنت مترجم دقيق، حافظ على نبرة الأصل». تُرسَل قبل كل ترجمة.
 
 ## LlmUserPrompt
 scene: cap|cap(i=edit,t=@text → @toLang)
 en: The request sent with each message. @text is replaced with the message text, @toLang with the target language. If it is empty, MZGram uses its own request.
 uk: Запит, що надсилається з кожним повідомленням. @text замінюється текстом повідомлення, @toLang — мовою перекладу. Якщо поле порожнє, MZGram використовує власний запит.
+es: La petición que se envía con cada mensaje. @text se sustituye por el texto del mensaje y @toLang por el idioma de destino. Si está vacía, MZGram usa su propia petición.
+de: Die Anfrage, die mit jeder Nachricht gesendet wird. @text wird durch den Nachrichtentext ersetzt, @toLang durch die Zielsprache. Ist sie leer, nutzt MZGram seine eigene Anfrage.
+fr: La demande envoyée avec chaque message. @text est remplacé par le texte du message, @toLang par la langue cible. Si elle est vide, MZGram utilise sa propre demande.
+pt: O pedido enviado com cada mensagem. @text é trocado pelo texto da mensagem e @toLang pelo idioma de destino. Se estiver vazio, o MZGram usa seu próprio pedido.
+pl: Prośba wysyłana z każdą wiadomością. @text jest zastępowane tekstem wiadomości, @toLang językiem docelowym. Jeśli jest pusta, MZGram używa własnej prośby.
+tr: Her mesajla gönderilen istek. @text mesaj metniyle, @toLang hedef dille değiştirilir. Boşsa MZGram kendi isteğini kullanır.
+ru: Запрос, отправляемый с каждым сообщением. @text заменяется текстом сообщения, @toLang — языком перевода. Если он пуст, MZGram использует свой запрос.
+be: Запыт, які адпраўляецца з кожным паведамленнем. @text замяняецца тэкстам паведамлення, @toLang — мовай перакладу. Калі ён пусты, MZGram выкарыстоўвае свой запыт.
+kk: Әр хабармен жіберілетін сұрау. @text хабар мәтінімен, @toLang аударма тілімен ауыстырылады. Бос болса, MZGram өз сұрауын қолданады.
+ar: الطلب المرسل مع كل رسالة. يُستبدل @text بنص الرسالة و@toLang بلغة الترجمة. إن كان فارغًا يستخدم MZGram طلبه الخاص.
 
 ## LlmUseContext
 scene: cap|cap(i=chats,-x)
 en: Together with the message, AI Translator gets a few earlier messages of the chat, so it understands what the talk is about. Translations get better, but more tokens are spent.
 uk: Разом із повідомленням AI Translator отримує кілька попередніх повідомлень чату, щоб розуміти, про що мова. Переклад стає кращим, але витрачається більше токенів.
+es: Junto con el mensaje, el Traductor IA recibe algunos mensajes anteriores del chat, para entender de qué va la conversación. Las traducciones mejoran, pero se gastan más tokens.
+de: Zusammen mit der Nachricht bekommt der KI-Übersetzer einige frühere Nachrichten des Chats, damit er versteht, worum es geht. Übersetzungen werden besser, aber es werden mehr Tokens verbraucht.
+fr: Avec le message, le Traducteur IA reçoit quelques messages précédents du chat, pour comprendre de quoi on parle. Les traductions s’améliorent, mais plus de tokens sont dépensés.
+pt: Junto com a mensagem, o Tradutor IA recebe algumas mensagens anteriores do chat, para entender do que se trata a conversa. As traduções melhoram, mas gastam-se mais tokens.
+pl: Razem z wiadomością Tłumacz AI dostaje kilka wcześniejszych wiadomości czatu, by rozumiał, o czym jest rozmowa. Tłumaczenia są lepsze, ale zużywa się więcej tokenów.
+tr: Mesajla birlikte Yapay Zekâ Çevirmeni, konuşmanın ne hakkında olduğunu anlaması için sohbetin birkaç önceki mesajını da alır. Çeviriler iyileşir ama daha çok token harcanır.
+ru: Вместе с сообщением ИИ-переводчик получает несколько предыдущих сообщений чата, чтобы понимать, о чём разговор. Переводы становятся лучше, но тратится больше токенов.
+be: Разам з паведамленнем ІІ-перакладчык атрымлівае некалькі папярэдніх паведамленняў чата, каб разумець, пра што размова. Пераклады становяцца лепшымі, але расходуецца больш токенаў.
+kk: Хабармен бірге ЖИ аудармашысы әңгіме не туралы екенін түсінуі үшін чаттың бірнеше алдыңғы хабарын алады. Аудармалар жақсарады, бірақ токендер көбірек жұмсалады.
+ar: مع الرسالة يتلقى مترجم الذكاء الاصطناعي بضع رسائل سابقة من المحادثة ليفهم موضوع الحديث. تتحسن الترجمات لكن تُستهلك رموز (tokens) أكثر.
 
 ## LlmUseContextInAutoTranslate
 scene: cap|cap(i=chats,-x)
 en: Earlier messages are sent also when a whole chat is translated automatically. This spends even more tokens, and translations come more slowly.
 uk: Попередні повідомлення надсилаються й тоді, коли весь чат перекладається автоматично. Це витрачає ще більше токенів, і переклад приходить повільніше.
+es: Los mensajes anteriores se envían también cuando se traduce automáticamente un chat entero. Esto gasta todavía más tokens y las traducciones llegan más despacio.
+de: Frühere Nachrichten werden auch gesendet, wenn ein ganzer Chat automatisch übersetzt wird. Das verbraucht noch mehr Tokens, und Übersetzungen kommen langsamer.
+fr: Les messages précédents sont aussi envoyés quand un chat entier est traduit automatiquement. Cela dépense encore plus de tokens, et les traductions arrivent plus lentement.
+pt: As mensagens anteriores são enviadas também quando um chat inteiro é traduzido automaticamente. Isso gasta ainda mais tokens, e as traduções chegam mais devagar.
+pl: Wcześniejsze wiadomości są wysyłane także przy automatycznym tłumaczeniu całego czatu. To zużywa jeszcze więcej tokenów, a tłumaczenia przychodzą wolniej.
+tr: Önceki mesajlar, tüm sohbet otomatik çevrilirken de gönderilir. Bu daha da çok token harcar ve çeviriler daha yavaş gelir.
+ru: Предыдущие сообщения отправляются и при автоматическом переводе целого чата. Это тратит ещё больше токенов, а переводы приходят медленнее.
+be: Папярэднія паведамленні адпраўляюцца і пры аўтаматычным перакладзе цэлага чата. Гэта расходуе яшчэ больш токенаў, а пераклады прыходзяць павольней.
+kk: Алдыңғы хабарлар бүкіл чат автоматты аударылғанда да жіберіледі. Бұл токендерді одан да көп жұмсайды, ал аудармалар баяуырақ келеді.
+ar: تُرسَل الرسائل السابقة أيضًا عند الترجمة التلقائية لمحادثة كاملة. هذا يستهلك رموزًا أكثر بعد، وتأتي الترجمات أبطأ.
 
 ## LlmContextSize
 scene: cap|cap(i=chats,t=1 · 3 · 5 · 7 · 10)
 en: How many earlier messages are sent as context: 1, 3, 5, 7 or 10. More messages give a better translation but spend more tokens.
 uk: Скільки попередніх повідомлень надсилається як контекст: 1, 3, 5, 7 або 10. Більше повідомлень — кращий переклад, але більше токенів.
+es: Cuántos mensajes anteriores se envían como contexto: 1, 3, 5, 7 o 10. Más mensajes dan mejor traducción, pero gastan más tokens.
+de: Wie viele frühere Nachrichten als Kontext gesendet werden: 1, 3, 5, 7 oder 10. Mehr Nachrichten ergeben eine bessere Übersetzung, verbrauchen aber mehr Tokens.
+fr: Combien de messages précédents sont envoyés comme contexte : 1, 3, 5, 7 ou 10. Plus de messages donnent une meilleure traduction mais dépensent plus de tokens.
+pt: Quantas mensagens anteriores são enviadas como contexto: 1, 3, 5, 7 ou 10. Mais mensagens dão uma tradução melhor, mas gastam mais tokens.
+pl: Ile wcześniejszych wiadomości jest wysyłanych jako kontekst: 1, 3, 5, 7 lub 10. Więcej wiadomości daje lepsze tłumaczenie, ale zużywa więcej tokenów.
+tr: Bağlam olarak kaç önceki mesajın gönderileceği: 1, 3, 5, 7 veya 10. Daha çok mesaj daha iyi çeviri verir ama daha çok token harcar.
+ru: Сколько предыдущих сообщений отправляется как контекст: 1, 3, 5, 7 или 10. Больше сообщений — лучше перевод, но больше токенов.
+be: Колькі папярэдніх паведамленняў адпраўляецца як кантэкст: 1, 3, 5, 7 або 10. Больш паведамленняў — лепшы пераклад, але больш токенаў.
+kk: Контекст ретінде қанша алдыңғы хабар жіберіледі: 1, 3, 5, 7 не 10. Хабар көп болса, аударма жақсырақ, бірақ токен көбірек жұмсалады.
+ar: كم رسالة سابقة تُرسَل كسياق: 1 أو 3 أو 5 أو 7 أو 10. رسائل أكثر تعطي ترجمة أفضل لكنها تستهلك رموزًا أكثر.
 
 ## LlmTemperature
 scene: cap|cap(i=ai,t=0.0 – 2.0)
 en: How free the AI is with words, from 0.0 to 2.0. Low values give an exact and steady translation, high values a freer one that may change from time to time.
 uk: Наскільки вільно AI добирає слова, від 0.0 до 2.0. Низькі значення дають точний і сталий переклад, високі — вільніший, який може щоразу трохи відрізнятися.
+es: Cuánta libertad se toma la IA con las palabras, de 0.0 a 2.0. Valores bajos dan una traducción exacta y estable; valores altos, una más libre que puede cambiar de vez en cuando.
+de: Wie frei die KI mit Worten umgeht, von 0.0 bis 2.0. Niedrige Werte ergeben eine genaue und gleichbleibende Übersetzung, hohe eine freiere, die sich mal ändern kann.
+fr: La liberté que prend l’IA avec les mots, de 0.0 à 2.0. Les valeurs basses donnent une traduction exacte et stable, les hautes une plus libre qui peut varier d’une fois à l’autre.
+pt: O quão livre a IA é com as palavras, de 0.0 a 2.0. Valores baixos dão uma tradução exata e estável; valores altos, uma mais livre que pode mudar de vez em quando.
+pl: Jak swobodnie AI obchodzi się ze słowami, od 0.0 do 2.0. Niskie wartości dają dokładne i stałe tłumaczenie, wysokie swobodniejsze, które może się czasem zmieniać.
+tr: Yapay zekânın kelimelerle ne kadar serbest olduğu, 0.0'dan 2.0'a. Düşük değerler kesin ve tutarlı bir çeviri, yüksek değerler zaman zaman değişebilen daha serbest bir çeviri verir.
+ru: Насколько свободно ИИ обращается со словами, от 0.0 до 2.0. Низкие значения дают точный и стабильный перевод, высокие — более свободный, который может меняться от раза к разу.
+be: Наколькі вольна ІІ абыходзіцца са словамі, ад 0.0 да 2.0. Нізкія значэнні даюць дакладны і стабільны пераклад, высокія — больш вольны, які можа мяняцца ад разу да разу.
+kk: ЖИ сөздермен қаншалықты еркін, 0.0-ден 2.0-ге дейін. Төмен мәндер дәл әрі тұрақты аударма береді, жоғары мәндер — анда-санда өзгеруі мүмкін еркінірек аударма.
+ar: مدى حرية الذكاء الاصطناعي مع الكلمات، من 0.0 إلى 2.0. القيم المنخفضة تعطي ترجمة دقيقة وثابتة، والعالية ترجمة أكثر حرية قد تتغير من مرة لأخرى.
 
 ## EnableSeparateArticleTranslator
 scene: cap|cap(i=openin,-x)
 en: Instant View articles are translated by a separate service, chosen in the row below. While it is off, articles are translated by the same service as messages.
 uk: Статті в Миттєвому перегляді перекладає окремий сервіс, вибраний у рядку нижче. Поки вимкнено, статті перекладає той самий сервіс, що й повідомлення.
+es: Los artículos Instant View los traduce un servicio aparte, elegido en la fila de abajo. Mientras está desactivado, los artículos los traduce el mismo servicio que los mensajes.
+de: Instant-View-Artikel werden von einem eigenen Dienst übersetzt, der in der Zeile darunter gewählt wird. Solange es aus ist, übersetzt derselbe Dienst wie bei Nachrichten die Artikel.
+fr: Les articles Instant View sont traduits par un service à part, choisi dans la ligne ci-dessous. Tant que c’est désactivé, les articles sont traduits par le même service que les messages.
+pt: Os artigos do Instant View são traduzidos por um serviço separado, escolhido na linha abaixo. Desativado, os artigos são traduzidos pelo mesmo serviço das mensagens.
+pl: Artykuły Instant View tłumaczy osobna usługa, wybrana w wierszu poniżej. Gdy wyłączone, artykuły tłumaczy ta sama usługa co wiadomości.
+tr: Instant View makaleleri, aşağıdaki satırda seçilen ayrı bir hizmetle çevrilir. Kapalıyken makaleler mesajlarla aynı hizmetle çevrilir.
+ru: Статьи Instant View переводит отдельный сервис, выбранный в строке ниже. Пока выключено, статьи переводит тот же сервис, что и сообщения.
+be: Артыкулы Instant View перакладае асобны сэрвіс, выбраны ў радку ніжэй. Пакуль выключана, артыкулы перакладае той жа сэрвіс, што і паведамленні.
+kk: Instant View мақалаларын төмендегі жолда таңдалған бөлек қызмет аударады. Өшірулі кезде мақалаларды хабарлармен бірдей қызмет аударады.
+ar: تُترجم مقالات Instant View بخدمة منفصلة تُختار في الصف أدناه. ما دام هذا متوقفًا تُترجم المقالات بالخدمة نفسها التي تترجم الرسائل.
 
 ## ArticleTranslationProvider
 scene: cap|cap(i=openin)
 en: The service that translates Instant View articles, when a different service for articles is on.
 uk: Сервіс, який перекладає статті в Миттєвому перегляді, коли увімкнено окремий сервіс для статей.
+es: El servicio que traduce los artículos Instant View, cuando está activado un servicio aparte para artículos.
+de: Der Dienst, der Instant-View-Artikel übersetzt, wenn ein eigener Dienst für Artikel an ist.
+fr: Le service qui traduit les articles Instant View, quand un service à part pour les articles est activé.
+pt: O serviço que traduz os artigos do Instant View, quando um serviço separado para artigos está ativado.
+pl: Usługa tłumacząca artykuły Instant View, gdy włączona jest osobna usługa dla artykułów.
+tr: Makaleler için ayrı hizmet açıkken Instant View makalelerini çeviren hizmet.
+ru: Сервис, который переводит статьи Instant View, когда включён отдельный сервис для статей.
+be: Сэрвіс, які перакладае артыкулы Instant View, калі ўключаны асобны сэрвіс для артыкулаў.
+kk: Мақалаларға бөлек қызмет қосулы болғанда Instant View мақалаларын аударатын қызмет.
+ar: الخدمة التي تترجم مقالات Instant View، حين تكون خدمة منفصلة للمقالات مفعّلة.
 
 ## GoogleTranslateExp
 scene: cap|cap(i=translate,*t=translate.google.com,+t=translate-pa.googleapis.com)
 en: Google Translate works through Google's newer translation service. While it is off, the older public Google Translate is used, or Google Cloud when you entered its key.
 uk: Google Translate працює через новіший сервіс перекладу Google. Поки вимкнено, використовується старіший загальнодоступний Google Translate або Google Cloud, якщо ви ввели його ключ.
+es: Google Translate funciona mediante el servicio de traducción más nuevo de Google. Mientras está desactivado, se usa el Google Translate público antiguo, o Google Cloud si escribiste su clave.
+de: Google Translate arbeitet über Googles neueren Übersetzungsdienst. Solange es aus ist, wird das ältere öffentliche Google Translate genutzt, oder Google Cloud, wenn du dessen Schlüssel eingegeben hast.
+fr: Google Translate passe par le service de traduction plus récent de Google. Tant que c’est désactivé, l’ancien Google Translate public est utilisé, ou Google Cloud si vous avez saisi sa clé.
+pt: O Google Translate funciona pelo serviço de tradução mais novo do Google. Desativado, usa-se o Google Translate público antigo, ou o Google Cloud se você inseriu a chave dele.
+pl: Google Translate działa przez nowszą usługę tłumaczenia Google. Gdy wyłączone, używany jest starszy publiczny Google Translate albo Google Cloud, jeśli wpisałeś jego klucz.
+tr: Google Translate, Google'ın daha yeni çeviri hizmeti üzerinden çalışır. Kapalıyken eski herkese açık Google Translate ya da anahtarını girdiyseniz Google Cloud kullanılır.
+ru: Google Translate работает через более новый сервис перевода Google. Пока выключено, используется старый публичный Google Translate или Google Cloud, если вы ввели его ключ.
+be: Google Translate працуе праз навейшы сэрвіс перакладу Google. Пакуль выключана, выкарыстоўваецца стары публічны Google Translate або Google Cloud, калі вы ўвялі яго ключ.
+kk: Google Translate Google-дың жаңарақ аударма қызметі арқылы жұмыс істейді. Өшірулі кезде ескі жалпыға ашық Google Translate не, кілтін енгізсеңіз, Google Cloud қолданылады.
+ar: يعمل Google Translate عبر خدمة الترجمة الأحدث من Google. ما دام هذا متوقفًا يُستخدم Google Translate العام الأقدم، أو Google Cloud إن أدخلت مفتاحه.
 
 ## KeepTranslatorPreferences
 scene: cap|cap(i=language)
 en: When you change the language of the app, the Do Not Translate list stays as it is. While it is off, MZGram swaps the old app language in that list for the new one.
 uk: Коли ви змінюєте мову застосунку, список «Не перекладати» лишається як є. Поки вимкнено, MZGram замінює в цьому списку стару мову застосунку на нову.
+es: Al cambiar el idioma de la app, la lista «No traducir» se queda como está. Mientras está desactivado, MZGram cambia en esa lista el idioma anterior de la app por el nuevo.
+de: Wenn du die Sprache der App änderst, bleibt die Liste „Nicht übersetzen“, wie sie ist. Solange es aus ist, tauscht MZGram in dieser Liste die alte App-Sprache gegen die neue.
+fr: Quand vous changez la langue de l’app, la liste « Ne pas traduire » reste telle quelle. Tant que c’est désactivé, MZGram remplace dans cette liste l’ancienne langue de l’app par la nouvelle.
+pt: Quando você muda o idioma do app, a lista "Não traduzir" fica como está. Desativado, o MZGram troca nessa lista o idioma antigo do app pelo novo.
+pl: Gdy zmieniasz język aplikacji, lista „Nie tłumacz” zostaje bez zmian. Gdy wyłączone, MZGram zamienia na tej liście stary język aplikacji na nowy.
+tr: Uygulamanın dilini değiştirdiğinizde "Çevirme" listesi olduğu gibi kalır. Kapalıyken MZGram bu listedeki eski uygulama dilini yenisiyle değiştirir.
+ru: Когда вы меняете язык приложения, список «Не переводить» остаётся как есть. Пока выключено, MZGram заменяет в этом списке старый язык приложения новым.
+be: Калі вы мяняеце мову праграмы, спіс «Не перакладаць» застаецца як ёсць. Пакуль выключана, MZGram замяняе ў гэтым спісе старую мову праграмы новай.
+kk: Қолданба тілін өзгерткенде «Аудармау» тізімі сол күйінде қалады. Өшірулі кезде MZGram сол тізімдегі қолданбаның ескі тілін жаңасымен ауыстырады.
+ar: حين تغيّر لغة التطبيق تبقى قائمة «عدم الترجمة» كما هي. ما دام هذا متوقفًا يستبدل MZGram في تلك القائمة لغة التطبيق القديمة بالجديدة.

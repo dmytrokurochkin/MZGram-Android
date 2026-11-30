@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (афлайн)</string>
     <string name="VoskNothingRecognized">Маўленне не распазнана</string>
     <string name="TranscribeSetupAction">Наладзіць</string>
-    <string name="TranscribeSetupCredentials">Не наладжаны ўліковыя даныя STT</string>
+    <string name="TranscribeSetupCredentials">Не ўказаны ключ для пераўтварэння голасу ў тэкст</string>
     <string name="TranscribeSetupVosk">Не спампавана афлайн-мадэлі</string>
     <string name="TranscribeProviderSystem">Сістэмнае распазнаванне</string>
     <string name="SystemSttService">Сэрвіс распазнавання</string>

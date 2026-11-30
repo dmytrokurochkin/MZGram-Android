@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (çevrimdışı)</string>
     <string name="VoskNothingRecognized">Konuşma tanınmadı</string>
     <string name="TranscribeSetupAction">Ayarla</string>
-    <string name="TranscribeSetupCredentials">STT kimlik bilgisi ayarlanmadı</string>
+    <string name="TranscribeSetupCredentials">Sesi metne dönüştürme için anahtar ayarlanmadı</string>
     <string name="TranscribeSetupVosk">Çevrimdışı model indirilmedi</string>
     <string name="TranscribeProviderSystem">Sistem tanıma</string>
     <string name="SystemSttService">Tanıma hizmeti</string>

@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (офлайн)</string>
     <string name="VoskNothingRecognized">Мовлення не розпізнано</string>
     <string name="TranscribeSetupAction">Налаштувати</string>
-    <string name="TranscribeSetupCredentials">Не налаштовано облікових даних STT</string>
+    <string name="TranscribeSetupCredentials">Не вказано ключ для перетворення голосу на текст</string>
     <string name="TranscribeSetupVosk">Не завантажено офлайн-моделі</string>
     <string name="TranscribeProviderSystem">Системне розпізнавання</string>
     <string name="SystemSttService">Сервіс розпізнавання</string>

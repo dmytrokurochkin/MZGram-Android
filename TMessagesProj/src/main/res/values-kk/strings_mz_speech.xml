@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (офлайн)</string>
     <string name="VoskNothingRecognized">Сөз танылмады</string>
     <string name="TranscribeSetupAction">Баптау</string>
-    <string name="TranscribeSetupCredentials">STT тіркелгі деректері бапталмаған</string>
+    <string name="TranscribeSetupCredentials">Дауысты мәтінге айналдыру үшін кілт бапталмаған</string>
     <string name="TranscribeSetupVosk">Офлайн модель жүктелмеген</string>
     <string name="TranscribeProviderSystem">Жүйелік тану</string>
     <string name="SystemSttService">Тану қызметі</string>

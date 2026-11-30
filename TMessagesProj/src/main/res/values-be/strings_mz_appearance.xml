@@ -134,5 +134,5 @@
     <string name="MZStartupFolderSet">Пры запуску адкрыецца **%1$s**</string>
     <string name="MZStartupFolderReset">Пры запуску адкрыецца першая папка</string>
     <string name="MZAppearanceIosDesign">Дызайн iOS</string>
-    <string name="MZAppearanceMd3QrScanner">QR-код і сканер (MD3)</string>
+    <string name="MZAppearanceMd3QrScanner">QR-код і сканер</string>
 </resources>

@@ -124,7 +124,7 @@
     <string name="MZAppearanceNewChatHeaderStyle">Chat Header</string>
     <string name="MZAppearanceNewNavigationBarStyle">Navigation Bar</string>
     <string name="MZAppearanceM3ListItems">List Items</string>
-    <string name="MZAppearanceMd3QrScanner">QR Code &amp; Scanner (MD3)</string>
+    <string name="MZAppearanceMd3QrScanner">QR code and scanner</string>
     <string name="MZAppearanceIosDesign" translatable="false">iOS Design</string>
     <string name="MZAppearanceIosNavigationBarStyle">Navigation Bar</string>
     <string name="MZAppearanceIosChatHeader">iOS Chat Header</string>

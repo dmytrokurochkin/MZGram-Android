@@ -114,7 +114,7 @@
     <string name="MZAppearanceNewChatHeaderStyle">Шапка чата</string>
     <string name="MZAppearanceNewNavigationBarStyle">Панель навигации</string>
     <string name="MZAppearanceM3ListItems">Элементы списков</string>
-    <string name="MZAppearanceMd3QrScanner">QR-код и сканер MD3</string>
+    <string name="MZAppearanceMd3QrScanner">QR-код и сканер</string>
     <string name="MZAppearanceIosDesign" translatable="false">iOS Design</string>
     <string name="MZAppearanceIosNavigationBarStyle">Панель навигации</string>
     <string name="MZAppearanceIosChatHeader">Шапка чата в стиле iOS</string>

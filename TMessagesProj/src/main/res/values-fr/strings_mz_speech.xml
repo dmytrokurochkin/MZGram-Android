@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (hors ligne)</string>
     <string name="VoskNothingRecognized">Aucune parole reconnue</string>
     <string name="TranscribeSetupAction">Configurer</string>
-    <string name="TranscribeSetupCredentials">Aucun identifiant STT configuré</string>
+    <string name="TranscribeSetupCredentials">Aucune clé configurée pour la transcription vocale</string>
     <string name="TranscribeSetupVosk">Aucun modèle hors ligne téléchargé</string>
     <string name="TranscribeProviderSystem">Reconnaissance du système</string>
     <string name="SystemSttService">Service de reconnaissance</string>

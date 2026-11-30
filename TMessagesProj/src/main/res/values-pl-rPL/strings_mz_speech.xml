@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (offline)</string>
     <string name="VoskNothingRecognized">Nie rozpoznano mowy</string>
     <string name="TranscribeSetupAction">Skonfiguruj</string>
-    <string name="TranscribeSetupCredentials">Nie skonfigurowano danych STT</string>
+    <string name="TranscribeSetupCredentials">Nie ustawiono klucza do zamiany głosu na tekst</string>
     <string name="TranscribeSetupVosk">Nie pobrano modelu offline</string>
     <string name="TranscribeProviderSystem">Rozpoznawanie systemowe</string>
     <string name="SystemSttService">Usługa rozpoznawania</string>

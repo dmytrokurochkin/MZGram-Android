@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (offline)</string>
     <string name="VoskNothingRecognized">Keine Sprache erkannt</string>
     <string name="TranscribeSetupAction">Einrichten</string>
-    <string name="TranscribeSetupCredentials">Keine STT-Zugangsdaten eingerichtet</string>
+    <string name="TranscribeSetupCredentials">Kein Schlüssel für Sprache-zu-Text eingerichtet</string>
     <string name="TranscribeSetupVosk">Kein Offline-Modell geladen</string>
     <string name="TranscribeProviderSystem">Systemerkennung</string>
     <string name="SystemSttService">Erkennungsdienst</string>

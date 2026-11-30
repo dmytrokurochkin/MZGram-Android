@@ -15,7 +15,7 @@
     <string name="TranscribeProviderVosk">Vosk (sin conexión)</string>
     <string name="VoskNothingRecognized">No se reconoció ninguna voz</string>
     <string name="TranscribeSetupAction">Configurar</string>
-    <string name="TranscribeSetupCredentials">No hay credenciales de STT configuradas</string>
+    <string name="TranscribeSetupCredentials">No hay ninguna clave configurada para voz a texto</string>
     <string name="TranscribeSetupVosk">No hay ningún modelo sin conexión descargado</string>
     <string name="TranscribeProviderSystem">Reconocimiento del sistema</string>
     <string name="SystemSttService">Servicio de reconocimiento</string>

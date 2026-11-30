@@ -219,7 +219,12 @@
     <string name="MZGuideWelcomeTitle">MZGram-ға қош келдіңіз</string>
     <string name="MZGuideWelcomeText">MZGram — қосымша мүмкіндіктері бар Telegram. Не қайда екенін көру үшін бір минуттық шолудан өтіңіз.</string>
     <string name="MZGuideStart">Шолуды бастау</string>
-    <string name="MZGuideNotNow">Қазір емес</string>
+    <string name="MZGuideIntroTitle">Нұсқаулық: %1$s</string>
+    <string name="MZGuideIntroText">Қысқа нұсқаулық осы экранның әр бөлігі не үшін екенін көрсетеді. Бұл бір минуттан аз уақыт алады.\n\nОны кез келген уақытта жоғарыдағы «?» түймесімен қайта ашуға болады.</string>
+    <string name="MZGuideIntroStart">Бастау</string>
+    <string name="MZGuideFarewellTitle">Нұсқаулық әрқашан қол астында</string>
+    <string name="MZGuideFarewellText">Шолудан және әр экран бойынша нұсқаулықтардан кез келген уақытта өтуге болады: %1$s. Нұсқаулығы бар экрандарда жоғарыда «?» түймесі де бар.</string>
+    <string name="MZGuideGotIt">Түсінікті</string>
     <string name="MZGuideNext">Келесі</string>
     <string name="MZGuideBack">Артқа</string>
     <string name="MZGuideSkip">Өткізу</string>
@@ -240,7 +245,6 @@
     <string name="MZGuideGuideText">Шолуды қайталау немесе бірдеңені қалай істеуге болатынын білу үшін кез келген уақытта осында оралыңыз.</string>
     <string name="MZGuideMessagesTitle">Хабар әрекеттері</string>
     <string name="MZGuideMessagesText">Чаттағы кез келген хабарды басып тұрсаңыз, онымен не істеуге болатынын көресіз. MZGram бұл мәзірге өз әрекеттерін де қосады.</string>
-    <string name="MZGuideLater">Шолудан кез келген уақытта өтуге болады: %1$s</string>
     <string name="MZGuideTourSummary">Не қайда екенін көрсетеді. Шамамен бір минут.</string>
     <string name="MZGuideHowHeader">Қалай істеуге болады…</string>
     <string name="MZGuideNotFound">Таппадыңыз ба? Параметрлердегі іздеуді қолданыңыз: жоғарыдағы ұлғайтқыш.</string>

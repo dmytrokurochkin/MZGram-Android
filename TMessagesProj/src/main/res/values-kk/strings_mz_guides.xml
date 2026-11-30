@@ -3,8 +3,6 @@
     <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
     <string name="MZGuideScreenGuide">Осы экран бойынша нұсқаулық</string>
     <string name="MZGuideSectionsHeader">Бөлімдер бойынша нұсқаулықтар</string>
-    <string name="MZGuideScreenHint">Қысқа нұсқаулық осы экранның әр бөлігі не үшін екенін көрсетеді.</string>
-    <string name="MZGuideScreenHintShow">Көрсету</string>
     <string name="MZGuideSecArchive">Хабарламалар мұрағаты</string>
     <string name="MZGuideSecGeneralInfo">Аударма, желі, файлдар, хабарландырулар</string>
     <string name="MZGuideSecAppearanceInfo">Чаттар тізімі, белгішелер, эмодзи, стиль</string>

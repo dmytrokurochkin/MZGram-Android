@@ -469,6 +469,17 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
         return mzGuideId() != null && !mzOnSectionPage();
     }
 
+    /** The "?" in the top bar that runs the guide to this screen, or null. */
+    public View mzGuideButton() {
+        if (actionBar == null || !mzShowsGuide()) {
+            return null;
+        }
+        return actionBar.createMenu().getItem(MZ_GUIDE_ITEM);
+    }
+
+    /** Opened to show one row (search, "How do I…"): no first-visit guide card over that row. */
+    private boolean mzOpenedForRow;
+
     /**
      * The row view for a key when it is fully on screen. Otherwise starts scrolling to it
      * and returns null, so the caller can ask again once the list stops.
@@ -490,6 +501,7 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
     }
 
     public void scrollToRow(String key, Runnable unknown) {
+        mzOpenedForRow = true;
         if (MZ_HUB.equals(mzSection) && !rowMap.containsKey(key)) {
             // the row lives on the page of its section
             String section = mzSectionRows.containsKey(key) ? key : mzRowSection.get(key);
@@ -718,8 +730,8 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
         mzPendingScroll = null;
         if (section != null && isOpen && !backward) {
             AndroidUtilities.runOnUIThread(() -> mzOpenSection(section, scrollTo));
-        } else if (isOpen && !backward && mzShowsGuide()) {
-            org.mzgram.guide.GuideController.maybeHintSection(this, mzGuideId());
+        } else if (isOpen && !backward && mzShowsGuide() && !mzOpenedForRow) {
+            org.mzgram.guide.GuideController.maybeOfferSection(this, mzGuideId());
         }
     }
 

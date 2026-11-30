@@ -3,8 +3,6 @@
     <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
     <string name="MZGuideScreenGuide">Гайд по этому экрану</string>
     <string name="MZGuideSectionsHeader">Гайды по разделам</string>
-    <string name="MZGuideScreenHint">Короткий гайд покажет, для чего каждая часть этого экрана.</string>
-    <string name="MZGuideScreenHintShow">Показать</string>
     <string name="MZGuideSecArchive">Архив сообщений</string>
     <string name="MZGuideSecGeneralInfo">Перевод, сеть, файлы, уведомления</string>
     <string name="MZGuideSecAppearanceInfo">Список чатов, иконки, эмодзи, стиль</string>

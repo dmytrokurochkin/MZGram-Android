@@ -3,8 +3,6 @@
     <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
     <string name="MZGuideScreenGuide">دليل هذه الشاشة</string>
     <string name="MZGuideSectionsHeader">أدلة حسب القسم</string>
-    <string name="MZGuideScreenHint">يوضح دليل قصير الغرض من كل جزء في هذه الشاشة.</string>
-    <string name="MZGuideScreenHintShow">عرض</string>
     <string name="MZGuideSecArchive">أرشيف الرسائل</string>
     <string name="MZGuideSecGeneralInfo">الترجمة والشبكة والملفات والإشعارات</string>
     <string name="MZGuideSecAppearanceInfo">قائمة الدردشات والأيقونات والرموز التعبيرية والنمط</string>

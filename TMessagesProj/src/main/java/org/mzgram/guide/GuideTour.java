@@ -116,6 +116,42 @@ final class GuideTour {
         return steps;
     }
 
+    /**
+     * The one card after skipping the tour: where the tour and the guides to each screen wait.
+     * It lights up the next thing to tap on that way from the screen that is open.
+     */
+    static List<GuideStep> farewell() {
+        String where = LocaleController.getString(R.string.Settings) + " → "
+                + LocaleController.getString(R.string.MZGramPreferences) + " → "
+                + LocaleController.getString(R.string.MZGramGuide);
+        List<GuideStep> steps = new ArrayList<>();
+        steps.add(new GuideStep(GuideStep.SCREEN_WELCOME,
+                LocaleController.getString(R.string.MZGuideFarewellTitle),
+                LocaleController.formatString(R.string.MZGuideFarewellText, where),
+                R.drawable.msg_help, GuideTour::findGuideEntry));
+        return steps;
+    }
+
+    private static GuideStep.Target findGuideEntry() {
+        BaseFragment visible = LaunchActivity.getLastFragmentIncludeMainTabs();
+        if (visible instanceof MZGramSettingsActivity) {
+            View row = ((MZGramSettingsActivity) visible).mzRowView("guide");
+            return row != null && row.isShown() && row.getTop() >= 0 ? GuideStep.Target.of(row) : noHole(0);
+        }
+        if (visible instanceof SettingsActivity) {
+            View row = ((SettingsActivity) visible).mzPreferencesRow();
+            return row != null && row.isShown() ? GuideStep.Target.of(row) : noHole(0);
+        }
+        BaseFragment last = LaunchActivity.getLastFragment();
+        if (last instanceof MainTabsActivity) {
+            View tab = ((MainTabsActivity) last).mzSettingsTab();
+            if (tab != null && tab.isShown()) {
+                return GuideStep.Target.of(tab);
+            }
+        }
+        return noHole(0);
+    }
+
     // ---- step 1: where Settings are ----
 
     private static GuideStep.Target findSettingsEntry() {

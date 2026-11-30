@@ -3,8 +3,6 @@
     <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
     <string name="MZGuideScreenGuide">Anleitung zu diesem Bildschirm</string>
     <string name="MZGuideSectionsHeader">Anleitungen nach Bereich</string>
-    <string name="MZGuideScreenHint">Eine kurze Anleitung zeigt, wofür jeder Teil dieses Bildschirms da ist.</string>
-    <string name="MZGuideScreenHintShow">Zeigen</string>
     <string name="MZGuideSecArchive">Nachrichtenarchiv</string>
     <string name="MZGuideSecGeneralInfo">Übersetzung, Netzwerk, Dateien, Mitteilungen</string>
     <string name="MZGuideSecAppearanceInfo">Chatliste, Symbole, Emoji, Stil</string>

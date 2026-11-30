@@ -37,6 +37,7 @@ final class GuideStep {
         Target find();
     }
 
+    /** A card that asks to start or skip, before the first step; also the last "where to find it" card. */
     static final int SCREEN_WELCOME = 0;
     static final int SCREEN_CHATS = 1;
     static final int SCREEN_SETTINGS = 2;
@@ -47,6 +48,13 @@ final class GuideStep {
     final int screen;
     final int titleRes;
     final int textRes;
+    /** A title and text put together at run time; when set, they are used instead of the resources. */
+    @Nullable
+    final CharSequence title;
+    @Nullable
+    final CharSequence text;
+    /** The picture on a welcome-like card; 0 is the MZGram logo. */
+    final int iconRes;
     @Nullable
     final Finder finder;
     @Nullable
@@ -56,7 +64,21 @@ final class GuideStep {
         this.screen = screen;
         this.titleRes = titleRes;
         this.textRes = textRes;
+        this.title = null;
+        this.text = null;
+        this.iconRes = 0;
         this.finder = finder;
         this.onNext = onNext;
+    }
+
+    GuideStep(int screen, CharSequence title, CharSequence text, int iconRes, @Nullable Finder finder) {
+        this.screen = screen;
+        this.titleRes = 0;
+        this.textRes = 0;
+        this.title = title;
+        this.text = text;
+        this.iconRes = iconRes;
+        this.finder = finder;
+        this.onNext = null;
     }
 }

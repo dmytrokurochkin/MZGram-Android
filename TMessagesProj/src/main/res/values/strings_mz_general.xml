@@ -213,7 +213,12 @@
     <string name="MZGuideWelcomeTitle">Welcome to MZGram</string>
     <string name="MZGuideWelcomeText">MZGram is Telegram with extra features. Take a one-minute tour to see where everything is.</string>
     <string name="MZGuideStart">Start the Tour</string>
-    <string name="MZGuideNotNow">Not Now</string>
+    <string name="MZGuideIntroTitle">Guide: %1$s</string>
+    <string name="MZGuideIntroText">A short guide shows what each part of this screen is for. It takes less than a minute.\n\nYou can open it again any time with the ? button at the top.</string>
+    <string name="MZGuideIntroStart">Start</string>
+    <string name="MZGuideFarewellTitle">The Guide Is Always Here</string>
+    <string name="MZGuideFarewellText">You can take the tour and the guide to each screen any time: %1$s. Screens with a guide also have a ? button at the top.</string>
+    <string name="MZGuideGotIt">Got It</string>
     <string name="MZGuideNext">Next</string>
     <string name="MZGuideBack">Back</string>
     <string name="MZGuideSkip">Skip</string>
@@ -234,7 +239,6 @@
     <string name="MZGuideGuideText">Come back here any time to repeat the tour or to find out how to do something.</string>
     <string name="MZGuideMessagesTitle">Message Actions</string>
     <string name="MZGuideMessagesText">Hold any message in a chat to see what you can do with it. MZGram adds its own actions to that menu too.</string>
-    <string name="MZGuideLater">You can take the tour any time: %1$s</string>
     <string name="MZGuideTourSummary">Shows where everything is. About a minute.</string>
     <string name="MZGuideHowHeader">How do I…</string>
     <string name="MZGuideNotFound">Didn\'t find it? Use search in Settings: the magnifier at the top.</string>

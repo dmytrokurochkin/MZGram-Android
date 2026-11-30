@@ -192,7 +192,12 @@
     <string name="MZGuideWelcomeTitle">Вітаємо в MZGram</string>
     <string name="MZGuideWelcomeText">MZGram — це Telegram з додатковими можливостями. Хвилинна екскурсія покаже, де що знаходиться.</string>
     <string name="MZGuideStart">Почати екскурсію</string>
-    <string name="MZGuideNotNow">Не зараз</string>
+    <string name="MZGuideIntroTitle">Гайд: %1$s</string>
+    <string name="MZGuideIntroText">Короткий гайд покаже, для чого кожна частина цього екрана. Це менше хвилини.\n\nВідкрити його знову можна будь-коли кнопкою «?» вгорі.</string>
+    <string name="MZGuideIntroStart">Почати</string>
+    <string name="MZGuideFarewellTitle">Путівник завжди під рукою</string>
+    <string name="MZGuideFarewellText">Екскурсію й гайди по кожному екрану можна пройти будь-коли: %1$s. А на екранах, де є гайд, — ще й кнопкою «?» вгорі.</string>
+    <string name="MZGuideGotIt">Зрозуміло</string>
     <string name="MZGuideNext">Далі</string>
     <string name="MZGuideBack">Назад</string>
     <string name="MZGuideSkip">Пропустити</string>
@@ -213,7 +218,6 @@
     <string name="MZGuideGuideText">Повертайтеся сюди будь-коли, щоб пройти екскурсію ще раз або дізнатися, як щось зробити.</string>
     <string name="MZGuideMessagesTitle">Дії з повідомленнями</string>
     <string name="MZGuideMessagesText">Утримуйте будь-яке повідомлення в чаті, щоб побачити, що з ним можна зробити. MZGram додає в це меню й свої дії.</string>
-    <string name="MZGuideLater">Екскурсію можна пройти будь-коли: %1$s</string>
     <string name="MZGuideTourSummary">Покаже, де що знаходиться. Близько хвилини.</string>
     <string name="MZGuideHowHeader">Як зробити…</string>
     <string name="MZGuideNotFound">Не знайшли? Скористайтеся пошуком у налаштуваннях — лупа вгорі.</string>

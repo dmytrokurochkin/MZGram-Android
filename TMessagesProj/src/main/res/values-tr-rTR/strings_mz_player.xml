@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Klasik oynatıcı</string>
     <string name="MZPlayerPlaybackOrder">Oynatma sırası</string>
     <string name="MZPlayerNoLyricsTitle">Dosyada şarkı sözü yok</string>
-    <string name="MZPlayerNoLyricsText">Sözleri LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum ve LyricsPlus\'ta arayabilirsiniz. Parça adı bu hizmetlere ve Apple Music aramasına gönderilir. Apple Music araması kapağı olmayan parçalar için kapak da bulur.</string>
+    <string name="MZPlayerNoLyricsText">Sözleri çevrimiçi şarkı sözü hizmetlerinde arayabilirsiniz. Parça adı bu hizmetlere ve Apple Music aramasına gönderilir. Apple Music araması kapağı olmayan parçalar için kapak da bulur.</string>
     <string name="MZPlayerFindLyrics">Çevrimiçi ara</string>
     <string name="MZPlayerOnlineTitle">İnternetten</string>
     <string name="MZPlayerOnlineLyricsCovers">Sözleri ve kapakları bul</string>
-    <string name="MZPlayerOnlineInfo">Sözü veya kapağı olmayan parçalar için. Parça adı Apple Music aramasına ve LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum ile LyricsPlus\'a gönderilir.</string>
+    <string name="MZPlayerOnlineInfo">Sözü veya kapağı olmayan parçalar için. Parça adı Apple Music aramasına ve çevrimiçi şarkı sözü hizmetlerine gönderilir.</string>
     <string name="MZPlayerLyricsSearching">Sözler aranıyor…</string>
     <string name="MZPlayerLyricsNotFound">Söz bulunamadı</string>
     <string name="MZPlayerLyricsNotFoundText">Hiçbir sağlayıcı bu parça için söz döndürmedi.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Yeniden dene</string>
     <string name="MZPlayerInstrumental">Enstrümantal</string>
     <string name="MZPlayerInstrumentalText">Bu parçanın sözü yok.</string>
-    <string name="MZPlayerSourceSynced">Senkron sözler · %1$s</string>
-    <string name="MZPlayerSourcePlain">Sözler · %1$s</string>
+    <string name="MZPlayerSourceSynced">İnternetten senkron sözler</string>
+    <string name="MZPlayerSourcePlain">İnternetten sözler</string>
     <string name="MZPlayerSourceSyncedFile">Dosyadan senkron sözler</string>
     <string name="MZPlayerSourcePlainFile">Dosyadan sözler</string>
     <string name="MZPlayerTracks_one">%1$d parça</string>

@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Klassischer Player</string>
     <string name="MZPlayerPlaybackOrder">Wiedergabereihenfolge</string>
     <string name="MZPlayerNoLyricsTitle">Kein Liedtext in der Datei</string>
-    <string name="MZPlayerNoLyricsText">Du kannst bei LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum und LyricsPlus nach dem Text suchen. Der Titelname wird an diese Dienste und an die Apple-Music-Suche gesendet. Die Apple-Music-Suche findet auch Cover für Titel ohne Cover.</string>
+    <string name="MZPlayerNoLyricsText">Du kannst bei Online-Songtextdiensten nach dem Text suchen. Der Titelname wird an diese Dienste und an die Apple-Music-Suche gesendet. Die Apple-Music-Suche findet auch Cover für Titel ohne Cover.</string>
     <string name="MZPlayerFindLyrics">Online suchen</string>
     <string name="MZPlayerOnlineTitle">Aus dem Internet</string>
     <string name="MZPlayerOnlineLyricsCovers">Songtexte und Cover suchen</string>
-    <string name="MZPlayerOnlineInfo">Für Titel ohne Songtext oder Cover. Der Titelname wird an die Apple-Music-Suche sowie an LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum und LyricsPlus gesendet.</string>
+    <string name="MZPlayerOnlineInfo">Für Titel ohne Songtext oder Cover. Der Titelname wird an die Apple-Music-Suche sowie an Online-Songtextdienste gesendet.</string>
     <string name="MZPlayerLyricsSearching">Liedtext wird gesucht…</string>
     <string name="MZPlayerLyricsNotFound">Kein Liedtext gefunden</string>
     <string name="MZPlayerLyricsNotFoundText">Keiner der Anbieter hat einen Text für diesen Titel geliefert.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Erneut versuchen</string>
     <string name="MZPlayerInstrumental">Instrumental</string>
     <string name="MZPlayerInstrumentalText">Dieser Titel hat keinen Text.</string>
-    <string name="MZPlayerSourceSynced">Synchronisierter Text · %1$s</string>
-    <string name="MZPlayerSourcePlain">Liedtext · %1$s</string>
+    <string name="MZPlayerSourceSynced">Synchronisierter Text aus dem Internet</string>
+    <string name="MZPlayerSourcePlain">Liedtext aus dem Internet</string>
     <string name="MZPlayerSourceSyncedFile">Synchronisierter Text aus der Datei</string>
     <string name="MZPlayerSourcePlainFile">Liedtext aus der Datei</string>
     <string name="MZPlayerTracks_one">%1$d Titel</string>

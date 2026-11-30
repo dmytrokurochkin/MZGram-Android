@@ -72,7 +72,7 @@ public final class PluginSinkGate {
             return;
         }
         if (!org.mzgram.plugins.xposed.XposedHooks.ensureReady()) {
-            FileLog.w("PluginSinkGate: Aliuhook unavailable, Java-side gate is off");
+            FileLog.w("PluginSinkGate: hook library unavailable, Java-side gate is off");
             return;
         }
         installed = true;

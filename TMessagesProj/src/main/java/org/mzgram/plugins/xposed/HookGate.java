@@ -67,7 +67,7 @@ public final class HookGate {
 
             available = hookRecords != null && callbackMethod != null;
         } catch (Throwable t) {
-            FileLog.e("HookGate: Aliuhook internals not reachable, race guard off", t);
+            FileLog.e("HookGate: hook library internals not reachable, race guard off", t);
             available = false;
         }
         return available;

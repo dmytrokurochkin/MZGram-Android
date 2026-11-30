@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Классикалық ойнатқыш</string>
     <string name="MZPlayerPlaybackOrder">Ойнату реті</string>
     <string name="MZPlayerNoLyricsTitle">Файлда мәтін жоқ</string>
-    <string name="MZPlayerNoLyricsText">Мәтінді LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum және LyricsPlus-тан іздеуге болады. Трек атауы осы қызметтерге және Apple Music іздеуіне жіберіледі. Apple Music іздеуі мұқабасы жоқ тректерге мұқаба да табады.</string>
+    <string name="MZPlayerNoLyricsText">Мәтінді ән мәтіндерінің онлайн қызметтерінен іздеуге болады. Трек атауы осы қызметтерге және Apple Music іздеуіне жіберіледі. Apple Music іздеуі мұқабасы жоқ тректерге мұқаба да табады.</string>
     <string name="MZPlayerFindLyrics">Желіден іздеу</string>
     <string name="MZPlayerOnlineTitle">Интернеттен</string>
     <string name="MZPlayerOnlineLyricsCovers">Мәтіндер мен мұқабаларды іздеу</string>
-    <string name="MZPlayerOnlineInfo">Мәтіні не мұқабасы жоқ тректер үшін. Трек атауы Apple Music іздеуіне, сондай-ақ LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum және LyricsPlus қызметтеріне жіберіледі.</string>
+    <string name="MZPlayerOnlineInfo">Мәтіні не мұқабасы жоқ тректер үшін. Трек атауы Apple Music іздеуіне, сондай-ақ ән мәтіндерінің онлайн қызметтеріне жіберіледі.</string>
     <string name="MZPlayerLyricsSearching">Мәтін ізделуде…</string>
     <string name="MZPlayerLyricsNotFound">Мәтін табылмады</string>
     <string name="MZPlayerLyricsNotFoundText">Бірде-бір провайдер бұл трек үшін мәтін бермеді.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Қайталау</string>
     <string name="MZPlayerInstrumental">Инструментал</string>
     <string name="MZPlayerInstrumentalText">Бұл тректің сөзі жоқ.</string>
-    <string name="MZPlayerSourceSynced">Үндестірілген мәтін · %1$s</string>
-    <string name="MZPlayerSourcePlain">Мәтін · %1$s</string>
+    <string name="MZPlayerSourceSynced">Интернеттен табылған үндестірілген мәтін</string>
+    <string name="MZPlayerSourcePlain">Интернеттен табылған мәтін</string>
     <string name="MZPlayerSourceSyncedFile">Файлдан үндестірілген мәтін</string>
     <string name="MZPlayerSourcePlainFile">Файлдан мәтін</string>
     <string name="MZPlayerTracks_one">%1$d трек</string>

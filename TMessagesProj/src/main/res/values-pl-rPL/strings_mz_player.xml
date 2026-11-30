@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Klasyczny odtwarzacz</string>
     <string name="MZPlayerPlaybackOrder">Kolejność odtwarzania</string>
     <string name="MZPlayerNoLyricsTitle">Plik nie zawiera tekstu</string>
-    <string name="MZPlayerNoLyricsText">Możesz wyszukać tekst w LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum i LyricsPlus. Nazwa utworu zostanie wysłana do tych usług i do wyszukiwarki Apple Music. Wyszukiwarka Apple Music znajdzie też okładki dla utworów bez okładki.</string>
+    <string name="MZPlayerNoLyricsText">Możesz wyszukać tekst w internetowych serwisach z tekstami piosenek. Nazwa utworu zostanie wysłana do tych usług i do wyszukiwarki Apple Music. Wyszukiwarka Apple Music znajdzie też okładki dla utworów bez okładki.</string>
     <string name="MZPlayerFindLyrics">Szukaj w sieci</string>
     <string name="MZPlayerOnlineTitle">Z internetu</string>
     <string name="MZPlayerOnlineLyricsCovers">Szukaj tekstów i okładek</string>
-    <string name="MZPlayerOnlineInfo">Dla utworów bez tekstu lub okładki. Nazwa utworu jest wysyłana do wyszukiwarki Apple Music oraz do LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum i LyricsPlus.</string>
+    <string name="MZPlayerOnlineInfo">Dla utworów bez tekstu lub okładki. Nazwa utworu jest wysyłana do wyszukiwarki Apple Music oraz do internetowych serwisów z tekstami piosenek.</string>
     <string name="MZPlayerLyricsSearching">Szukanie tekstu…</string>
     <string name="MZPlayerLyricsNotFound">Nie znaleziono tekstu</string>
     <string name="MZPlayerLyricsNotFoundText">Żaden z dostawców nie zwrócił tekstu tego utworu.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Ponów</string>
     <string name="MZPlayerInstrumental">Utwór instrumentalny</string>
     <string name="MZPlayerInstrumentalText">Ten utwór nie ma słów.</string>
-    <string name="MZPlayerSourceSynced">Zsynchronizowany tekst · %1$s</string>
-    <string name="MZPlayerSourcePlain">Tekst · %1$s</string>
+    <string name="MZPlayerSourceSynced">Zsynchronizowany tekst z internetu</string>
+    <string name="MZPlayerSourcePlain">Tekst z internetu</string>
     <string name="MZPlayerSourceSyncedFile">Zsynchronizowany tekst z pliku</string>
     <string name="MZPlayerSourcePlainFile">Tekst z pliku</string>
     <string name="MZPlayerTracks_one">%1$d utwór</string>

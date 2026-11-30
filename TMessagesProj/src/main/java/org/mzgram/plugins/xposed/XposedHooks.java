@@ -34,7 +34,7 @@ public final class XposedHooks {
     private XposedHooks() {
     }
 
-    // ---------- init Aliuhook ----------
+    // ---------- init the hook library ----------
 
     public static boolean ensureReady() {
         return ensureInitialized();
@@ -114,7 +114,7 @@ public final class XposedHooks {
                                 .putBoolean(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN, true)
                                 .putLong(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN_STAMP, installStamp)
                                 .commit();
-                        FileLog.e("XposedHooks: Aliuhook killed the process twice in a row, hooks are off");
+                        FileLog.e("XposedHooks: the hook library killed the process twice in a row, hooks are off");
                         return false;
                     }
                     preferences.edit().putInt(PluginsConstants.KEY_NATIVE_HOOKS_STRIKES, strikes).commit();
@@ -134,7 +134,7 @@ public final class XposedHooks {
                 HookGate.guardBridge();
             } catch (Throwable t) {
                 initOk = false;
-                FileLog.e("XposedHooks: Aliuhook init failed, method hooks disabled", t);
+                FileLog.e("XposedHooks: hook library init failed, method hooks disabled", t);
             }
             if (preferences != null) {
                 final SharedPreferences.Editor editor = preferences.edit().remove(PluginsConstants.KEY_NATIVE_HOOKS_PENDING);

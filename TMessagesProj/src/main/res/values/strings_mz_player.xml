@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Classic player</string>
     <string name="MZPlayerPlaybackOrder">Playback order</string>
     <string name="MZPlayerNoLyricsTitle">No lyrics in the file</string>
-    <string name="MZPlayerNoLyricsText">You can search LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum and LyricsPlus for lyrics. The track name will be sent to these services and to Apple Music search. Apple Music search also finds covers for tracks without one.</string>
+    <string name="MZPlayerNoLyricsText">You can search online lyrics services for lyrics. The track name will be sent to these services and to Apple Music search. Apple Music search also finds covers for tracks without one.</string>
     <string name="MZPlayerFindLyrics">Search online</string>
     <string name="MZPlayerOnlineTitle">From the internet</string>
     <string name="MZPlayerOnlineLyricsCovers">Find lyrics and covers</string>
-    <string name="MZPlayerOnlineInfo">For tracks without lyrics or a cover. The track name is sent to Apple Music search and to LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum and LyricsPlus.</string>
+    <string name="MZPlayerOnlineInfo">For tracks without lyrics or a cover. The track name is sent to Apple Music search and to online lyrics services.</string>
     <string name="MZPlayerLyricsSearching">Searching for lyrics…</string>
     <string name="MZPlayerLyricsNotFound">Lyrics not found</string>
     <string name="MZPlayerLyricsNotFoundText">None of the providers returned lyrics for this track.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Try again</string>
     <string name="MZPlayerInstrumental">Instrumental</string>
     <string name="MZPlayerInstrumentalText">This track has no lyrics.</string>
-    <string name="MZPlayerSourceSynced">Synced lyrics · %1$s</string>
-    <string name="MZPlayerSourcePlain">Lyrics · %1$s</string>
+    <string name="MZPlayerSourceSynced">Synced lyrics found online</string>
+    <string name="MZPlayerSourcePlain">Lyrics found online</string>
     <string name="MZPlayerSourceSyncedFile">Synced lyrics from the file</string>
     <string name="MZPlayerSourcePlainFile">Lyrics from the file</string>
     <string name="MZPlayerTracks_one">%1$d track</string>

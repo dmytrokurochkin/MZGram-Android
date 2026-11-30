@@ -19,7 +19,7 @@ import java.util.HashMap;
 public class HelloParticles {
 
     private static final String[] hellos = new String[] {
-        "Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve",
+        "Hello", "Привіт", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve",
         "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу",
         "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ",
         "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво",

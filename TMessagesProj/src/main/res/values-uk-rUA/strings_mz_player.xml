@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Класичний плеєр</string>
     <string name="MZPlayerPlaybackOrder">Порядок відтворення</string>
     <string name="MZPlayerNoLyricsTitle">У файлі немає тексту</string>
-    <string name="MZPlayerNoLyricsText">Текст можна пошукати в LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum і LyricsPlus. Назва треку буде надіслана цим сервісам і пошуку Apple Music. Пошук Apple Music також знайде обкладинки для треків без них.</string>
+    <string name="MZPlayerNoLyricsText">Текст можна пошукати в онлайн-сервісах текстів пісень. Назва треку буде надіслана цим сервісам і пошуку Apple Music. Пошук Apple Music також знайде обкладинки для треків без них.</string>
     <string name="MZPlayerFindLyrics">Шукати в мережі</string>
     <string name="MZPlayerOnlineTitle">З інтернету</string>
     <string name="MZPlayerOnlineLyricsCovers">Шукати тексти й обкладинки</string>
-    <string name="MZPlayerOnlineInfo">Для треків без тексту чи обкладинки. Назва треку надсилається пошуку Apple Music, а також LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum і LyricsPlus.</string>
+    <string name="MZPlayerOnlineInfo">Для треків без тексту чи обкладинки. Назва треку надсилається пошуку Apple Music, а також онлайн-сервісам текстів пісень.</string>
     <string name="MZPlayerLyricsSearching">Пошук тексту…</string>
     <string name="MZPlayerLyricsNotFound">Текст не знайдено</string>
     <string name="MZPlayerLyricsNotFoundText">Жоден сервіс не повернув тексту для цього треку.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Спробувати ще раз</string>
     <string name="MZPlayerInstrumental">Інструментал</string>
     <string name="MZPlayerInstrumentalText">У цього треку немає слів.</string>
-    <string name="MZPlayerSourceSynced">Синхронізований текст · %1$s</string>
-    <string name="MZPlayerSourcePlain">Текст · %1$s</string>
+    <string name="MZPlayerSourceSynced">Синхронізований текст з інтернету</string>
+    <string name="MZPlayerSourcePlain">Текст з інтернету</string>
     <string name="MZPlayerSourceSyncedFile">Синхронізований текст із файлу</string>
     <string name="MZPlayerSourcePlainFile">Текст із файлу</string>
     <string name="MZPlayerTracks_one">%1$d трек</string>

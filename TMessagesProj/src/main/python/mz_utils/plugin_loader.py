@@ -526,7 +526,7 @@ def guard_java_class(name):
     wanted = perm if isinstance(perm, tuple) else (perm,)
     if any(has_permission(single, pid) for single in wanted):
         return True
-    perm = " или ".join(wanted)
+    perm = " or ".join(wanted)
     _log_once(f"{pid}|jclass|{name}",
               f"plugin {pid!r}: class {name!r} refused, missing {perm!r}")
     try:
@@ -615,7 +615,7 @@ def _reflection_gate(op, target, member):
         wanted = perm if isinstance(perm, tuple) else (perm,)
     if any(has_permission(single, pid) for single in wanted):
         return True
-    perm = " или ".join(wanted)
+    perm = " or ".join(wanted)
     _log_once(f"{pid}|reflect|{op}|{target}",
               f"plugin {pid!r}: reflection {op} on {target!r} refused, missing {perm!r}")
     try:
@@ -1821,9 +1821,9 @@ def _install_jclass_guard() -> None:
                 if isinstance(name, str) and not guard_java_class(name):
                     needed = java_class_permission(name)
                     if isinstance(needed, tuple):
-                        needed = " или ".join(needed)
+                        needed = " or ".join(needed)
                     raise ClassNotFoundError(
-                        f"{name} — плагину не выдано разрешение {needed}"
+                        f"{name}: the plugin was not given the {needed} permission"
                         if needed else name)
             except ClassNotFoundError:
                 raise
@@ -2585,15 +2585,15 @@ def _find_plugin_class(module, path: str, plugin_id: Optional[str] = None):
 def _ensure_requirements(plugin_id: str, requirements) -> None:
     if pip_controller is None:
         raise RuntimeError(
-            "механизм зависимостей недоступен, поставить "
+            "the dependency installer is unavailable, cannot install "
             + ", ".join(str(r) for r in requirements)
-            + " нечем" + (f": {_pip_import_error}" if _pip_import_error else ""))
+            + (f": {_pip_import_error}" if _pip_import_error else ""))
     previous = getattr(_context_state, "engine_write", False)
     _context_state.engine_write = True
     try:
         pip_controller.ensure_requirements(plugin_id, requirements)
     except Exception as e:
-        raise RuntimeError(f"не удалось поставить зависимости плагина: {e}")
+        raise RuntimeError(f"could not install the plugin's dependencies: {e}")
     finally:
         _context_state.engine_write = previous
 
@@ -2605,8 +2605,8 @@ def _ensure_requirements(plugin_id: str, requirements) -> None:
         if _dependency_available(name):
             continue
         raise RuntimeError(
-            f"зависимость {name!r} поставлена, но не импортируется — "
-            "проверьте, что пакет чисто питоновский")
+            f"dependency {name!r} was installed but cannot be imported; "
+            "check that the package is pure Python")
 
 
 def _dependency_available(name: str) -> bool:

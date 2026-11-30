@@ -282,10 +282,10 @@ def _pick_pure_wheel(pypi_data: dict, requirement: Requirement):
         spec = str(requirement.specifier) or "(any version)"
         bundled = _bundled_names()
         raise RuntimeError(
-            f"{requirement.name} {spec}: на Android ставятся только чисто "
-            "питоновские пакеты, а у этого есть нативная часть — её собирают "
-            "вместе с приложением, а не по требованию плагина."
-            + (f" Уже вшиты: {bundled}." if bundled else ""))
+            f"{requirement.name} {spec}: only pure Python packages can be installed on Android, "
+            "and this one has a native part. Native parts are built into the app, "
+            "not installed when a plugin asks for them."
+            + (f" Already built in: {bundled}." if bundled else ""))
     return best
 
 

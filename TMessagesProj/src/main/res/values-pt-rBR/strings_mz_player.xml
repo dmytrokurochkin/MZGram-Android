@@ -15,11 +15,11 @@
     <string name="MZPlayerClassic">Player clássico</string>
     <string name="MZPlayerPlaybackOrder">Ordem de reprodução</string>
     <string name="MZPlayerNoLyricsTitle">Sem letra no arquivo</string>
-    <string name="MZPlayerNoLyricsText">Você pode buscar a letra no LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum e LyricsPlus. O nome da faixa será enviado a esses serviços e à busca do Apple Music. A busca do Apple Music também encontra capas para faixas sem capa.</string>
+    <string name="MZPlayerNoLyricsText">Você pode buscar a letra em serviços de letras on-line. O nome da faixa será enviado a esses serviços e à busca do Apple Music. A busca do Apple Music também encontra capas para faixas sem capa.</string>
     <string name="MZPlayerFindLyrics">Buscar online</string>
     <string name="MZPlayerOnlineTitle">Da internet</string>
     <string name="MZPlayerOnlineLyricsCovers">Buscar letras e capas</string>
-    <string name="MZPlayerOnlineInfo">Para faixas sem letra ou sem capa. O nome da faixa é enviado à busca do Apple Music e ao LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum e LyricsPlus.</string>
+    <string name="MZPlayerOnlineInfo">Para faixas sem letra ou sem capa. O nome da faixa é enviado à busca do Apple Music e a serviços de letras on-line.</string>
     <string name="MZPlayerLyricsSearching">Buscando letra…</string>
     <string name="MZPlayerLyricsNotFound">Letra não encontrada</string>
     <string name="MZPlayerLyricsNotFoundText">Nenhum provedor retornou letra para esta faixa.</string>
@@ -28,8 +28,8 @@
     <string name="MZPlayerRetry">Tentar de novo</string>
     <string name="MZPlayerInstrumental">Instrumental</string>
     <string name="MZPlayerInstrumentalText">Esta faixa não tem letra.</string>
-    <string name="MZPlayerSourceSynced">Letra sincronizada · %1$s</string>
-    <string name="MZPlayerSourcePlain">Letra · %1$s</string>
+    <string name="MZPlayerSourceSynced">Letra sincronizada da internet</string>
+    <string name="MZPlayerSourcePlain">Letra da internet</string>
     <string name="MZPlayerSourceSyncedFile">Letra sincronizada do arquivo</string>
     <string name="MZPlayerSourcePlainFile">Letra do arquivo</string>
     <string name="MZPlayerTracks_one">%1$d faixa</string>

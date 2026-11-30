@@ -5364,9 +5364,9 @@
     <string name="UserAcceptedToGroupAction">un1 was accepted into the group</string>
     <string name="UserAcceptedToGroupPush">%1$s was accepted into the group</string>
     <string name="UserAcceptedToGroupPushWithGroup">%2$s|%1$s was accepted into the group</string>
-    <string name="ForwardsRestrictedInfoChannel">Сopying and forwarding is not allowed in this channel.</string>
-    <string name="ForwardsRestrictedInfoGroup">Сopying and forwarding is not allowed in this group.</string>
-    <string name="ForwardsRestrictedInfoUser">Сopying and forwarding is not allowed for this user.</string>
+    <string name="ForwardsRestrictedInfoChannel">Copying and forwarding is not allowed in this channel.</string>
+    <string name="ForwardsRestrictedInfoGroup">Copying and forwarding is not allowed in this group.</string>
+    <string name="ForwardsRestrictedInfoUser">Copying and forwarding is not allowed for this user.</string>
     <string name="ForwardsRestrictedInfoUserBecauseYou">You disabled copying and forwarding in this chat.</string>
     <string name="ForwardsRestrictedInfoUserBecauseUser">**%s** disabled copying and forwarding in this chat.</string>
     <string name="ForwardsRestrictedInfoBot">Copying and forwarding is not allowed from this bot.</string>
@@ -7078,7 +7078,7 @@
     <string name="BoostingTelegramPremiumCountPlural_other">%1$d Telegram Premium</string>
     <string name="BoostingGetBoostsViaGifts">Get Boosts via Gifts</string>
     <string name="BoostingUseLink">Use Link</string>
-    <string name="BoostingShareThisLink">Share this link with your subsсribers to get more boosts.</string>
+    <string name="BoostingShareThisLink">Share this link with your subscribers to get more boosts.</string>
     <string name="BoostingShareThisLinkGroup">Share this link with your members to get more boosts.</string>
     <string name="BoostingStartGiveaway">Start Giveaway</string>
     <string name="BoostingBoostForGroups">Boosts for Groups</string>

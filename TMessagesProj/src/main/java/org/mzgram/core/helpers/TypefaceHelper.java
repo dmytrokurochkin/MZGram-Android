@@ -64,7 +64,7 @@ public class TypefaceHelper {
         } else if ("hi".equals(lang)) {
             TEST_TEXT = "नमस्ते";
         } else if (List.of("ru", "uk", "ky", "be", "sr").contains(lang)) {
-            TEST_TEXT = "Привет";
+            TEST_TEXT = "Привіт";
         } else {
             TEST_TEXT = "R";
         }

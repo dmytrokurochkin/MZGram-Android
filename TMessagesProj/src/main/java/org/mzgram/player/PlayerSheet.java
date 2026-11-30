@@ -1628,12 +1628,12 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private void showLyrics(Lyrics lyrics) {
         if (lyrics.instrumental) {
             lyricsView.showState(LyricsView.STATE_INSTRUMENTAL);
-            sourceView.setText(lyrics.provider);
+            sourceView.setText(null);
             return;
         }
         lyricsView.setLyrics(lyrics, positionMs());
         if (lyrics.source == Lyrics.SOURCE_ONLINE) {
-            sourceView.setText(LocaleController.formatString(lyrics.synced ? R.string.MZPlayerSourceSynced : R.string.MZPlayerSourcePlain, lyrics.provider));
+            sourceView.setText(getString(lyrics.synced ? R.string.MZPlayerSourceSynced : R.string.MZPlayerSourcePlain));
         } else {
             sourceView.setText(getString(lyrics.synced ? R.string.MZPlayerSourceSyncedFile : R.string.MZPlayerSourcePlainFile));
         }

@@ -10,6 +10,8 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.Utilities;
 
+import org.mzgram.appearance.AppearanceConfig;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -42,14 +44,22 @@ final class PlayerArtwork {
         return query.valid() ? query : null;
     }
 
+    /** Covers are looked up only after the person agreed to send track names out, the same consent as online lyrics. */
+    static boolean allowed() {
+        return AppearanceConfig.lrclibAllowed.Bool();
+    }
+
     static String cached(MessageObject messageObject) {
+        if (!allowed()) {
+            return null;
+        }
         OnlineLyrics.Query query = query(messageObject);
         String url = query == null ? null : memory.get(query.key());
         return TextUtils.isEmpty(url) ? null : url;
     }
 
     static void fetch(MessageObject messageObject, Callback callback) {
-        OnlineLyrics.Query query = query(messageObject);
+        OnlineLyrics.Query query = allowed() ? query(messageObject) : null;
         if (query == null) {
             return;
         }

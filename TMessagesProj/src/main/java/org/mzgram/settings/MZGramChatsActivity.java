@@ -2714,7 +2714,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             } else if (position == hideSettingsGroupRow) {
                 ConfigItem[] items = hideSettingsItems();
                 int selected = selectedCount(items);
-                cell.setTextAndCheck(getString(R.string.MZAppearanceHideSettingsSections), selected > 0, hideSettingsExpanded);
+                cell.setTextAndCheck(getString(R.string.MZAppearanceHideSections), selected > 0, hideSettingsExpanded);
                 cell.setCollapseArrow(ratio(selected, items.length), !hideSettingsExpanded, sameGroup(cell, R.string.MZAppearanceHideSettingsSections),
                         MZGramChatsActivity.this::toggleAllHideSettings);
             }

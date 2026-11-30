@@ -115,6 +115,7 @@
     <string name="MZAppearanceTabCounterOff">Desactivado</string>
     <string name="MZAppearanceEmojiSetsInfo">Cambia los emojis de toda la app</string>
     <string name="MZAppearanceHideSettingsSections">Ocultar secciones de Ajustes</string>
+    <string name="MZAppearanceHideSections">Ocultar secciones</string>
     <string name="MZBottomNavigationBar">Barra inferior</string>
     <string name="MZProfileMusicDesign">Música del perfil</string>
     <string name="MZProfileMusicUseOfficial">Estilo Telegram</string>

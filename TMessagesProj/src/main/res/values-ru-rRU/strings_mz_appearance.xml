@@ -131,6 +131,7 @@
     <string name="MonetStyleClassic">Классическая</string>
     <string name="MZAppearanceEmojiSetsInfo">Заменить эмодзи приложения на другой набор.</string>
     <string name="MZAppearanceHideSettingsSections">Скрыть разделы настроек</string>
+    <string name="MZAppearanceHideSections">Скрыть разделы</string>
     <string name="MZBottomNavigationBar">Нижняя панель</string>
     <string name="MZProfileMusicDesign">Музыка в профиле</string>
     <string name="MZProfileMusicUseOfficial">Как в Telegram</string>

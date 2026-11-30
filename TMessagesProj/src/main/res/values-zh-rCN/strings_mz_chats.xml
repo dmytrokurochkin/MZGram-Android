@@ -140,7 +140,10 @@
     <string name="MZChatsInlineMath">输入框内计算</string>
     <string name="MZChatsInlineMathInfo">输入算式和“=”即可看到结果，按空格插入。</string>
     <string name="MZChatsInlineMathCurrency">通过 @calcmulabot 换算货币</string>
-    <string name="MZChatsInlineMathCurrencyInfo">含货币的算式（如“10 usd to rub =”）会发送给 @calcmulabot 获取汇率。</string>
+    <string name="MZChatsInlineMathCurrencyInfo">常见货币在本机按 Coinbase 汇率换算。含其他货币的算式（如“10 sek to rub =”）会发送给 @calcmulabot。</string>
+    <string name="MZInlineRatesTitle">汇率</string>
+    <string name="MZInlineRatesText">为了换算货币，MZGram 会从 Coinbase（api.coinbase.com）加载汇率，最多每 5 分钟一次。Coinbase 能看到你的 IP 地址；你输入的内容不会发送给它。</string>
+    <string name="MZInlineRatesAllow">允许</string>
     <string name="MZChatsInlineMathAnnouncement">结果：%1$s</string>
     <string name="MZChatsSections">分区</string>
     <string name="MZChatsMenus">菜单和按钮</string>

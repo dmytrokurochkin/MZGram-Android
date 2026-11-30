@@ -155,7 +155,10 @@
     <string name="MZChatsInlineMath">Inline math results</string>
     <string name="MZChatsInlineMathInfo">Type an expression and “=” to see the result, press Space to insert it.</string>
     <string name="MZChatsInlineMathCurrency">Other currencies via @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Common currencies are converted on this device. Expressions with the rest, like “10 sek to rub =”, are sent to @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Common currencies are converted on this device with rates from Coinbase. Expressions with the rest, like “10 sek to rub =”, are sent to @calcmulabot.</string>
+    <string name="MZInlineRatesTitle">Exchange rates</string>
+    <string name="MZInlineRatesText">To convert currencies, MZGram loads exchange rates from Coinbase (api.coinbase.com), at most once every 5 minutes. Coinbase sees your IP address; what you type is not sent there.</string>
+    <string name="MZInlineRatesAllow">Allow</string>
     <string name="MZInlineTitle">Inline results</string>
     <string name="MZInlineTitleInfo">Calculator, currencies, units and time zones</string>
     <string name="MZInlineShow">Show results</string>

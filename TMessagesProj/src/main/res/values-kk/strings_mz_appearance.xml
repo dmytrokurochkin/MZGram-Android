@@ -115,6 +115,7 @@
     <string name="MZAppearanceTabCounterOff">Өшірулі</string>
     <string name="MZAppearanceEmojiSetsInfo">Бүкіл қолданбадағы эмодзи</string>
     <string name="MZAppearanceHideSettingsSections">Параметр бөлімдерін жасыру</string>
+    <string name="MZAppearanceHideSections">Бөлімдерді жасыру</string>
     <string name="MZBottomNavigationBar">Төменгі панель</string>
     <string name="MZProfileMusicDesign">Профиль музыкасы</string>
     <string name="MZProfileMusicUseOfficial">Telegram стилі</string>

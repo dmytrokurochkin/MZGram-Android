@@ -15,8 +15,11 @@
     <string name="MZPlayerClassic">المشغل الكلاسيكي</string>
     <string name="MZPlayerPlaybackOrder">ترتيب التشغيل</string>
     <string name="MZPlayerNoLyricsTitle">لا توجد كلمات في الملف</string>
-    <string name="MZPlayerNoLyricsText">يمكنك البحث عن الكلمات في LRCLIB وlrcmux وBetter Lyrics وPaxsenix وBinimum وLyricsPlus. سيُرسل اسم المقطع إلى هذه الخدمات وإلى بحث Apple Music.</string>
+    <string name="MZPlayerNoLyricsText">يمكنك البحث عن الكلمات في LRCLIB وlrcmux وBetter Lyrics وPaxsenix وBinimum وLyricsPlus. سيُرسل اسم المقطع إلى هذه الخدمات وإلى بحث Apple Music. يجد بحث Apple Music أيضًا أغلفة للمقاطع التي ليس لها غلاف.</string>
     <string name="MZPlayerFindLyrics">البحث عبر الإنترنت</string>
+    <string name="MZPlayerOnlineTitle">من الإنترنت</string>
+    <string name="MZPlayerOnlineLyricsCovers">البحث عن الكلمات والأغلفة</string>
+    <string name="MZPlayerOnlineInfo">للمقاطع التي ليس لها كلمات أو غلاف. يُرسل اسم المقطع إلى بحث Apple Music وإلى LRCLIB وlrcmux وBetter Lyrics وPaxsenix وBinimum وLyricsPlus.</string>
     <string name="MZPlayerLyricsSearching">جارٍ البحث عن الكلمات…</string>
     <string name="MZPlayerLyricsNotFound">لم يُعثر على الكلمات</string>
     <string name="MZPlayerLyricsNotFoundText">لم يُرجع أيٌّ من المزوّدين كلمات لهذا المقطع.</string>

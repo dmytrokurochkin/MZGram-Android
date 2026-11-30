@@ -15,8 +15,11 @@
     <string name="MZPlayerClassic">Player clássico</string>
     <string name="MZPlayerPlaybackOrder">Ordem de reprodução</string>
     <string name="MZPlayerNoLyricsTitle">Sem letra no arquivo</string>
-    <string name="MZPlayerNoLyricsText">Você pode buscar a letra no LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum e LyricsPlus. O nome da faixa será enviado a esses serviços e à busca do Apple Music.</string>
+    <string name="MZPlayerNoLyricsText">Você pode buscar a letra no LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum e LyricsPlus. O nome da faixa será enviado a esses serviços e à busca do Apple Music. A busca do Apple Music também encontra capas para faixas sem capa.</string>
     <string name="MZPlayerFindLyrics">Buscar online</string>
+    <string name="MZPlayerOnlineTitle">Da internet</string>
+    <string name="MZPlayerOnlineLyricsCovers">Buscar letras e capas</string>
+    <string name="MZPlayerOnlineInfo">Para faixas sem letra ou sem capa. O nome da faixa é enviado à busca do Apple Music e ao LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum e LyricsPlus.</string>
     <string name="MZPlayerLyricsSearching">Buscando letra…</string>
     <string name="MZPlayerLyricsNotFound">Letra não encontrada</string>
     <string name="MZPlayerLyricsNotFoundText">Nenhum provedor retornou letra para esta faixa.</string>

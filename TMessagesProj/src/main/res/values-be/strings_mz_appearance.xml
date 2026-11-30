@@ -115,6 +115,7 @@
     <string name="MZAppearanceTabCounterOff">Выкл.</string>
     <string name="MZAppearanceEmojiSetsInfo">Эмодзі ва ўсёй праграме</string>
     <string name="MZAppearanceHideSettingsSections">Схаваць раздзелы налад</string>
+    <string name="MZAppearanceHideSections">Схаваць раздзелы</string>
     <string name="MZBottomNavigationBar">Ніжняя панэль</string>
     <string name="MZProfileMusicDesign">Музыка ў профілі</string>
     <string name="MZProfileMusicUseOfficial">Стыль Telegram</string>

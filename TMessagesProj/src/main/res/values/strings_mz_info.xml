@@ -56,7 +56,7 @@
     <string name="MZInfo_iconPacks">Opens icon packs: choose how icons look in the whole app.</string>
     <string name="MZInfo_emojiSets">Opens emoji sets: choose the style of emoji in the whole app, or use the emoji of your phone.</string>
     <string name="MZInfo_pillStack">Opens the settings of the small buttons in the search bar that show the weather, network speed, ghost mode and more.</string>
-    <string name="MZInfo_playerStyle">Opens the settings of the music player: the cover, the layout and the colours.</string>
+    <string name="MZInfo_playerStyle">Opens the settings of the music player: the cover, the layout, the colours and whether lyrics and covers are looked up on the internet.</string>
     <string name="MZInfo_hiding">Opens the list of things you can hide: stories, buttons, tabs, AI and Premium features.</string>
     <string name="MZInfo_fabShape">The shape of the round button for a new message in the bottom corner of the chat list: a circle or a square with the same corners as photos.</string>
     <string name="MZInfo_fabShape_off">Round</string>
@@ -164,7 +164,7 @@
     <string name="MZInfo_unreadBadgeOnBackButton">Inside a chat, the back arrow shows how many unread messages wait in your other chats.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Scrolling through messages closes the keyboard, so you see more of the chat.</string>
     <string name="MZInfo_addCommaAfterMention">When you pick a person from the @ list, a comma is added after their name, so you can keep typing.</string>
-    <string name="MZInfo_inlineMathResult">Type an expression and “=” in the message field to see the result; press Space to put it in the text. It also converts common currencies.</string>
+    <string name="MZInfo_inlineMathResult">Type an expression and “=” in the message field to see the result; press Space to put it in the text. It can also convert currencies with rates from Coinbase, once you allow it in the settings of inline results.</string>
     <string name="MZInfo_inlineMathSettings">Opens the settings of inline results: which kinds of results are shown and how currencies are converted.</string>
     <string name="MZInfo_tapToSwitchRecord">A tap on the microphone button switches between voice and video messages; hold it to record. When this is off, a tap opens a menu where you choose what to record.</string>
     <string name="MZInfo_keepAttachButton">The paperclip button stays next to the message field while you type, so you can attach files without deleting the text.</string>

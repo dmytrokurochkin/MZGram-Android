@@ -115,6 +115,7 @@
     <string name="MZAppearanceTabCounterOff">Aus</string>
     <string name="MZAppearanceEmojiSetsInfo">Emoji in der ganzen App</string>
     <string name="MZAppearanceHideSettingsSections">Einstellungsbereiche ausblenden</string>
+    <string name="MZAppearanceHideSections">Bereiche ausblenden</string>
     <string name="MZBottomNavigationBar">Untere Leiste</string>
     <string name="MZProfileMusicDesign">Profilmusik</string>
     <string name="MZProfileMusicUseOfficial">Telegram-Stil</string>

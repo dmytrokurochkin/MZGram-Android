@@ -77,7 +77,7 @@ public final class InlineMathController {
     }
 
     private static boolean botAllowed() {
-        return ChatsConfig.inlineMathCurrency.Bool() && ChatsConfig.inlineMathCalcmula.Bool();
+        return InlineResults.currencies() && ChatsConfig.inlineMathCalcmula.Bool();
     }
 
     private InlineOptions options() {

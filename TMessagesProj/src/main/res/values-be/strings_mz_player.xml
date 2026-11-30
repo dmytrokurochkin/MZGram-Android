@@ -15,8 +15,11 @@
     <string name="MZPlayerClassic">Класічны плэер</string>
     <string name="MZPlayerPlaybackOrder">Парадак прайгравання</string>
     <string name="MZPlayerNoLyricsTitle">У файле няма тэксту</string>
-    <string name="MZPlayerNoLyricsText">Тэкст можна пашукаць у LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum і LyricsPlus. Назва трэка будзе адпраўлена гэтым сэрвісам і пошуку Apple Music.</string>
+    <string name="MZPlayerNoLyricsText">Тэкст можна пашукаць у LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum і LyricsPlus. Назва трэка будзе адпраўлена гэтым сэрвісам і пошуку Apple Music. Пошук Apple Music таксама знойдзе вокладкі для трэкаў без іх.</string>
     <string name="MZPlayerFindLyrics">Шукаць у сетцы</string>
+    <string name="MZPlayerOnlineTitle">З інтэрнэту</string>
+    <string name="MZPlayerOnlineLyricsCovers">Шукаць тэксты і вокладкі</string>
+    <string name="MZPlayerOnlineInfo">Для трэкаў без тэксту ці вокладкі. Назва трэка адпраўляецца пошуку Apple Music, а таксама LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum і LyricsPlus.</string>
     <string name="MZPlayerLyricsSearching">Пошук тэксту…</string>
     <string name="MZPlayerLyricsNotFound">Тэкст не знойдзены</string>
     <string name="MZPlayerLyricsNotFoundText">Ніводзін сэрвіс не вярнуў тэксту для гэтага трэка.</string>

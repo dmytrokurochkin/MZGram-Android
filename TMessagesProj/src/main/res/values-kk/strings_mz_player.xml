@@ -15,8 +15,11 @@
     <string name="MZPlayerClassic">Классикалық ойнатқыш</string>
     <string name="MZPlayerPlaybackOrder">Ойнату реті</string>
     <string name="MZPlayerNoLyricsTitle">Файлда мәтін жоқ</string>
-    <string name="MZPlayerNoLyricsText">Мәтінді LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum және LyricsPlus-тан іздеуге болады. Трек атауы осы қызметтерге және Apple Music іздеуіне жіберіледі.</string>
+    <string name="MZPlayerNoLyricsText">Мәтінді LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum және LyricsPlus-тан іздеуге болады. Трек атауы осы қызметтерге және Apple Music іздеуіне жіберіледі. Apple Music іздеуі мұқабасы жоқ тректерге мұқаба да табады.</string>
     <string name="MZPlayerFindLyrics">Желіден іздеу</string>
+    <string name="MZPlayerOnlineTitle">Интернеттен</string>
+    <string name="MZPlayerOnlineLyricsCovers">Мәтіндер мен мұқабаларды іздеу</string>
+    <string name="MZPlayerOnlineInfo">Мәтіні не мұқабасы жоқ тректер үшін. Трек атауы Apple Music іздеуіне, сондай-ақ LRCLIB, lrcmux, Better Lyrics, Paxsenix, Binimum және LyricsPlus қызметтеріне жіберіледі.</string>
     <string name="MZPlayerLyricsSearching">Мәтін ізделуде…</string>
     <string name="MZPlayerLyricsNotFound">Мәтін табылмады</string>
     <string name="MZPlayerLyricsNotFoundText">Бірде-бір провайдер бұл трек үшін мәтін бермеді.</string>

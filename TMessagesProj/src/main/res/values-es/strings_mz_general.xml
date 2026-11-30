@@ -221,7 +221,12 @@
     <string name="MZGuideWelcomeTitle">Te damos la bienvenida a MZGram</string>
     <string name="MZGuideWelcomeText">MZGram es Telegram con funciones extra. Haz un recorrido de un minuto para ver dónde está cada cosa.</string>
     <string name="MZGuideStart">Empezar el recorrido</string>
-    <string name="MZGuideNotNow">Ahora no</string>
+    <string name="MZGuideIntroTitle">Guía: %1$s</string>
+    <string name="MZGuideIntroText">Una guía breve muestra para qué sirve cada parte de esta pantalla. Lleva menos de un minuto.\n\nPuedes volver a abrirla cuando quieras con el botón «?» de arriba.</string>
+    <string name="MZGuideIntroStart">Empezar</string>
+    <string name="MZGuideFarewellTitle">Las guías siempre a mano</string>
+    <string name="MZGuideFarewellText">Puedes hacer el recorrido y las guías de cada pantalla cuando quieras: %1$s. Las pantallas con guía también tienen un botón «?» arriba.</string>
+    <string name="MZGuideGotIt">Entendido</string>
     <string name="MZGuideNext">Siguiente</string>
     <string name="MZGuideBack">Atrás</string>
     <string name="MZGuideSkip">Omitir</string>
@@ -242,7 +247,6 @@
     <string name="MZGuideGuideText">Vuelve aquí cuando quieras para repetir el recorrido o saber cómo hacer algo.</string>
     <string name="MZGuideMessagesTitle">Acciones de mensajes</string>
     <string name="MZGuideMessagesText">Mantén pulsado cualquier mensaje en un chat para ver qué puedes hacer con él. MZGram también añade sus propias acciones a ese menú.</string>
-    <string name="MZGuideLater">Puedes hacer el recorrido cuando quieras: %1$s</string>
     <string name="MZGuideTourSummary">Muestra dónde está cada cosa. Alrededor de un minuto.</string>
     <string name="MZGuideHowHeader">Cómo…</string>
     <string name="MZGuideNotFound">¿No lo encuentras? Usa la búsqueda en Ajustes: la lupa de arriba.</string>

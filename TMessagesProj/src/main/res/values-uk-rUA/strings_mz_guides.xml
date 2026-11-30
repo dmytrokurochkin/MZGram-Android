@@ -3,8 +3,6 @@
     <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
     <string name="MZGuideScreenGuide">Гайд по цьому екрану</string>
     <string name="MZGuideSectionsHeader">Гайди по розділах</string>
-    <string name="MZGuideScreenHint">Короткий гайд покаже, для чого кожна частина цього екрана.</string>
-    <string name="MZGuideScreenHintShow">Показати</string>
     <string name="MZGuideSecArchive">Архів повідомлень</string>
     <string name="MZGuideSecGeneralInfo">Переклад, мережа, файли, сповіщення</string>
     <string name="MZGuideSecAppearanceInfo">Список чатів, іконки, емодзі, стиль</string>
@@ -90,5 +88,5 @@
     <string name="MZGuidePlugEngineSetTitle">Налаштування рушія</string>
     <string name="MZGuidePlugEngineSetText">Компактні картки, режим розробника, Python SDK і небезпечний режим.</string>
     <string name="MZGuidePlugMoreTitle">Більше</string>
-    <string name="MZGuidePlugMoreText">Експорт усіх плагінів у файл чи імпорт назад, а також експорт чи очищення журналів плагінів. Тут є й цей гайд.</string>
+    <string name="MZGuidePlugMoreText">Експорт усіх плагінів у файл чи імпорт назад, а також експорт чи очищення журналів плагінів.</string>
 </resources>

@@ -12,6 +12,8 @@ import android.graphics.Color;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.os.Build;
 import android.os.SystemClock;
@@ -375,8 +377,11 @@ final class GuideOverlayView extends FrameLayout {
     // ---- the card ----
 
     void showCard(int step, int total, CharSequence title, CharSequence text,
-                  @Nullable CharSequence back, CharSequence next, boolean welcome) {
+                  @Nullable CharSequence back, CharSequence next, boolean welcome, int iconRes) {
         logoView.setVisibility(welcome ? VISIBLE : GONE);
+        if (welcome) {
+            setPicture(iconRes);
+        }
         dotsView.setVisibility(welcome ? GONE : VISIBLE);
         skipView.setVisibility(welcome ? GONE : VISIBLE);
         dotsView.set(step, total);
@@ -414,6 +419,22 @@ final class GuideOverlayView extends FrameLayout {
         }
         spoken.append(title).append(". ").append(text);
         card.announceForAccessibility(spoken);
+    }
+
+    /** The MZGram logo, or the icon of a screen on its first-visit card. */
+    private void setPicture(int iconRes) {
+        if (iconRes == 0) {
+            logoView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            logoView.setBackgroundColor(AboutHeaderCell.LOGO_BACKGROUND);
+            logoView.setImageResource(R.drawable.mzgram_icon);
+            logoView.clearColorFilter();
+        } else {
+            int accent = Theme.getColor(Theme.key_featuredStickers_addButton);
+            logoView.setScaleType(ImageView.ScaleType.CENTER);
+            logoView.setBackgroundColor(accent);
+            logoView.setImageResource(iconRes);
+            logoView.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_featuredStickers_buttonText), PorterDuff.Mode.SRC_IN));
+        }
     }
 
     void hideCard() {

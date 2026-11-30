@@ -219,7 +219,12 @@
     <string name="MZGuideWelcomeTitle">Bienvenue dans MZGram</string>
     <string name="MZGuideWelcomeText">MZGram, c’est Telegram avec des fonctions en plus. Une visite d’une minute vous montre où se trouve chaque chose.</string>
     <string name="MZGuideStart">Commencer la visite</string>
-    <string name="MZGuideNotNow">Plus tard</string>
+    <string name="MZGuideIntroTitle">Guide : %1$s</string>
+    <string name="MZGuideIntroText">Un court guide montre à quoi sert chaque partie de cet écran. Cela prend moins d’une minute.\n\nVous pouvez le rouvrir à tout moment avec le bouton « ? » en haut.</string>
+    <string name="MZGuideIntroStart">Commencer</string>
+    <string name="MZGuideFarewellTitle">Les guides sont toujours là</string>
+    <string name="MZGuideFarewellText">Vous pouvez faire la visite et suivre les guides de chaque écran à tout moment : %1$s. Les écrans avec un guide ont aussi un bouton « ? » en haut.</string>
+    <string name="MZGuideGotIt">Compris</string>
     <string name="MZGuideNext">Suivant</string>
     <string name="MZGuideBack">Retour</string>
     <string name="MZGuideSkip">Passer</string>
@@ -240,7 +245,6 @@
     <string name="MZGuideGuideText">Revenez ici à tout moment pour refaire la visite ou savoir comment faire quelque chose.</string>
     <string name="MZGuideMessagesTitle">Actions sur les messages</string>
     <string name="MZGuideMessagesText">Maintenez un message dans une discussion pour voir ce que vous pouvez en faire. MZGram ajoute aussi ses propres actions à ce menu.</string>
-    <string name="MZGuideLater">Vous pouvez faire la visite à tout moment : %1$s</string>
     <string name="MZGuideTourSummary">Montre où se trouve chaque chose. Environ une minute.</string>
     <string name="MZGuideHowHeader">Comment…</string>
     <string name="MZGuideNotFound">Vous ne trouvez pas ? Utilisez la recherche dans les paramètres : la loupe en haut.</string>

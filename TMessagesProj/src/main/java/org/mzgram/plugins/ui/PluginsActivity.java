@@ -131,6 +131,9 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
                                 });
         search.setSearchFieldHint(getString(R.string.Search));
         actionBar.createMenu().addItem(MENU_INFO, R.drawable.msg_info);
+        // MZGram: the guide to this screen in sight, like on the other MZGram screens
+        actionBar.createMenu().addItem(MENU_GUIDE, R.drawable.msg_help)
+                .setContentDescription(getString(R.string.MZGuideScreenGuide));
         org.telegram.ui.ActionBar.ActionBarMenuItem other =
                 actionBar.createMenu().addItem(MENU_OTHER, R.drawable.ic_ab_other);
         addSortSubmenu(other);
@@ -138,7 +141,6 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
         other.addSubItem(MENU_IMPORT_PLUGINS, R.drawable.msg_download, getString(R.string.PluginsImportAll));
         other.addSubItem(MENU_EXPORT_LOGS, R.drawable.msg_share, getString(R.string.PluginsExportLogs));
         other.addSubItem(MENU_CLEAR_LOGS, R.drawable.msg_delete, getString(R.string.PluginsClearLogs));
-        other.addSubItem(MENU_GUIDE, R.drawable.msg_help, getString(R.string.MZGuideScreenGuide));
 
         FrameLayout contentView = new FrameLayout(context);
         contentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
@@ -192,7 +194,7 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
     public void onTransitionAnimationEnd(boolean isOpen, boolean backward) {
         super.onTransitionAnimationEnd(isOpen, backward);
         if (isOpen && !backward) {
-            org.mzgram.guide.GuideController.maybeHintSection(this, org.mzgram.guide.SectionGuides.PLUGINS);
+            org.mzgram.guide.GuideController.maybeOfferSection(this, org.mzgram.guide.SectionGuides.PLUGINS);
         }
     }
 
@@ -221,6 +223,8 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
             return actionBar.createMenu().getItem(MENU_INFO);
         } else if ("more".equals(what)) {
             return actionBar.createMenu().getItem(MENU_OTHER);
+        } else if ("guide".equals(what)) {
+            return actionBar.createMenu().getItem(MENU_GUIDE);
         }
         int bottom = listView.getHeight() - listView.getPaddingBottom();
         for (int i = 0; i < listView.getChildCount(); i++) {

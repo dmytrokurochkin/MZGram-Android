@@ -194,7 +194,12 @@
     <string name="MZGuideWelcomeTitle">Witaj w MZGram</string>
     <string name="MZGuideWelcomeText">MZGram to Telegram z dodatkowymi funkcjami. Minutowa wycieczka pokaże, gdzie co jest.</string>
     <string name="MZGuideStart">Rozpocznij wycieczkę</string>
-    <string name="MZGuideNotNow">Nie teraz</string>
+    <string name="MZGuideIntroTitle">Przewodnik: %1$s</string>
+    <string name="MZGuideIntroText">Krótki przewodnik pokaże, do czego służy każda część tego ekranu. To zajmie mniej niż minutę.\n\nMożesz go otworzyć ponownie w każdej chwili przyciskiem „?” u góry.</string>
+    <string name="MZGuideIntroStart">Rozpocznij</string>
+    <string name="MZGuideFarewellTitle">Przewodnik zawsze pod ręką</string>
+    <string name="MZGuideFarewellText">Wycieczkę i przewodniki po każdym ekranie możesz odbyć w każdej chwili: %1$s. Ekrany z przewodnikiem mają też u góry przycisk „?”.</string>
+    <string name="MZGuideGotIt">Rozumiem</string>
     <string name="MZGuideNext">Dalej</string>
     <string name="MZGuideBack">Wstecz</string>
     <string name="MZGuideSkip">Pomiń</string>
@@ -215,7 +220,6 @@
     <string name="MZGuideGuideText">Wracaj tu w każdej chwili, aby powtórzyć wycieczkę lub sprawdzić, jak coś zrobić.</string>
     <string name="MZGuideMessagesTitle">Działania na wiadomościach</string>
     <string name="MZGuideMessagesText">Przytrzymaj dowolną wiadomość w czacie, aby zobaczyć, co możesz z nią zrobić. MZGram dodaje do tego menu też własne działania.</string>
-    <string name="MZGuideLater">Wycieczkę możesz odbyć w każdej chwili: %1$s</string>
     <string name="MZGuideTourSummary">Pokaże, gdzie co jest. Około minuty.</string>
     <string name="MZGuideHowHeader">Jak to zrobić…</string>
     <string name="MZGuideNotFound">Nie ma tego tutaj? Użyj wyszukiwania w ustawieniach — lupa u góry.</string>

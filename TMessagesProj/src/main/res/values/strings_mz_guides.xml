@@ -3,8 +3,6 @@
     <!-- guides to one screen each (org.mzgram.guide.SectionGuides) -->
     <string name="MZGuideScreenGuide">Guide to This Screen</string>
     <string name="MZGuideSectionsHeader">Guides by Section</string>
-    <string name="MZGuideScreenHint">A short guide shows what each part of this screen is for.</string>
-    <string name="MZGuideScreenHintShow">Show</string>
     <string name="MZGuideSecArchive">Message Archive</string>
     <string name="MZGuideSecGeneralInfo">Translation, network, files, notifications</string>
     <string name="MZGuideSecAppearanceInfo">Chat list, icons, emoji, style</string>
@@ -90,5 +88,5 @@
     <string name="MZGuidePlugEngineSetTitle">Engine Settings</string>
     <string name="MZGuidePlugEngineSetText">Compact cards, developer mode, the Python SDK and unsafe mode.</string>
     <string name="MZGuidePlugMoreTitle">More</string>
-    <string name="MZGuidePlugMoreText">Export all plugins to a file or import them back, and export or clear the plugin logs. This guide is here too.</string>
+    <string name="MZGuidePlugMoreText">Export all plugins to a file or import them back, and export or clear the plugin logs.</string>
 </resources>

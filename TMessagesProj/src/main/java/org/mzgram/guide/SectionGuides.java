@@ -1,5 +1,7 @@
 package org.mzgram.guide;
 
+import android.view.View;
+
 import org.mzgram.core.settings.BaseCoreSettingsActivity;
 import org.mzgram.core.settings.GhostModeActivity;
 import org.mzgram.ext.ExtConfig;
@@ -9,6 +11,7 @@ import org.mzgram.settings.MZGramArcMomentsActivity;
 import org.mzgram.settings.MZGramChatsActivity;
 import org.mzgram.settings.MZGramGeneralActivity;
 import org.mzgram.settings.info.SettingInfoRows;
+import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.LaunchActivity;
@@ -128,6 +131,36 @@ public final class SectionGuides {
             plugins(out, (PluginsActivity) screen);
         }
         return out;
+    }
+
+    /**
+     * The card on the first visit to a screen: what the guide is, Start or Skip, and the "?"
+     * of the screen lit up, because that is where the guide comes back from any time.
+     */
+    static GuideStep intro(String id, BaseFragment screen) {
+        String name = LocaleController.getString(titleRes(id));
+        return new GuideStep(GuideStep.SCREEN_WELCOME,
+                LocaleController.formatString(R.string.MZGuideIntroTitle, name),
+                LocaleController.getString(R.string.MZGuideIntroText), iconRes(id),
+                () -> {
+                    if (!onScreen(screen)) {
+                        return null;
+                    }
+                    View button = guideButton(screen);
+                    return button != null && button.isShown()
+                            ? GuideStep.Target.round(button)
+                            : new GuideStep.Target(new View[0], 0, false);
+                });
+    }
+
+    /** The "?" in the top bar of a screen with a guide. */
+    private static View guideButton(BaseFragment screen) {
+        if (screen instanceof BaseCoreSettingsActivity) {
+            return ((BaseCoreSettingsActivity) screen).mzGuideButton();
+        } else if (screen instanceof PluginsActivity) {
+            return ((PluginsActivity) screen).mzGuideView("guide");
+        }
+        return null;
     }
 
     // ---- the guides ----

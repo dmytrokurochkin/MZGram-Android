@@ -320,7 +320,7 @@ public class SharingLiveLocationCell extends FrameLayout implements Theme.Colora
         }
         if (TextUtils.isEmpty(name)) {
             if (loadingString == null) {
-                loadingString = new SpannableString("dkaraush has been here");
+                loadingString = new SpannableString("location is loading here");
                 loadingString.setSpan(new LoadingSpan(nameTextView, dp(100), 0, resourcesProvider), 0, loadingString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             name = loadingString;

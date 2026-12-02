@@ -33,7 +33,6 @@ final class InlineCurrencies {
     static {
         symbol('$', "USD", true);
         symbol('€', "EUR", true);
-        symbol('₽', "RUB", true);
         symbol('£', "GBP", true);
         symbol('¥', "JPY", true);
         symbol('₸', "KZT", true);
@@ -55,7 +54,6 @@ final class InlineCurrencies {
 
         words("USD", "доллар", "доллара", "долларов", "доллары", "долларах", "долл", "долар", "долара", "доларів", "долари", "бакс", "бакса", "баксов", "баксы", "баксах", "dollar", "dollars", "buck", "bucks");
         words("EUR", "евро", "євро", "euro", "euros");
-        words("RUB", "рубль", "рубля", "рублей", "рубли", "рублях", "руб", "р", "рублів", "ruble", "rubles", "rouble", "roubles");
         words("GBP", "фунтов стерлингов", "pound sterling", "quid");
         words("KZT", "тенге", "tenge");
         words("UAH", "гривна", "гривны", "гривен", "гривнах", "гривня", "гривні", "гривень", "грн", "hryvnia", "hryvnias");

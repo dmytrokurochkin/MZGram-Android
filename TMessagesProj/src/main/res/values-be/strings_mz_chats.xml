@@ -143,7 +143,7 @@
     <string name="MZChatsInlineMath">Вылічэнні падчас набору</string>
     <string name="MZChatsInlineMathInfo">Увядзіце выраз і «=», каб убачыць вынік; прабел устаўляе яго.</string>
     <string name="MZChatsInlineMathCurrency">Іншыя валюты праз @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Пашыраныя валюты канвертуюцца на прыладзе па курсах Coinbase. Выразы з іншымі, напрыклад «10 sek to rub =», адпраўляюцца @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Пашыраныя валюты канвертуюцца на прыладзе па курсах Coinbase. Выразы з іншымі, напрыклад «10 sek to isk =», адпраўляюцца @calcmulabot.</string>
     <string name="MZInlineRatesTitle">Курсы валют</string>
     <string name="MZInlineRatesText">Каб пералічваць валюты, MZGram загружае курсы з Coinbase (api.coinbase.com), не часцей за раз на 5 хвілін. Coinbase бачыць ваш IP-адрас; тое, што вы пішаце, туды не адпраўляецца.</string>
     <string name="MZInlineRatesAllow">Дазволіць</string>

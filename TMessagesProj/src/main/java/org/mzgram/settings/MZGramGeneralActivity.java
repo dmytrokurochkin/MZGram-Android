@@ -620,7 +620,7 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
                 getString(R.string.MapPreviewProviderNobody)};
     }
 
-    /** Stored values are 0 Telegram and 2 none (1 was Yandex), the list shows only the first and the last. */
+    /** Stored values are 0 Telegram and 2 none (1 was a removed provider), the list shows only the first and the last. */
     private static int mapPreviewIndex() {
         return CoreConfig.mapPreviewProvider.Int() == 2 ? 1 : 0;
     }

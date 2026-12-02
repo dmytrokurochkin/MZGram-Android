@@ -471,11 +471,11 @@ def test_mzpackcore_submodules(env):
     assert hasattr(settings, 'SettingsController')
     assert callable(utils.gen) and callable(utils.safe_func)
     plural = localization.Strings.pluralization_string
-    words = ['яблоко', 'яблока', 'яблок']
-    assert plural(1, words) == '1 яблоко'
-    assert plural(3, words) == '3 яблока'
-    assert plural(11, words) == '11 яблок'
-    assert plural(22, words) == '22 яблока'
+    words = ['яблуко', 'яблука', 'яблук']
+    assert plural(1, words) == '1 яблуко'
+    assert plural(3, words) == '3 яблука'
+    assert plural(11, words) == '11 яблук'
+    assert plural(22, words) == '22 яблука'
     assert plural(5, 'x') == '5 x'
 
 

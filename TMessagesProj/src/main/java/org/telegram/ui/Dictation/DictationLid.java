@@ -1,4 +1,4 @@
-// [DICTATION] tinylid (github.com/dkaraush/tinylid): spoken language identification on-device (v12: 15 languages + "other";
+// [DICTATION] tinylid: spoken language identification on-device (v12: 15 languages + "other";
 // older models: 125 + "nospeech"), a 4-bit Whisper-tiny encoder linked into the native library. Independent of the speech
 // service, so it runs beside any recogniser. Its weights (~4.4 MB) are not in the APK: they come from the server as a
 // Document (DictationModels, "tinylid"; a retrained model arrives by itself; a model the compiled code can't read is

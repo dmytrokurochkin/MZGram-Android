@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 17.06.2018.
-//
-
 #ifndef LIBTGVOIP_MESSAGETHREAD_H
 #define LIBTGVOIP_MESSAGETHREAD_H
 

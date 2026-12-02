@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 29.03.17.
-//
-
 #include "NetworkSocket.h"
 #include <stdexcept>
 #include <algorithm>

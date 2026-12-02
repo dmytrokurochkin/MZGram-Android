@@ -143,7 +143,7 @@
     <string name="MZChatsInlineMath">Yazarken hesaplama</string>
     <string name="MZChatsInlineMathInfo">Sonucu görmek için bir ifade ve “=” yazın, eklemek için Boşluk\'a basın.</string>
     <string name="MZChatsInlineMathCurrency">Diğer para birimleri @calcmulabot ile</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Yaygın para birimleri cihazda Coinbase kurlarıyla çevrilir. Diğerleriyle ifadeler, örneğin “10 sek to rub =”, @calcmulabot\'a gönderilir.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Yaygın para birimleri cihazda Coinbase kurlarıyla çevrilir. Diğerleriyle ifadeler, örneğin “10 sek to isk =”, @calcmulabot\'a gönderilir.</string>
     <string name="MZInlineRatesTitle">Döviz kurları</string>
     <string name="MZInlineRatesText">Para birimlerini çevirmek için MZGram döviz kurlarını Coinbase\'ten (api.coinbase.com) en fazla 5 dakikada bir indirir. Coinbase IP adresinizi görür; yazdıklarınız oraya gönderilmez.</string>
     <string name="MZInlineRatesAllow">İzin ver</string>

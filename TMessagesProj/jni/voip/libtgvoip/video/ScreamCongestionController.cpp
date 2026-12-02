@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 25/02/2019.
-//
-
 #include <algorithm>
 #include <math.h>
 #include "ScreamCongestionController.h"

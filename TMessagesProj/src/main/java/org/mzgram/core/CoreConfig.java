@@ -278,7 +278,7 @@ public class CoreConfig {
             for (int a = 1; a <= 5; a++) {
                 datacenterInfos.add(new DatacenterInfo(a));
             }
-            // MZGram: Yandex Translate and Yandex map previews are gone, a saved choice moves to Google and Telegram previews
+            // MZGram: a removed translator and map preview provider, a saved choice moves to Google and Telegram previews
             if (translationProvider.Int() == 3) {
                 translationProvider.setConfigInt(1);
             }

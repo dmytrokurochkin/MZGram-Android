@@ -80,11 +80,11 @@ def test_shims_declare_what_the_reference_declares_and_we_implement():
         return
     lines = "\n".join(f"  {entry}" for entry in new[:40])
     pytest.fail(
-        "методы есть у эталона и у нашей реализации, но не объявлены в заглушке: "
+        "methods exist in the reference and in our implementation, but are not declared in the stub: "
         f"{len(new)}\n{lines}\n"
-        "dex-модули плагинов зовут их по типу заглушки — метод, объявленный только "
-        "у наследника, такой вызов не находит и падает NoSuchMethodError\n"
-        f"(в базе {BASELINE} закрыто прежних записей: {len(gone)})")
+        "plugin dex modules call them by the stub type: a method declared only "
+        "in the subclass is not found by such a call, which fails with NoSuchMethodError\n"
+        f"(earlier entries closed in {BASELINE}: {len(gone)})")
 
 
 def test_every_mapped_shim_resolves():

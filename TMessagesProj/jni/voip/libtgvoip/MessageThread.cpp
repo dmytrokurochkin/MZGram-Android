@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 17.06.2018.
-//
-
 #include <assert.h>
 #include <time.h>
 #include <math.h>

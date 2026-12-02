@@ -3004,7 +3004,7 @@ public class AndroidUtilities {
 
     public static String formapMapUrl(boolean isSecretChat, double lat, double lon, int width, int height, boolean marker, int zoom) {
         int scale = Math.min(2, (int) Math.ceil(AndroidUtilities.density));
-        // MZGram: no Yandex static maps
+        // MZGram: only the default static maps
         {
             String k = "";
             if (!TextUtils.isEmpty(k)) {

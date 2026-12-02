@@ -63,7 +63,7 @@ struct FftData {
         power_spectrum[kFftLengthBy2] = re[kFftLengthBy2] * re[kFftLengthBy2] +
                                         im[kFftLengthBy2] * im[kFftLengthBy2];
       } break;
-      // TODO(@dkaraush): compile with avx support
+      // TODO: compile with avx support
     /*case Aec3Optimization::kAvx2:
         SpectrumAVX2(power_spectrum);
         break;*/

@@ -5,10 +5,6 @@ import org.json.JSONObject;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 
-/**
- * Created by grishka on 01.03.17.
- */
-
 public class VoIPServerConfig {
 
 	private static JSONObject config = new JSONObject();

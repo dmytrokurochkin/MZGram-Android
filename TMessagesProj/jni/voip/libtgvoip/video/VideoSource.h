@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 10.08.2018.
-//
-
 #ifndef LIBTGVOIP_VIDEOSOURCE_H
 #define LIBTGVOIP_VIDEOSOURCE_H
 

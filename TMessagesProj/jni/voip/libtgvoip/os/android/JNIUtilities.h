@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 15.08.2018.
-//
-
 #ifndef LIBTGVOIP_JNIUTILITIES_H
 #define LIBTGVOIP_JNIUTILITIES_H
 

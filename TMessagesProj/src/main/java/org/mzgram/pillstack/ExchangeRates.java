@@ -35,7 +35,7 @@ public class ExchangeRates {
     private static final long CACHE_TTL = 5 * 60 * 1000L;
 
     public static final String[] MAIN_CURRENCIES = {
-            "USD", "EUR", "RUB", "GBP", "KZT", "TRY", "UAH", "PLN", "AED", "CNY",
+            "USD", "EUR", "GBP", "KZT", "TRY", "UAH", "PLN", "AED", "CNY",
             "JPY", "BYN", "ILS", "CZK", "INR", "TON", "BTC", "ETH", "SOL"
     };
 
@@ -280,7 +280,7 @@ public class ExchangeRates {
                 return null;
             }
             if ("7".equals(info.callingCode)) {
-                return phone.startsWith("76") || phone.startsWith("77") ? "KZ" : "RU";
+                return phone.startsWith("76") || phone.startsWith("77") ? "KZ" : null;
             }
             return info.countries.isEmpty() ? null : info.countries.get(0).toUpperCase(Locale.US);
         } catch (Exception ignore) {

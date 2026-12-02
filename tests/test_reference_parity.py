@@ -374,32 +374,32 @@ def users_of(reference):
 
 def describe(entry):
     reference, ours, kind, detail = entry.split("|", 3)
-    hint = "" if round_trips(reference, ours) else " [alias не разворачивается обратно]"
-    return (f"  {users_of(reference):>4} плагинов  {reference} -> {ours}: "
+    hint = "" if round_trips(reference, ours) else " [alias does not map back]"
+    return (f"  {users_of(reference):>4} plugins  {reference} -> {ours}: "
             f"{kind} {detail}{hint}")
 
 
 if not corpus.load_corpus():
-    pytest.skip("нет корпуса плагинов", allow_module_level=True)
+    pytest.skip("no plugin corpus", allow_module_level=True)
 if not os.path.isdir(os.path.join(REFERENCE_ROOT, "com", "mzgram")):
-    pytest.skip("нет эталонных исходников MZGram", allow_module_level=True)
+    pytest.skip("no MZGram reference sources", allow_module_level=True)
 
 
 def test_reference_sources_are_present_and_parsed():
     anchor = type_in(REFERENCE_ROOT, "org.mzgram.sdk.plugins.Plugin")
     assert anchor is not None, (
-        f"эталон {REFERENCE_ROOT} есть на диске, но Plugin не разобрался")
+        f"reference {REFERENCE_ROOT} is on disk, but Plugin was not parsed")
     methods, constructors, _, _ = public_surface(anchor, True)
     assert len(methods) >= 10, (
-        f"эталонный Plugin разобрался пустым: методы {sorted(methods)}; "
-        f"разбор сломан, парити-тест зеленел бы вхолостую")
-    assert constructors, "у эталонного Plugin не нашлось ни одного конструктора"
+        f"reference Plugin parsed empty: methods {sorted(methods)}; "
+        f"the parser is broken, the parity test would pass for nothing")
+    assert constructors, "reference Plugin has no constructor"
     pairs, _, _ = survey()
     parsed = sum(1 for pair in pairs if pair[2])
     assert parsed * 2 >= len(pairs), (
-        f"эталон разобрался только для {parsed} классов из {len(pairs)}")
-    assert not NORMALISE_ERRORS, f"не прочитались файлы: {NORMALISE_ERRORS[:5]}"
-    assert not INDEX_ERRORS, f"не разобрались файлы: {INDEX_ERRORS[:5]}"
+        f"reference parsed only for {parsed} classes of {len(pairs)}")
+    assert not NORMALISE_ERRORS, f"files not read: {NORMALISE_ERRORS[:5]}"
+    assert not INDEX_ERRORS, f"files not parsed: {INDEX_ERRORS[:5]}"
 
 
 def test_no_new_reference_gaps():
@@ -410,8 +410,8 @@ def test_no_new_reference_gaps():
     new.sort(key=lambda entry: (-users_of(entry.split("|", 1)[0]), entry))
     lines = "\n".join(describe(entry) for entry in new[:40])
     pytest.fail(
-        f"новые расхождения с эталоном MZGram 12.9.2: {len(new)}\n{lines}\n"
-        f"(в базе {PARITY_BASELINE} закрыто {len(gone)} прежних записей)")
+        f"new differences from the MZGram 12.9.2 reference: {len(new)}\n{lines}\n"
+        f"({len(gone)} earlier entries closed in {PARITY_BASELINE})")
 
 
 def test_classes_the_catalogue_uses_exist_on_our_side():
@@ -423,11 +423,11 @@ def test_classes_the_catalogue_uses_exist_on_our_side():
         return
     new.sort(key=lambda entry: (-users_of(entry.split("|", 1)[0]), entry))
     lines = "\n".join(
-        f"  {users_of(entry.split('|', 1)[0]):>4} плагинов  "
+        f"  {users_of(entry.split('|', 1)[0]):>4} plugins  "
         f"{entry.split('|')[0]} -> {entry.split('|')[1]}" for entry in new)
     pytest.fail(
-        f"классы, которые зовут минимум {MUST_EXIST_THRESHOLD} плагинов, "
-        f"у нас не найдены: {len(new)}\n{lines}")
+        f"classes called by at least {MUST_EXIST_THRESHOLD} plugins "
+        f"are missing here: {len(new)}\n{lines}")
 
 
 DEX_SHIM = "org.mzgram.sdk.plugins.PluginsController"
@@ -441,7 +441,7 @@ def test_shim_declares_controller_methods_for_dex():
     shim = javaapi.type_of(DEX_SHIM)
     impl = javaapi.type_of(DEX_IMPL)
     if reference is None or shim is None or impl is None:
-        pytest.skip("исходники контроллера плагинов не разобрались")
+        pytest.skip("plugin controller sources were not parsed")
     ref_methods, _, _, _ = public_surface(reference, True)
     missing = []
     for name, arities in sorted(ref_methods.items()):
@@ -451,5 +451,5 @@ def test_shim_declares_controller_methods_for_dex():
             if arity in impl.method_arities(name) and arity not in shim.method_arities(name):
                 missing.append(f"{name}/{arity}")
     assert not missing, (
-        "DEX-модули зовут эти методы на классе MZGram, а он видит только свои "
-        "объявления, не наследника: " + ", ".join(missing))
+        "DEX modules call these methods on the MZGram class, but it sees only its own "
+        "declarations, not the subclass ones: " + ", ".join(missing))

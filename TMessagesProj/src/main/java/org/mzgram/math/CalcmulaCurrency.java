@@ -21,7 +21,7 @@ public final class CalcmulaCurrency {
     private static final String FAILED = "";
 
     private static final String[] CODES = {
-            "usd", "eur", "rub", "uah", "kzt", "byn", "gbp", "jpy", "cny", "try", "inr", "brl", "cad",
+            "usd", "eur", "uah", "kzt", "byn", "gbp", "jpy", "cny", "try", "inr", "brl", "cad",
             "aud", "chf", "pln", "czk", "sek", "nok", "dkk", "huf", "ron", "bgn", "gel", "amd", "azn",
             "uzs", "kgs", "tjs", "mdl", "ils", "aed", "sar", "krw", "hkd", "sgd", "thb", "vnd", "idr",
             "myr", "php", "mxn", "ars", "clp", "cop", "pen", "nzd", "zar", "egp", "rsd", "isk",
@@ -31,8 +31,7 @@ public final class CalcmulaCurrency {
 
     private static final String[] ALIASES = {
             "дол", "длр", "доллар(а/ов/ы/ах/е)", "бакс(а/ов/ы/ах)", "юсд", "dollar", "dollars", "buck", "bucks",
-            "долар(а/ів/и/ах)", "баксів", "бакси", "евр", "евро", "euro", "euros", "євро", "quid", "руб", "рубль",
-            "рубл(я/ей/и/ях)", "ruble", "rubles", "рублів", "рублі", "rur", "р", "грн", "гривн(а/ы/ах/е/у)", "гривен",
+            "долар(а/ів/и/ах)", "баксів", "бакси", "евр", "евро", "euro", "euros", "євро", "quid", "грн", "гривн(а/ы/ах/е/у)", "гривен",
             "hryvnia", "hryvnias", "грив(ня/ні/ень/нях/ню)", "зл", "zl", "злот(ый/ых/ые)", "zloty", "zlotys",
             "злот(ий/их/і)", "лари", "lari", "ларі", "драм(а/ов/ы/ах)", "dram", "drams", "драмів", "драми", "йена",
             "йены", "йен", "йенах", "йену", "yen", "єна", "єни", "єн", "єнах", "єну", "юань", "юан(я/ей/и/ях)",

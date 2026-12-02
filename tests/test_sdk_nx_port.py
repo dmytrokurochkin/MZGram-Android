@@ -700,7 +700,7 @@ def test_row_callbacks_survive_unrelated_insertion_and_alias_translation(sdk, lo
     settings_record(sdk, loader, monkeypatch, items)
     before = json.loads(loader.get_settings_json('test_plugin'))
     items.insert(0, sdk.settings.Header('New section'))
-    first.text = 'Чаты'
+    first.text = 'Чати'
     after = json.loads(loader.get_settings_json('test_plugin'))[1:]
     assert [row['row_id'] for row in before] == [row['row_id'] for row in after]
     assert [row['callback_id'] for row in before] == [row['callback_id'] for row in after]

@@ -1869,7 +1869,7 @@ object ExtConfig {
                     resetInvalidConfig(o, e)
                 }
             }
-            // MZGram: Yandex Translate is gone, a saved article translator choice moves to Google
+            // MZGram: a removed translator, a saved article translator choice moves to Google
             if (articleTranslationProvider.Int() == 3) {
                 articleTranslationProvider.setConfigInt(1)
             }

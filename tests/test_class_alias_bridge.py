@@ -43,14 +43,14 @@ def python_aliases():
 def test_java_exact_table_matches_python(python_aliases):
     java = dict(_block(_java_source(), "EXACT"))
     assert java == dict(python_aliases._EXACT), (
-        "таблицы алиасов разошлись: ClassAliases.java и class_aliases.py должны "
-        "совпадать, иначе DEX-ядро плагина и python-сторона резолвят имена по-разному")
+        "alias tables differ: ClassAliases.java and class_aliases.py must "
+        "match, otherwise the plugin DEX core and the python side resolve names differently")
 
 
 def test_java_prefix_table_matches_python(python_aliases):
     java = [tuple(pair) for pair in _block(_java_source(), "PREFIXES")]
     assert java == [tuple(pair) for pair in python_aliases._PREFIXES], (
-        "порядок префиксов важен: первый подходящий и выигрывает")
+        "prefix order matters: the first match wins")
 
 
 def test_every_alias_target_exists_in_our_tree(python_aliases):
@@ -60,8 +60,8 @@ def test_every_alias_target_exists_in_our_tree(python_aliases):
             continue
         missing.append(target)
     assert not missing, (
-        "алиас ведёт в несуществующий класс: " + ", ".join(missing) +
-        ("" if corpus.MODULE_ROOTS else "; сабмодули не выкачаны"))
+        "alias points to a missing class: " + ", ".join(missing) +
+        ("" if corpus.MODULE_ROOTS else "; submodules are not checked out"))
 
 
 def test_class_resolution_hook_falls_back_to_aliases():
@@ -70,5 +70,5 @@ def test_class_resolution_hook_falls_back_to_aliases():
     with open(GATE, encoding="utf-8") as handle:
         source = handle.read()
     assert "ClassAliases.resolve" in source, (
-        "подмена имён в Class.forName пропала — плагины с зашитым DEX перестанут "
-        "находить наши классы по именам MZGram")
+        "name mapping in Class.forName is gone: plugins with built-in DEX will no longer "
+        "find our classes by their MZGram names")

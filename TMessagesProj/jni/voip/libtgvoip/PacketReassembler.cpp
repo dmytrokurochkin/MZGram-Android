@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 19.03.2018.
-//
-
 #include "PacketReassembler.h"
 #include "logging.h"
 

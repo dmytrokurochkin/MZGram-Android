@@ -63,7 +63,6 @@
     <string name="PluginsPythonSdkInfo">The SDK is bundled with the app, so there is nothing to download or update.</string>
     <string name="PluginsLinks">Links</string>
     <string name="PluginsDocumentation">Documentation</string>
-    <string name="PluginsPoweredBy">Powered by Chaquopy.</string>
     <string name="PluginsNotFound">No plugins found</string>
     <string name="EnablePluginsEngine">Enable Plugins Engine</string>
     <string name="RestartRequired">Restart the app to apply</string>

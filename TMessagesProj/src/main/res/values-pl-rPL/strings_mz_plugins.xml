@@ -52,7 +52,6 @@
     <string name="PluginsPythonSdkInfo">SDK jest dołączone do aplikacji, więc nie ma czego pobierać ani aktualizować.</string>
     <string name="PluginsLinks">Linki</string>
     <string name="PluginsDocumentation">Dokumentacja</string>
-    <string name="PluginsPoweredBy">Napędzane przez Chaquopy.</string>
     <string name="PluginsNotFound">Nie znaleziono wtyczek</string>
     <string name="EnablePluginsEngine">Włącz silnik wtyczek</string>
     <string name="RestartRequired">Uruchom aplikację ponownie, aby zastosować</string>

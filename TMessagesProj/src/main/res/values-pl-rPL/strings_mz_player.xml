@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Duży</string>
     <string name="MZPlayerTitleBelow">Pod okładką</string>
     <string name="MZPlayerTitleAboveCover">Nad okładką</string>
-    <string name="MZPlayerShowLike">Przycisk „Zapisz w profilu”</string>
+    <string name="MZPlayerShowLike">Przycisk „Dodaj do profilu”</string>
     <string name="MZPlayerShowSource">Odtwarzane z</string>
     <string name="MZPlayerBlockProgress">Pasek postępu</string>
     <string name="MZPlayerBlockControls">Sterowanie</string>
@@ -106,4 +106,8 @@
     <string name="MZPlayerEditorTapHint">Dotknij części odtwarzacza powyżej, aby otworzyć jej ustawienia</string>
     <string name="MZPlayerBlockActions">Akcje</string>
     <string name="MZPlayerDragToReorder">Przeciągnij, aby zmienić kolejność</string>
+    <string name="MZPlayerUpNext">Następne: %1$s</string>
+    <string name="MZPlayerAddToProfile">Dodaj do profilu</string>
+    <string name="MZPlayerInProfile">W profilu</string>
+    <string name="MZPlayerBackToPlayer">Wróć do odtwarzacza</string>
 </resources>

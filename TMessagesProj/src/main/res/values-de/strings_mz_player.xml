@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Groß</string>
     <string name="MZPlayerTitleBelow">Unter dem Cover</string>
     <string name="MZPlayerTitleAboveCover">Über dem Cover</string>
-    <string name="MZPlayerShowLike">Taste „Im Profil speichern“</string>
+    <string name="MZPlayerShowLike">Taste „Zum Profil hinzufügen“</string>
     <string name="MZPlayerShowSource">Wiedergabe aus</string>
     <string name="MZPlayerBlockProgress">Fortschrittsbalken</string>
     <string name="MZPlayerBlockControls">Wiedergabesteuerung</string>
@@ -106,4 +106,8 @@
     <string name="MZPlayerEditorTapHint">Tippe oben auf einen Teil des Players, um seine Einstellungen zu öffnen</string>
     <string name="MZPlayerBlockActions">Aktionen</string>
     <string name="MZPlayerDragToReorder">Zum Sortieren ziehen</string>
+    <string name="MZPlayerUpNext">Als Nächstes: %1$s</string>
+    <string name="MZPlayerAddToProfile">Zum Profil hinzufügen</string>
+    <string name="MZPlayerInProfile">Im Profil</string>
+    <string name="MZPlayerBackToPlayer">Zurück zum Player</string>
 </resources>

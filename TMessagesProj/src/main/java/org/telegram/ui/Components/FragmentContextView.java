@@ -777,10 +777,11 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
                 if (fragment != null && messageObject != null) {
                     if (messageObject.isMusic() || messageObject.isVoice()) {
                         final Activity activity = AndroidUtilities.findActivity(getContext());
+                        org.mzgram.player.PlayerMiniView source = md3Music ? md3Bar : null;
                         if (activity instanceof LaunchActivity) {
-                            org.mzgram.player.Md3Player.create(activity, resourcesProvider).show();
+                            org.mzgram.player.Md3Player.show(activity, resourcesProvider, source);
                         } else if (AndroidUtilities.isContextSafe(LaunchActivity.instance)) {
-                            org.mzgram.player.Md3Player.create(LaunchActivity.instance, resourcesProvider).show();
+                            org.mzgram.player.Md3Player.show(LaunchActivity.instance, resourcesProvider, source);
                         }
                     } else {
                         long dialogId = 0;
@@ -1224,6 +1225,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
             if (md3Bar != null) {
                 md3Bar.setVisibility(GONE);
             }
+            selector.setVisibility(VISIBLE);
             titleTextView.setVisibility(VISIBLE);
         }
         frameLayout.setWillNotDraw(currentStyle != STYLE_INACTIVE_GROUP_CALL);
@@ -1662,10 +1664,10 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
     float micAmplitude;
 
     public int getStyleHeight() {
-        return currentStyle == STYLE_INACTIVE_GROUP_CALL ? 48 : md3Music ? org.mzgram.player.PlayerBarView.HEIGHT_DP : 36;
+        return currentStyle == STYLE_INACTIVE_GROUP_CALL ? 48 : md3Music ? org.mzgram.player.PlayerMiniView.EMBEDDED_HEIGHT_DP : 36;
     }
 
-    private org.mzgram.player.PlayerBarView md3Bar;
+    private org.mzgram.player.PlayerMiniView md3Bar;
     private boolean md3Music;
 
     private boolean computeMd3Music() {
@@ -1678,14 +1680,15 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
         boolean changed = value != md3Music;
         md3Music = value;
         if (value && md3Bar == null) {
-            md3Bar = new org.mzgram.player.PlayerBarView(getContext(), resourcesProvider, this::performClick, () -> closeButton.performClick());
-            addView(md3Bar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, org.mzgram.player.PlayerBarView.HEIGHT_DP, Gravity.TOP | Gravity.LEFT));
+            md3Bar = org.mzgram.player.PlayerMiniView.embedded(getContext(), resourcesProvider, this::performClick, () -> closeButton.performClick());
+            addView(md3Bar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, org.mzgram.player.PlayerMiniView.EMBEDDED_HEIGHT_DP, Gravity.TOP | Gravity.LEFT));
         }
         if (md3Bar != null) {
             md3Bar.setVisibility(value ? VISIBLE : GONE);
         }
         if (currentStyle == STYLE_AUDIO_PLAYER) {
             int stock = value ? INVISIBLE : VISIBLE;
+            selector.setVisibility(value ? GONE : VISIBLE);
             playButton.setVisibility(stock);
             titleTextView.setVisibility(stock);
             closeButton.setVisibility(stock);
@@ -1701,7 +1704,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
             requestLayout();
         }
         if (value) {
-            md3Bar.update();
+            md3Bar.update(true);
         }
     }
 

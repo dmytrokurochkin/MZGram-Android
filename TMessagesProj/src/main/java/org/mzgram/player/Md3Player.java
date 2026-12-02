@@ -54,9 +54,27 @@ public final class Md3Player {
         fragment.showDialog(sheet);
     }
 
+    // Opens the player from a top bar card, morphing out of it when it can.
+    public static void show(Context context, Theme.ResourcesProvider resourcesProvider, PlayerMiniView source) {
+        BottomSheet sheet = create(context, resourcesProvider);
+        if (sheet instanceof PlayerSheet && source != null && source.canTransition()) {
+            ((PlayerSheet) sheet).setTransitionSource(source);
+        }
+        sheet.show();
+    }
+
+    // A screen with its own floating mini player: its top bar stays empty for
+    // music, so the two never show together.
+    public interface MiniPlayerHost {
+        boolean hasOwnMiniPlayer();
+    }
+
     public static boolean hidesContextPlayer(BaseFragment fragment, MessageObject messageObject) {
         if (!miniEnabled() || fragment == null || messageObject == null || !messageObject.isMusic()) {
             return false;
+        }
+        if (fragment instanceof MiniPlayerHost && ((MiniPlayerHost) fragment).hasOwnMiniPlayer()) {
+            return true;
         }
         Bundle args = fragment.getArguments();
         return args != null && args.getBoolean("hasMainTabs", false);

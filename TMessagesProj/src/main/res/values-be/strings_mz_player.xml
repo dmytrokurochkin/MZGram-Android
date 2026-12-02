@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Вялікі</string>
     <string name="MZPlayerTitleBelow">Пад вокладкай</string>
     <string name="MZPlayerTitleAboveCover">Над вокладкай</string>
-    <string name="MZPlayerShowLike">Кнопка «Захаваць у профіль»</string>
+    <string name="MZPlayerShowLike">Кнопка «Дадаць у профіль»</string>
     <string name="MZPlayerShowSource">Адкуль прайграецца</string>
     <string name="MZPlayerBlockProgress">Паласа прагрэсу</string>
     <string name="MZPlayerBlockControls">Кіраванне прайграваннем</string>
@@ -106,4 +106,8 @@
     <string name="MZPlayerEditorTapHint">Націсніце на частку плэера ўверсе, каб адкрыць яе налады</string>
     <string name="MZPlayerBlockActions">Дзеянні</string>
     <string name="MZPlayerDragToReorder">Перацягніце, каб змяніць парадак</string>
+    <string name="MZPlayerUpNext">Далей: %1$s</string>
+    <string name="MZPlayerAddToProfile">Дадаць у профіль</string>
+    <string name="MZPlayerInProfile">У профілі</string>
+    <string name="MZPlayerBackToPlayer">Вярнуцца да плэера</string>
 </resources>

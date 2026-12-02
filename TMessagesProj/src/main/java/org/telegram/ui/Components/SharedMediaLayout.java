@@ -5910,8 +5910,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
     // MZGram: the empty stories text sits in the middle of the part of the page on screen below the tabs,
     // above the bottom bar and the player (and the "Add a post" button on your own profile). With little room
-    // under a tall profile header it stays right under the tabs instead of going under the bottom bar;
-    // the low landscape screen still has room for it between the tabs and the button.
+    // it stays 8dp under the tabs and its end goes under the bottom bar; a fixed distance from the tabs put it
+    // under the button on a half scrolled landscape profile, where the button shows while room is still short.
     private float storiesEmptyOffset(StickerEmptyView emptyView, int type, int visibleHeight) {
         if (!pagesFullscreen) {
             return Math.min(0, -(getMeasuredHeight() - dp(280)) / 2f);
@@ -5924,11 +5924,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         // the page below visibleHeight is off screen; the button stays at the bottom of the screen
         final int screenBottom = visibleHeight > 0 ? Math.min(height, visibleHeight) : height;
         final int buttonSpace = isSelf() && type != TAB_ARCHIVED_STORIES ? dp(60) : 0;
-        final int bottom = Math.max(screenBottom - paddingBottom - buttonSpace, top + dp(100));
-        // StickerEmptyView centres its content between its paddings, then 30dp higher (its bottom margin)
-        final float centred = paddingTop + (height - paddingTop - paddingBottom) / 2f - dp(30);
         // without the sticker the title's 12dp top margin is empty, so the text is 6dp below the content's middle
         final int emptyAbove = emptyView.stickerView.getVisibility() == View.GONE ? dp(6) : 0;
+        final int contentHeight = emptyView.linearLayout.getMeasuredHeight();
+        final int textHeight = contentHeight > 0 ? contentHeight - 2 * emptyAbove : dp(84);
+        final int bottom = Math.max(screenBottom - paddingBottom - buttonSpace, top + textHeight + dp(16));
+        // StickerEmptyView centres its content between its paddings, then 30dp higher (its bottom margin)
+        final float centred = paddingTop + (height - paddingTop - paddingBottom) / 2f - dp(30);
         return (top + bottom) / 2f - centred - emptyAbove;
     }
 

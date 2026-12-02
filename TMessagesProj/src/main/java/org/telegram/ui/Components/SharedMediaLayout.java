@@ -11985,6 +11985,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         setClipChildren(false);
         requestLayout();
         invalidate();
+        if (lastVisibleHeight > 0) {
+            // MZGram: the bottom inset changed (the player came or went): place the empty text again
+            setVisibleHeight(lastVisibleHeight);
+        }
     }
 
     /**

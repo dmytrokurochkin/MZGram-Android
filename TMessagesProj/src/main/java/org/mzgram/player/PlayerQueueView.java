@@ -48,7 +48,7 @@ import java.util.Locale;
 // "now playing" row sits on top.
 public class PlayerQueueView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
-    public static final int PEEK_DP = 48;
+    public static final int PEEK_DP = 40;
     private static final int NOW_DP = 64;
     private static final int HEADER_DP = 64;
 
@@ -70,9 +70,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
     private final RectF rect = new RectF();
 
     private final LinearLayout peekRow;
-    private final PlayerIcon peekIcon = PlayerIcon.stroke(PlayerIcon.QUEUE, 22);
     private final TextView peekText;
-    private final PlayerIcon peekChevron = PlayerIcon.stroke(PlayerIcon.CHEVRON_UP, 22);
 
     private final LinearLayout nowRow;
     private final CoverImage nowCover;
@@ -105,22 +103,17 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
 
         peekRow = new LinearLayout(context);
         peekRow.setOrientation(LinearLayout.HORIZONTAL);
-        peekRow.setGravity(Gravity.CENTER_VERTICAL);
-        peekRow.setPadding(dp(24), dp(8), dp(20), 0);
-        ImageView peekIconView = new ImageView(context);
-        peekIconView.setScaleType(ImageView.ScaleType.CENTER);
-        peekIconView.setImageDrawable(peekIcon);
-        peekRow.addView(peekIconView, LayoutHelper.createLinear(24, 24));
+        // The closed strip stays quiet: a handle and one short centred line on the
+        // player's own background, the card only fades in as the queue opens.
+        peekRow.setGravity(Gravity.CENTER);
+        peekRow.setPadding(dp(32), dp(10), dp(32), 0);
         peekText = new TextView(context);
-        peekText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+        peekText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         peekText.setTypeface(AndroidUtilities.bold());
+        peekText.setGravity(Gravity.CENTER);
         peekText.setSingleLine(true);
         peekText.setEllipsize(TextUtils.TruncateAt.END);
-        peekRow.addView(peekText, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, 14, 0, 12, 0));
-        ImageView peekChevronView = new ImageView(context);
-        peekChevronView.setScaleType(ImageView.ScaleType.CENTER);
-        peekChevronView.setImageDrawable(peekChevron);
-        peekRow.addView(peekChevronView, LayoutHelper.createLinear(24, 24));
+        peekRow.addView(peekText, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
         peekRow.setOnClickListener(v -> callback.onExpandTo(1f));
         addView(peekRow);
 
@@ -389,9 +382,13 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
     protected void onDraw(@NonNull Canvas canvas) {
         float full = clamp01(expansion - 1f);
         float radius = dp(28) * (1f - full);
-        bgPaint.setColor(ColorUtils.blendARGB(colors.surfaceContainer, colors.surface, full));
-        rect.set(0, 0, getWidth(), getHeight() + radius);
-        canvas.drawRoundRect(rect, radius, radius, bgPaint);
+        float card = clamp01(expansion * 4f);
+        if (card > 0f) {
+            bgPaint.setColor(ColorUtils.blendARGB(colors.surfaceContainer, colors.surface, full));
+            bgPaint.setAlpha(Math.round(bgPaint.getAlpha() * card));
+            rect.set(0, 0, getWidth(), getHeight() + radius);
+            canvas.drawRoundRect(rect, radius, radius, bgPaint);
+        }
         if (full < 1f) {
             handlePaint.setColor(ColorUtils.setAlphaComponent(colors.onSurfaceVariant, (int) (0x73 * (1f - full))));
             float cx = getWidth() / 2f;
@@ -404,9 +401,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
     public void setColors(PlayerColors c) {
         colors = c;
         colorStamp++;
-        peekText.setTextColor(c.onSurface);
-        peekIcon.setColor(c.onSurfaceVariant);
-        peekChevron.setColor(c.onSurfaceVariant);
+        peekText.setTextColor(c.onSurfaceVariant);
         int ripple = c.ripple();
         if (ripple != rippleColor) {
             rippleColor = ripple;

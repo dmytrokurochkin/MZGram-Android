@@ -170,6 +170,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private View morphCoverView;
     private float morphCoverBaseRadius;
     private boolean backPreview;
+    // A back gesture that started with the queue open closes the queue, not the player.
+    private boolean backQueue;
+    private float backQueueFrom;
     private float backProgress;
     private int backDirection;
     private ValueAnimator backAnimator;
@@ -681,6 +684,13 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         if (closing) {
             return;
         }
+        if (backQueue) {
+            backQueue = false;
+            if (queueView != null && queueExpansion > 0f && !editing) {
+                animateQueue(0f);
+                return;
+            }
+        }
         if (editing && !skipMorph && !isDismissed()) {
             closeEditor();
             return;
@@ -698,6 +708,13 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 }
                 startMorph(morphProgress, 0f, preview ? 380 : 300, this::finishMorphClose);
                 return;
+            }
+            if (queueView != null && queueExpansion > 0f) {
+                if (queueAnimator != null) {
+                    queueAnimator.cancel();
+                    queueAnimator = null;
+                }
+                setQueueExpansion(0f);
             }
             float ty = root.getTranslationY();
             root.setTranslationY(0);
@@ -777,6 +794,15 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         if (editing) {
             return true;
         }
+        if (queueView != null && queueExpansion > 0f && !closing) {
+            if (queueAnimator != null) {
+                queueAnimator.cancel();
+                queueAnimator = null;
+            }
+            backQueue = true;
+            backQueueFrom = queueExpansion;
+            return true;
+        }
         if (miniSource == null || skipMorph) {
             return false;
         }
@@ -801,6 +827,11 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
     @Override
     protected void onCustomBackProgressed(float progress) {
+        if (backQueue) {
+            float t = BACK_GESTURE.getInterpolation(clamp01(progress));
+            setQueueExpansion(backQueueFrom - Math.min(backQueueFrom, 0.3f) * t);
+            return;
+        }
         if (editing || !backPreview || closing) {
             return;
         }
@@ -811,6 +842,11 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
     @Override
     protected void onCustomBackCancelled() {
+        if (backQueue) {
+            backQueue = false;
+            animateQueue(backQueueFrom);
+            return;
+        }
         if (editing || !backPreview || closing) {
             return;
         }
@@ -3102,7 +3138,8 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 return super.drawChild(canvas, child, drawingTime);
             }
             float f = Math.min(1f, queueExpansion);
-            if (coverStyle == PlayerStyle.COVER_DISC) {
+            // In landscape the queue covers the whole screen, so a card fades like the disc.
+            if (coverStyle == PlayerStyle.COVER_DISC || landscape && coverStyle == PlayerStyle.COVER_CARD) {
                 int alpha = Math.round(255 * Math.max(0f, 1f - f * 1.5f));
                 if (alpha <= 0) {
                     return false;

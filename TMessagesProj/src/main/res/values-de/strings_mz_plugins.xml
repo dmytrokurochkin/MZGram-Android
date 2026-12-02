@@ -56,7 +56,6 @@
     <string name="PluginsLinks">Links</string>
     <string name="PluginsDocumentation">Dokumentation</string>
     <string name="PluginsTrusted">Vertrauenswürdige Plugins</string>
-    <string name="PluginsPoweredBy">Basiert auf Chaquopy.</string>
     <string name="PluginsNotFound">Keine Plugins gefunden</string>
     <string name="EnablePluginsEngine">Plugin-Engine einschalten</string>
     <string name="RestartRequired">Starte die App neu, um es anzuwenden</string>

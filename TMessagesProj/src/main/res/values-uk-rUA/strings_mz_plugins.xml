@@ -55,7 +55,6 @@
     <string name="PluginsLinks">Посилання</string>
     <string name="PluginsDocumentation">Документація</string>
     <string name="PluginsTrusted">Довірені плагіни</string>
-    <string name="PluginsPoweredBy">Працює на Chaquopy.</string>
     <string name="PluginsNotFound">Плагінів не знайдено</string>
     <string name="EnablePluginsEngine">Увімкнути рушій плагінів</string>
     <string name="RestartRequired">Перезапустіть застосунок, щоб застосувати</string>

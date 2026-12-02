@@ -407,7 +407,7 @@ import org.mzgram.core.utils.FileUtil;
 import org.mzgram.core.utils.ShareUtil;
 import org.mzgram.ext.ExtConfig;
 
-public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
+public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate, org.mzgram.player.Md3Player.MiniPlayerHost {
     private RecyclerListView listView;
     private RecyclerListView searchListView;
     private LinearLayoutManager layoutManager;
@@ -18052,6 +18052,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int navigationBarHeight;
     private int miniPlayerPadding;
     private org.mzgram.player.PlayerMiniView miniPlayer;
+
+    @Override
+    public boolean hasOwnMiniPlayer() {
+        return miniPlayer != null;
+    }
 
     private void createMiniPlayer(Context context) {
         if (hasMainTabs || inPreviewMode || contentView == null) {

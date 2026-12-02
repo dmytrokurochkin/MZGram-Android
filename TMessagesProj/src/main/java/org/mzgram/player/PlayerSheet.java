@@ -8,6 +8,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -21,6 +22,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.text.TextUtils;
 import android.transition.ChangeBounds;
@@ -30,6 +32,7 @@ import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
@@ -99,8 +102,12 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private final LinearLayout titleRow;
     private final TextView titleView;
     private final TextView artistView;
-    private final MorphButton likeButton;
-    private final PlayerIcon heartIcon = PlayerIcon.stroke(PlayerIcon.HEART, 24);
+    private final TextView profileChip;
+    private final GradientDrawable profileChipBg = new GradientDrawable();
+    private final RippleDrawable profileChipRipple;
+    private final PlayerIcon profileAddIcon = PlayerIcon.stroke(PlayerIcon.PLUS, 18);
+    private final PlayerIcon profileDoneIcon = PlayerIcon.stroke(PlayerIcon.CHECK, 18);
+    private boolean profileSaved;
     private final LinearLayout lyricsPanel;
     private final CoverImage smallCover;
     private final TextView smallTitle;
@@ -120,7 +127,6 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private final MorphButton queueButton;
     private final LinearLayout headerCenter;
     private final LinearLayout titles;
-    private final View titleSpacer;
     private final CoverScrim coverScrim;
     private final boolean previewMode;
     private FrameLayout editorPanel;
@@ -195,6 +201,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private MessageObject current;
     private String currentKey;
     private boolean lyricsMode;
+    private PlayerQueueView queueView;
+    private float queueExpansion;
+    private ValueAnimator queueAnimator;
     private float lyricsFraction;
     private boolean landscape;
     private int columnLeft;
@@ -382,9 +391,6 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         titleRow = new LinearLayout(context);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        titleSpacer = new View(context);
-        titleSpacer.setVisibility(View.GONE);
-        titleRow.addView(titleSpacer, LayoutHelper.createLinear(60, 1));
         titles = new LinearLayout(context);
         titles.setOrientation(LinearLayout.VERTICAL);
         titleView = new TextView(context);
@@ -400,11 +406,21 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setHorizontallyScrolling(false);
         artistView.setEllipsize(TextUtils.TruncateAt.END);
         titles.addView(artistView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
+        // A labelled chip under the artist instead of a bare heart: it says
+        // what it does ("Add to profile") and what happened ("In profile").
+        profileChip = new TextView(context);
+        profileChip.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+        profileChip.setTypeface(AndroidUtilities.bold());
+        profileChip.setGravity(Gravity.CENTER_VERTICAL);
+        profileChip.setSingleLine(true);
+        profileChip.setPadding(dp(12), 0, dp(16), 0);
+        profileChip.setCompoundDrawablePadding(dp(8));
+        profileChipBg.setCornerRadius(dp(18));
+        profileChipRipple = new RippleDrawable(ColorStateList.valueOf(0x1f000000), profileChipBg, null);
+        profileChip.setBackground(profileChipRipple);
+        profileChip.setOnClickListener(v -> toggleProfile());
+        titles.addView(profileChip, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 36, 0, 12, 0, 0));
         titleRow.addView(titles, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f));
-        likeButton = new MorphButton(context, heartIcon);
-        likeButton.setRadius(dp(24), false);
-        likeButton.setOnClickListener(v -> toggleProfile());
-        titleRow.addView(likeButton, LayoutHelper.createLinear(48, 48, Gravity.CENTER_VERTICAL, 12, 0, 0, 0));
         layout.addView(titleRow);
 
         lyricsPanel = new LinearLayout(context);
@@ -559,6 +575,11 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         bubble.setAlpha(0f);
         layout.addView(bubble);
 
+        if (!previewMode) {
+            queueView = new PlayerQueueView(context, account, colors, this::animateQueue);
+            layout.addView(queueView);
+        }
+
         applyStyle(false);
         applyColors(colors);
         if (previewMode) {
@@ -586,6 +607,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     @Override
     protected boolean canDismissWithSwipe() {
         if (morphProgress >= 0f || closing || editing || editorFraction > 0f) {
+            return false;
+        }
+        if (queueExpansion > 0f || layout.queueDragging) {
             return false;
         }
         return !touchInLyrics || !lyricsView.canScrollUp();
@@ -1262,16 +1286,36 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private void updateLike(boolean animated) {
         MessageObject mo = current;
         boolean visible = PlayerStyle.showLike() && mo != null && mo.getDocument() != null && !PlayerActions.noForwards(mo);
-        likeButton.setVisibility(visible ? View.VISIBLE : View.GONE);
-        titleSpacer.setVisibility(visible && PlayerStyle.titleCentered() ? View.VISIBLE : View.GONE);
+        profileChip.setVisibility(visible ? View.VISIBLE : View.GONE);
         if (!visible) {
             return;
         }
         boolean saved = PlayerActions.isSavedToProfile(mo);
-        likeButton.setActive(saved, animated);
-        likeButton.setRadius(dp(saved ? 14 : 24), animated);
-        heartIcon.setFillStroke(saved);
-        likeButton.setContentDescription(getString(saved ? R.string.ProfilePlaylistRemoveFromProfile : R.string.AudioSaveToMyProfile));
+        setProfileSaved(saved, animated && saved != profileSaved);
+    }
+
+    private void setProfileSaved(boolean saved, boolean animated) {
+        profileSaved = saved;
+        profileChip.setText(getString(saved ? R.string.MZPlayerInProfile : R.string.MZPlayerAddToProfile));
+        profileChip.setCompoundDrawablesWithIntrinsicBounds(saved ? profileDoneIcon : profileAddIcon, null, null, null);
+        profileChip.setContentDescription(getString(saved ? R.string.ProfilePlaylistRemoveFromProfile : R.string.AudioSaveToMyProfile));
+        applyProfileChipColors();
+        if (animated) {
+            profileChip.animate().cancel();
+            profileChip.setScaleX(0.9f);
+            profileChip.setScaleY(0.9f);
+            profileChip.animate().scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(EMPHASIZED).start();
+        }
+    }
+
+    private void applyProfileChipColors() {
+        PlayerColors c = colors;
+        int fg = profileSaved ? c.onPrimaryContainer : c.onSurface;
+        profileChipBg.setColor(profileSaved ? c.primaryContainer : ColorUtils.setAlphaComponent(c.onSurface, 0x1f));
+        profileChipRipple.setColor(ColorStateList.valueOf(c.ripple()));
+        profileChip.setTextColor(fg);
+        profileAddIcon.setColor(fg);
+        profileDoneIcon.setColor(fg);
     }
 
     private void toggleProfile() {
@@ -1280,9 +1324,8 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             return;
         }
         boolean save = !PlayerActions.isSavedToProfile(mo);
-        likeButton.setActive(save, true);
-        likeButton.setRadius(dp(save ? 14 : 24), true);
-        heartIcon.setFillStroke(save);
+        profileChip.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        setProfileSaved(save, true);
         PlayerActions.saveToProfile(mo, save, error -> {
             Theme.ResourcesProvider rp = colors.provider(resourcesProvider);
             if (error != null) {
@@ -1313,6 +1356,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         controls.setModes(SharedConfig.shuffleMusic, reversed, repeatActive, mode == 2, mode == AudioPlayerAlert.PLAY_ONCE, animated);
         controls.shuffle.setContentDescription(getString(reversed ? R.string.ReverseOrder : R.string.ShuffleList));
         controls.repeat.setContentDescription(getString(mode == AudioPlayerAlert.PLAY_ONCE ? R.string.PlayOnce : mode == 2 ? R.string.AccDescrRepeatOne : mode == 1 ? R.string.AccDescrRepeatList : R.string.AccDescrRepeatOff));
+        if (queueView != null) {
+            queueView.onModesChanged();
+        }
     }
 
     private void showPlaybackOptions(View anchor) {
@@ -1640,7 +1686,59 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     }
 
     private void openQueue() {
-        new PlayerQueueSheet(getContext(), colors, resourcesProvider).show();
+        animateQueue(2f);
+    }
+
+    // The queue panel: 0 is the strip at the bottom, 1 is half the screen,
+    // 2 is the whole screen.
+    private void animateQueue(float target) {
+        if (queueView == null) {
+            return;
+        }
+        if (queueAnimator != null) {
+            queueAnimator.cancel();
+            queueAnimator = null;
+        }
+        if (target > 0f && lyricsMode) {
+            setLyricsMode(false, true);
+        }
+        if (queueExpansion == target) {
+            return;
+        }
+        if (queueExpansion <= 0f && target > 0f) {
+            queueView.onOpening();
+        }
+        ValueAnimator animator = ValueAnimator.ofFloat(queueExpansion, target);
+        animator.addUpdateListener(a -> setQueueExpansion((float) a.getAnimatedValue()));
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (queueAnimator == animation) {
+                    queueAnimator = null;
+                }
+            }
+        });
+        animator.setDuration(380);
+        animator.setInterpolator(EMPHASIZED);
+        queueAnimator = animator;
+        animator.start();
+    }
+
+    private void setQueueExpansion(float q) {
+        queueExpansion = q;
+        if (queueView != null) {
+            queueView.setExpansion(q);
+            layout.applyQueue();
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (queueView != null && queueExpansion > 0f && !editing && !closing) {
+            animateQueue(0f);
+            return;
+        }
+        super.onBackPressed();
     }
 
     private void openClassic() {
@@ -1841,6 +1939,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
     private void applyColors(PlayerColors c) {
         colors = c;
+        if (queueView != null) {
+            queueView.setColors(c);
+        }
         root.invalidate();
         collapseIcon.setColor(c.onSurface);
         moreIcon.setColor(c.onSurface);
@@ -1865,7 +1966,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setTextColor(c.onSurfaceVariant);
         smallTitle.setTextColor(c.onSurface);
         smallArtist.setTextColor(c.onSurfaceVariant);
-        likeButton.setColors(0, c.onSurfaceVariant, c.primaryContainer, c.onPrimaryContainer);
+        applyProfileChipColors();
         lyricsView.setColors(c);
         sourceView.setTextColor(c.onSurfaceVariant);
         seekBar.setColors(c.primary, c.secondaryContainer);
@@ -1913,8 +2014,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         smallArtist.setText(getString(R.string.MZPlayerPreviewArtist));
         headerLabel.setText(getString(R.string.MZPlayerFromChat));
         headerTitle.setText(getString(R.string.SavedMessages));
-        likeButton.setVisibility(PlayerStyle.showLike() ? View.VISIBLE : View.GONE);
-        titleSpacer.setVisibility(PlayerStyle.showLike() && PlayerStyle.titleCentered() ? View.VISIBLE : View.GONE);
+        profileChip.setVisibility(PlayerStyle.showLike() ? View.VISIBLE : View.GONE);
         seekBar.setProgress(0.36f);
         timeNow.setText(formatTime(78));
         timeLeft.setText("−" + formatTime(139));
@@ -1930,6 +2030,13 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         }
         if (lyricsMode) {
             setLyricsMode(false, false);
+        }
+        if (queueAnimator != null) {
+            queueAnimator.cancel();
+            queueAnimator = null;
+        }
+        if (queueExpansion > 0f) {
+            setQueueExpansion(0f);
         }
         if (editorPanel == null) {
             buildEditor();
@@ -2141,8 +2248,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, titleSize == 0 ? 15 : titleSize == 2 ? 17 : 16);
         titles.setGravity(PlayerStyle.titleCentered() ? Gravity.CENTER_HORIZONTAL : Gravity.START);
         if (previewMode) {
-            likeButton.setVisibility(PlayerStyle.showLike() ? View.VISIBLE : View.GONE);
-            titleSpacer.setVisibility(PlayerStyle.showLike() && PlayerStyle.titleCentered() ? View.VISIBLE : View.GONE);
+            profileChip.setVisibility(PlayerStyle.showLike() ? View.VISIBLE : View.GONE);
         } else {
             updateLike(false);
         }
@@ -2561,6 +2667,19 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         private float tapX;
         private float tapY;
         private int tapTarget = PlayerStyleEditor.TARGET_NONE;
+        private int queuePeekTop;
+        private int queueHalfTop;
+        private int queueShiftMax;
+        private int appliedShift;
+        private boolean queueTitleMoves;
+        private float queueDownX;
+        private float queueDownY;
+        private float queueDragTop;
+        private boolean queueTracking;
+        boolean queueDragging;
+        private VelocityTracker queueVelocity;
+        private final Paint queueFadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF queueFadeRect = new RectF();
 
         PlayerLayout(Context context) {
             super(context);
@@ -2793,7 +2912,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 computeLandscape(width, height, headerBottom, bottom);
                 return;
             }
-            int bottomY = height - bottom - dp(28);
+            int bottomY = height - bottom - (queueView != null ? dp(PlayerQueueView.PEEK_DP + 12) : dp(28));
             int lower = lowerHeight();
             int style = coverStyle;
             if (style == PlayerStyle.COVER_FULL) {
@@ -2860,6 +2979,13 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             titleRow.measure(exactW, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
             bubble.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
             compute(width, height);
+            if (queueView != null) {
+                int insetTop = getStatusBarHeight();
+                int insetBottom = getBottomInset();
+                queueView.setInsets(insetTop, insetBottom);
+                queueView.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
+                computeQueue(height, insetTop, insetBottom);
+            }
             cover.measure(MeasureSpec.makeMeasureSpec(coverRect.width(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(coverRect.height(), MeasureSpec.EXACTLY));
             coverScrim.measure(MeasureSpec.makeMeasureSpec(coverRect.width(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(coverRect.height(), MeasureSpec.EXACTLY));
             lyricsPanel.measure(MeasureSpec.makeMeasureSpec(stageWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(stageHeight, MeasureSpec.EXACTLY));
@@ -2902,9 +3028,246 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 int groupLeft = x + (w - group.getMeasuredWidth()) / 2;
                 group.layout(groupLeft, groupTop, groupLeft + group.getMeasuredWidth(), groupTop + group.getMeasuredHeight());
             }
+            if (queueView != null) {
+                queueView.layout(0, 0, r - l, b - t);
+                appliedShift = 0;
+                applyQueue();
+            }
             if (seeking) {
                 layoutBubble();
             }
+        }
+
+        // Where the queue panel's top is for an expansion (0 strip, 1 half, 2 whole).
+        private int queueTop(float q) {
+            if (q <= 1f) {
+                return Math.round(queuePeekTop + (queueHalfTop - queuePeekTop) * Math.max(0f, q));
+            }
+            return Math.round(queueHalfTop * (1f - Math.min(1f, q - 1f)));
+        }
+
+        private float queueAt(float top) {
+            if (top >= queueHalfTop) {
+                float span = queuePeekTop - queueHalfTop;
+                return span <= 0 ? 1f : Math.max(0f, Math.min(1f, (queuePeekTop - top) / span));
+            }
+            return queueHalfTop <= 0 ? 2f : 1f + Math.max(0f, Math.min(1f, (queueHalfTop - top) / (float) queueHalfTop));
+        }
+
+        // At half, the title, seek bar and buttons sit right under the header
+        // and the queue starts under them.
+        private void computeQueue(int height, int top, int bottom) {
+            queueTitleMoves = coverStyle == PlayerStyle.COVER_FULL || coverStyle == PlayerStyle.COVER_WIDE || !PlayerStyle.titleAbove();
+            if (landscape) {
+                queuePeekTop = height;
+                queueHalfTop = height / 2;
+                queueShiftMax = 0;
+                return;
+            }
+            queuePeekTop = height - bottom - dp(PlayerQueueView.PEEK_DP);
+            int lowerTop = queueTitleMoves ? titleY : Integer.MAX_VALUE;
+            int lowerBottom = 0;
+            for (int block : blockOrder) {
+                if (!visible(block)) {
+                    continue;
+                }
+                lowerTop = Math.min(lowerTop, blockY[block]);
+                lowerBottom = Math.max(lowerBottom, blockY[block] + heightOf(block));
+            }
+            if (lowerTop == Integer.MAX_VALUE) {
+                lowerTop = lowerBottom;
+            }
+            int anchor = queueTitleMoves ? top + dp(60) : titleY + titleRow.getMeasuredHeight() + dp(8);
+            queueShiftMax = Math.max(0, lowerTop - anchor);
+            int half = lowerBottom - queueShiftMax + dp(12);
+            queueHalfTop = Math.max(top + dp(56), Math.min(queuePeekTop - dp(160), half));
+        }
+
+        void applyQueue() {
+            if (queueView == null) {
+                return;
+            }
+            float q = queueExpansion;
+            queueView.setTranslationY(queueTop(q));
+            int shift = Math.round(queueShiftMax * Math.max(0f, Math.min(1f, q)));
+            if (shift != appliedShift) {
+                offsetLower(appliedShift - shift);
+                appliedShift = shift;
+            }
+            invalidate();
+        }
+
+        private void offsetLower(int dy) {
+            if (queueTitleMoves) {
+                titleRow.offsetTopAndBottom(dy);
+            }
+            seekBar.offsetTopAndBottom(dy);
+            bubble.offsetTopAndBottom(dy);
+            timeRow.offsetTopAndBottom(dy);
+            controls.offsetTopAndBottom(dy);
+            group.offsetTopAndBottom(dy);
+        }
+
+        // The cover fades into the background while the queue opens.
+        @Override
+        protected boolean drawChild(@NonNull Canvas canvas, View child, long drawingTime) {
+            boolean result = super.drawChild(canvas, child, drawingTime);
+            if (child == cover && queueView != null && queueExpansion > 0f && cover.getVisibility() == VISIBLE) {
+                float f = Math.min(1f, queueExpansion);
+                queueFadePaint.setColor(ColorUtils.setAlphaComponent(colors.surface, (int) (255 * 0.85f * f * cover.getAlpha())));
+                float radius = cover.getRadius();
+                float tx = cover.getTranslationX();
+                float ty = cover.getTranslationY();
+                queueFadeRect.set(cover.getLeft() + tx, cover.getTop() + ty, cover.getRight() + tx, cover.getBottom() + ty);
+                canvas.drawRoundRect(queueFadeRect, radius, radius, queueFadePaint);
+            }
+            return result;
+        }
+
+        private boolean queueTouchStarts(float x, float y) {
+            if (queueView == null || editing || editorFraction > 0f || morphProgress >= 0f || closing || queueView.isReordering()) {
+                return false;
+            }
+            if (y >= queueView.getTranslationY()) {
+                return true;
+            }
+            if (landscape && queueExpansion <= 0f) {
+                return false;
+            }
+            if (hit(seekBar, x, y) || (bubble.getVisibility() == VISIBLE && hit(bubble, x, y))) {
+                return false;
+            }
+            return !(lyricsMode && hit(lyricsPanel, x, y));
+        }
+
+        // A vertical move past the slop: up opens the panel, down closes it;
+        // a list that can still scroll keeps its own moves.
+        private boolean queueWants(float dy) {
+            if (queueView.isReordering()) {
+                return false;
+            }
+            float q = queueExpansion;
+            if (dy < 0) {
+                return q < 2f;
+            }
+            if (q <= 0f) {
+                return false;
+            }
+            if (q >= 2f) {
+                return queueDownY < queueView.headerBottom() || !queueView.canListScrollUp();
+            }
+            return true;
+        }
+
+        private boolean trackQueue(MotionEvent ev) {
+            float dx = ev.getX() - queueDownX;
+            float dy = ev.getY() - queueDownY;
+            int slop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+            if (Math.abs(dy) > slop && Math.abs(dy) > Math.abs(dx) * 1.2f) {
+                queueTracking = false;
+                if (queueWants(dy)) {
+                    startQueueDrag(ev);
+                    return true;
+                }
+            } else if (Math.abs(dx) > slop * 2) {
+                queueTracking = false;
+            }
+            return false;
+        }
+
+        private void startQueueDrag(MotionEvent ev) {
+            queueDragging = true;
+            if (queueAnimator != null) {
+                queueAnimator.cancel();
+                queueAnimator = null;
+            }
+            if (lyricsMode) {
+                setLyricsMode(false, true);
+            }
+            if (queueExpansion <= 0f) {
+                queueView.onOpening();
+            }
+            queueDownY = ev.getY();
+            queueDragTop = queueTop(queueExpansion);
+            if (queueVelocity != null) {
+                queueVelocity.recycle();
+            }
+            queueVelocity = VelocityTracker.obtain();
+            queueVelocity.addMovement(ev);
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+        }
+
+        private void snapQueue(float vy) {
+            float q = queueExpansion;
+            float target;
+            boolean fling = Math.abs(vy) > dp(500);
+            if (landscape) {
+                target = fling ? (vy < 0 ? 2f : 0f) : (q >= 1f ? 2f : 0f);
+            } else if (fling) {
+                target = vy < 0 ? Math.min(2f, (float) Math.floor(q) + 1f) : Math.max(0f, (float) Math.ceil(q) - 1f);
+            } else {
+                target = Math.round(q);
+            }
+            animateQueue(target);
+        }
+
+        @Override
+        public boolean onInterceptTouchEvent(MotionEvent ev) {
+            switch (ev.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    queueDragging = false;
+                    queueDownX = ev.getX();
+                    queueDownY = ev.getY();
+                    queueTracking = queueTouchStarts(queueDownX, queueDownY);
+                    return false;
+                case MotionEvent.ACTION_MOVE:
+                    return queueDragging || (queueTracking && trackQueue(ev));
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    queueTracking = false;
+                    return false;
+                default:
+                    return false;
+            }
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent ev) {
+            int action = ev.getActionMasked();
+            if (!queueDragging) {
+                if (action == MotionEvent.ACTION_DOWN) {
+                    queueDownX = ev.getX();
+                    queueDownY = ev.getY();
+                    queueTracking = queueTouchStarts(queueDownX, queueDownY);
+                    return queueTracking;
+                }
+                if (action == MotionEvent.ACTION_MOVE && queueTracking && trackQueue(ev)) {
+                    return true;
+                }
+                if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                    queueTracking = false;
+                }
+                return queueTracking;
+            }
+            if (queueVelocity != null) {
+                queueVelocity.addMovement(ev);
+            }
+            if (action == MotionEvent.ACTION_MOVE) {
+                setQueueExpansion(queueAt(queueDragTop + ev.getY() - queueDownY));
+            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                float vy = 0f;
+                if (queueVelocity != null) {
+                    queueVelocity.computeCurrentVelocity(1000);
+                    vy = queueVelocity.getYVelocity();
+                    queueVelocity.recycle();
+                    queueVelocity = null;
+                }
+                queueDragging = false;
+                snapQueue(action == MotionEvent.ACTION_UP ? vy : 0f);
+            }
+            return true;
         }
     }
 }

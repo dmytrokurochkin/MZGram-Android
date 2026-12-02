@@ -58,11 +58,15 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
 
     public static final int HEIGHT_DP = 64;
     private static final int COMPACT_HEIGHT_DP = 52;
+    public static final int EMBEDDED_HEIGHT_DP = 60;
+    private static final int EMBEDDED_CARD_DP = 52;
     private static final ArrayList<PlayerMiniView> attachedViews = new ArrayList<>();
 
     private final BaseFragment fragment;
     private final Theme.ResourcesProvider resourcesProvider;
     private final boolean preview;
+    private final boolean embedded;
+    private final Runnable embeddedClose;
     private boolean dark;
     private int seed;
     private final LinearLayout card;
@@ -125,18 +129,26 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
     private float lift;
 
     public PlayerMiniView(Context context, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider) {
-        this(context, fragment, resourcesProvider, false);
+        this(context, fragment, resourcesProvider, false, null, null);
     }
 
     public static PlayerMiniView preview(Context context) {
-        return new PlayerMiniView(context, null, null, true);
+        return new PlayerMiniView(context, null, null, true, null, null);
     }
 
-    private PlayerMiniView(Context context, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider, boolean preview) {
+    // The same card inside a screen's top bar (chats, topics, shared media):
+    // the host shows and hides it, so it never drags, docks or slides.
+    public static PlayerMiniView embedded(Context context, Theme.ResourcesProvider resourcesProvider, Runnable onOpen, Runnable onClose) {
+        return new PlayerMiniView(context, null, resourcesProvider, false, onOpen, onClose);
+    }
+
+    private PlayerMiniView(Context context, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider, boolean preview, Runnable embeddedOpen, Runnable embeddedClose) {
         super(context);
         this.fragment = fragment;
         this.resourcesProvider = resourcesProvider;
         this.preview = preview;
+        this.embedded = embeddedOpen != null;
+        this.embeddedClose = embeddedClose;
         dark = PlayerColors.isDark(resourcesProvider);
         seed = PlayerColors.fallbackSeed(resourcesProvider);
         colors = PlayerColors.fromSeed(seed, dark);
@@ -162,8 +174,11 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             }
         });
         card.setClipToOutline(true);
-        card.setElevation(dp(6));
-        if (!preview) {
+        card.setElevation(dp(embedded ? 2 : 6));
+        if (embedded) {
+            card.setOnClickListener(v -> embeddedOpen.run());
+            card.setContentDescription(getString(R.string.MZPlayerOpen));
+        } else if (!preview) {
             card.setOnClickListener(v -> Md3Player.open(fragment, this));
             card.setOnLongClickListener(v -> startDrag());
             card.setOnTouchListener(this::onCardTouch);
@@ -171,7 +186,11 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             dockTop = PlayerStyle.miniTop();
             dockProgress = dockTop ? 1f : 0f;
         }
-        addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, HEIGHT_DP, Gravity.BOTTOM, 12, 0, 12, 12));
+        if (embedded) {
+            addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, EMBEDDED_CARD_DP, Gravity.TOP, 8, 4, 8, 4));
+        } else {
+            addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, HEIGHT_DP, Gravity.BOTTOM, 12, 0, 12, 12));
+        }
 
         cover = new CoverImage(context, 22);
         cover.setRadius(coverRadius);
@@ -213,7 +232,13 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
         card.addView(playButton, LayoutHelper.createLinear(48, 48));
 
         nextButton = addButton(context, nextIcon, R.string.Next, () -> MediaController.getInstance().playNextMessage());
-        closeButton = addButton(context, closeIcon, R.string.AccDescrClosePlayer, () -> MediaController.getInstance().cleanupPlayer(true, true));
+        closeButton = addButton(context, closeIcon, R.string.AccDescrClosePlayer, () -> {
+            if (this.embeddedClose != null) {
+                this.embeddedClose.run();
+            } else {
+                MediaController.getInstance().cleanupPlayer(true, true);
+            }
+        });
 
         linePaint.setStyle(Paint.Style.STROKE);
         linePaint.setStrokeCap(Paint.Cap.ROUND);
@@ -221,7 +246,9 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
 
         applyColors(colors);
         applyStyle(false);
-        setVisibility(GONE);
+        if (!embedded) {
+            setVisibility(GONE);
+        }
     }
 
     private ImageView addButton(Context context, PlayerIcon icon, int descriptionRes, Runnable action) {
@@ -282,13 +309,13 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
     }
 
     public void applyStyle(boolean animated) {
-        if (bottomOnly) {
+        if (bottomOnly || embedded) {
             dockTop = false;
             dockProgress = 0f;
         }
         boolean compact = PlayerStyle.miniCompact();
-        int height = compact ? COMPACT_HEIGHT_DP : HEIGHT_DP;
-        int coverSize = compact ? 36 : 44;
+        int height = embedded ? EMBEDDED_CARD_DP : compact ? COMPACT_HEIGHT_DP : HEIGHT_DP;
+        int coverSize = compact ? 36 : embedded ? 40 : 44;
         int coverMode = PlayerStyle.miniCover();
         int shape = PlayerStyle.miniShape();
         boolean heightChanged = height != heightDp;
@@ -478,7 +505,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
     }
 
     public boolean canTransition() {
-        return !preview && isAttachedToWindow() && getVisibility() == VISIBLE && shown && showProgress >= 1f && visibility() >= 0.99f && card.getWidth() > 0 && cover.getVisibility() == VISIBLE
+        return !preview && isAttachedToWindow() && getVisibility() == VISIBLE && (!embedded || isShown()) && shown && showProgress >= 1f && visibility() >= 0.99f && card.getWidth() > 0 && cover.getVisibility() == VISIBLE
                 && !dragging && dockAnimator == null && lift == 0f;
     }
 
@@ -725,6 +752,12 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
     }
 
     private void applyTransform() {
+        if (embedded) {
+            setTranslationX(0f);
+            setTranslationY(0f);
+            setAlpha(1f);
+            return;
+        }
         boolean top = atTop();
         float p = showProgress * visibility();
         float direction = top ? 1f - 2f * Utilities.clamp01(dockProgress) : 1f;
@@ -888,7 +921,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             showAnimator = null;
         }
         float target = value ? 1f : 0f;
-        if (!animated || !isAttachedToWindow()) {
+        if (!animated || embedded || !isAttachedToWindow()) {
             showProgress = target;
             applyTransform();
             notifyOffset();

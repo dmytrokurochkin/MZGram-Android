@@ -4866,7 +4866,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         if (mediaPages[1] != null && mediaPages[1].getVisibility() == View.VISIBLE) {
             if (tabsAnimationInProgress && !backAnimation) {
                 return mediaPages[1].selectedType;
-            } else if (Math.abs(mediaPages[1].getTranslationX()) < mediaPages[1].getMeasuredWidth() / 2f) {
+            } else if (Math.abs(mediaPages[1].getTranslationX()) < mediaPages[0].getMeasuredWidth() / 2f) {
                 return mediaPages[1].selectedType;
             }
         }
@@ -5774,16 +5774,18 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             invalidate.addUpdateListener(anm -> onTabProgress(getTabProgress()));
             if (backAnimation) {
                 dx = Math.abs(x);
+                // MZGram: the shown page's width: the other page was hidden and may keep its width from before
+                // a rotation, which left it (and the profile's Add a post button) partly on screen
                 if (animatingForward) {
                     tabsAnimation.playTogether(
                             ObjectAnimator.ofFloat(mediaPages[0], View.TRANSLATION_X, 0),
-                            ObjectAnimator.ofFloat(mediaPages[1], View.TRANSLATION_X, mediaPages[1].getMeasuredWidth()),
+                            ObjectAnimator.ofFloat(mediaPages[1], View.TRANSLATION_X, mediaPages[0].getMeasuredWidth()),
                             invalidate
                     );
                 } else {
                     tabsAnimation.playTogether(
                             ObjectAnimator.ofFloat(mediaPages[0], View.TRANSLATION_X, 0),
-                            ObjectAnimator.ofFloat(mediaPages[1], View.TRANSLATION_X, -mediaPages[1].getMeasuredWidth()),
+                            ObjectAnimator.ofFloat(mediaPages[1], View.TRANSLATION_X, -mediaPages[0].getMeasuredWidth()),
                             invalidate
                     );
                 }

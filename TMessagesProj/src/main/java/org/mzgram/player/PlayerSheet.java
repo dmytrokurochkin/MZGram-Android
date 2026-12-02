@@ -577,6 +577,8 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
         if (!previewMode) {
             queueView = new PlayerQueueView(context, account, colors, this::animateQueue);
+            queueView.setOutlineProvider(null);
+            queueView.setTranslationZ(dp(24));
             layout.addView(queueView);
         }
 
@@ -1727,6 +1729,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private void setQueueExpansion(float q) {
         queueExpansion = q;
         if (queueView != null) {
+            cover.setTranslationZ(q > 0f ? -cover.getElevation() : 0f);
             queueView.setExpansion(q);
             layout.applyQueue();
         }
@@ -1835,7 +1838,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     }
 
     private boolean onCoverTouch(View v, MotionEvent e) {
-        if (coverAnimating || previewMode || editing || !PlayerStyle.coverSwipe()
+        if (coverAnimating || previewMode || editing || queueExpansion > 0f || !PlayerStyle.coverSwipe()
                 || coverStyle != PlayerStyle.COVER_CARD && coverStyle != PlayerStyle.COVER_DISC) {
             return false;
         }
@@ -2678,7 +2681,6 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         private boolean queueTracking;
         boolean queueDragging;
         private VelocityTracker queueVelocity;
-        private final Paint queueFadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF queueFadeRect = new RectF();
 
         PlayerLayout(Context context) {
@@ -3108,20 +3110,33 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             group.offsetTopAndBottom(dy);
         }
 
-        // The cover fades into the background while the queue opens.
+        // While the queue opens the cover slides up, shrinks a little and
+        // fades out, so the title and buttons rising over it stay readable.
+        // A cover behind the whole player (full, wide) only fades.
         @Override
         protected boolean drawChild(@NonNull Canvas canvas, View child, long drawingTime) {
-            boolean result = super.drawChild(canvas, child, drawingTime);
-            if (child == cover && queueView != null && queueExpansion > 0f && cover.getVisibility() == VISIBLE) {
+            if ((child == cover || child == coverScrim) && queueView != null && queueExpansion > 0f) {
                 float f = Math.min(1f, queueExpansion);
-                queueFadePaint.setColor(ColorUtils.setAlphaComponent(colors.surface, (int) (255 * 0.85f * f * cover.getAlpha())));
-                float radius = cover.getRadius();
-                float tx = cover.getTranslationX();
-                float ty = cover.getTranslationY();
-                queueFadeRect.set(cover.getLeft() + tx, cover.getTop() + ty, cover.getRight() + tx, cover.getBottom() + ty);
-                canvas.drawRoundRect(queueFadeRect, radius, radius, queueFadePaint);
+                int alpha = Math.round(255 * Math.max(0f, 1f - f * 1.5f));
+                if (alpha <= 0) {
+                    return false;
+                }
+                float tx = child.getTranslationX();
+                float ty = child.getTranslationY();
+                queueFadeRect.set(child.getLeft() + tx, child.getTop() + ty, child.getRight() + tx, child.getBottom() + ty);
+                boolean moves = child == cover && coverStyle != PlayerStyle.COVER_FULL && coverStyle != PlayerStyle.COVER_WIDE;
+                int count = canvas.save();
+                if (moves) {
+                    float scale = 1f - 0.12f * f;
+                    canvas.translate(0, -dp(40) * f);
+                    canvas.scale(scale, scale, queueFadeRect.centerX(), queueFadeRect.top);
+                }
+                canvas.saveLayerAlpha(queueFadeRect, alpha);
+                boolean result = super.drawChild(canvas, child, drawingTime);
+                canvas.restoreToCount(count);
+                return result;
             }
-            return result;
+            return super.drawChild(canvas, child, drawingTime);
         }
 
         private boolean queueTouchStarts(float x, float y) {

@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 19.03.2018.
-//
-
 #ifndef TGVOIP_PACKETREASSEMBLER_H
 #define TGVOIP_PACKETREASSEMBLER_H
 

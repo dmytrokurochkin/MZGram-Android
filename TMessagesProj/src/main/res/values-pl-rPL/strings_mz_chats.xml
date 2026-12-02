@@ -140,7 +140,7 @@
     <string name="MZChatsInlineMath">Wyniki obliczeń w polu tekstowym</string>
     <string name="MZChatsInlineMathInfo">Wpisz wyrażenie i „=”, aby zobaczyć wynik; spacja go wstawi.</string>
     <string name="MZChatsInlineMathCurrency">Waluty przez @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Popularne waluty są przeliczane na urządzeniu według kursów z Coinbase. Wyrażenia z pozostałymi, np. „10 sek to rub =”, są wysyłane do @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Popularne waluty są przeliczane na urządzeniu według kursów z Coinbase. Wyrażenia z pozostałymi, np. „10 sek to isk =”, są wysyłane do @calcmulabot.</string>
     <string name="MZInlineRatesTitle">Kursy walut</string>
     <string name="MZInlineRatesText">Aby przeliczać waluty, MZGram pobiera kursy z Coinbase (api.coinbase.com), nie częściej niż raz na 5 minut. Coinbase widzi Twój adres IP; to, co piszesz, nie jest tam wysyłane.</string>
     <string name="MZInlineRatesAllow">Zezwól</string>

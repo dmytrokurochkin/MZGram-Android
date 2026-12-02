@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 01.04.17.
-//
-
 #include <math.h>
 #include <string.h>
 #include "Resampler.h"

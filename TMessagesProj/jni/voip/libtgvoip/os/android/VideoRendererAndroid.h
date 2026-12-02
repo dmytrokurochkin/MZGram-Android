@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 12.08.2018.
-//
-
 #ifndef LIBTGVOIP_VIDEORENDERERANDROID_H
 #define LIBTGVOIP_VIDEORENDERERANDROID_H
 

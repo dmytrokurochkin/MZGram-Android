@@ -11,10 +11,6 @@ import android.telecom.PhoneAccountHandle;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 
-/**
- * Created by grishka on 09.01.2018.
- */
-
 @TargetApi(Build.VERSION_CODES.O)
 public class TelegramConnectionService extends ConnectionService {
 

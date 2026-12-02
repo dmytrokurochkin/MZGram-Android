@@ -22,10 +22,6 @@ import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.util.Enumeration;
 
-/**
- * Created by grishka on 16.01.2018.
- */
-
 public class JNIUtilities {
 	@TargetApi(23)
 	public static String getCurrentNetworkInterfaceName() {

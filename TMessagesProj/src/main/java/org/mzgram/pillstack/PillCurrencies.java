@@ -35,13 +35,12 @@ public class PillCurrencies {
     private static final Map<String, CurrencyInfo> CURRENCIES = new HashMap<>();
 
     public static final String[] TARGET_CURRENCIES = {
-            AUTO, "AED", "BYN", "CNY", "CZK", "EUR", "GBP", "ILS", "INR", "JPY", "KZT", "PLN", "RUB", "TRY", "UAH", "USD"
+            AUTO, "AED", "BYN", "CNY", "CZK", "EUR", "GBP", "ILS", "INR", "JPY", "KZT", "PLN", "TRY", "UAH", "USD"
     };
 
     static {
         add("USD", R.string.CryptoCurrencyUsd, "$", false);
         add("EUR", R.string.CryptoCurrencyEur, null, false);
-        add("RUB", R.string.CryptoCurrencyRub, "₽", true);
         add("GBP", R.string.CryptoCurrencyGbp, null, false);
         add("KZT", R.string.CryptoCurrencyKzt, "₸", true);
         add("TRY", R.string.CryptoCurrencyTry, "₺", true);
@@ -62,6 +61,16 @@ public class PillCurrencies {
 
     public static String normalize(String code) {
         return code == null ? "" : code.trim().toUpperCase(Locale.ROOT);
+    }
+
+    public static boolean isTargetCurrency(String code) {
+        String normalized = normalize(code);
+        for (String candidate : TARGET_CURRENCIES) {
+            if (candidate.equalsIgnoreCase(normalized)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static String[] getTargetCurrencies(String excludeCode) {

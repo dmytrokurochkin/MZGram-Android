@@ -729,8 +729,8 @@ public class SharedConfig {
             mapPreviewType = preferences.getInt("mapPreviewType", 2);
             searchEngineType = preferences.getInt("searchEngineType", 0);
             if (!preferences.getBoolean("mzNoYandex", false)) {
-                // Yandex map previews and search are gone: Yandex (3) becomes Telegram previews,
-                // the search list lost Yandex at index 5, so Yandex moves to Google and Startpage moves up.
+                // A removed map preview and search provider: map type 3 becomes Telegram previews,
+                // the search list lost index 5, so it moves to Google and Startpage moves up.
                 if (mapPreviewType == 3) {
                     mapPreviewType = 0;
                 }

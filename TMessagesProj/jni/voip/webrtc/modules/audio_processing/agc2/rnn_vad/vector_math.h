@@ -44,7 +44,7 @@ class VectorMath {
                    rtc::ArrayView<const float> y) const {
     RTC_DCHECK_EQ(x.size(), y.size());
 #if defined(WEBRTC_ARCH_X86_FAMILY)
-    // TODO(@dkaraush): compile with avx support
+    // TODO: compile with avx support
     /*if (cpu_features_.avx2) {
       return DotProductAvx2(x, y);
     } else */if (cpu_features_.sse2) {

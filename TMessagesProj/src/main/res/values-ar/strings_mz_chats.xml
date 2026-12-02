@@ -144,7 +144,7 @@
     <string name="MZChatsInlineMath">نتائج الحساب المضمّنة</string>
     <string name="MZChatsInlineMathInfo">اكتب تعبيرًا ثم «=» لرؤية النتيجة، واضغط المسافة لإدراجها.</string>
     <string name="MZChatsInlineMathCurrency">العملات عبر @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">تُحوَّل العملات الشائعة على الجهاز بأسعار Coinbase. أما التعبيرات التي تحتوي على عملات أخرى، مثل «10 sek to rub =»، فتُرسل إلى @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrencyInfo">تُحوَّل العملات الشائعة على الجهاز بأسعار Coinbase. أما التعبيرات التي تحتوي على عملات أخرى، مثل «10 sek to isk =»، فتُرسل إلى @calcmulabot.</string>
     <string name="MZInlineRatesTitle">أسعار الصرف</string>
     <string name="MZInlineRatesText">لتحويل العملات، يحمّل MZGram أسعار الصرف من Coinbase (api.coinbase.com) مرة واحدة كل 5 دقائق على الأكثر. ترى Coinbase عنوان IP الخاص بك، ولا يُرسل إليها ما تكتبه.</string>
     <string name="MZInlineRatesAllow">سماح</string>

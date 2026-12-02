@@ -98,7 +98,7 @@ public class SearchEngine {
     public static ArrayList<SearchEngine> getSearchEngines() {
         if (searchEngines == null) {
             searchEngines = new ArrayList<>();
-            // Numbers may have gaps: MZGram dropped SearchEngine6 (Yandex), so look a little further than the first gap
+            // Numbers may have gaps: MZGram dropped SearchEngine6, so look a little further than the first gap
             for (int i = 1; i <= 16; ++i) {
                 final String name =               nullable(getString("SearchEngine" + i + "Name"));
                 if (name == null) continue;
@@ -112,7 +112,7 @@ public class SearchEngine {
         return searchEngines;
     }
 
-    /** MZGram does not offer Yandex. */
+    /** Search engines MZGram does not offer. */
     private static boolean isRemovedEngine(String name, String searchUrl) {
         final String n = name.toLowerCase(java.util.Locale.ROOT);
         final String u = searchUrl == null ? "" : searchUrl.toLowerCase(java.util.Locale.ROOT);

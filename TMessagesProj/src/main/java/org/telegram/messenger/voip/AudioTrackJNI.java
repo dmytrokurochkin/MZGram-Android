@@ -6,10 +6,6 @@ import android.media.AudioTrack;
 
 import java.nio.ByteBuffer;
 
-/**
- * Created by grishka on 20.12.16.
- */
-
 public class AudioTrackJNI {
 	private AudioTrack audioTrack;
 	private byte[] buffer = new byte[960 * 2];

@@ -1831,7 +1831,7 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
                                     mediaEntity.entities.add(tlentity);
 
                                     if (document != null) {
-                                        long duration = 5000; // TODO(dkaraush)
+                                        long duration = 5000; // TODO
                                         if (duration != 0) {
                                             BigInteger x = BigInteger.valueOf(duration);
                                             lcm = lcm.multiply(x).divide(lcm.gcd(x));

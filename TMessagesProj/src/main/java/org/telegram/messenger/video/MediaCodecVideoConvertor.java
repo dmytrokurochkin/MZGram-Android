@@ -1502,7 +1502,7 @@ public class MediaCodecVideoConvertor {
             shaderCode = AndroidUtilities.readRes(R.raw.hdr2sdr_pq);
         }
 
-        // TODO(@dkaraush): use minlum/maxlum
+        // TODO: use minlum/maxlum
         return shaderCode + "\n" +
                 "varying vec2 vTextureCoord;\n" +
                 "const float offsetX = " + offsetXStr + ";\n" +

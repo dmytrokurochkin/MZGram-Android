@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 01.04.17.
-//
-
 #ifndef LIBTGVOIP_RESAMPLER_H
 #define LIBTGVOIP_RESAMPLER_H
 

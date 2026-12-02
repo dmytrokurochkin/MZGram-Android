@@ -97,32 +97,6 @@ public class MrzRecognizer {
 				}
 
 				return res;
-			} else if (code.valueFormat == Barcode.TEXT && code.format == Barcode.PDF417) { // Russian driver licenses (new-ish ones) use a non-very-much-documented format
-				// base64(number|issue date|expiry date|last name|first name|middle/father name|birth date|categories|???|???)
-				// all dates are YYYYMMDD, names are capital cyrillic letters in Windows-1251, categories are comma separated
-				if (code.rawValue.matches("^[A-Za-z0-9=]+$")) {
-					try {
-						byte[] _data = Base64.decode(code.rawValue, 0);
-						String[] data = new String(_data, "windows-1251").split("\\|");
-						if (data.length >= 10) {
-							Result res = new Result();
-							res.type = Result.TYPE_DRIVER_LICENSE;
-							res.nationality = res.issuingCountry = "RU";
-							res.number = data[0];
-							res.expiryYear = Integer.parseInt(data[2].substring(0, 4));
-							res.expiryMonth = Integer.parseInt(data[2].substring(4, 6));
-							res.expiryDay = Integer.parseInt(data[2].substring(6));
-							res.lastName = capitalize(cyrillicToLatin(data[3]));
-							res.firstName = capitalize(cyrillicToLatin(data[4]));
-							res.middleName = capitalize(cyrillicToLatin(data[5]));
-							res.birthYear = Integer.parseInt(data[6].substring(0, 4));
-							res.birthMonth = Integer.parseInt(data[6].substring(4, 6));
-							res.birthDay = Integer.parseInt(data[6].substring(6));
-							return res;
-						}
-					} catch (Exception ignore) {
-					}
-				}
 			}
 		}*/
 		return null;
@@ -282,20 +256,8 @@ public class MrzRecognizer {
 						parseExpiryDate(expiryDate, result);
 					}
 
-					// Russian internal passports use transliteration for the name and have a number one digit longer than fits into the standard MRZ format
-					if ("RUS".equals(result.issuingCountry) && mrzLines[0].charAt(1) == 'N') {
-						result.type = Result.TYPE_INTERNAL_PASSPORT;
-						String[] names = result.firstName.split(" ");
-						result.firstName = cyrillicToLatin(russianPassportTranslit(names[0]));
-						if (names.length > 1)
-							result.middleName = cyrillicToLatin(russianPassportTranslit(names[1]));
-						result.lastName = cyrillicToLatin(russianPassportTranslit(result.lastName));
-						if (result.number != null)
-							result.number = result.number.substring(0, 3) + mrzLines[1].charAt(28) + result.number.substring(3);
-					} else {
-						result.firstName = result.firstName.replace('8', 'B');
-						result.lastName = result.lastName.replace('8', 'B');
-					}
+					result.firstName = result.firstName.replace('8', 'B');
+					result.lastName = result.lastName.replace('8', 'B');
 					result.lastName = capitalize(result.lastName);
 					result.firstName = capitalize(result.firstName);
 					result.middleName = capitalize(result.middleName);
@@ -455,27 +417,6 @@ public class MrzRecognizer {
 			default:
 				return Result.GENDER_UNKNOWN;
 		}
-	}
-
-	private static String russianPassportTranslit(String s) {
-		final String cyrillic = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-		final String latin = "ABVGDE2JZIQKLMNOPRSTUFHC34WXY9678";
-		char[] chars = s.toCharArray();
-		for (int i = 0; i < chars.length; i++) {
-			int idx = latin.indexOf(chars[i]);
-			if (idx != -1)
-				chars[i] = cyrillic.charAt(idx);
-		}
-		return new String(chars);
-	}
-
-	private static String cyrillicToLatin(String s) {
-		final String alphabet = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-		final String[] replacements = {"A", "B", "V", "G", "D", "E", "E", "ZH", "Z", "I", "I", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "F", "KH", "TS", "CH", "SH", "SHCH", "IE", "Y", "", "E", "IU", "IA"};
-		for (int i = 0; i < replacements.length; i++) {
-			s = s.replace(alphabet.substring(i, i + 1), replacements[i]);
-		}
-		return s;
 	}
 
 	private static int getNumber(char c) {

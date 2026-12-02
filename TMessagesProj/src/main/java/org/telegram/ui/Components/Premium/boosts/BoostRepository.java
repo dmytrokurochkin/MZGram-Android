@@ -531,6 +531,9 @@ public class BoostRepository {
 
                 for (int i = 0; i < help_countriesList.countries.size(); i++) {
                     TLRPC.TL_help_country country = help_countriesList.countries.get(i);
+                    if (org.mzgram.utils.MZCountries.isHidden(country.iso2)) {
+                        continue;
+                    }
                     final boolean isFragment = country.iso2.equalsIgnoreCase("FT");
                     if (country.name != null) {
                         country.default_name = country.name;
@@ -581,6 +584,9 @@ public class BoostRepository {
 
                 for (int i = 0; i < help_countriesList.countries.size(); i++) {
                     TLRPC.TL_help_country country = help_countriesList.countries.get(i);
+                    if (org.mzgram.utils.MZCountries.isHidden(country.iso2)) {
+                        continue;
+                    }
                     if (country.name != null) {
                         country.default_name = country.name;
                     }

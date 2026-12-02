@@ -2705,6 +2705,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         TLRPC.TL_help_countriesList help_countriesList = (TLRPC.TL_help_countriesList) response;
                         for (int i = 0; i < help_countriesList.countries.size(); i++) {
                             TLRPC.TL_help_country c = help_countriesList.countries.get(i);
+                            if (org.mzgram.utils.MZCountries.isHidden(c.iso2)) {
+                                continue;
+                            }
                             for (int k = 0; k < c.country_codes.size(); k++) {
                                 TLRPC.TL_help_countryCode countryCode = c.country_codes.get(k);
                                 if (countryCode != null) {

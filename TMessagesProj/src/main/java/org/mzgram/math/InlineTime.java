@@ -23,7 +23,7 @@ final class InlineTime {
     private static final Set<String> NOW_WORDS = new HashSet<>(Arrays.asList("сейчас", "зараз", "now"));
     private static final Set<String> MERIDIEMS = new HashSet<>(Arrays.asList("am", "pm", "a.m.", "p.m."));
     private static final Pattern TIME = Pattern.compile("^(\\d{1,2})(?:[:.](\\d{2}))?(am|pm|a\\.m\\.|p\\.m\\.)?$");
-    private static final Pattern OFFSET = Pattern.compile("^(utc|gmt|msk|мск) ?([+-]) ?(\\d{1,2})(?::?(\\d{2}))?$");
+    private static final Pattern OFFSET = Pattern.compile("^(utc|gmt) ?([+-]) ?(\\d{1,2})(?::?(\\d{2}))?$");
     private static final Map<String, String> ZONES = new HashMap<>();
 
     private static void add(String zone, String... names) {
@@ -36,18 +36,6 @@ final class InlineTime {
         add("UTC", "utc");
         add("GMT", "gmt");
         add("Europe/Kyiv", "киев", "киеве", "київ", "києві", "kyiv", "kiev", "харьков", "харькове", "харків", "харкові", "kharkiv", "одесса", "одессе", "одеса", "одесі", "odesa", "львов", "львове", "львів", "львові", "lviv", "днепр", "днепре", "дніпро", "дніпрі", "dnipro");
-        add("Europe/Moscow", "msk", "мск", "москва", "москве", "moscow", "питер", "питере", "спб", "петербург", "петербурге", "санкт-петербург", "санкт-петербурге", "st petersburg", "saint petersburg");
-        add("Europe/Kaliningrad", "калининград", "калининграде", "kaliningrad");
-        add("Europe/Samara", "самара", "самаре", "samara");
-        add("Asia/Yekaterinburg", "екб", "екатеринбург", "екатеринбурге", "yekaterinburg");
-        add("Asia/Omsk", "омск", "омске", "omsk");
-        add("Asia/Novosibirsk", "нск", "новосибирск", "новосибирске", "novosibirsk");
-        add("Asia/Krasnoyarsk", "красноярск", "красноярске", "krasnoyarsk");
-        add("Asia/Irkutsk", "иркутск", "иркутске", "irkutsk");
-        add("Asia/Yakutsk", "якутск", "якутске", "yakutsk");
-        add("Asia/Vladivostok", "владивосток", "владивостоке", "vladivostok");
-        add("Asia/Magadan", "магадан", "магадане", "magadan");
-        add("Asia/Kamchatka", "камчатка", "камчатке", "kamchatka");
         add("Europe/Minsk", "минск", "минске", "мінск", "minsk");
         add("Asia/Almaty", "алматы", "almaty", "астана", "астане", "astana");
         add("Asia/Tashkent", "ташкент", "ташкенте", "tashkent");
@@ -124,13 +112,12 @@ final class InlineTime {
         if (!matcher.matches()) {
             return null;
         }
-        boolean moscow = "msk".equals(matcher.group(1)) || "мск".equals(matcher.group(1));
         int hours = Integer.parseInt(matcher.group(3));
         int minutes = matcher.group(4) == null ? 0 : Integer.parseInt(matcher.group(4));
         if (hours > 18 || minutes > 59) {
             return null;
         }
-        int total = (moscow ? 180 : 0) + ("-".equals(matcher.group(2)) ? -1 : 1) * (hours * 60 + minutes);
+        int total = ("-".equals(matcher.group(2)) ? -1 : 1) * (hours * 60 + minutes);
         try {
             return ZoneOffset.ofTotalSeconds(total * 60);
         } catch (DateTimeException e) {

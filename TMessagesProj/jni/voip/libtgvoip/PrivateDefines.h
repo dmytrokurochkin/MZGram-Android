@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 20.04.2018.
-//
-
 #ifndef TGVOIP_PRIVATEDEFINES_H
 #define TGVOIP_PRIVATEDEFINES_H
 

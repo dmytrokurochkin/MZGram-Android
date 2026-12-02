@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 29.03.17.
-//
-
 #ifndef LIBTGVOIP_NETWORKSOCKET_H
 #define LIBTGVOIP_NETWORKSOCKET_H
 

@@ -1702,7 +1702,7 @@ public class AlertsCreator {
     public static AlertDialog showSecretLocationAlert(Context context, int currentAccount, final Runnable onSelectRunnable, boolean inChat, Theme.ResourcesProvider resourcesProvider) {
         ArrayList<String> arrayList = new ArrayList<>();
         ArrayList<Integer> types = new ArrayList<>();
-        int providers = 1; // MessagesController.getInstance(currentAccount).availableMapProviders; Yandex (4) is not offered
+        int providers = 1; // MessagesController.getInstance(currentAccount).availableMapProviders; provider 4 is not offered
         if ((providers & 1) != 0) {
             arrayList.add(LocaleController.getString(R.string.MapPreviewProviderTelegram));
             types.add(0);

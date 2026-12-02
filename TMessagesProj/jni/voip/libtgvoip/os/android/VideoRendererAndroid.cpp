@@ -1,7 +1,3 @@
-//
-// Created by Grishka on 12.08.2018.
-//
-
 #include "VideoRendererAndroid.h"
 #include "JNIUtilities.h"
 #include "../../PrivateDefines.h"

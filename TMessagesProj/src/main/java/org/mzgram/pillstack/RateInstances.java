@@ -17,7 +17,7 @@ public final class RateInstances {
     public static final int MAX_COUNT = 12;
 
     public static final String[] BASE_CURRENCIES = {
-            "USD", "EUR", "RUB", "GBP", "KZT", "TRY", "UAH", "PLN", "AED", "CNY",
+            "USD", "EUR", "GBP", "KZT", "TRY", "UAH", "PLN", "AED", "CNY",
             "JPY", "BYN", "ILS", "CZK", "INR", "TON", "BTC", "ETH", "SOL", "XAU"
     };
 
@@ -77,6 +77,12 @@ public final class RateInstances {
             if (from.isEmpty() || to.isEmpty()) {
                 continue;
             }
+            if (!isBaseCurrency(from)) {
+                from = defaultBase();
+            }
+            if (!PillCurrencies.isTargetCurrency(to)) {
+                to = PillCurrencies.AUTO;
+            }
             INSTANCES.put(id, new Instance(id, from, to));
         }
     }
@@ -90,6 +96,15 @@ public final class RateInstances {
             builder.append(instance.id).append(':').append(instance.from).append('>').append(instance.to);
         }
         PillStackConfig.rateInstancesRaw.setConfigString(builder.toString());
+    }
+
+    private static boolean isBaseCurrency(String code) {
+        for (String candidate : BASE_CURRENCIES) {
+            if (candidate.equals(code)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static String normalizeBase(String code) {

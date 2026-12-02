@@ -5904,7 +5904,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         final int height = emptyView.getMeasuredHeight() > 0 ? emptyView.getMeasuredHeight() : getMeasuredHeight();
         final int paddingTop = emptyView.getPaddingTop();
         final int paddingBottom = emptyView.getPaddingBottom();
-        final int top = pagesTabsTop + dp(48 + 6) + topLayoutPadding + getStoriesTabsPadding(type) + (type == TAB_ARCHIVED_STORIES ? dp(64) : 0);
+        // (the archived hint above the list is drawn only over stories, so an empty page has no room for it)
+        final int top = pagesTabsTop + dp(48 + 6) + topLayoutPadding + getStoriesTabsPadding(type);
         // the page below visibleHeight is off screen; the button stays at the bottom of the screen
         final int screenBottom = visibleHeight > 0 ? Math.min(height, visibleHeight) : height;
         final int buttonSpace = isSelf() && type != TAB_ARCHIVED_STORIES ? dp(60) : 0;

@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Крупное</string>
     <string name="MZPlayerTitleBelow">Под обложкой</string>
     <string name="MZPlayerTitleAboveCover">Над обложкой</string>
-    <string name="MZPlayerShowLike">Кнопка «Добавить в профиль»</string>
+    <string name="MZPlayerShowLike">Кнопка «В профиль»</string>
     <string name="MZPlayerShowSource">Откуда играет</string>
     <string name="MZPlayerBlockProgress">Прогресс</string>
     <string name="MZPlayerBlockControls">Кнопки управления</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Действия</string>
     <string name="MZPlayerDragToReorder">Перетащите, чтобы изменить порядок</string>
     <string name="MZPlayerUpNext">Далее: %1$s</string>
-    <string name="MZPlayerAddToProfile">Добавить в профиль</string>
+    <string name="MZPlayerAddToProfile">В профиль</string>
     <string name="MZPlayerInProfile">В профиле</string>
     <string name="MZPlayerBackToPlayer">Вернуться к плееру</string>
 </resources>

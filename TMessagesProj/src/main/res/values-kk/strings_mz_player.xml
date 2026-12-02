@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Үлкен</string>
     <string name="MZPlayerTitleBelow">Мұқаба астында</string>
     <string name="MZPlayerTitleAboveCover">Мұқаба үстінде</string>
-    <string name="MZPlayerShowLike">«Профильге қосу» түймесі</string>
+    <string name="MZPlayerShowLike">«Профильге» түймесі</string>
     <string name="MZPlayerShowSource">Қайдан ойнатылуда</string>
     <string name="MZPlayerBlockProgress">Прогресс жолағы</string>
     <string name="MZPlayerBlockControls">Ойнатуды басқару</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Әрекеттер</string>
     <string name="MZPlayerDragToReorder">Ретін өзгерту үшін сүйреңіз</string>
     <string name="MZPlayerUpNext">Келесі: %1$s</string>
-    <string name="MZPlayerAddToProfile">Профильге қосу</string>
+    <string name="MZPlayerAddToProfile">Профильге</string>
     <string name="MZPlayerInProfile">Профильде</string>
     <string name="MZPlayerBackToPlayer">Ойнатқышқа оралу</string>
 </resources>

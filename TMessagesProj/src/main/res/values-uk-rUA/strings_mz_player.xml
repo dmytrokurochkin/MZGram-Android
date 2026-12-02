@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Великий</string>
     <string name="MZPlayerTitleBelow">Під обкладинкою</string>
     <string name="MZPlayerTitleAboveCover">Над обкладинкою</string>
-    <string name="MZPlayerShowLike">Кнопка «Додати в профіль»</string>
+    <string name="MZPlayerShowLike">Кнопка «У профіль»</string>
     <string name="MZPlayerShowSource">Звідки відтворюється</string>
     <string name="MZPlayerBlockProgress">Смуга прогресу</string>
     <string name="MZPlayerBlockControls">Керування відтворенням</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Дії</string>
     <string name="MZPlayerDragToReorder">Перетягніть, щоб змінити порядок</string>
     <string name="MZPlayerUpNext">Далі: %1$s</string>
-    <string name="MZPlayerAddToProfile">Додати в профіль</string>
+    <string name="MZPlayerAddToProfile">У профіль</string>
     <string name="MZPlayerInProfile">У профілі</string>
     <string name="MZPlayerBackToPlayer">Повернутися до плеєра</string>
 </resources>

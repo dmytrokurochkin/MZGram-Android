@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Büyük</string>
     <string name="MZPlayerTitleBelow">Kapağın altında</string>
     <string name="MZPlayerTitleAboveCover">Kapağın üstünde</string>
-    <string name="MZPlayerShowLike">“Profile ekle” düğmesi</string>
+    <string name="MZPlayerShowLike">“Profile” düğmesi</string>
     <string name="MZPlayerShowSource">Çalınan yer</string>
     <string name="MZPlayerBlockProgress">İlerleme çubuğu</string>
     <string name="MZPlayerBlockControls">Oynatma denetimleri</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Eylemler</string>
     <string name="MZPlayerDragToReorder">Sıralamak için sürükleyin</string>
     <string name="MZPlayerUpNext">Sıradaki: %1$s</string>
-    <string name="MZPlayerAddToProfile">Profile ekle</string>
+    <string name="MZPlayerAddToProfile">Profile</string>
     <string name="MZPlayerInProfile">Profilde</string>
     <string name="MZPlayerBackToPlayer">Oynatıcıya dön</string>
 </resources>

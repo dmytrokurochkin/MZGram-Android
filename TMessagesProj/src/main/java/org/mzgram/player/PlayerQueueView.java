@@ -48,7 +48,7 @@ import java.util.Locale;
 // "now playing" row sits on top.
 public class PlayerQueueView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
-    public static final int PEEK_DP = 56;
+    public static final int PEEK_DP = 48;
     private static final int NOW_DP = 64;
     private static final int HEADER_DP = 64;
 
@@ -106,7 +106,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
         peekRow = new LinearLayout(context);
         peekRow.setOrientation(LinearLayout.HORIZONTAL);
         peekRow.setGravity(Gravity.CENTER_VERTICAL);
-        peekRow.setPadding(dp(24), dp(10), dp(20), 0);
+        peekRow.setPadding(dp(24), dp(8), dp(20), 0);
         ImageView peekIconView = new ImageView(context);
         peekIconView.setScaleType(ImageView.ScaleType.CENTER);
         peekIconView.setImageDrawable(peekIcon);
@@ -395,7 +395,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
         if (full < 1f) {
             handlePaint.setColor(ColorUtils.setAlphaComponent(colors.onSurfaceVariant, (int) (0x73 * (1f - full))));
             float cx = getWidth() / 2f;
-            rect.set(cx - dp(16), dp(8), cx + dp(16), dp(12));
+            rect.set(cx - dp(16), dp(6), cx + dp(16), dp(10));
             canvas.drawRoundRect(rect, dp(2), dp(2), handlePaint);
         }
     }

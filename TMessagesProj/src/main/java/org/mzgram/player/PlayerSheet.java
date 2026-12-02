@@ -8,7 +8,6 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -22,7 +21,6 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.text.TextUtils;
 import android.transition.ChangeBounds;
@@ -102,11 +100,6 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private final LinearLayout titleRow;
     private final TextView titleView;
     private final TextView artistView;
-    private final TextView profileChip;
-    private final GradientDrawable profileChipBg = new GradientDrawable();
-    private final RippleDrawable profileChipRipple;
-    private final PlayerIcon profileAddIcon = PlayerIcon.stroke(PlayerIcon.PLUS, 18);
-    private final PlayerIcon profileDoneIcon = PlayerIcon.stroke(PlayerIcon.CHECK, 18);
     private boolean profileSaved;
     private final LinearLayout lyricsPanel;
     private final CoverImage smallCover;
@@ -124,7 +117,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private final LinearLayout group;
     private final MorphButton speedButton;
     private final MorphButton lyricsButton;
-    private final MorphButton queueButton;
+    private final MorphButton profileButton;
     private final LinearLayout headerCenter;
     private final LinearLayout titles;
     private final CoverScrim coverScrim;
@@ -406,20 +399,6 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setHorizontallyScrolling(false);
         artistView.setEllipsize(TextUtils.TruncateAt.END);
         titles.addView(artistView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
-        // A labelled chip under the artist instead of a bare heart: it says
-        // what it does ("Add to profile") and what happened ("In profile").
-        profileChip = new TextView(context);
-        profileChip.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
-        profileChip.setTypeface(AndroidUtilities.bold());
-        profileChip.setGravity(Gravity.CENTER_VERTICAL);
-        profileChip.setSingleLine(true);
-        profileChip.setPadding(dp(12), 0, dp(16), 0);
-        profileChip.setCompoundDrawablePadding(dp(8));
-        profileChipBg.setCornerRadius(dp(18));
-        profileChipRipple = new RippleDrawable(ColorStateList.valueOf(0x1f000000), profileChipBg, null);
-        profileChip.setBackground(profileChipRipple);
-        profileChip.setOnClickListener(v -> toggleProfile());
-        titles.addView(profileChip, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 36, 0, 12, 0, 0));
         titleRow.addView(titles, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f));
         layout.addView(titleRow);
 
@@ -557,11 +536,14 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         lyricsButton.setRadius(dp(8), false);
         lyricsButton.setOnClickListener(v -> setLyricsMode(!lyricsMode, true));
         group.addView(lyricsButton, LayoutHelper.createLinear(0, 52, 1f, 4, 0, 4, 0));
-        queueButton = new MorphButton(context, PlayerIcon.stroke(PlayerIcon.QUEUE, 20));
-        queueButton.setText(getString(R.string.MZPlayerQueue));
-        queueButton.setRadius(dp(8), dp(26), false);
-        queueButton.setOnClickListener(v -> openQueue());
-        group.addView(queueButton, LayoutHelper.createLinear(0, 52, 1f));
+        // Adding the track to the profile is a labelled button in the row,
+        // + turns into a check and the button fills once it is there.
+        profileButton = new MorphButton(context, PlayerIcon.stroke(PlayerIcon.PLUS, 20));
+        profileButton.setAltIcon(PlayerIcon.stroke(PlayerIcon.CHECK, 20));
+        profileButton.setText(getString(R.string.MZPlayerAddToProfile));
+        profileButton.setRadius(dp(8), dp(26), false);
+        profileButton.setOnClickListener(v -> toggleProfile());
+        group.addView(profileButton, LayoutHelper.createLinear(0, 52, 1f));
         layout.addView(group);
 
         bubble = new TextView(context);
@@ -1288,7 +1270,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     private void updateLike(boolean animated) {
         MessageObject mo = current;
         boolean visible = PlayerStyle.showLike() && mo != null && mo.getDocument() != null && !PlayerActions.noForwards(mo);
-        profileChip.setVisibility(visible ? View.VISIBLE : View.GONE);
+        setProfileVisible(visible);
         if (!visible) {
             return;
         }
@@ -1296,28 +1278,21 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         setProfileSaved(saved, animated && saved != profileSaved);
     }
 
-    private void setProfileSaved(boolean saved, boolean animated) {
-        profileSaved = saved;
-        profileChip.setText(getString(saved ? R.string.MZPlayerInProfile : R.string.MZPlayerAddToProfile));
-        profileChip.setCompoundDrawablesWithIntrinsicBounds(saved ? profileDoneIcon : profileAddIcon, null, null, null);
-        profileChip.setContentDescription(getString(saved ? R.string.ProfilePlaylistRemoveFromProfile : R.string.AudioSaveToMyProfile));
-        applyProfileChipColors();
-        if (animated) {
-            profileChip.animate().cancel();
-            profileChip.setScaleX(0.9f);
-            profileChip.setScaleY(0.9f);
-            profileChip.animate().scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(EMPHASIZED).start();
+    private void setProfileVisible(boolean visible) {
+        int value = visible ? View.VISIBLE : View.GONE;
+        if (profileButton.getVisibility() != value) {
+            profileButton.setVisibility(value);
+            applyActionRadii(false);
         }
     }
 
-    private void applyProfileChipColors() {
-        PlayerColors c = colors;
-        int fg = profileSaved ? c.onPrimaryContainer : c.onSurface;
-        profileChipBg.setColor(profileSaved ? c.primaryContainer : ColorUtils.setAlphaComponent(c.onSurface, 0x1f));
-        profileChipRipple.setColor(ColorStateList.valueOf(c.ripple()));
-        profileChip.setTextColor(fg);
-        profileAddIcon.setColor(fg);
-        profileDoneIcon.setColor(fg);
+    private void setProfileSaved(boolean saved, boolean animated) {
+        profileSaved = saved;
+        profileButton.setAlt(saved, animated);
+        profileButton.setActive(saved, animated);
+        profileButton.setText(islandActions ? null : getString(saved ? R.string.MZPlayerInProfile : R.string.MZPlayerAddToProfile));
+        profileButton.setContentDescription(getString(saved ? R.string.ProfilePlaylistRemoveFromProfile : R.string.AudioSaveToMyProfile));
+        applyActionRadii(animated);
     }
 
     private void toggleProfile() {
@@ -1326,7 +1301,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             return;
         }
         boolean save = !PlayerActions.isSavedToProfile(mo);
-        profileChip.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        profileButton.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
         setProfileSaved(save, true);
         PlayerActions.saveToProfile(mo, save, error -> {
             Theme.ResourcesProvider rp = colors.provider(resourcesProvider);
@@ -1522,7 +1497,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         }
         lyricsMode = value;
         lyricsButton.setActive(value, animated);
-        lyricsButton.setRadius(lyricsRadius(value), animated);
+        applyActionRadii(animated);
         if (value) {
             loadLyrics();
             MessageObject mo = current;
@@ -1969,7 +1944,6 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setTextColor(c.onSurfaceVariant);
         smallTitle.setTextColor(c.onSurface);
         smallArtist.setTextColor(c.onSurfaceVariant);
-        applyProfileChipColors();
         lyricsView.setColors(c);
         sourceView.setTextColor(c.onSurfaceVariant);
         seekBar.setColors(c.primary, c.secondaryContainer);
@@ -2017,7 +1991,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         smallArtist.setText(getString(R.string.MZPlayerPreviewArtist));
         headerLabel.setText(getString(R.string.MZPlayerFromChat));
         headerTitle.setText(getString(R.string.SavedMessages));
-        profileChip.setVisibility(PlayerStyle.showLike() ? View.VISIBLE : View.GONE);
+        setProfileVisible(PlayerStyle.showLike());
         seekBar.setProgress(0.36f);
         timeNow.setText(formatTime(78));
         timeLeft.setText("−" + formatTime(139));
@@ -2251,7 +2225,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, titleSize == 0 ? 15 : titleSize == 2 ? 17 : 16);
         titles.setGravity(PlayerStyle.titleCentered() ? Gravity.CENTER_HORIZONTAL : Gravity.START);
         if (previewMode) {
-            profileChip.setVisibility(PlayerStyle.showLike() ? View.VISIBLE : View.GONE);
+            setProfileVisible(PlayerStyle.showLike());
         } else {
             updateLike(false);
         }
@@ -2283,36 +2257,39 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
     private void applyActionsStyle() {
         islandActions = PlayerStyle.actionsIsland();
-        setActionParams(speedButton, 0);
-        setActionParams(lyricsButton, 4);
-        setActionParams(queueButton, 0);
+        setActionParams(speedButton, 0, 0.8f);
+        setActionParams(lyricsButton, 4, 1f);
+        setActionParams(profileButton, 0, 1.2f);
         group.setGravity(Gravity.CENTER_VERTICAL);
         group.setPadding(islandActions ? dp(6) : 0, 0, islandActions ? dp(6) : 0, 0);
         group.setBackground(islandActions ? islandBackground : null);
         group.setElevation(islandActions ? dp(2) : 0);
         lyricsButton.setText(islandActions ? null : getString(R.string.MZPlayerLyrics));
-        queueButton.setText(islandActions ? null : getString(R.string.MZPlayerQueue));
         lyricsButton.setContentDescription(getString(R.string.MZPlayerLyrics));
-        queueButton.setContentDescription(getString(R.string.MZPlayerQueue));
-        speedButton.setRadius(dp(26), dp(islandActions ? 26 : 8), false);
-        queueButton.setRadius(dp(islandActions ? 26 : 8), dp(26), false);
-        lyricsButton.setRadius(lyricsRadius(lyricsMode), false);
+        setProfileSaved(profileSaved, false);
         updateSpeed();
         bindActionColors(colors);
     }
 
-    private void setActionParams(MorphButton button, int marginDp) {
+    private void setActionParams(MorphButton button, int marginDp, float weight) {
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) button.getLayoutParams();
         lp.width = islandActions ? dp(44) : 0;
         lp.height = dp(islandActions ? 44 : 52);
-        lp.weight = islandActions ? 0f : 1f;
+        lp.weight = islandActions ? 0f : weight;
         lp.leftMargin = dp(marginDp);
         lp.rightMargin = dp(marginDp);
         button.setLayoutParams(lp);
     }
 
-    private float lyricsRadius(boolean active) {
-        return dp(islandActions || active ? 26 : 8);
+    // A connected button group: the outer ends are round, the inner corners
+    // nearly square, and a selected button turns into a pill.
+    private void applyActionRadii(boolean animated) {
+        float outer = dp(26);
+        float inner = dp(islandActions ? 26 : 8);
+        boolean profile = profileButton.getVisibility() == View.VISIBLE;
+        speedButton.setRadius(outer, inner, animated);
+        lyricsButton.setRadius(lyricsMode ? outer : inner, lyricsMode || !profile ? outer : inner, animated);
+        profileButton.setRadius(profileSaved ? outer : inner, outer, animated);
     }
 
     private void bindActionColors(PlayerColors c) {
@@ -2322,7 +2299,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         speedButton.setColors(background, c.onSurface, background, c.onSurface);
         speedButton.setBadgeColors(c.primary, c.onPrimary);
         lyricsButton.setColors(background, c.onSurface, c.primary, c.onPrimary);
-        queueButton.setColors(background, c.onSurface, background, c.onSurface);
+        profileButton.setColors(background, c.onSurface, c.primaryContainer, c.onPrimaryContainer);
     }
 
     private void updateSpin() {
@@ -2682,6 +2659,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         boolean queueDragging;
         private VelocityTracker queueVelocity;
         private final RectF queueFadeRect = new RectF();
+        private final Paint queueShadePaint = new Paint();
+        private LinearGradient queueShade;
+        private int queueShadeKey;
 
         PlayerLayout(Context context) {
             super(context);
@@ -2692,7 +2672,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
         @Override
         protected int getChildDrawingOrder(int childCount, int drawingPosition) {
-            if (coverStyle == PlayerStyle.COVER_CARD || coverStyle == PlayerStyle.COVER_DISC) {
+            boolean coverFirst = coverStyle == PlayerStyle.COVER_FULL || coverStyle == PlayerStyle.COVER_WIDE
+                    || coverStyle == PlayerStyle.COVER_CARD && queueView != null && queueExpansion > 0f;
+            if (!coverFirst) {
                 return drawingPosition;
             }
             int coverIndex = indexOfChild(cover);
@@ -2914,7 +2896,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 computeLandscape(width, height, headerBottom, bottom);
                 return;
             }
-            int bottomY = height - bottom - (queueView != null ? dp(PlayerQueueView.PEEK_DP + 12) : dp(28));
+            int bottomY = height - bottom - (queueView != null ? dp(PlayerQueueView.PEEK_DP + 4) : dp(28));
             int lower = lowerHeight();
             int style = coverStyle;
             if (style == PlayerStyle.COVER_FULL) {
@@ -3110,13 +3092,17 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             group.offsetTopAndBottom(dy);
         }
 
-        // While the queue opens the cover slides up, shrinks a little and
-        // fades out, so the title and buttons rising over it stay readable.
-        // A cover behind the whole player (full, wide) only fades.
+        // While the queue opens the cover becomes a dimmed backdrop behind the
+        // header, the title and the buttons: a card grows past the screen
+        // edges, a full or wide cover stays where it is. A disc slides up and
+        // fades out instead.
         @Override
         protected boolean drawChild(@NonNull Canvas canvas, View child, long drawingTime) {
-            if ((child == cover || child == coverScrim) && queueView != null && queueExpansion > 0f) {
-                float f = Math.min(1f, queueExpansion);
+            if (child != cover || queueView == null || queueExpansion <= 0f) {
+                return super.drawChild(canvas, child, drawingTime);
+            }
+            float f = Math.min(1f, queueExpansion);
+            if (coverStyle == PlayerStyle.COVER_DISC) {
                 int alpha = Math.round(255 * Math.max(0f, 1f - f * 1.5f));
                 if (alpha <= 0) {
                     return false;
@@ -3124,19 +3110,70 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 float tx = child.getTranslationX();
                 float ty = child.getTranslationY();
                 queueFadeRect.set(child.getLeft() + tx, child.getTop() + ty, child.getRight() + tx, child.getBottom() + ty);
-                boolean moves = child == cover && coverStyle != PlayerStyle.COVER_FULL && coverStyle != PlayerStyle.COVER_WIDE;
                 int count = canvas.save();
-                if (moves) {
-                    float scale = 1f - 0.12f * f;
-                    canvas.translate(0, -dp(40) * f);
-                    canvas.scale(scale, scale, queueFadeRect.centerX(), queueFadeRect.top);
-                }
+                float scale = 1f - 0.12f * f;
+                canvas.translate(0, -dp(40) * f);
+                canvas.scale(scale, scale, queueFadeRect.centerX(), queueFadeRect.top);
                 canvas.saveLayerAlpha(queueFadeRect, alpha);
                 boolean result = super.drawChild(canvas, child, drawingTime);
                 canvas.restoreToCount(count);
                 return result;
             }
-            return super.drawChild(canvas, child, drawingTime);
+            if (queueExpansion >= 2f) {
+                return false;
+            }
+            int bottom = Math.round(queueView.getTranslationY()) + dp(28);
+            int count = canvas.save();
+            canvas.clipRect(0, 0, getWidth(), bottom);
+            if (coverStyle == PlayerStyle.COVER_CARD) {
+                moveCoverToBackdrop(canvas, child, f);
+            }
+            boolean result = super.drawChild(canvas, child, drawingTime);
+            canvas.restoreToCount(count);
+            drawQueueShade(canvas, f, bottom);
+            return result;
+        }
+
+        // Maps the card onto a square wider and taller than the space above
+        // the queue, so its rounded corners stay outside the visible part.
+        private void moveCoverToBackdrop(Canvas canvas, View child, float f) {
+            int childW = child.getWidth();
+            float sx = child.getScaleX();
+            float sy = child.getScaleY();
+            float vw = childW * sx;
+            if (childW <= 0 || vw < 1f) {
+                return;
+            }
+            float vx = child.getLeft() + child.getTranslationX() + child.getPivotX() * (1f - sx);
+            float vy = child.getTop() + child.getTranslationY() + child.getPivotY() * (1f - sy);
+            float k = Math.min(0.2f, 0.32f * cover.getRadius() / childW);
+            int w = getWidth();
+            float target = Math.max(w / (1f - 2f * k), (queueHalfTop + dp(28)) / (1f - 2f * k));
+            float size = vw + (target - vw) * f;
+            float left = vx + ((w - target) / 2f - vx) * f;
+            float top = vy + (-k * target - vy) * f;
+            float s = size / vw;
+            canvas.translate(left, top);
+            canvas.scale(s, s);
+            canvas.translate(-vx, -vy);
+        }
+
+        // Light at the top, solid where the queue begins, so the header and
+        // the buttons over the cover stay readable.
+        private void drawQueueShade(Canvas canvas, float f, int bottom) {
+            int h = Math.max(1, queueHalfTop + dp(28));
+            int surface = colors.surface;
+            int key = surface * 31 + h;
+            if (queueShade == null || queueShadeKey != key) {
+                queueShadeKey = key;
+                queueShade = new LinearGradient(0, 0, 0, h,
+                        new int[]{ColorUtils.setAlphaComponent(surface, 0x80), ColorUtils.setAlphaComponent(surface, 0xad),
+                                ColorUtils.setAlphaComponent(surface, 0xe6), ColorUtils.setAlphaComponent(surface, 0xff)},
+                        new float[]{0f, 0.4f, 0.8f, 1f}, Shader.TileMode.CLAMP);
+            }
+            queueShadePaint.setShader(queueShade);
+            queueShadePaint.setAlpha(Math.round(255 * f));
+            canvas.drawRect(0, 0, getWidth(), bottom, queueShadePaint);
         }
 
         private boolean queueTouchStarts(float x, float y) {

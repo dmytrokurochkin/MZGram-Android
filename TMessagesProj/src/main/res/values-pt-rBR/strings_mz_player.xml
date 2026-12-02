@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Grande</string>
     <string name="MZPlayerTitleBelow">Abaixo da capa</string>
     <string name="MZPlayerTitleAboveCover">Acima da capa</string>
-    <string name="MZPlayerShowLike">Botão “Adicionar ao perfil”</string>
+    <string name="MZPlayerShowLike">Botão “Ao perfil”</string>
     <string name="MZPlayerShowSource">Tocando de</string>
     <string name="MZPlayerBlockProgress">Barra de progresso</string>
     <string name="MZPlayerBlockControls">Controles de reprodução</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Ações</string>
     <string name="MZPlayerDragToReorder">Arraste para reordenar</string>
     <string name="MZPlayerUpNext">A seguir: %1$s</string>
-    <string name="MZPlayerAddToProfile">Adicionar ao perfil</string>
+    <string name="MZPlayerAddToProfile">Ao perfil</string>
     <string name="MZPlayerInProfile">No perfil</string>
     <string name="MZPlayerBackToPlayer">Voltar ao player</string>
 </resources>

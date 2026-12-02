@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">كبير</string>
     <string name="MZPlayerTitleBelow">أسفل الغلاف</string>
     <string name="MZPlayerTitleAboveCover">أعلى الغلاف</string>
-    <string name="MZPlayerShowLike">زر «إضافة إلى الملف الشخصي»</string>
+    <string name="MZPlayerShowLike">زر «إلى الملف»</string>
     <string name="MZPlayerShowSource">يُشغَّل من</string>
     <string name="MZPlayerBlockProgress">شريط التقدم</string>
     <string name="MZPlayerBlockControls">أزرار التحكم</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">الإجراءات</string>
     <string name="MZPlayerDragToReorder">اسحب لإعادة الترتيب</string>
     <string name="MZPlayerUpNext">التالي: %1$s</string>
-    <string name="MZPlayerAddToProfile">إضافة إلى الملف الشخصي</string>
-    <string name="MZPlayerInProfile">في الملف الشخصي</string>
+    <string name="MZPlayerAddToProfile">إلى الملف</string>
+    <string name="MZPlayerInProfile">في الملف</string>
     <string name="MZPlayerBackToPlayer">العودة إلى المشغل</string>
 </resources>

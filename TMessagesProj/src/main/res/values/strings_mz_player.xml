@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Large</string>
     <string name="MZPlayerTitleBelow">Below cover</string>
     <string name="MZPlayerTitleAboveCover">Above cover</string>
-    <string name="MZPlayerShowLike">Add to profile button</string>
+    <string name="MZPlayerShowLike">Profile button</string>
     <string name="MZPlayerShowSource">Playing from</string>
     <string name="MZPlayerBlockProgress">Progress bar</string>
     <string name="MZPlayerBlockControls">Playback controls</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Actions</string>
     <string name="MZPlayerDragToReorder">Drag to reorder</string>
     <string name="MZPlayerUpNext">Up next: %1$s</string>
-    <string name="MZPlayerAddToProfile">Add to profile</string>
+    <string name="MZPlayerAddToProfile">To profile</string>
     <string name="MZPlayerInProfile">In profile</string>
     <string name="MZPlayerBackToPlayer">Back to player</string>
 </resources>

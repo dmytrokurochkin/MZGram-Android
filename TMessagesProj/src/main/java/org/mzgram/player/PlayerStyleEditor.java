@@ -129,7 +129,6 @@ public class PlayerStyleEditor extends LinearLayout {
         positionGroup = addSegmented(new String[]{getString(R.string.MZPlayerTitleBelow), getString(R.string.MZPlayerTitleAboveCover)},
                 () -> AppearanceConfig.playerTitleAbove.Bool() ? 1 : 0, value -> AppearanceConfig.playerTitleAbove.setConfigBool(value == 1));
         ChipGroup titleChips = addChips();
-        addChip(titleChips, R.string.MZPlayerShowLike, AppearanceConfig.playerShowLike);
         addChip(titleChips, R.string.MZPlayerShowSource, AppearanceConfig.playerShowSource);
 
         blockCards = new LinearLayout(context);
@@ -157,6 +156,8 @@ public class PlayerStyleEditor extends LinearLayout {
         section = blockCard[PlayerStyle.BLOCK_ACTIONS].body;
         addSegmented(new String[]{getString(R.string.MZPlayerActionsButtons), getString(R.string.MZPlayerActionsIsland)},
                 () -> PlayerStyle.actionsIsland() ? 1 : 0, value -> AppearanceConfig.playerActionsStyle.setConfigInt(value));
+        ChipGroup actionChips = addChips();
+        addChip(actionChips, R.string.MZPlayerShowLike, AppearanceConfig.playerShowLike);
         layoutBlockCards();
 
         section = sections[1];

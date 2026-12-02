@@ -58,7 +58,7 @@
     <string name="MZPlayerSizeLarge">Grand</string>
     <string name="MZPlayerTitleBelow">Sous la pochette</string>
     <string name="MZPlayerTitleAboveCover">Au-dessus de la pochette</string>
-    <string name="MZPlayerShowLike">Bouton « Ajouter au profil »</string>
+    <string name="MZPlayerShowLike">Bouton « Au profil »</string>
     <string name="MZPlayerShowSource">Lecture depuis</string>
     <string name="MZPlayerBlockProgress">Barre de progression</string>
     <string name="MZPlayerBlockControls">Commandes de lecture</string>
@@ -107,7 +107,7 @@
     <string name="MZPlayerBlockActions">Actions</string>
     <string name="MZPlayerDragToReorder">Glissez pour réordonner</string>
     <string name="MZPlayerUpNext">À suivre : %1$s</string>
-    <string name="MZPlayerAddToProfile">Ajouter au profil</string>
-    <string name="MZPlayerInProfile">Dans le profil</string>
+    <string name="MZPlayerAddToProfile">Au profil</string>
+    <string name="MZPlayerInProfile">Ajouté</string>
     <string name="MZPlayerBackToPlayer">Retour au lecteur</string>
 </resources>

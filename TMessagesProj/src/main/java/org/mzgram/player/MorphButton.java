@@ -193,10 +193,19 @@ public class MorphButton extends android.view.View {
 
         float contentWidth = 0;
         int iconSize = icon != null ? icon.getIntrinsicWidth() : 0;
-        if (text != null) {
-            contentWidth = iconSize + dp(8) + textPaint.measureText(text);
+        String label = text;
+        if (label != null) {
+            float room = w - dp(24) - iconSize - dp(8);
+            if (textPaint.measureText(label) > room) {
+                label = TextUtils.ellipsize(label, textPaint, Math.max(0f, room), TextUtils.TruncateAt.END).toString();
+            }
+            if (label.isEmpty()) {
+                label = null;
+            } else {
+                contentWidth = iconSize + dp(8) + textPaint.measureText(label);
+            }
         }
-        float iconCx = text != null ? (w - contentWidth) / 2f + iconSize / 2f : w / 2f;
+        float iconCx = label != null ? (w - contentWidth) / 2f + iconSize / 2f : w / 2f;
         float cy = h / 2f;
         if (altIcon == null) {
             drawIcon(canvas, icon, iconCx, cy, fg, 1f, 1f);
@@ -205,11 +214,11 @@ public class MorphButton extends android.view.View {
             drawIcon(canvas, icon, iconCx, cy, fg, 1f - t, 1f - 0.4f * t);
             drawIcon(canvas, altIcon, iconCx, cy, fg, t, 0.6f + 0.4f * t);
         }
-        if (text != null) {
+        if (label != null) {
             textPaint.setColor(fg);
             float tx = iconCx + iconSize / 2f + dp(8);
             float ty = cy - (textPaint.descent() + textPaint.ascent()) / 2f;
-            canvas.drawText(text, tx, ty, textPaint);
+            canvas.drawText(label, tx, ty, textPaint);
         }
         float b = Math.max(0f, Math.min(1f, badge.value));
         if (b > 0f && badgeText != null) {

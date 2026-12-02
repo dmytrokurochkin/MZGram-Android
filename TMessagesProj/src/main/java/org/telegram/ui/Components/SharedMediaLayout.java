@@ -5893,6 +5893,26 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
     private int lastVisibleHeight;
+
+    // MZGram: the empty stories text sits in the middle of the page below the tabs, between them and the
+    // navigation bar (and the "Add a post" button on your own profile), as it is when the tabs reach the top.
+    private float storiesEmptyOffset(StickerEmptyView emptyView, int type) {
+        if (!pagesFullscreen) {
+            return Math.min(0, -(getMeasuredHeight() - dp(280)) / 2f);
+        }
+        final int height = emptyView.getMeasuredHeight() > 0 ? emptyView.getMeasuredHeight() : getMeasuredHeight();
+        final int paddingTop = emptyView.getPaddingTop();
+        final int paddingBottom = emptyView.getPaddingBottom();
+        final int top = pagesTabsTop + dp(48 + 6) + topLayoutPadding + getStoriesTabsPadding(type) + (type == TAB_ARCHIVED_STORIES ? dp(64) : 0);
+        final int bottom = height - paddingBottom - (isSelf() && type != TAB_ARCHIVED_STORIES ? dp(60) : 0);
+        if (bottom <= top) {
+            return 0;
+        }
+        // StickerEmptyView centres its content between its paddings, then 30dp higher (its bottom margin)
+        final float centred = paddingTop + (height - paddingTop - paddingBottom) / 2f - dp(30);
+        return (top + bottom) / 2f - centred;
+    }
+
     public void setVisibleHeight(int height) {
         lastVisibleHeight = height;
         for (int a = 0; a < mediaPages.length; a++) {
@@ -5901,7 +5921,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (type == TAB_STORIES || type == TAB_ARCHIVED_STORIES || isStoryAlbumPageType(type)) {
                 // MZGram: an empty stories page keeps its text in one place on the page, so it scrolls with the
                 // profile like in other clients instead of sliding to the middle of the part that is on screen
-                t = Math.min(0, -(getMeasuredHeight() - dp(280)) / 2f);
+                t = storiesEmptyOffset(mediaPages[a].emptyView, type);
             } else {
                 t = -(getMeasuredHeight() - Math.max(height, dp(120))) / 2f;
             }

@@ -6569,7 +6569,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         } else {
             buttonsTranslationY = dp(72);
         }
-        animatorBottomButtonVisibility.setValue(buttonsTranslationY <= 0, bottomButtonsContainer.isLaidOut());
+        // MZGram: with no posts the button also waits until the "No posts yet" text has room above it, but shows
+        // at the end of the list anyway
+        final boolean emptyTextFits = sharedMediaLayout == null || sharedMediaLayout.storiesEmptyTextFits()
+            || !listView.canScrollVertically(1);
+        animatorBottomButtonVisibility.setValue(buttonsTranslationY <= 0 && emptyTextFits, bottomButtonsContainer.isLaidOut());
 
         final float factor = animatorBottomButtonVisibility.getFloatValue();
         bottomButtonsContainer.setTranslationY(lerp(dp(60), 0, factor) - tabsMiniPlayerInset);

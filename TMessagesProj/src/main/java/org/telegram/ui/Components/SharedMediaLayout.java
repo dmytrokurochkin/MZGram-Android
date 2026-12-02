@@ -5910,8 +5910,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
     // MZGram: the empty stories text sits in the middle of the part of the page on screen below the tabs,
     // above the bottom bar and the player (and the "Add a post" button on your own profile). With little room
-    // it stays 8dp under the tabs and its end goes under the bottom bar; a fixed distance from the tabs put it
-    // under the button on a half scrolled landscape profile, where the button shows while room is still short.
+    // it stays 8dp under the tabs and its end goes under the bottom bar; on your own profile the Add a post
+    // button waits until the text has room above it (storiesEmptyTextFits).
     private float storiesEmptyOffset(StickerEmptyView emptyView, int type, int visibleHeight) {
         if (!pagesFullscreen) {
             return Math.min(0, -(getMeasuredHeight() - dp(280)) / 2f);
@@ -5919,19 +5919,52 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         final int height = emptyView.getMeasuredHeight() > 0 ? emptyView.getMeasuredHeight() : getMeasuredHeight();
         final int paddingTop = emptyView.getPaddingTop();
         final int paddingBottom = emptyView.getPaddingBottom();
+        final int top = storiesEmptyTop(type);
+        final int bottom = Math.max(storiesEmptyBottom(emptyView, type, visibleHeight), top + storiesEmptyTextHeight(emptyView) + dp(16));
+        // StickerEmptyView centres its content between its paddings, then 30dp higher (its bottom margin)
+        final float centred = paddingTop + (height - paddingTop - paddingBottom) / 2f - dp(30);
+        return (top + bottom) / 2f - centred - storiesEmptyAbove(emptyView);
+    }
+
+    private int storiesEmptyTop(int type) {
         // (the archived hint above the list is drawn only over stories, so an empty page has no room for it)
-        final int top = pagesTabsTop + dp(48 + 6) + topLayoutPadding + getStoriesTabsPadding(type);
+        return pagesTabsTop + dp(48 + 6) + topLayoutPadding + getStoriesTabsPadding(type);
+    }
+
+    // where the empty text's room ends: the Add a post button on your own Posts, else the bottom bar and the player
+    private int storiesEmptyBottom(StickerEmptyView emptyView, int type, int visibleHeight) {
+        final int height = emptyView.getMeasuredHeight() > 0 ? emptyView.getMeasuredHeight() : getMeasuredHeight();
         // the page below visibleHeight is off screen; the button stays at the bottom of the screen
         final int screenBottom = visibleHeight > 0 ? Math.min(height, visibleHeight) : height;
         final int buttonSpace = isSelf() && type != TAB_ARCHIVED_STORIES ? dp(60) : 0;
-        // without the sticker the title's 12dp top margin is empty, so the text is 6dp below the content's middle
-        final int emptyAbove = emptyView.stickerView.getVisibility() == View.GONE ? dp(6) : 0;
+        return screenBottom - emptyView.getPaddingBottom() - buttonSpace;
+    }
+
+    // without the sticker the title's 12dp top margin is empty, so the text is 6dp below the content's middle
+    private static int storiesEmptyAbove(StickerEmptyView emptyView) {
+        return emptyView.stickerView.getVisibility() == View.GONE ? dp(6) : 0;
+    }
+
+    private static int storiesEmptyTextHeight(StickerEmptyView emptyView) {
         final int contentHeight = emptyView.linearLayout.getMeasuredHeight();
-        final int textHeight = contentHeight > 0 ? contentHeight - 2 * emptyAbove : dp(84);
-        final int bottom = Math.max(screenBottom - paddingBottom - buttonSpace, top + textHeight + dp(16));
-        // StickerEmptyView centres its content between its paddings, then 30dp higher (its bottom margin)
-        final float centred = paddingTop + (height - paddingTop - paddingBottom) / 2f - dp(30);
-        return (top + bottom) / 2f - centred - emptyAbove;
+        return contentHeight > 0 ? contentHeight - 2 * storiesEmptyAbove(emptyView) : dp(84);
+    }
+
+    /** MZGram: false while your own "No posts yet" text has no room above the Add a post button where the page is now
+     *  (a half scrolled landscape profile), so the button waits instead of covering it */
+    public boolean storiesEmptyTextFits() {
+        if (!pagesFullscreen || !isSelf()) {
+            return true;
+        }
+        for (int a = 0; a < mediaPages.length; a++) {
+            final MediaPage page = mediaPages[a];
+            if (page == null || page.selectedType != TAB_STORIES || page.emptyView == null || page.emptyView.getVisibility() != View.VISIBLE) {
+                continue;
+            }
+            final int room = storiesEmptyBottom(page.emptyView, TAB_STORIES, lastVisibleHeight) - storiesEmptyTop(TAB_STORIES);
+            return room >= storiesEmptyTextHeight(page.emptyView) + dp(16);
+        }
+        return true;
     }
 
     public void setVisibleHeight(int height) {

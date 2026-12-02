@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.aliucord.lsplant",
+    "module": "lsplant",
+    "version": "6.4-aliucord.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "lsplant-6.4-aliucord.4.aar",
+          "url": "lsplant-6.4-aliucord.4.aar",
+          "size": 286942,
+          "sha512": "4d06d2500b5040d2f07c087e5ccf24f934b93f4e6946f1f4f9038aaa9eeadc3c6a81ec4a63ed246781eb92ed5a644900fed12c41cfe5418b1db2394484a67223",
+          "sha256": "9d6ecdd1831aac009d9325937efee94ca47363854d347d6d4142725ec97ecae2",
+          "sha1": "9246a2343e403fc1682d27d4f5b5aa85ca76f0b1",
+          "md5": "375bdb9e1a7280141e76061a14f40547"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lsplant-6.4-aliucord.4.aar",
+          "url": "lsplant-6.4-aliucord.4.aar",
+          "size": 286942,
+          "sha512": "4d06d2500b5040d2f07c087e5ccf24f934b93f4e6946f1f4f9038aaa9eeadc3c6a81ec4a63ed246781eb92ed5a644900fed12c41cfe5418b1db2394484a67223",
+          "sha256": "9d6ecdd1831aac009d9325937efee94ca47363854d347d6d4142725ec97ecae2",
+          "sha1": "9246a2343e403fc1682d27d4f5b5aa85ca76f0b1",
+          "md5": "375bdb9e1a7280141e76061a14f40547"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lsplant-6.4-aliucord.4-sources.jar",
+          "url": "lsplant-6.4-aliucord.4-sources.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lsplant-6.4-aliucord.4-javadoc.jar",
+          "url": "lsplant-6.4-aliucord.4-javadoc.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    }
+  ]
+}

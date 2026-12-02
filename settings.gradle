@@ -20,8 +20,15 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // Aliuhook (Xposed-compatible hooks on top of LSPlant) for the plugins engine
-        maven { url "https://maven.aliucord.com/releases" }
+        // Aliuhook and LSPlant (Xposed-compatible hooks) for the plugins engine, kept in the
+        // repository so the build does not depend on their own Maven server: vendor/maven/README.md
+        maven {
+            url = new File(settingsDir, "vendor/maven").toURI()
+            content {
+                includeGroup "com.aliucord"
+                includeGroup "com.aliucord.lsplant"
+            }
+        }
     }
 }
 

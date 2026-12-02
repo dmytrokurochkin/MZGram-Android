@@ -1,0 +1,94 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.aliucord",
+    "module": "Aliuhook",
+    "version": "1.1.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "Aliuhook-1.1.4.aar",
+          "url": "Aliuhook-1.1.4.aar",
+          "size": 2040087,
+          "sha512": "85feeec8e322fe13dd4085e74d06c7f840f0bfb15345fe7f3a3e92b1a9284d0d3524b2b53c283a58db610eee26474c8ce7d82ef1f7cd642c7f55aac0b63648b5",
+          "sha256": "d3ca4a36866a7fd6709e25463484bbd10b47fb298b36bb499d91a8cac662c714",
+          "sha1": "1eaec21cb0ee7d3eee56823d271669b43079b778",
+          "md5": "d373a6421aa7c688979b373b64c44061"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.aliucord.lsplant",
+          "module": "lsplant",
+          "version": {
+            "requires": "6.4-aliucord.4"
+          }
+        },
+        {
+          "group": "io.github.vvb2060.ndk",
+          "module": "dobby",
+          "version": {
+            "requires": "1.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "Aliuhook-1.1.4.aar",
+          "url": "Aliuhook-1.1.4.aar",
+          "size": 2040087,
+          "sha512": "85feeec8e322fe13dd4085e74d06c7f840f0bfb15345fe7f3a3e92b1a9284d0d3524b2b53c283a58db610eee26474c8ce7d82ef1f7cd642c7f55aac0b63648b5",
+          "sha256": "d3ca4a36866a7fd6709e25463484bbd10b47fb298b36bb499d91a8cac662c714",
+          "sha1": "1eaec21cb0ee7d3eee56823d271669b43079b778",
+          "md5": "d373a6421aa7c688979b373b64c44061"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "Aliuhook-1.1.4-sources.jar",
+          "url": "Aliuhook-1.1.4-sources.jar",
+          "size": 10488,
+          "sha512": "525292f07e373bb2375c861836fd99d8980285703b48866946bbb193cc5f4f9bfd56d4a5d368058331afccc546edcd2c6252000b01a7566e5e708b6d37b04827",
+          "sha256": "78b18f871cd5deb0059cafca19278a2987c8a20c0885f446ae37ee82acfe631d",
+          "sha1": "c262c02c8b0977d8f2ba458a0682d77469e18c02",
+          "md5": "453323e83591a79705e2375784c1ab0e"
+        }
+      ]
+    }
+  ]
+}

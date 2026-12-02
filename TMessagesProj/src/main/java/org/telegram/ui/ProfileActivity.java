@@ -6572,7 +6572,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         animatorBottomButtonVisibility.setValue(buttonsTranslationY <= 0, bottomButtonsContainer.isLaidOut());
 
         final float factor = animatorBottomButtonVisibility.getFloatValue();
-        bottomButtonsContainer.setTranslationY(lerp(dp(60), 0, factor));
+        bottomButtonsContainer.setTranslationY(lerp(dp(60), 0, factor) - tabsMiniPlayerInset);
         bottomButtonsContainer.setAlpha(factor);
         bottomButtonsContainer.setVisibility(factor > 0 ? View.VISIBLE : View.INVISIBLE);
         updateMiniPlayerPosition();
@@ -18051,6 +18051,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int additionFloatingButtonOffset;
     private int navigationBarHeight;
     private int miniPlayerPadding;
+    private float tabsMiniPlayerInset;
     private org.mzgram.player.PlayerMiniView miniPlayer;
 
     @Override
@@ -18111,6 +18112,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     @Override
     public void setMiniPlayerInset(float inset, int padding) {
+        // the bottom tabs' player: the Add a post button goes up above it, as above the profile's own player
+        final float tabsInset = miniPlayer == null ? inset : 0;
+        if (tabsMiniPlayerInset != tabsInset) {
+            tabsMiniPlayerInset = tabsInset;
+            updateBottomButtonY();
+        }
         if (miniPlayerPadding == padding) {
             return;
         }

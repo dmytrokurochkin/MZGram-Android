@@ -1769,7 +1769,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         }
         boolean noForwards = PlayerActions.noForwards(mo);
         Theme.ResourcesProvider rp = colors.provider(resourcesProvider);
-        ItemOptions o = ItemOptions.makeOptions(container, rp, anchor, true);
+        // In landscape the menu is taller than the screen: it scrolls and is centred.
+        ItemOptions o = ItemOptions.makeOptions(container, rp, anchor, true, false, true);
+        o.allowCenter(true);
         if (!noForwards) {
             ItemOptions sub = o.makeSwipeback();
             sub.add(R.drawable.ic_ab_back, getString(R.string.Back), o::closeSwipeback);
@@ -1815,6 +1817,11 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         if (o.getLast() != null) {
             o.getLast().setRightIcon(R.drawable.msg_arrowright);
         }
+        // The queue has no button: in landscape there is no strip to swipe, so the menu always opens it.
+        o.addIf(queueView != null, R.drawable.msg_list, getString(R.string.MZPlayerQueue), () -> {
+            o.dismiss();
+            openQueue();
+        });
         o.addIf(mo.getId() > 0, R.drawable.msg_message, getString(R.string.ShowInChat), () -> {
             o.dismiss();
             dismissImmediately();
@@ -1826,9 +1833,10 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 o.dismiss();
                 setLyricsMode(!lyricsMode, true);
             });
-            o.add(R.drawable.msg_list, getString(R.string.MZPlayerQueue), () -> {
+            // With the button row hidden, a track saved to the profile can still be taken off it.
+            o.addIf(PlayerStyle.showLike() && !noForwards && PlayerActions.isSavedToProfile(mo), R.drawable.left_status_profile, getString(R.string.ProfilePlaylistRemoveFromProfile), () -> {
                 o.dismiss();
-                openQueue();
+                toggleProfile();
             });
             o.add(R.drawable.msg_speed, getString(R.string.MZPlayerSpeed), () -> {
                 o.dismiss();

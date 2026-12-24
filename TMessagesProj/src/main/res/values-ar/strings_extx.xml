@@ -337,4 +337,10 @@
     <string name="uploadBoost">تسريع الرفع</string>
     <string name="ArcSaveMediaDownloading">جارٍ التنزيل. سيُحفظ الملف عندما يصبح جاهزًا.</string>
     <string name="ArcSaveMediaMissing">هذا الملف غير موجود على الجهاز ولم يعد الخادم يوفره.</string>
+    <string name="GhostReadMark">المقروء في وضع الشبح</string>
+    <string name="GhostReadMarkGhost">مقروء مع شبح</string>
+    <string name="GhostReadMarkUnread">غير مقروء</string>
+    <string name="GhostReadMarkGhostInfo">شبح صغير بجانب الوقت وفي قائمة المحادثات</string>
+    <string name="GhostReadMarkUnreadInfo">يبقى العدّاد كأنك لم تفتح المحادثة</string>
+    <string name="GhostReadMarkNotice">كيف تظهر لك المحادثة التي قرأتها في وضع الشبح. ينطبق ذلك على الرسائل التي تقرؤها من الآن فصاعدًا.</string>
 </resources>

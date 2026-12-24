@@ -337,4 +337,10 @@
     <string name="uploadBoost">Паскорыць запампоўку</string>
     <string name="ArcSaveMediaDownloading">Спампоўваецца. Файл захаваецца, як толькі будзе гатовы.</string>
     <string name="ArcSaveMediaMissing">Гэтага файла няма на прыладзе, і сервер яго больш не аддае.</string>
+    <string name="GhostReadMark">Прачытанае ў рэжыме прывіда</string>
+    <string name="GhostReadMarkGhost">Прачытана, з прывідам</string>
+    <string name="GhostReadMarkUnread">Не прачытана</string>
+    <string name="GhostReadMarkGhostInfo">Маленькі прывід каля часу і ў спісе чатаў</string>
+    <string name="GhostReadMarkUnreadInfo">Лічыльнік застаецца, нібы вы не адкрывалі чат</string>
+    <string name="GhostReadMarkNotice">Як для вас выглядае чат, прачытаны ў рэжыме прывіда. Дзейнічае для паведамленняў, якія вы прачытаеце з гэтага моманту.</string>
 </resources>

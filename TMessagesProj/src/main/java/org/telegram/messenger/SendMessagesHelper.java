@@ -51,6 +51,7 @@ import androidx.annotation.UiThread;
 import androidx.collection.LongSparseArray;
 import androidx.core.view.inputmethod.InputContentInfoCompat;
 
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.arc.utils.ArcGhostPreferences;
 import org.mzgram.arc.utils.ArcGhostUtils;
 import org.mzgram.arc.utils.ArcState;
@@ -3946,7 +3947,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 waitingForCallback.remove(key);
                 finalKeys.remove(key);
             }), ConnectionsManager.RequestFlagFailOnServerErrors);
-            getMessagesController().markDialogAsRead(dialogId, msgId, msgId, 0, false, 0, 0, true, 0);
+            if (!ArcGhostRead.leaveUnread(currentAccount, dialogId, 0, msgId, 0)) {
+                getMessagesController().markDialogAsRead(dialogId, msgId, msgId, 0, false, 0, 0, true, 0);
+            }
         });
     }
 
@@ -3973,7 +3976,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         // --- Ghost Mode ---
         if (messageId != 0 && CoreConfig.markReadAfterSend.Bool() && !CoreConfig.sendReadMessagePackets.Bool()) {
             if (!ArcGhostPreferences.getGhostModeReadExclusion(ArcGhostUtils.getDialogId(peer))) {
-                ArcGhostUtils.markReadOnServer(messageId, peer, false);
+                ArcGhostUtils.markReadOnServer(currentAccount, messageId, peer, false);
             }
         }
         // --- Ghost Mode ---

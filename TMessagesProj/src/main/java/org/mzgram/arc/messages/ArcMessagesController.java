@@ -13,6 +13,7 @@ import android.os.Environment;
 import android.text.TextUtils;
 
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.arc.ArcUtils;
 import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.database.ArcData;
@@ -468,6 +469,7 @@ public class ArcMessagesController {
 
         cleanAttachmentsFolder();
         ArcViewOnce.reset();
+        ArcGhostRead.reset();
 
         // force to recreate a database to avoid crash
         instance = null;

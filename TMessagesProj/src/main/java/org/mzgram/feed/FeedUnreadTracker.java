@@ -2,6 +2,7 @@ package org.mzgram.feed;
 
 import androidx.collection.LongSparseArray;
 
+import org.mzgram.arc.ArcGhostRead;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessageObject;
@@ -208,7 +209,9 @@ final class FeedUnreadTracker {
             }
             readInboxMaxByDialog.put(dialogId, maxReadId);
             int countDiff = Math.max(countTimelineRows(dialogId, knownMaxReadId, maxReadId), 1);
-            messagesController.markDialogAsRead(dialogId, maxReadId, 0, currentTime, false, 0L, countDiff, true, 0);
+            if (!ArcGhostRead.leaveUnread(currentAccount, dialogId, 0, maxReadId, currentTime)) {
+                messagesController.markDialogAsRead(dialogId, maxReadId, 0, currentTime, false, 0L, countDiff, true, 0);
+            }
         }
         pendingMaxReadId.clear();
     }

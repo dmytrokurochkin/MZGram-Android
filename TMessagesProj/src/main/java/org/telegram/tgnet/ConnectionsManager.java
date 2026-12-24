@@ -449,7 +449,7 @@ public class ConnectionsManager extends BaseController {
         }
 
         // --- Ghost Mode ---
-        ArcGhostUtils.InterceptResult interceptResult = ArcGhostUtils.interceptRequest(object, onCompleteOrig);
+        ArcGhostUtils.InterceptResult interceptResult = ArcGhostUtils.interceptRequest(currentAccount, object, onCompleteOrig);
         if (interceptResult.blockRequest()) {
             FileLog.d("GhostMode: Request " + object.getClass().getSimpleName() + " blocked by handler.");
             return;

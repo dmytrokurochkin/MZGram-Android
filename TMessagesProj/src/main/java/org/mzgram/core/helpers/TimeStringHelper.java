@@ -44,6 +44,8 @@ public class TimeStringHelper {
     public static Drawable bookmarkDrawable;
     public static SpannableStringBuilder arrowSpan;
     public static Drawable arrowDrawable;
+    public static SpannableStringBuilder ghostSpan;
+    public static Drawable ghostDrawable;
     public static SpannableStringBuilder forwardsSpan;
     public static Drawable forwardsDrawable;
     public ChatActivity.ThemeDelegate themeDelegate;
@@ -245,6 +247,14 @@ public class TimeStringHelper {
             arrowSpan.setSpan(new ColoredImageSpan(arrowDrawable, true), 0, 1, 0);
         }
 
+        if (ghostDrawable == null) {
+            ghostDrawable = Objects.requireNonNull(ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.msg_ghost_solar_12)).mutate();
+        }
+        if (ghostSpan == null) {
+            ghostSpan = new SpannableStringBuilder("\u200B");
+            ghostSpan.setSpan(new ColoredImageSpan(ghostDrawable, true), 0, 1, 0);
+        }
+
         if (forwardsDrawable == null) {
             forwardsDrawable = Objects.requireNonNull(ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.forwards_solar)).mutate();
         }
@@ -264,6 +274,12 @@ public class TimeStringHelper {
         imageSpan.setOverrideColor(senderNameColor);
         spannableStringBuilder.setSpan(imageSpan, 0, 1, 0);
         return spannableStringBuilder;
+    }
+
+    /** Shown before the time of a message that was read in ghost mode. */
+    public static SpannableStringBuilder getGhostSpan() {
+        createSpan();
+        return ghostSpan;
     }
 
     public static SpannableStringBuilder getChannelLabelSpan() {

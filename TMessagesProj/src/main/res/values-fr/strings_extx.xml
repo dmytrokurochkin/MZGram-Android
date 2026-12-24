@@ -337,4 +337,10 @@
     <string name="uploadBoost">Accélérer les envois</string>
     <string name="ArcSaveMediaDownloading">Téléchargement. Le fichier sera enregistré dès qu\'il sera prêt.</string>
     <string name="ArcSaveMediaMissing">Ce fichier n\'est pas sur l\'appareil et le serveur ne le fournit plus.</string>
+    <string name="GhostReadMark">Lu en mode fantôme</string>
+    <string name="GhostReadMarkGhost">Lu, avec un fantôme</string>
+    <string name="GhostReadMarkUnread">Non lu</string>
+    <string name="GhostReadMarkGhostInfo">Un petit fantôme près de l’heure et dans la liste des chats</string>
+    <string name="GhostReadMarkUnreadInfo">Le compteur reste comme si vous n’aviez pas ouvert le chat</string>
+    <string name="GhostReadMarkNotice">L’aspect, pour vous, d’un chat lu en mode fantôme. S’applique aux messages lus à partir de maintenant.</string>
 </resources>

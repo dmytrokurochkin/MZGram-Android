@@ -157,6 +157,7 @@ import androidx.viewpager.widget.ViewPager;
 import com.google.zxing.common.detector.MathUtils;
 
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.arc.ArcMediaSave;
 import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.ArcUtils;
@@ -1477,6 +1478,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             ArcConstants.MESSAGES_DELETED_NOTIFICATION,
             ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION,
+            ArcConstants.GHOST_READ_NOTIFICATION,
             NotificationCenter.messagesRead,
             NotificationCenter.threadMessagesRead,
             NotificationCenter.monoForumMessagesRead,
@@ -3401,6 +3403,7 @@ public class ChatActivity extends BaseFragment implements
             .add(NotificationCenter.joinedGroup)
             .add(ArcConstants.MESSAGES_DELETED_NOTIFICATION)
             .add(ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION)
+            .add(ArcConstants.GHOST_READ_NOTIFICATION)
             .addGlobal(NotificationCenter.emojiLoaded)
             .addGlobal(NotificationCenter.invalidateMotionBackground)
             .addGlobal(NotificationCenter.didSetNewWallpapper)
@@ -18682,6 +18685,8 @@ public class ChatActivity extends BaseFragment implements
         updateFloatingTopicView();
         invalidateChatListViewTopPadding();
         if (!firstLoading && !paused && !inPreviewMode && (chatMode == 0 || chatMode == MODE_SUGGESTIONS) && !getMessagesController().ignoreSetOnline) {
+            ArcGhostRead.onChatViewed(currentAccount, dialog_id, threadId);
+            final boolean ghostLeftUnread = ArcGhostRead.isLeftUnread(dialog_id);
             int scheduledRead = 0;
             if ((maxPositiveUnreadId != Integer.MIN_VALUE || maxNegativeUnreadId != Integer.MAX_VALUE)) {
                 int counterDecrement = 0;
@@ -18718,7 +18723,9 @@ public class ChatActivity extends BaseFragment implements
                 } else {
                     inlineUpdate1();
                 }
-                getMessagesController().markDialogAsRead(dialog_id, maxPositiveUnreadId, maxNegativeUnreadId, maxUnreadDate, false, threadId, counterDecrement, maxPositiveUnreadId == minMessageId[0] || maxNegativeUnreadId == minMessageId[0], scheduledRead);
+                if (!ArcGhostRead.leaveUnread(currentAccount, dialog_id, threadId, maxPositiveUnreadId, maxUnreadDate)) {
+                    getMessagesController().markDialogAsRead(dialog_id, maxPositiveUnreadId, maxNegativeUnreadId, maxUnreadDate, false, threadId, counterDecrement, maxPositiveUnreadId == minMessageId[0] || maxNegativeUnreadId == minMessageId[0], scheduledRead);
+                }
                 firstUnreadSent = true;
             } else if (!firstUnreadSent && currentEncryptedChat == null) {
                 if (chatLayoutManager.findFirstVisibleItemPosition() == 0) {
@@ -18728,17 +18735,23 @@ public class ChatActivity extends BaseFragment implements
                     } else {
                         inlineUpdate2();
                     }
-                    getMessagesController().markDialogAsRead(dialog_id, minMessageId[0], minMessageId[0], maxDate[0], false, threadId, 0, true, scheduledRead);
-                    if (isTopic && replyOriginalChat != null) {
+                    if (!ArcGhostRead.leaveUnread(currentAccount, dialog_id, threadId, minMessageId[0], maxDate[0])) {
+                        getMessagesController().markDialogAsRead(dialog_id, minMessageId[0], minMessageId[0], maxDate[0], false, threadId, 0, true, scheduledRead);
+                    }
+                    if (isTopic && replyOriginalChat != null && !ghostLeftUnread) {
+                        ArcGhostRead.recordTopic(currentAccount, -replyOriginalChat.id, replyOriginalMessageId, Math.max(maxPositiveUnreadId, replyMaxReadId), 0);
                         getMessagesStorage().updateRepliesMaxReadId(replyOriginalChat.id, replyOriginalMessageId, Math.max(maxPositiveUnreadId, replyMaxReadId), 0, true);
                     }
                     firstUnreadSent = true;
                 }
             }
 
-            if (threadId != 0 && maxPositiveUnreadId > 0 && replyMaxReadId != maxPositiveUnreadId && (replyOriginalChat != null || UserObject.isBotForum(currentUser) || ChatObject.isMonoForum(currentChat) && ChatObject.canManageMonoForum(currentAccount, currentChat))) {
+            if (ghostLeftUnread) {
+                // topics and comments stay unread too
+            } else if (threadId != 0 && maxPositiveUnreadId > 0 && replyMaxReadId != maxPositiveUnreadId && (replyOriginalChat != null || UserObject.isBotForum(currentUser) || ChatObject.isMonoForum(currentChat) && ChatObject.canManageMonoForum(currentAccount, currentChat))) {
                 replyMaxReadId = maxPositiveUnreadId;
                 long chatId = currentChat != null ? currentChat.id : -currentUser.id;
+                ArcGhostRead.recordTopic(currentAccount, -chatId, threadId, replyMaxReadId, newUnreadMessageCount);
                 getMessagesStorage().updateRepliesMaxReadId(chatId, threadId, replyMaxReadId, newUnreadMessageCount, true);
             } else if (threadId != 0 && maxPositiveUnreadId > 0 && replyMaxReadId != maxPositiveUnreadId && replyOriginalChat != null) {
                 replyMaxReadId = maxPositiveUnreadId;
@@ -23142,7 +23155,9 @@ public class ChatActivity extends BaseFragment implements
 
             resumeDelayedFragmentAnimation();
             MessageObject messageObject = messArr.get(0);
-            getMessagesController().markDialogAsRead(dialog_id, messageObject.getId(), messageObject.getId(), messageObject.messageOwner.date, false, 0, 0, true, 0);
+            if (!ArcGhostRead.leaveUnread(currentAccount, dialog_id, 0, messageObject.getId(), messageObject.messageOwner.date)) {
+                getMessagesController().markDialogAsRead(dialog_id, messageObject.getId(), messageObject.getId(), messageObject.messageOwner.date, false, 0, 0, true, 0);
+            }
             AndroidUtilities.cancelRunOnUIThread(fragmentTransitionRunnable);
             fragmentTransitionRunnable.run();
             return;
@@ -23687,7 +23702,8 @@ public class ChatActivity extends BaseFragment implements
                         if (newUnreadMessageCount < 0) {
                             newUnreadMessageCount = 0;
                         }
-                        if (replyOriginalChat != null) {
+                        if (replyOriginalChat != null && !ArcGhostRead.isLeftUnread(dialog_id)) {
+                            ArcGhostRead.recordTopic(currentAccount, -replyOriginalChat.id, replyOriginalMessageId, obj.getId(), newUnreadMessageCount);
                             getMessagesStorage().updateRepliesMaxReadId(replyOriginalChat.id, replyOriginalMessageId, obj.getId(), newUnreadMessageCount, true);
                         }
                     }
@@ -27390,6 +27406,12 @@ public class ChatActivity extends BaseFragment implements
                 FileLog.e(e);
             }
         }
+        else if (id == ArcConstants.GHOST_READ_NOTIFICATION) {
+            final long dialogId = (Long) args[0];
+            if (dialogId == 0 || dialogId == dialog_id || dialogId == mergeDialogId) {
+                updateGhostReadMarks();
+            }
+        }
         // --- MZGram hook (arcDeleted)
         else if (id == ArcConstants.MESSAGES_DELETED_NOTIFICATION) {
             long dialogId = (Long) args[0];
@@ -27417,6 +27439,29 @@ public class ChatActivity extends BaseFragment implements
             }
         }
         // --- MZGram hook (arcDeleted)
+    }
+
+    /** Rebinds the messages whose ghost near the time has to appear or go away. */
+    private void updateGhostReadMarks() {
+        if (chatListView == null || chatAdapter == null) {
+            return;
+        }
+        final ArrayList<MessageObject> changed = new ArrayList<>();
+        for (int a = 0, count = chatListView.getChildCount(); a < count; a++) {
+            collectGhostReadChange(chatListView.getChildAt(a), changed);
+        }
+        for (int a = 0, count = chatListView.getCachedChildCount(); a < count; a++) {
+            collectGhostReadChange(chatListView.getCachedChildAt(a), changed);
+        }
+        for (int a = 0, count = changed.size(); a < count; a++) {
+            chatAdapter.updateRowWithMessageObject(changed.get(a), false, false);
+        }
+    }
+
+    private void collectGhostReadChange(View child, ArrayList<MessageObject> changed) {
+        if (child instanceof ChatMessageCell && ((ChatMessageCell) child).isGhostReadChanged()) {
+            changed.add(((ChatMessageCell) child).getMessageObject());
+        }
     }
 
     private int calculateFirstMessageGroupHeight(int startRow) {

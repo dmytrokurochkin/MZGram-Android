@@ -361,4 +361,10 @@
     <string name="ForceFontWeightFallback">Force Font Weight Fallback</string>
     <string name="ArcSaveMediaDownloading">Downloading. The file will be saved when it is ready.</string>
     <string name="ArcSaveMediaMissing">This file is not on the device, and the server no longer gives it.</string>
+    <string name="GhostReadMark">Read in Ghost Mode</string>
+    <string name="GhostReadMarkGhost">Read, with a ghost</string>
+    <string name="GhostReadMarkUnread">Unread</string>
+    <string name="GhostReadMarkGhostInfo">A small ghost by the time and in the chat list</string>
+    <string name="GhostReadMarkUnreadInfo">The counter stays as if you had not opened the chat</string>
+    <string name="GhostReadMarkNotice">How a chat you read in ghost mode looks to you. Applies to messages you read from now on.</string>
 </resources>

@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Ярлыки добавляют переключатель в меню списка чатов и в меню удерживаемой вкладки «Настройки». Индикатор показывает призрака рядом с заголовком, пока вы скрыты.</string>
     <string name="MZGuideGhostHandyTitle">Всегда под рукой</string>
     <string name="MZGuideGhostReplyText">Когда вы отвечаете, ставите реакцию или голосуете в чате, он становится прочитанным для собеседника: ответ всё равно показывает, что вы его прочли.</string>
+    <string name="MZGuideGhostMarkTitle">Прочитанное в режиме призрака</string>
+    <string name="MZGuideGhostMarkText">Маленький призрак отмечает то, о прочтении чего знаете только вы. Или такие чаты могут оставаться непрочитанными.</string>
     <string name="MZGuideGhostReplyTitle">Ответ читает чат</string>
     <string name="MZGuideGhostSendText">Ваши сообщения могут приходить без звука. Пока ваш онлайн скрыт, они также могут уходить как отложенные через 12 секунд, чтобы отправка не показывала вас в сети.</string>
     <string name="MZGuideGhostSendTitle">Тихая отправка</string>

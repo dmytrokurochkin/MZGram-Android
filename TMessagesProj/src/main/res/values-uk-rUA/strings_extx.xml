@@ -347,4 +347,10 @@
     <string name="ForceFontWeightFallback">Примусова заміна товщини шрифту</string>
     <string name="ArcSaveMediaDownloading">Завантажується. Файл збережеться, щойно буде готовий.</string>
     <string name="ArcSaveMediaMissing">Цього файлу немає на пристрої, і сервер його вже не віддає.</string>
+    <string name="GhostReadMark">Прочитане в режимі привида</string>
+    <string name="GhostReadMarkGhost">Прочитано, з привидом</string>
+    <string name="GhostReadMarkUnread">Не прочитано</string>
+    <string name="GhostReadMarkGhostInfo">Маленький привид біля часу та у списку чатів</string>
+    <string name="GhostReadMarkUnreadInfo">Лічильник лишається, ніби ви не відкривали чат</string>
+    <string name="GhostReadMarkNotice">Який вигляд для вас має чат, прочитаний у режимі привида. Діє для повідомлень, які ви прочитаєте відтепер.</string>
 </resources>

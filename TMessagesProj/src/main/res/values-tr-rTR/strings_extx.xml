@@ -348,4 +348,10 @@
     <string name="UnifiedPushNeverReceivedNotifications">Uygulama başladığından beri UnifiedPush ile hiç bildirim almadınız.</string>
     <string name="ArcSaveMediaDownloading">İndiriliyor. Dosya hazır olunca kaydedilecek.</string>
     <string name="ArcSaveMediaMissing">Bu dosya cihazda yok ve sunucu artık vermiyor.</string>
+    <string name="GhostReadMark">Hayalet Modunda Okunanlar</string>
+    <string name="GhostReadMarkGhost">Okundu, hayaletle</string>
+    <string name="GhostReadMarkUnread">Okunmadı</string>
+    <string name="GhostReadMarkGhostInfo">Saatin yanında ve sohbet listesinde küçük bir hayalet</string>
+    <string name="GhostReadMarkUnreadInfo">Sayaç, sohbeti hiç açmamışsınız gibi kalır</string>
+    <string name="GhostReadMarkNotice">Hayalet modunda okuduğunuz bir sohbetin size nasıl göründüğü. Bundan sonra okuduğunuz mesajlar için geçerlidir.</string>
 </resources>

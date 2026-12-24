@@ -337,4 +337,10 @@
     <string name="uploadBoost">Upload beschleunigen</string>
     <string name="ArcSaveMediaDownloading">Wird heruntergeladen. Die Datei wird gespeichert, sobald sie bereit ist.</string>
     <string name="ArcSaveMediaMissing">Diese Datei ist nicht auf dem Gerät, und der Server stellt sie nicht mehr bereit.</string>
+    <string name="GhostReadMark">Im Geistermodus gelesen</string>
+    <string name="GhostReadMarkGhost">Gelesen, mit Geist</string>
+    <string name="GhostReadMarkUnread">Ungelesen</string>
+    <string name="GhostReadMarkGhostInfo">Ein kleiner Geist neben der Uhrzeit und in der Chatliste</string>
+    <string name="GhostReadMarkUnreadInfo">Der Zähler bleibt, als hättest du den Chat nicht geöffnet</string>
+    <string name="GhostReadMarkNotice">Wie ein im Geistermodus gelesener Chat für dich aussieht. Gilt für Nachrichten, die du ab jetzt liest.</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.room.RoomDatabase;
 
 import org.mzgram.arc.database.dao.DeletedMessageDao;
 import org.mzgram.arc.database.dao.EditedMessageDao;
+import org.mzgram.arc.database.dao.GhostReadDao;
 import org.mzgram.arc.database.dao.KeptMediaDao;
 import org.mzgram.arc.database.dao.LastSeenDao;
 import org.mzgram.arc.database.dao.SpyDao;
@@ -21,6 +22,7 @@ import org.mzgram.arc.database.dao.DeletedDialogDao;
 import org.mzgram.arc.database.entities.DeletedMessage;
 import org.mzgram.arc.database.entities.DeletedMessageReaction;
 import org.mzgram.arc.database.entities.EditedMessage;
+import org.mzgram.arc.database.entities.GhostRead;
 import org.mzgram.arc.database.entities.KeptMedia;
 import org.mzgram.arc.database.entities.LastSeenEntity;
 import org.mzgram.arc.database.entities.SpyMessageRead;
@@ -35,11 +37,12 @@ import org.mzgram.arc.database.entities.DeletedDialog;
         SpyMessageRead.class,
         SpyMessageContentsRead.class,
         DeletedDialog.class,
-        KeptMedia.class
+        KeptMedia.class,
+        GhostRead.class
 }, version = ArcDatabase.VERSION)
 public abstract class ArcDatabase extends RoomDatabase {
     public static final int MIN_SUPPORTED_VERSION = 21;
-    public static final int VERSION = 28;
+    public static final int VERSION = 29;
 
     public abstract EditedMessageDao editedMessageDao();
 
@@ -52,4 +55,6 @@ public abstract class ArcDatabase extends RoomDatabase {
     public abstract DeletedDialogDao deletedDialogDao();
 
     public abstract KeptMediaDao keptMediaDao();
+
+    public abstract GhostReadDao ghostReadDao();
 }

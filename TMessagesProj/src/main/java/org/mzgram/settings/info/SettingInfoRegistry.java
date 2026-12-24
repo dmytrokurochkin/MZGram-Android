@@ -332,6 +332,7 @@ final class SettingInfoRegistry {
         put(m, new SettingInfo(R.string.MZInfo_ghostTyping, "cap|cap(i=kbd,+x)"), "ghostTyping", "DontSendUploadProgress");
         put(m, new SettingInfo(R.string.MZInfo_ghostGoOffline, "cap|cap(i=send)"), "ghostGoOffline", "SendOfflinePacketAfterOnline");
         put(m, new SettingInfo(R.string.MZInfo_markReadAfterSend, "cap|cap(i=markread)"), "markReadAfterSend", "MarkReadAfterSend");
+        put(m, new SettingInfo(R.string.MZInfo_ghostReadMark, "cap|cap(i=ghost)"), "ghostReadMark", "GhostReadMark");
         put(m, new SettingInfo(R.string.MZInfo_sendWithoutSound, "cap|cap(i=mute)"), "sendWithoutSound", "SilentMessageByDefault");
         put(m, new SettingInfo(R.string.MZInfo_ghostScheduledSend, "cap|cap(i=sched)"), "ghostScheduledSend", "GhostScheduledSend");
         put(m, new SettingInfo(R.string.MZInfo_ghostShortcuts, "cap|cap(i=ghost)"), "ghostShortcuts", "GhostModeInDrawer");

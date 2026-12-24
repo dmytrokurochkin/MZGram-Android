@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Los accesos directos ponen el interruptor en el menú de la lista de chats y en el menú de la pestaña Ajustes al mantenerla pulsada. El indicador muestra un fantasma junto al título mientras estás oculto.</string>
     <string name="MZGuideGhostHandyTitle">Siempre a mano</string>
     <string name="MZGuideGhostReplyText">Cuando respondes, reaccionas o votas en un chat, este queda leído para la otra parte: una respuesta muestra que lo has leído de todos modos.</string>
+    <string name="MZGuideGhostMarkTitle">Leído en modo fantasma</string>
+    <string name="MZGuideGhostMarkText">Un pequeño fantasma marca lo que solo tú sabes que has leído. También puedes dejar esos chats como no leídos.</string>
     <string name="MZGuideGhostReplyTitle">Responder marca el chat como leído</string>
     <string name="MZGuideGhostSendText">Tus mensajes pueden llegar sin sonido. Mientras tu conexión está oculta, también pueden enviarse como programados 12 segundos después, para que enviar no te muestre en línea.</string>
     <string name="MZGuideGhostSendTitle">Enviar en silencio</string>

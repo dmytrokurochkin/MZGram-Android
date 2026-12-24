@@ -88,6 +88,7 @@ import org.mzgram.core.helpers.AppRestartHelper;
 import org.mzgram.core.helpers.MessageHelper;
 import org.mzgram.ext.ExtConfig;
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.messages.ArcMessagesController;
 import org.mzgram.arc.messages.ArcSavePreferences;
@@ -8706,11 +8707,14 @@ public class MessagesStorage extends BaseController {
                 int unreadCount = 0;
                 long last_mid = 0;
                 int prevUnreadCount = 0;
+                boolean ghostRead = false;
+                int ghostReadCount = 0;
                 cursor = database.queryFinalized("SELECT unread_count, inbox_max, last_mid FROM dialogs WHERE did = " + dialogId);
                 if (cursor.next()) {
                     prevUnreadCount = unreadCount = cursor.intValue(0);
                     currentMaxId = cursor.intValue(1);
                     last_mid = cursor.longValue(2);
+                    ghostRead = ArcGhostRead.isReadBlocked(dialogId);
                 }
                 cursor.dispose();
                 cursor = null;
@@ -8727,6 +8731,9 @@ public class MessagesStorage extends BaseController {
                     state.bindInteger(2, currentMaxId);
                     state.step();
                     state.dispose();
+                    if (ghostRead) {
+                        ghostReadCount = getChangedRowsInternal();
+                    }
 
                     if (currentMaxId >= last_mid) {
                         unreadCount = 0;
@@ -8764,6 +8771,9 @@ public class MessagesStorage extends BaseController {
                     state.step();
                     state.dispose();
                     state = null;
+                    if (ghostRead) {
+                        ghostReadCount = getChangedRowsInternal();
+                    }
 
                     if (currentMaxId <= last_mid) {
                         unreadCount = 0;
@@ -8788,6 +8798,10 @@ public class MessagesStorage extends BaseController {
                 state = null;
 
                 database.commitTransaction();
+
+                if (ghostRead) {
+                    ArcGhostRead.record(currentAccount, dialogId, 0, oldMaxId, currentMaxId, Math.max(prevUnreadCount - unreadCount, ghostReadCount), getSecretMessageDateInternal(dialogId, currentMaxId));
+                }
 
                 if (isForum(dialogId, FORUM_TYPE_DIRECT | FORUM_TYPE_CHAT_TABS | FORUM_TYPE_BOT)) {
                     updateTopicsWithReadFromAllInternal(dialogId, oldMaxId, currentMaxId);
@@ -8814,6 +8828,28 @@ public class MessagesStorage extends BaseController {
                 }
             }
         });
+    }
+
+    private int getChangedRowsInternal() throws SQLiteException {
+        SQLiteCursor cursor = database.queryFinalized("SELECT changes()");
+        try {
+            return cursor.next() ? cursor.intValue(0) : 0;
+        } finally {
+            cursor.dispose();
+        }
+    }
+
+    /** Secret chats are read by date, everywhere else 0 is returned. */
+    private int getSecretMessageDateInternal(long dialogId, int messageId) throws SQLiteException {
+        if (!DialogObject.isEncryptedDialog(dialogId)) {
+            return 0;
+        }
+        SQLiteCursor cursor = database.queryFinalized("SELECT date FROM messages_v2 WHERE uid = " + dialogId + " AND mid = " + messageId);
+        try {
+            return cursor.next() ? cursor.intValue(0) : getConnectionsManager().getCurrentTime();
+        } finally {
+            cursor.dispose();
+        }
     }
 
     private void updateTopicsWithReadFromAllInternal(long dialogId, long oldMessageId, long newMessageId) {

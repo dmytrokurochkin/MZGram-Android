@@ -348,4 +348,10 @@
     <string name="UnifiedPushNeverReceivedNotifications">Você não recebeu notificações via UnifiedPush desde que o app foi iniciado.</string>
     <string name="ArcSaveMediaDownloading">Baixando. O arquivo será salvo quando estiver pronto.</string>
     <string name="ArcSaveMediaMissing">Este arquivo não está no aparelho e o servidor não o fornece mais.</string>
+    <string name="GhostReadMark">Lido no modo fantasma</string>
+    <string name="GhostReadMarkGhost">Lido, com um fantasma</string>
+    <string name="GhostReadMarkUnread">Não lido</string>
+    <string name="GhostReadMarkGhostInfo">Um pequeno fantasma ao lado da hora e na lista de chats</string>
+    <string name="GhostReadMarkUnreadInfo">O contador fica como se você não tivesse aberto o chat</string>
+    <string name="GhostReadMarkNotice">Como um chat lido no modo fantasma aparece para você. Vale para as mensagens que você ler a partir de agora.</string>
 </resources>

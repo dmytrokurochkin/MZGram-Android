@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">تضع الاختصارات المفتاح في قائمة المحادثات وفي قائمة تبويب الإعدادات عند الضغط المطوّل عليه. ويعرض المؤشر شبحًا بجانب العنوان ما دمت مخفيًا.</string>
     <string name="MZGuideGhostHandyTitle">دائمًا في متناول اليد</string>
     <string name="MZGuideGhostReplyText">عندما تردّ أو تتفاعل أو تصوّت في محادثة، تصبح مقروءة للطرف الآخر: فالرد يُظهر أنك قرأتها على أي حال.</string>
+    <string name="MZGuideGhostMarkTitle">المقروء في وضع الشبح</string>
+    <string name="MZGuideGhostMarkText">شبح صغير يميّز ما لا يعلم أحد غيرك أنك قرأته. ويمكن أيضًا أن تبقى هذه المحادثات غير مقروءة.</string>
     <string name="MZGuideGhostReplyTitle">الرد يجعل المحادثة مقروءة</string>
     <string name="MZGuideGhostSendText">يمكن أن تصل رسائلك دون صوت. وأثناء إخفاء حالة اتصالك، يمكن أيضًا إرسالها كرسائل مجدولة بعد 12 ثانية، حتى لا يُظهرك الإرسال متصلًا.</string>
     <string name="MZGuideGhostSendTitle">الإرسال بهدوء</string>

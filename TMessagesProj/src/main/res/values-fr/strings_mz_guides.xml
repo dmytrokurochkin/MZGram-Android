@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Les raccourcis placent l’interrupteur dans le menu de la liste des chats et dans celui de l’onglet Paramètres maintenu. L’indicateur affiche un fantôme près du titre tant que vous êtes masqué.</string>
     <string name="MZGuideGhostHandyTitle">Toujours à portée de main</string>
     <string name="MZGuideGhostReplyText">Quand vous répondez, réagissez ou votez dans un chat, il devient lu pour l’autre partie : une réponse montre de toute façon que vous l’avez lu.</string>
+    <string name="MZGuideGhostMarkTitle">Lu en mode fantôme</string>
+    <string name="MZGuideGhostMarkText">Un petit fantôme marque ce que vous seul savez avoir lu. Ces chats peuvent aussi rester non lus.</string>
     <string name="MZGuideGhostReplyTitle">Répondre marque le chat comme lu</string>
     <string name="MZGuideGhostSendText">Vos messages peuvent arriver sans son. Tant que votre état en ligne est masqué, ils peuvent aussi partir comme messages programmés 12 secondes plus tard, pour que l’envoi ne vous montre pas en ligne.</string>
     <string name="MZGuideGhostSendTitle">Envoyer discrètement</string>

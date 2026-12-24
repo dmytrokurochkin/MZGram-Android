@@ -147,6 +147,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.CountDownLatch;
 
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.core.BackButtonMenuRecent;
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.helpers.MainTabsHelper;
@@ -810,6 +811,7 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
                             topic = topicsController.findTopic(chatId, list.get(i));
                             if (topic != null) {
                                 getMessagesController().markMentionsAsRead(-chatId, topic.id);
+                                ArcGhostRead.recordTopic(currentAccount, -chatId, topic.id, topic.top_message, 0);
                                 getMessagesController().markDialogAsRead(-chatId, topic.top_message, 0, topic.topMessage != null ? topic.topMessage.date : 0, false, topic.id, 0, true, 0);
                                 getMessagesStorage().updateRepliesMaxReadId(chatId, topic.id, topic.top_message, 0, true);
                             }

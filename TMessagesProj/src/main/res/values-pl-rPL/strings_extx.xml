@@ -348,4 +348,10 @@
     <string name="UnifiedPushNeverReceivedNotifications">Od uruchomienia aplikacji nie otrzymano żadnego powiadomienia przez UnifiedPush.</string>
     <string name="ArcSaveMediaDownloading">Pobieranie. Plik zostanie zapisany, gdy będzie gotowy.</string>
     <string name="ArcSaveMediaMissing">Tego pliku nie ma na urządzeniu, a serwer już go nie udostępnia.</string>
+    <string name="GhostReadMark">Przeczytane w trybie ducha</string>
+    <string name="GhostReadMarkGhost">Przeczytane, z duchem</string>
+    <string name="GhostReadMarkUnread">Nieprzeczytane</string>
+    <string name="GhostReadMarkGhostInfo">Mały duch przy godzinie i na liście czatów</string>
+    <string name="GhostReadMarkUnreadInfo">Licznik zostaje, jakby czat nie był otwierany</string>
+    <string name="GhostReadMarkNotice">Jak wygląda dla ciebie czat przeczytany w trybie ducha. Dotyczy wiadomości czytanych od teraz.</string>
 </resources>

@@ -99,7 +99,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Bearbeitet jemand eine Nachricht, behält MZGram die früheren Fassungen. Die Nachricht bekommt eine ✏️-Markierung, und „Bearbeitungsverlauf“ im Menü zeigt, was vorher dastand.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">In welchen Chats der Bearbeitungsverlauf behalten wird: in allen außer den markierten oder nur in den markierten. Einen Chat markierst du im ⋮-Menü seines Profils.</string>
     <string name="MZInfo_saveInArchived">Gelöschte und bearbeitete Nachrichten aus archivierten Chats werden auch behalten. Ist es aus, werden archivierte Chats übersprungen.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Fotos, Videos und Dateien gelöschter Nachrichten werden auch behalten, damit sie sich weiter öffnen lassen. Tippe auf die Zeile, um die Chatarten zu wählen.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Fotos, Videos und Dateien gelöschter Nachrichten werden auch behalten, damit sie sich weiter öffnen lassen. Einmalig ansehbare Medien bleiben im Chat, auch wenn „Gelöschte Nachrichten speichern“ aus ist. Tippe auf die Zeile, um die Chatarten zu wählen.</string>
     <string name="MZInfo_SaveLocalLastSeen">Verbirgt jemand seine Zuletzt-online-Zeit, merkt sich MZGram, wann er zuletzt schrieb oder reagierte, und zeigt das als „letzte Aktivität“. Das wird 7 Tage behalten.</string>
     <string name="MZInfo_MZArcSaveReadDate">Merkt sich, wann deine Nachrichten gelesen und angehört wurden. Die Zeit steht im Nachrichtenmenü, wenn Telegram sie nicht liefert.</string>
     <string name="MZInfo_keepPrivateChats">Gelöschte und bearbeitete Nachrichten werden in privaten Chats mit Personen behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.</string>

@@ -99,7 +99,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Quando alguém edita uma mensagem, o MZGram guarda as versões anteriores. A mensagem ganha uma marca ✏️ e \"Histórico de edições\" no menu dela mostra o que dizia antes.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">Em quais chats o histórico de edições é guardado: em todos menos os que você marcar, ou só nos que você marcar. Um chat é marcado no menu ⋮ do perfil dele.</string>
     <string name="MZInfo_saveInArchived">Mensagens apagadas e editadas de chats arquivados também são guardadas. Desativado, os chats arquivados são ignorados.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Fotos, vídeos e arquivos de mensagens apagadas também são guardados, para ainda abrirem. Toque na linha para escolher em quais tipos de chat.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Fotos, vídeos e arquivos de mensagens apagadas também são guardados, para ainda abrirem. Mídias de visualização única ficam no chat mesmo com “Salvar mensagens apagadas” desativado. Toque na linha para escolher em quais tipos de chat.</string>
     <string name="MZInfo_SaveLocalLastSeen">Quando alguém oculta o visto por último, o MZGram lembra quando a pessoa escreveu ou reagiu pela última vez e mostra como \"última atividade\". Isso é guardado por 7 dias.</string>
     <string name="MZInfo_MZArcSaveReadDate">Lembra quando suas mensagens foram lidas e ouvidas. A hora aparece no menu da mensagem quando o Telegram não informa.</string>
     <string name="MZInfo_keepPrivateChats">Mensagens apagadas e editadas são guardadas em chats privados com pessoas. Desativar para novos salvamentos; o que já foi guardado fica.</string>

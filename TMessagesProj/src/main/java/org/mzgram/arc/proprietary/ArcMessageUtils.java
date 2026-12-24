@@ -697,7 +697,12 @@ public abstract class ArcMessageUtils {
     }
 
     public static boolean shouldSaveMedia(int accountId, long dialogId) {
-        if (ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
+        return ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && savesMediaIn(accountId, dialogId);
+    }
+
+    /** The Save Media switches alone; view-once media follows them also while Save Deleted Messages is off. */
+    public static boolean savesMediaIn(int accountId, long dialogId) {
+        if (ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
             if (DialogObject.isUserDialog(dialogId)) {
                 return ExtConfig.INSTANCE.getSaveMediaInPrivateChats().Bool();
             }
@@ -721,9 +726,11 @@ public abstract class ArcMessageUtils {
     }
 
     public static File decryptAndSaveMedia(String fileName, File encryptedFile, MessageObject messageObject) {
-        if (!ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
-            return null;
-        }
+        return ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() ? decryptMedia(fileName, encryptedFile, messageObject) : null;
+    }
+
+    /** The same also while Save Deleted Messages is off, for a file the user saves. */
+    public static File decryptMedia(String fileName, File encryptedFile, MessageObject messageObject) {
         File AttachmentsDir = ArcMessagesController.attachmentsPath;
         if (!AttachmentsDir.exists() && !AttachmentsDir.mkdirs()) {
             return null;

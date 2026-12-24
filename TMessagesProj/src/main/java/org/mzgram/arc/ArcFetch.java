@@ -44,12 +44,14 @@ public final class ArcFetch {
 
     /** MessagesController.updateInterfaceWithMessages, on the UI thread: new messages of a chat. */
     public static void onNewMessages(int account, long dialogId, ArrayList<MessageObject> messages) {
-        if (messages == null || messages.isEmpty() || DialogObject.isEncryptedDialog(dialogId)
-                || !ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()
-                || !ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
+        if (messages == null || messages.isEmpty() || DialogObject.isEncryptedDialog(dialogId)) {
             return;
         }
         ArcViewOnce.onMessages(account, messages);
+        if (!ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()
+                || !ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
+            return;
+        }
         final ArrayList<MessageObject> candidates = new ArrayList<>();
         for (MessageObject message : messages) {
             if (message != null && !message.isOut() && message.messageOwner != null && downloadable(message.messageOwner)

@@ -99,7 +99,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Biri bir mesajı düzenleyince MZGram önceki sürümleri saklar. Mesaj ✏️ işareti alır ve menüsündeki \"Düzenleme geçmişi\" daha önce ne yazdığını gösterir.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">Düzenleme geçmişinin hangi sohbetlerde saklandığı: işaretledikleriniz hariç hepsinde veya yalnızca işaretlediklerinizde. Bir sohbeti profilinin ⋮ menüsünden işaretlersiniz.</string>
     <string name="MZInfo_saveInArchived">Arşivdeki sohbetlerin silinen ve düzenlenen mesajları da saklanır. Kapalıyken arşivlenmiş sohbetler atlanır.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Silinen mesajların fotoğraf, video ve dosyaları da saklanır; böylece hâlâ açılırlar. Hangi sohbet türlerinde olacağını seçmek için satıra dokunun.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Silinen mesajların fotoğraf, video ve dosyaları da saklanır; böylece hâlâ açılırlar. Tek seferlik medya, “Silinen Mesajları Kaydet” kapalıyken de sohbette kalır. Hangi sohbet türlerinde olacağını seçmek için satıra dokunun.</string>
     <string name="MZInfo_SaveLocalLastSeen">Biri son görülme zamanını gizlediğinde MZGram son ne zaman yazdığını veya tepki verdiğini hatırlar ve bunu \"son etkinlik\" olarak gösterir. 7 gün saklanır.</string>
     <string name="MZInfo_MZArcSaveReadDate">Mesajlarınızın ne zaman okunduğunu ve dinlendiğini hatırlar. Telegram vermediğinde zaman mesaj menüsünde görünür.</string>
     <string name="MZInfo_keepPrivateChats">Kişilerle özel sohbetlerde silinen ve düzenlenen mesajlar saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.</string>

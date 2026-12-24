@@ -163,7 +163,7 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
 
         boolean saveDeleted = ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
         boolean saveEdits = ExtConfig.INSTANCE.getEnableSaveEditsHistory().Bool();
-        saveMediaRow = translucentRow = -1;
+        translucentRow = -1;
         deletedExceptionsModeRow = editedExceptionsModeRow = -1;
         keepHeaderRow = keepPrivateChatsRow = keepPrivateGroupsRow = keepPublicGroupsRow = -1;
         keepPrivateChannelsRow = keepPublicChannelsRow = keepBotsRow = keepInfoRow = -1;
@@ -186,15 +186,14 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
             editedExceptionsModeRow = addRow(ExtConfig.INSTANCE.getSaveEditedExceptionsMode().getKey());
         }
         saveInArchivedRow = addRow("saveInArchived");
-        if (saveDeleted) {
-            saveMediaRow = addRow(ExtConfig.INSTANCE.getMessageSavingSaveMedia().getKey());
-            if (saveMediaExpanded) {
-                saveMediaPrivateChatsRow = addRow();
-                saveMediaPublicChannelsRow = addRow();
-                saveMediaPrivateChannelsRow = addRow();
-                saveMediaPublicGroupsRow = addRow();
-                saveMediaPrivateGroupsRow = addRow();
-            }
+        // always here: view-once media follows it also while Save Deleted Messages is off
+        saveMediaRow = addRow(ExtConfig.INSTANCE.getMessageSavingSaveMedia().getKey());
+        if (saveMediaExpanded) {
+            saveMediaPrivateChatsRow = addRow();
+            saveMediaPublicChannelsRow = addRow();
+            saveMediaPrivateChannelsRow = addRow();
+            saveMediaPublicGroupsRow = addRow();
+            saveMediaPrivateGroupsRow = addRow();
         }
         saveLastSeenRow = addRow(ExtConfig.INSTANCE.getSaveLocalLastSeen().getKey());
         saveReadDateRow = addRow(ExtConfig.INSTANCE.getSaveReadDate().getKey());

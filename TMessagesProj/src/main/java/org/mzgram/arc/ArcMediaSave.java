@@ -96,7 +96,7 @@ public final class ArcMediaSave {
             final File file = FileLoader.getInstance(message.currentAccount).getPathToMessage(message.messageOwner);
             final File encrypted = new File(file.getPath() + ".enc");
             if (isReady(encrypted)) {
-                final File decrypted = ArcMessageUtils.decryptAndSaveMedia(file.getName(), encrypted, message);
+                final File decrypted = ArcMessageUtils.decryptMedia(file.getName(), encrypted, message);
                 return isReady(decrypted) ? decrypted : null;
             }
         } catch (Exception e) {

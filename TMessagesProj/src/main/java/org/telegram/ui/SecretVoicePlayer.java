@@ -47,6 +47,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.media3.exoplayer.ExoPlayer;
 
 import org.mzgram.arc.ArcMediaSave;
+import org.mzgram.arc.ArcViewOnce;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLoader;
@@ -683,7 +684,7 @@ public class SecretVoicePlayer extends Dialog {
         }
         closeButton.setPadding(dp(12), dp(6), dp(12), dp(6));
         ScaleStateListAnimator.apply(closeButton);
-        closeButton.setText(LocaleController.getString(isOut ? R.string.VoiceOnceClose : R.string.VoiceOnceDeleteClose));
+        closeButton.setText(LocaleController.getString(isOut || isKept() ? R.string.VoiceOnceClose : R.string.VoiceOnceDeleteClose)); // MZGram: a kept message is not deleted
         closeButton.setOnClickListener(v -> {
             dismiss();
         });
@@ -769,6 +770,11 @@ public class SecretVoicePlayer extends Dialog {
 
     private boolean dismissing = false;
 
+    /** MZGram: the message stays in the chat after it is played. */
+    private boolean isKept() {
+        return messageObject != null && ArcViewOnce.isKept(messageObject.currentAccount, messageObject.getDialogId(), messageObject.getId());
+    }
+
     private AlertDialog backDialog;
     @Override
     public void onBackPressed() {
@@ -777,7 +783,7 @@ public class SecretVoicePlayer extends Dialog {
             backDialog = null;
             return;
         }
-        if (!dismissing && messageObject != null && !messageObject.isOutOwner()) {
+        if (!dismissing && messageObject != null && !messageObject.isOutOwner() && !isKept()) { // MZGram: a kept message is not deleted
             backDialog = new AlertDialog.Builder(getContext(), resourcesProvider)
                     .setTitle(LocaleController.getString(isRound ? R.string.VideoOnceCloseTitle : R.string.VoiceOnceCloseTitle))
                     .setMessage(LocaleController.getString(isRound ? R.string.VideoOnceCloseMessage : R.string.VoiceOnceCloseMessage))

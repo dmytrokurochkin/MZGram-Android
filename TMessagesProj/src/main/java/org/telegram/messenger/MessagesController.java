@@ -15389,6 +15389,9 @@ public class MessagesController extends BaseController implements NotificationCe
         if (createDeleteTask) {
             getMessagesStorage().createTaskForMid(dialogId, mid, time, time, ttl, false);
         }
+        if (ArcViewOnce.isKept(currentAccount, dialogId, mid)) { // MZGram: it stays in the chat, as an opened one
+            getMessagesStorage().markMessagesContentAsRead(dialogId, new ArrayList<>(Collections.singletonList(mid)), 0, 0);
+        }
         if (inputChannel != null) {
             TLRPC.TL_channels_readMessageContents req = new TLRPC.TL_channels_readMessageContents();
             req.channel = inputChannel;

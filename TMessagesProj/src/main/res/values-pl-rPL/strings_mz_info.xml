@@ -99,7 +99,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Gdy ktoś edytuje wiadomość, MZGram zachowuje wcześniejsze wersje. Wiadomość dostaje znak ✏️, a „Historia edycji” w jej menu pokazuje, co było wcześniej.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">W których czatach zachowywana jest historia edycji: we wszystkich poza oznaczonymi albo tylko w oznaczonych. Czat oznaczasz w menu ⋮ jego profilu.</string>
     <string name="MZInfo_saveInArchived">Zachowywane są też usunięte i edytowane wiadomości z czatów w archiwum. Gdy wyłączone, zarchiwizowane czaty są pomijane.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Zachowywane są też zdjęcia, filmy i pliki usuniętych wiadomości, więc nadal się otwierają. Dotknij wiersza, by wybrać rodzaje czatów.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Zachowywane są też zdjęcia, filmy i pliki usuniętych wiadomości, więc nadal się otwierają. Jednorazowe media zostają na czacie, nawet gdy „Zapisz usunięte wiadomości” jest wyłączone. Dotknij wiersza, by wybrać rodzaje czatów.</string>
     <string name="MZInfo_SaveLocalLastSeen">Gdy ktoś ukrywa czas ostatniej aktywności, MZGram zapamiętuje, kiedy ostatnio pisał lub reagował, i pokazuje to jako „ostatnia aktywność”. Jest to przechowywane 7 dni.</string>
     <string name="MZInfo_MZArcSaveReadDate">Zapamiętuje, kiedy twoje wiadomości zostały przeczytane i odsłuchane. Czas pojawia się w menu wiadomości, gdy Telegram go nie podaje.</string>
     <string name="MZInfo_keepPrivateChats">Usunięte i edytowane wiadomości są zachowywane w prywatnych czatach z ludźmi. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.</string>

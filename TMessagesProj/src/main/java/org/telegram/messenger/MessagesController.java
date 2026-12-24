@@ -20813,6 +20813,8 @@ public class MessagesController extends BaseController implements NotificationCe
                     });
                 }
             });
+        } else if (deletedMessages != null) {
+            ArcViewOnce.onDeleted(currentAccount, deletedMessages.clone());
         }
         // --- MZGram request hook
 

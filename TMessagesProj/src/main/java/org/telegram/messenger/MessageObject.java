@@ -10854,6 +10854,9 @@ public class MessageObject {
         int secondsLeft = messageOwner.ttl;
         if (messageOwner.destroyTime != 0) {
             secondsLeft = Math.max(0, messageOwner.destroyTime - ConnectionsManager.getInstance(currentAccount).getCurrentTime());
+            if (secondsLeft == 0 && ArcViewOnce.isKept(currentAccount, getDialogId(), getId())) { // MZGram: it can be opened again
+                secondsLeft = messageOwner.ttl;
+            }
         }
         return secondsLeft;
     }

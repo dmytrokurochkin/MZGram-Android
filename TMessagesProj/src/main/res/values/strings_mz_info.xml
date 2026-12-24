@@ -99,7 +99,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">When someone edits a message, MZGram keeps the earlier versions. The message gets a ✏️ mark, and “Edits History” in its menu shows what it said before.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">In which chats edit history is kept: in all chats except the ones you mark, or only in the ones you mark. You mark a chat in the ⋮ menu of its profile.</string>
     <string name="MZInfo_saveInArchived">Deleted and edited messages from chats in the archive are kept too. When this is off, archived chats are skipped.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Photos, videos and files of deleted messages are kept too, so they still open. Tap the row to choose in which kinds of chats.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Photos, videos and files of deleted messages are kept too, so they still open. View-once media stays in the chat even while “Save Deleted Messages” is off. Tap the row to choose in which kinds of chats.</string>
     <string name="MZInfo_SaveLocalLastSeen">When someone hides their last seen time, MZGram remembers when they last wrote or reacted and shows it as “last activity”. This is kept for 7 days.</string>
     <string name="MZInfo_MZArcSaveReadDate">Remembers when your messages were read and listened to. The time shows in the message menu when Telegram does not give it.</string>
     <string name="MZInfo_keepPrivateChats">Deleted and edited messages are kept in private chats with people. Turning it off stops new saves; what is already kept stays.</string>

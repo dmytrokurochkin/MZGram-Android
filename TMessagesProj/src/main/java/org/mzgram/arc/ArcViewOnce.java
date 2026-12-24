@@ -7,6 +7,8 @@ package org.mzgram.arc;
 
 import android.text.TextUtils;
 
+import androidx.collection.LongSparseArray;
+
 import org.mzgram.arc.database.ArcData;
 import org.mzgram.arc.database.entities.KeptMedia;
 import org.mzgram.arc.messages.ArcMessagesController;
@@ -14,6 +16,7 @@ import org.mzgram.arc.messages.ArcSavePreferences;
 import org.mzgram.arc.proprietary.ArcMessageUtils;
 import org.mzgram.ext.ExtConfig;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLoader;
@@ -43,6 +46,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * the media of the message is stored next to its path (KeptMedia). When Telegram empties
  * the message, because it was viewed here or on another device, the chat keeps it, and a
  * copy of the message that the server has already emptied is filled in again.
+ *
+ * This follows Save Media and does not need Save Deleted Messages. While that one is on,
+ * its exceptions and the kinds of chats it keeps apply here too.
  */
 public final class ArcViewOnce {
 
@@ -111,7 +117,7 @@ public final class ArcViewOnce {
 
     /** New or loaded messages of a chat, on any thread. */
     public static void onMessages(int account, ArrayList<MessageObject> messages) {
-        if (messages == null || messages.isEmpty() || !ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+        if (messages == null || messages.isEmpty() || !ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
             return;
         }
         ArrayList<TLRPC.Message> found = null;
@@ -241,6 +247,33 @@ public final class ArcViewOnce {
                 remove(entry);
                 if (entry.path != null && !new File(entry.path).delete()) {
                     FileLog.d("ArcViewOnce: could not delete " + entry.path);
+                }
+            }
+        });
+    }
+
+    /**
+     * Others deleted these messages while Save Deleted Messages is off: they leave the chat, and their files go too.
+     * The dialog is 0 for private chats and basic groups, whose message numbers are shared.
+     */
+    public static void onDeleted(int account, LongSparseArray<ArrayList<Integer>> deleted) {
+        Utilities.globalQueue.postRunnable(() -> {
+            loadIndex();
+            if (index.isEmpty()) {
+                return;
+            }
+            final long userId = userId(account);
+            for (int i = 0; i < deleted.size(); i++) {
+                final long dialogId = deleted.keyAt(i);
+                final ArrayList<Integer> ids = deleted.valueAt(i);
+                if (dialogId != 0) {
+                    forget(account, dialogId, ids);
+                    continue;
+                }
+                for (Entry entry : index.values()) {
+                    if (entry.userId == userId && ids.contains(entry.messageId) && !isChannel(account, entry.dialogId)) {
+                        forget(account, entry.dialogId, Collections.singletonList(entry.messageId));
+                    }
                 }
             }
         });
@@ -571,8 +604,18 @@ public final class ArcViewOnce {
     }
 
     private static boolean isAllowed(int account, long dialogId, TLRPC.Message message) {
-        return ArcMessageUtils.shouldSaveMedia(account, dialogId)
-                && ArcSavePreferences.saveDeletedMessageFor(account, dialogId, message.from_id != null ? message.from_id.user_id : 0);
+        return ArcMessageUtils.savesMediaIn(account, dialogId)
+                && (!ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()
+                || ArcSavePreferences.saveDeletedMessageFor(account, dialogId, message.from_id != null ? message.from_id.user_id : 0));
+    }
+
+    /** Also true for a chat that is not known. */
+    private static boolean isChannel(int account, long dialogId) {
+        if (!DialogObject.isChatDialog(dialogId)) {
+            return false;
+        }
+        final TLRPC.Chat chat = MessagesController.getInstance(account).getChat(-dialogId);
+        return chat == null || ChatObject.isChannel(chat);
     }
 
     private static boolean isReady(File file) {

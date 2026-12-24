@@ -17721,6 +17721,9 @@ public class ChatActivity extends BaseFragment implements
         if (ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && !force) {
             return null;
         }
+        if (ArcViewOnce.isKept(currentAccount, messageObject.getDialogId(), messageObject.getId())) { // MZGram: it stays in the chat
+            return null;
+        }
         final long taskId = getMessagesController().createDeleteShowOnceTask(dialog_id, messageObject.getId());
         messageObject.forceExpired = true;
         if (messageObject.isOutOwner() || !messageObject.isRoundOnce() && !messageObject.isVoiceOnce()) {

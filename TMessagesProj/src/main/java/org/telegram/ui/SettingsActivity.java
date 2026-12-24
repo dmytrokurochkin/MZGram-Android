@@ -939,7 +939,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         if (org.mzgram.general.GeneralConfig.showMZGramSettings()) {
             items.add(SettingCell.Factory.of(100, 0xFF3CCFFF, 0xFF007AFF, R.drawable.filled_profile_settings, getString(R.string.CoreSettings)));
         }
-        items.add(SettingCell.Factory.of(-1, 0xFF993C38, 0xFF993C38, R.drawable.mzgram_icon_tile, getString(R.string.MZGramPreferences), getString(R.string.MZGramInfo)));
+        items.add(SettingCell.Factory.of(-1, 0xFF3B9BF2, 0xFF3B9BF2, R.drawable.mzgram_icon_tile, getString(R.string.MZGramPreferences), getString(R.string.MZGramInfo)));
         items.add(UItem.asShadow(null));
         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
         final boolean showWallet = getMessagesController().config.walletAvailable.get() && !org.mzgram.settings.HiddenSettingsRows.hidden(org.mzgram.settings.HiddenSettingsRows.WALLET);

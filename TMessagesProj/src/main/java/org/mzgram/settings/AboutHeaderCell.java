@@ -25,7 +25,7 @@ import org.telegram.ui.Components.LayoutHelper;
 
 public class AboutHeaderCell extends LinearLayout {
 
-    public static final int LOGO_BACKGROUND = 0xFFE83030;
+    public static final int LOGO_BACKGROUND = 0xFF3B9BF2;
 
     private Path shapePath;
     private final ImageView logo;

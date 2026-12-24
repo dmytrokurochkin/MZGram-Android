@@ -345,4 +345,6 @@
     <string name="UnifiedPushNeverReceivedNotifications">Від запуску застосунку через UnifiedPush не надійшло жодного сповіщення.</string>
     <string name="UnifiedPushLastReceivedNotification">Останнє сповіщення через UnifiedPush надійшло %1$d с тому.\n\nВід запуску застосунку надійшло сповіщень: %2$d.</string>
     <string name="ForceFontWeightFallback">Примусова заміна товщини шрифту</string>
+    <string name="ArcSaveMediaDownloading">Завантажується. Файл збережеться, щойно буде готовий.</string>
+    <string name="ArcSaveMediaMissing">Цього файлу немає на пристрої, і сервер його вже не віддає.</string>
 </resources>

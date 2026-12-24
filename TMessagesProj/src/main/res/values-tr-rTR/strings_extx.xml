@@ -346,4 +346,6 @@
     <string name="SaveExceptionsOnlySelected">Yalnızca seçilenler</string>
     <string name="UnifiedPushLastReceivedNotification">UnifiedPush ile alınan son bildirim %1$d saniye önceydi.\n\nUygulama başladığından beri %2$d bildirim aldınız.</string>
     <string name="UnifiedPushNeverReceivedNotifications">Uygulama başladığından beri UnifiedPush ile hiç bildirim almadınız.</string>
+    <string name="ArcSaveMediaDownloading">İndiriliyor. Dosya hazır olunca kaydedilecek.</string>
+    <string name="ArcSaveMediaMissing">Bu dosya cihazda yok ve sunucu artık vermiyor.</string>
 </resources>

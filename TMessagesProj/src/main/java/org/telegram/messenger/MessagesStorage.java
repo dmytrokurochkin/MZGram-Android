@@ -88,6 +88,7 @@ import org.mzgram.core.helpers.AppRestartHelper;
 import org.mzgram.core.helpers.MessageHelper;
 import org.mzgram.ext.ExtConfig;
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.messages.ArcMessagesController;
 import org.mzgram.arc.messages.ArcSavePreferences;
 import org.mzgram.arc.proprietary.ArcMessageUtils;
@@ -5056,6 +5057,11 @@ public class MessagesStorage extends BaseController {
                         message.readAttachPath(data, getUserConfig().clientUserId);
                         data.reuse();
                         if (message.media != null) {
+                            // --- MZGram hook
+                            if (ArcViewOnce.keepsOnWipe(currentAccount, dialogId, cursor.intValue(1), message)) {
+                                continue;
+                            }
+                            // --- MZGram hook
                             if (!addFilesToDelete(message, filesToDelete, idsToDelete, namesToDelete, true)) {
                                 continue;
                             } else {
@@ -12481,6 +12487,7 @@ public class MessagesStorage extends BaseController {
         if (messages != null) {
             ArrayList<TL_ephemeral.EphemeralMessage> ephemeralMessages = null;
             for (TLRPC.Message message : messages) {
+                ArcViewOnce.restore(currentAccount, message);
                 if (MessageObject.isEphemeralAndNotWelcome(message) && message.id > 0) {
                     final int topicId = (int) MessageObject.getTopicId(currentAccount, message, getForumTypeFlags(message.dialog_id));
                     if (ephemeralMessages == null) {
@@ -16553,6 +16560,7 @@ public class MessagesStorage extends BaseController {
                     MessageObject.getDialogId(message);
                 }
 
+                ArcViewOnce.restore(currentAccount, message);
                 fixUnsupportedMedia(message);
                 MessageObject.normalizeFlags(message);
                 NativeByteBuffer data = new NativeByteBuffer(message.getObjectSize());
@@ -16956,6 +16964,7 @@ public class MessagesStorage extends BaseController {
                     }
                     for (int a = 0; a < count; a++) {
                         TLRPC.Message message = messages.messages.get(a);
+                        ArcViewOnce.restore(currentAccount, message);
                         if (lastMessageId == null && message != null || lastMessageId != null && lastMessageId < message.id) {
                             lastMessageId = message.id;
                             lastMessageGroupId = (message.flags & 131072) != 0 ? message.grouped_id : null;
@@ -18088,6 +18097,7 @@ public class MessagesStorage extends BaseController {
             for (int a = 0; a < dialogs.messages.size(); a++) {
                 TLRPC.Message message = dialogs.messages.get(a);
                 long did = MessageObject.getDialogId(message);
+                ArcViewOnce.restore(currentAccount, message);
                 if (!new_dialogMessage.containsKey(did) || new_dialogMessage.get(did) != null && new_dialogMessage.get(did).date < message.date) {
                     new_dialogMessage.put(did, message);
                 }

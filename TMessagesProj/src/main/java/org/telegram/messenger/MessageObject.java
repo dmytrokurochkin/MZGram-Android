@@ -134,6 +134,7 @@ import java.util.regex.Pattern;
 
 import org.mzgram.ux.core.BitwiseUtils;
 
+import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.filters.ReactionFilter;
 import org.mzgram.ext.ExtConfig;
@@ -2237,6 +2238,7 @@ public class MessageObject {
 
         currentAccount = accountNum;
         messageOwner = message;
+        ArcViewOnce.restore(accountNum, message);
         LinkedCustomEmoji.parse(message.message, message.entities);
         if (message.reply_to != null) {
             LinkedCustomEmoji.parse(message.reply_to.quote_text, message.reply_to.quote_entities);

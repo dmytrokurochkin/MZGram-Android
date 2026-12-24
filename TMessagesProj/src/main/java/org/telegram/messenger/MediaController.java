@@ -6557,7 +6557,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 "<?xpacket end=\"w\"?>";
     }
 
-    private static Uri saveFileInternal(int type, File sourceFile, String filename, MessageObject messageObject) {
+    public static Uri saveFileInternal(int type, File sourceFile, String filename, MessageObject messageObject) {
         try {
             int selectedType = type;
             ContentValues contentValues = new ContentValues();

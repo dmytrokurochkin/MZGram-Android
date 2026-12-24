@@ -346,4 +346,6 @@
     <string name="ShadowBan">Banimento oculto</string>
     <string name="UnifiedPushLastReceivedNotification">A última notificação recebida via UnifiedPush foi há %1$d segundos.\n\nVocê recebeu %2$d notificações desde que o app foi iniciado.</string>
     <string name="UnifiedPushNeverReceivedNotifications">Você não recebeu notificações via UnifiedPush desde que o app foi iniciado.</string>
+    <string name="ArcSaveMediaDownloading">Baixando. O arquivo será salvo quando estiver pronto.</string>
+    <string name="ArcSaveMediaMissing">Este arquivo não está no aparelho e o servidor não o fornece mais.</string>
 </resources>

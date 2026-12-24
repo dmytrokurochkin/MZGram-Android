@@ -346,4 +346,6 @@
     <string name="ResetSettingsAlert">Czy na pewno zresetować wszystkie ustawienia zaawansowane?</string>
     <string name="UnifiedPushLastReceivedNotification">Ostatnie powiadomienie przez UnifiedPush przyszło %1$d s temu.\n\nOd uruchomienia aplikacji otrzymano powiadomień: %2$d.</string>
     <string name="UnifiedPushNeverReceivedNotifications">Od uruchomienia aplikacji nie otrzymano żadnego powiadomienia przez UnifiedPush.</string>
+    <string name="ArcSaveMediaDownloading">Pobieranie. Plik zostanie zapisany, gdy będzie gotowy.</string>
+    <string name="ArcSaveMediaMissing">Tego pliku nie ma na urządzeniu, a serwer już go nie udostępnia.</string>
 </resources>

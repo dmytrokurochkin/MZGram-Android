@@ -1,0 +1,212 @@
+/*
+ * This is the source code of MZGram for Android, a fork of Telegram for Android.
+ * It is licensed under GNU GPL v. 2 or later.
+ * You should have received a copy of the license in this archive (see LICENSE).
+ */
+
+package org.mzgram.arc;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.text.TextUtils;
+
+import org.mzgram.arc.proprietary.ArcMessageUtils;
+import org.mzgram.core.helpers.MessageHelper;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.FileLoader;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.ImageLocation;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.R;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.BulletinFactory;
+
+import java.io.File;
+import java.util.function.Supplier;
+
+/**
+ * Saves view-once, timed and deleted media: photos, videos, GIFs and video messages into the gallery,
+ * voice messages and other files into Downloads. A file that is not on the device is downloaded first.
+ */
+public final class ArcMediaSave {
+
+    private ArcMediaSave() {
+    }
+
+    /** Whether Telegram's own menu leaves saving out for this message: view-once, timed or deleted media. */
+    public static boolean isNeeded(MessageObject message) {
+        if (!canSave(message)) {
+            return false;
+        }
+        return message.isArcDeleted() || message.messageOwner.ttl > 0 || media(message).ttl_seconds != 0;
+    }
+
+    public static boolean canSave(MessageObject message) {
+        if (message == null || message.messageOwner == null || message.isAnyKindOfSticker()) {
+            return false;
+        }
+        final TLRPC.MessageMedia media = media(message);
+        if (media instanceof TLRPC.TL_messageMediaPhoto) {
+            return media.photo != null && !(media.photo instanceof TLRPC.TL_photoEmpty);
+        }
+        return media instanceof TLRPC.TL_messageMediaDocument && media.document != null && !(media.document instanceof TLRPC.TL_documentEmpty);
+    }
+
+    public static boolean goesToGallery(MessageObject message) {
+        return isPhoto(message) || message.isVideo() || message.isRoundVideo() || message.isGif();
+    }
+
+    /** screen gives the place for the confirmation, or null when that screen is closed already. */
+    public static void save(MessageObject message, Activity activity, Supplier<BulletinFactory> screen) {
+        if (activity == null || !canSave(message)) {
+            return;
+        }
+        if ((Build.VERSION.SDK_INT <= 28 || BuildVars.NO_SCOPED_STORAGE) && activity.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            activity.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4);
+            return;
+        }
+        Utilities.globalQueue.postRunnable(() -> {
+            final File file = find(message);
+            AndroidUtilities.runOnUIThread(() -> {
+                if (file != null) {
+                    write(message, file, activity, screen);
+                } else {
+                    download(message, activity, screen);
+                }
+            });
+        });
+    }
+
+    /** The file of the message wherever it is: kept, archived or downloaded by Telegram. */
+    private static File find(MessageObject message) {
+        try {
+            final String path = MessageHelper.getPathToMessage(message, message.currentAccount);
+            if (!TextUtils.isEmpty(path) && isReady(new File(path))) {
+                return new File(path);
+            }
+            // secret chats of older versions
+            final File file = FileLoader.getInstance(message.currentAccount).getPathToMessage(message.messageOwner);
+            final File encrypted = new File(file.getPath() + ".enc");
+            if (isReady(encrypted)) {
+                final File decrypted = ArcMessageUtils.decryptAndSaveMedia(file.getName(), encrypted, message);
+                return isReady(decrypted) ? decrypted : null;
+            }
+        } catch (Exception e) {
+            FileLog.e("ArcMediaSave.find", e);
+        }
+        return null;
+    }
+
+    private static void write(MessageObject message, File file, Activity activity, Supplier<BulletinFactory> screen) {
+        if (message.isLivePhoto() && message.getDocument() != null) {
+            final File video = FileLoader.getInstance(message.currentAccount).getPathToAttach(message.getDocument(), null, false);
+            if (isReady(video)) {
+                MediaController.saveFile(file.getPath(), video.getPath(), activity, uri -> onWritten(message, uri != null, screen));
+                return;
+            }
+        }
+        final int type = isPhoto(message) ? 0 : goesToGallery(message) ? 1 : 2;
+        final String documentName = type == 2 ? FileLoader.getDocumentFileName(message.getDocument()) : null;
+        final String name = type == 2 && TextUtils.isEmpty(documentName) ? file.getName() : documentName;
+        if (Build.VERSION.SDK_INT >= 29) {
+            new Thread(() -> {
+                final Uri uri = MediaController.saveFileInternal(type, file, name, message);
+                AndroidUtilities.runOnUIThread(() -> onWritten(message, uri != null, screen));
+            }, "arcMediaSave").start();
+        } else {
+            final String mime = message.getDocument() != null ? message.getDocument().mime_type : null;
+            MediaController.saveFile(message, file.getPath(), activity, type, name, TextUtils.isEmpty(mime) ? "application/octet-stream" : mime, uri -> onWritten(message, true, screen));
+        }
+    }
+
+    private static void onWritten(MessageObject message, boolean written, Supplier<BulletinFactory> screen) {
+        final BulletinFactory factory = factory(screen);
+        if (factory == null) {
+            return;
+        }
+        if (!written) {
+            factory.createErrorBulletin(LocaleController.getString(R.string.ErrorOccurred)).show();
+            return;
+        }
+        final BulletinFactory.FileType type = isPhoto(message) ? BulletinFactory.FileType.PHOTO
+                : goesToGallery(message) ? BulletinFactory.FileType.VIDEO : BulletinFactory.FileType.UNKNOWN;
+        factory.createDownloadBulletin(type).show();
+    }
+
+    private static void download(MessageObject message, Activity activity, Supplier<BulletinFactory> screen) {
+        final TLRPC.MessageMedia media = media(message);
+        final TLRPC.PhotoSize size = isPhoto(message) ? FileLoader.getClosestPhotoSizeWithSize(media.photo.sizes, AndroidUtilities.getPhotoSize(true), false, null, true) : null;
+        final String fileName = isPhoto(message) ? (size != null ? FileLoader.getAttachFileName(size) : null) : FileLoader.getAttachFileName(media.document);
+        if (TextUtils.isEmpty(fileName)) {
+            onMissing(screen);
+            return;
+        }
+        final NotificationCenter center = NotificationCenter.getInstance(message.currentAccount);
+        final NotificationCenter.NotificationCenterDelegate[] observer = new NotificationCenter.NotificationCenterDelegate[1];
+        observer[0] = (id, account, args) -> {
+            if (args.length == 0 || !fileName.equals(args[0])) {
+                return;
+            }
+            center.removeObserver(observer[0], NotificationCenter.fileLoaded);
+            center.removeObserver(observer[0], NotificationCenter.fileLoadFailed);
+            if (id != NotificationCenter.fileLoaded) {
+                onMissing(screen);
+                return;
+            }
+            final File loaded = args.length > 1 && args[1] instanceof File ? (File) args[1] : null;
+            Utilities.globalQueue.postRunnable(() -> {
+                final File file = isReady(loaded) ? loaded : find(message);
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (file != null) {
+                        write(message, file, activity, screen);
+                    } else {
+                        onMissing(screen);
+                    }
+                });
+            });
+        };
+        center.addObserver(observer[0], NotificationCenter.fileLoaded);
+        center.addObserver(observer[0], NotificationCenter.fileLoadFailed);
+        final BulletinFactory factory = factory(screen);
+        if (factory != null) {
+            factory.createSimpleBulletin(R.raw.ic_download, LocaleController.getString(R.string.ArcSaveMediaDownloading)).show();
+        }
+        if (size != null) {
+            FileLoader.getInstance(message.currentAccount).loadFile(ImageLocation.getForPhoto(size, media.photo), message, "jpg", FileLoader.PRIORITY_HIGH, 0);
+        } else {
+            FileLoader.getInstance(message.currentAccount).loadFile(media.document, message, FileLoader.PRIORITY_HIGH, 0);
+        }
+    }
+
+    private static void onMissing(Supplier<BulletinFactory> screen) {
+        final BulletinFactory factory = factory(screen);
+        if (factory != null) {
+            factory.createErrorBulletin(LocaleController.getString(R.string.ArcSaveMediaMissing)).show();
+        }
+    }
+
+    private static BulletinFactory factory(Supplier<BulletinFactory> screen) {
+        final BulletinFactory factory = screen.get();
+        return factory != null ? factory : BulletinFactory.global();
+    }
+
+    private static TLRPC.MessageMedia media(MessageObject message) {
+        return MessageObject.getMedia(message.messageOwner);
+    }
+
+    private static boolean isPhoto(MessageObject message) {
+        return media(message) instanceof TLRPC.TL_messageMediaPhoto;
+    }
+
+    private static boolean isReady(File file) {
+        return file != null && file.exists() && file.length() > 0;
+    }
+}

@@ -24,6 +24,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import org.mzgram.arc.ArcConstants;
 import org.mzgram.arc.database.dao.DeletedMessageDao;
 import org.mzgram.arc.database.dao.EditedMessageDao;
+import org.mzgram.arc.database.dao.KeptMediaDao;
 import org.mzgram.arc.database.dao.LastSeenDao;
 import org.mzgram.arc.database.dao.SpyDao;
 import org.mzgram.arc.database.dao.DeletedDialogDao;
@@ -57,6 +58,7 @@ public class ArcData {
     private static LastSeenDao lastSeenDao;
     private static SpyDao spyDao;
     private static DeletedDialogDao deletedDialogDao;
+    private static KeptMediaDao keptMediaDao;
 
     private static final Migration MIGRATION_21_22 = new Migration(21, 22) {
         @Override
@@ -122,6 +124,13 @@ public class ArcData {
         }
     };
 
+    private static final Migration MIGRATION_27_28 = new Migration(27, 28) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS `KeptMedia` (`userId` INTEGER NOT NULL, `dialogId` INTEGER NOT NULL, `messageId` INTEGER NOT NULL, `mediaSerialized` BLOB, `mediaPath` TEXT, `wiped` INTEGER NOT NULL, `date` INTEGER NOT NULL, PRIMARY KEY(`userId`, `dialogId`, `messageId`))");
+        }
+    };
+
     static {
         create();
     }
@@ -134,13 +143,14 @@ public class ArcData {
         lastSeenDao = database.lastSeenDao();
         spyDao = database.spyDao();
         deletedDialogDao = database.deletedDialogDao();
+        keptMediaDao = database.keptMediaDao();
     }
 
     private static ArcDatabase createDatabase(String name) {
         return Room.databaseBuilder(ApplicationLoader.applicationContext, ArcDatabase.class, name)
                 .allowMainThreadQueries()
                 .fallbackToDestructiveMigrationOnDowngrade()
-                .addMigrations(MIGRATION_21_22, MIGRATION_22_23, MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26, MIGRATION_26_27)
+                .addMigrations(MIGRATION_21_22, MIGRATION_22_23, MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26, MIGRATION_26_27, MIGRATION_27_28)
                 .build();
     }
 
@@ -168,6 +178,10 @@ public class ArcData {
         return deletedDialogDao;
     }
 
+    public static KeptMediaDao getKeptMediaDao() {
+        return keptMediaDao;
+    }
+
     public static synchronized void clean() {
         if (database != null) {
             try {
@@ -187,6 +201,7 @@ public class ArcData {
         lastSeenDao = null;
         spyDao = null;
         deletedDialogDao = null;
+        keptMediaDao = null;
     }
 
     public static void exportArcDatabase(BaseFragment fragment) {

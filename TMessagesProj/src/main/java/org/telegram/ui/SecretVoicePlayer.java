@@ -18,6 +18,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
@@ -35,6 +36,8 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.core.graphics.Insets;
@@ -43,6 +46,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import androidx.media3.exoplayer.ExoPlayer;
 
+import org.mzgram.arc.ArcMediaSave;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLoader;
@@ -62,6 +66,8 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.AnimatedFloat;
 import org.telegram.ui.Components.AudioVisualizerDrawable;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.EarListener;
 import org.telegram.ui.Components.LayoutHelper;
@@ -97,6 +103,7 @@ public class SecretVoicePlayer extends Dialog {
 
     private HintView2 hintView;
     private TextView closeButton;
+    private LinearLayout bottomButtons;
 
     private EarListener earListener;
 
@@ -661,8 +668,9 @@ public class SecretVoicePlayer extends Dialog {
             hintView.show();
         }
 
-        if (closeButton != null) {
-            containerView.removeView(closeButton);
+        if (bottomButtons != null) {
+            containerView.removeView(bottomButtons);
+            bottomButtons = null;
             closeButton = null;
         }
         closeButton = new TextView(context);
@@ -679,7 +687,33 @@ public class SecretVoicePlayer extends Dialog {
         closeButton.setOnClickListener(v -> {
             dismiss();
         });
-        containerView.addView(closeButton, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER, 0, 0, 0, 18));
+        // --- MZGram hook
+        final ImageView saveButton = new ImageView(context);
+        saveButton.setScaleType(ImageView.ScaleType.CENTER);
+        saveButton.setImageResource(R.drawable.msg_download);
+        saveButton.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
+        if (Theme.isCurrentThemeDark()) {
+            saveButton.setBackground(Theme.createSimpleSelectorCircleDrawable(dp(40), 0x20ffffff, 0x33ffffff));
+        } else {
+            saveButton.setBackground(Theme.createSimpleSelectorCircleDrawable(dp(40), 0x2e000000, 0x44000000));
+        }
+        ScaleStateListAnimator.apply(saveButton);
+        saveButton.setContentDescription(LocaleController.getString(isRound ? R.string.SaveToGallery : R.string.SaveToDownloads));
+        saveButton.setOnClickListener(v -> ArcMediaSave.save(messageObject, AndroidUtilities.findActivity(context), () -> isShown() ? BulletinFactory.of(containerView, resourcesProvider) : null));
+
+        bottomButtons = new LinearLayout(context);
+        bottomButtons.setOrientation(LinearLayout.HORIZONTAL);
+        bottomButtons.setGravity(Gravity.CENTER_VERTICAL);
+        bottomButtons.addView(saveButton, LayoutHelper.createLinear(40, 40, 0, 0, 10, 0));
+        bottomButtons.addView(closeButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
+        containerView.addView(bottomButtons, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER, 0, 0, 0, 14));
+        Bulletin.addDelegate(containerView, new Bulletin.Delegate() {
+            @Override
+            public int getBottomOffset(int tag) {
+                return dp(58);
+            }
+        });
+        // --- MZGram hook
 
         if (!isOut && myCell != null && myCell.getMessageObject() != null && myCell.getMessageObject().messageOwner != null) {
             myCell.getMessageObject().messageOwner.media_unread = false;
@@ -851,8 +885,8 @@ public class SecretVoicePlayer extends Dialog {
                 myCell.invalidate();
             }
             updateTranslation();
-            if (closeButton != null) {
-                closeButton.setAlpha(openProgress);
+            if (bottomButtons != null) {
+                bottomButtons.setAlpha(openProgress);
             }
             if (!isRound && myCell != null && myCell.getSeekBarWaveform() != null) {
                 myCell.getSeekBarWaveform().setExplosionRate((open ? CubicBezierInterpolator.EASE_OUT : CubicBezierInterpolator.EASE_IN).getInterpolation(Utilities.clamp(openProgress * 1.25f, 1f, 0f)));
@@ -865,8 +899,8 @@ public class SecretVoicePlayer extends Dialog {
                 windowView.invalidate();
                 containerView.invalidate();
                 updateTranslation();
-                if (closeButton != null) {
-                    closeButton.setAlpha(openProgress);
+                if (bottomButtons != null) {
+                    bottomButtons.setAlpha(openProgress);
                 }
                 if (isRound) {
                     myCell.invalidate();

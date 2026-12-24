@@ -152,6 +152,7 @@ import java.util.TimeZone;
 import org.mzgram.ux.android.animator.BoolAnimator;
 import java.util.HashSet;
 
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.filters.ArcFilter;
 import org.mzgram.core.filters.ReactionFilter;
@@ -675,6 +676,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private int gramTransferLeft;
     private LayerDrawable gramTransferDrawable;
     private int gramTransferColor;
+    private boolean ghostRead;
+    private boolean drawGhostRead;
+    private int ghostReadLeft;
+    private Drawable ghostReadDrawable;
+    private int ghostReadColor;
     private boolean drawCount2 = true;
     private int countTop;
     private int countLeft;
@@ -2618,6 +2624,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 pinLeft = dp(14);
             }
         }
+        ghostRead = isGhostRead();
+        drawGhostRead = false;
         if (drawError) {
             int w = dp(21 + 8);
             messageWidth -= w;
@@ -2751,6 +2759,20 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         } else {
             drawCount = false;
             drawMention = false;
+            drawGhostRead = ghostRead;
+            if (drawGhostRead) {
+                final int w = dp(25);
+                messageWidth -= w;
+                if (!LocaleController.isRTL) {
+                    ghostReadLeft = getMeasuredWidth() - dp(BADGE_SIZE + BADGE_MARGIN);
+                } else {
+                    ghostReadLeft = dp(BADGE_MARGIN);
+                    messageLeft += w;
+                    typingLeft += w;
+                    buttonLeft += w;
+                    messageNameLeft += w;
+                }
+            }
         }
 
         drawGramTransfer = !drawError && customDialog == null && !isFolderCell() && !isForumCell() && !isDialogFolder()
@@ -3659,6 +3681,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         lastUnreadState = message.isUnread();
                         continueUpdate = true;
                     }
+                    if (ghostRead != isGhostRead()) {
+                        continueUpdate = true;
+                    }
                     if (isDialogCell) {
                         TLRPC.Dialog dialog = MessagesController.getInstance(currentAccount).dialogs_dict.get(currentDialogId);
                         int newCount;
@@ -3962,6 +3987,34 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
     private int getTopicId() {
         return forumTopic == null ? 0 : forumTopic.id;
+    }
+
+    private boolean isGhostRead() {
+        if (customDialog != null || currentDialogId == 0 || currentDialogFolderId != 0 || currentDialogCommunityId != 0 || !isDialogCell && !isTopic) {
+            return false;
+        }
+        if (forumTopic != null) {
+            final long topicId = ChatObject.isMonoForum(chat) ? DialogObject.getPeerDialogId(forumTopic.from_id) : forumTopic.id;
+            return ArcGhostRead.isTopicGhostRead(currentAccount, currentDialogId, topicId, forumTopic.top_message);
+        }
+        return ArcGhostRead.isGhostRead(currentAccount, currentDialogId);
+    }
+
+    private void drawGhostRead(Canvas canvas) {
+        if (ghostReadDrawable == null) {
+            ghostReadDrawable = ContextCompat.getDrawable(getContext(), R.drawable.ghost_solar).mutate();
+        }
+        final int color = Theme.getColor(Theme.key_chats_date, resourcesProvider);
+        if (ghostReadColor != color) {
+            ghostReadDrawable.setColorFilter(new PorterDuffColorFilter(ghostReadColor = color, PorterDuff.Mode.SRC_IN));
+        }
+        // Fades in while the counter it replaces fades out.
+        ghostReadDrawable.setAlpha((int) ((1.0f - reorderIconProgress) * countChangeProgress * 255));
+        final int size = dp(18);
+        final int left = ghostReadLeft + (dp(BADGE_SIZE) - size) / 2;
+        final int top = countTop + (dp(BADGE_SIZE) - size) / 2;
+        ghostReadDrawable.setBounds(left, top, left + size, top + size);
+        ghostReadDrawable.draw(canvas);
     }
 
     @Override
@@ -4853,6 +4906,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     openButtonText.draw(canvas, openButtonRect.left + dp(13), openButtonRect.centerY(), Theme.getColor(Theme.key_featuredStickers_buttonText, resourcesProvider), 1.0f);
                 }
                 canvas.restore();
+            }
+
+            if (drawGhostRead) {
+                drawGhostRead(canvas);
             }
 
             if (drawGramTransfer) {

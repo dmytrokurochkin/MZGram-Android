@@ -337,4 +337,10 @@
     <string name="uploadBoost">Acelerar subidas</string>
     <string name="ArcSaveMediaDownloading">Descargando. El archivo se guardará cuando esté listo.</string>
     <string name="ArcSaveMediaMissing">Este archivo no está en el dispositivo y el servidor ya no lo ofrece.</string>
+    <string name="GhostReadMark">Leído en modo fantasma</string>
+    <string name="GhostReadMarkGhost">Leído, con un fantasma</string>
+    <string name="GhostReadMarkUnread">No leído</string>
+    <string name="GhostReadMarkGhostInfo">Un pequeño fantasma junto a la hora y en la lista de chats</string>
+    <string name="GhostReadMarkUnreadInfo">El contador se queda como si no hubieras abierto el chat</string>
+    <string name="GhostReadMarkNotice">Cómo ves un chat que leíste en modo fantasma. Se aplica a los mensajes que leas a partir de ahora.</string>
 </resources>

@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Os atalhos colocam o interruptor no menu da lista de chats e no menu da aba Configurações ao segurá-la. O indicador mostra um fantasma ao lado do título enquanto você está oculto.</string>
     <string name="MZGuideGhostHandyTitle">Sempre à mão</string>
     <string name="MZGuideGhostReplyText">Quando você responde, reage ou vota em um chat, ele fica lido para o outro lado: uma resposta mostra de qualquer forma que você leu.</string>
+    <string name="MZGuideGhostMarkTitle">Lido no modo fantasma</string>
+    <string name="MZGuideGhostMarkText">Um pequeno fantasma marca o que só você sabe que leu. Esses chats também podem continuar não lidos.</string>
     <string name="MZGuideGhostReplyTitle">Responder marca o chat como lido</string>
     <string name="MZGuideGhostSendText">Suas mensagens podem chegar sem som. Enquanto seu status online está oculto, elas também podem sair como agendadas 12 segundos depois, para que enviar não mostre você online.</string>
     <string name="MZGuideGhostSendTitle">Enviar em silêncio</string>

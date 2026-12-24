@@ -20,12 +20,16 @@ import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextCheckCell2;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Cells.TextSettingsCell;
 import org.telegram.ui.Components.BulletinFactory;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Locale;
 
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.config.ConfigItem;
+import org.mzgram.core.helpers.PopupHelper;
 import org.mzgram.core.ui.cells.HeaderCell;
 import org.mzgram.ext.ExtConfig;
 
@@ -42,6 +46,8 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
     private int ghostModeNoticeRow;
     private int markReadAfterSendRow;
     private int markReadAfterSendNoticeRow;
+    private int ghostReadMarkRow;
+    private int ghostReadMarkNoticeRow;
 
     private int sendWithoutSoundRow;
     private int sendWithoutSoundNoticeRow;
@@ -74,6 +80,8 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
         }
         markReadAfterSendRow = addRow("markReadAfterSend");
         markReadAfterSendNoticeRow = addRow();
+        ghostReadMarkRow = addRow("ghostReadMark");
+        ghostReadMarkNoticeRow = addRow();
         sendWithoutSoundRow = addRow("sendWithoutSound");
         sendWithoutSoundNoticeRow = addRow();
         scheduledSendRow = addRow("ghostScheduledSend");
@@ -148,6 +156,15 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
             CoreConfig.markReadAfterSend.toggleConfigBool();
             ((TextCheckCell) view).setChecked(CoreConfig.markReadAfterSend.Bool());
             ArcState.setAllowReadPacket(false, -1);
+        } else if (position == ghostReadMarkRow) {
+            PopupHelper.show(
+                    getString(R.string.GhostReadMark),
+                    new ArrayList<>(Arrays.asList(getString(R.string.GhostReadMarkGhost), getString(R.string.GhostReadMarkUnread))),
+                    new ArrayList<>(Arrays.asList(getString(R.string.GhostReadMarkGhostInfo), getString(R.string.GhostReadMarkUnreadInfo))),
+                    CoreConfig.ghostReadShowUnread.Bool() ? 1 : 0, view.getContext(), i -> {
+                        CoreConfig.ghostReadShowUnread.setConfigBool(i == 1);
+                        listAdapter.notifyItemChanged(ghostReadMarkRow);
+                    }, getResourceProvider());
         } else if (position == sendWithoutSoundRow) {
             ExtConfig.INSTANCE.getSilentMessageByDefault().toggleConfigBool();
             ((TextCheckCell) view).setChecked(ExtConfig.INSTANCE.getSilentMessageByDefault().Bool());
@@ -258,7 +275,7 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
             if (type == TYPE_CHECKBOX2) {
                 return holder.itemView.isEnabled();
             }
-            return type == TYPE_CHECK || type == TYPE_CHECK2;
+            return type == TYPE_CHECK || type == TYPE_CHECK2 || type == TYPE_SETTINGS;
         }
 
         @Override
@@ -282,6 +299,13 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
                         textCheckCell.setTextAndCheck(getString(R.string.GhostModeStatusIndicator), CoreConfig.showGhostModeStatus.Bool(), false);
                     }
                     break;
+                case TYPE_SETTINGS:
+                    TextSettingsCell settingsCell = (TextSettingsCell) holder.itemView;
+                    if (position == ghostReadMarkRow) {
+                        settingsCell.setTextAndValue(getString(R.string.GhostReadMark),
+                                getString(CoreConfig.ghostReadShowUnread.Bool() ? R.string.GhostReadMarkUnread : R.string.GhostReadMarkGhost), payload, true);
+                    }
+                    break;
                 case TYPE_HEADER:
                     HeaderCell headerCell = (HeaderCell) holder.itemView;
                     if (position == ghostEssentialsHeaderRow) {
@@ -295,6 +319,8 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
                         cell.setText(getString(R.string.GhostModeNotice));
                     } else if (position == markReadAfterSendNoticeRow) {
                         cell.setText(getString(R.string.MarkReadAfterSendNotice));
+                    } else if (position == ghostReadMarkNoticeRow) {
+                        cell.setText(getString(R.string.GhostReadMarkNotice));
                     } else if (position == sendWithoutSoundNoticeRow) {
                         cell.setText(getString(R.string.SendWithoutSoundRowNotice));
                     } else if (position == scheduledSendNoticeRow) {
@@ -367,8 +393,10 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
         public int getItemViewType(int position) {
             if (position == ghostEssentialsHeaderRow) {
                 return TYPE_HEADER;
-            } else if (position == ghostModeNoticeRow || position == markReadAfterSendNoticeRow || position == sendWithoutSoundNoticeRow || position == scheduledSendNoticeRow) {
+            } else if (position == ghostModeNoticeRow || position == markReadAfterSendNoticeRow || position == ghostReadMarkNoticeRow || position == sendWithoutSoundNoticeRow || position == scheduledSendNoticeRow) {
                 return TYPE_INFO_PRIVACY;
+            } else if (position == ghostReadMarkRow) {
+                return TYPE_SETTINGS;
             } else if (position == ghostModeToggleRow) {
                 return TYPE_CHECK2;
             } else if (position >= sendReadMessagePacketsRow && position <= sendOfflinePacketAfterOnlineRow) {

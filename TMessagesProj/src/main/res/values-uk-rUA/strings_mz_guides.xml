@@ -16,6 +16,8 @@
     <string name="MZGuideGhostWhatText">Прочитання повідомлень, перегляд історій, статус у мережі й набір тексту. Позначте лише потрібне. Утримайте пункт, щоб закріпити його: тоді головний перемикач його не змінює.</string>
     <string name="MZGuideGhostReplyTitle">Відповідь читає чат</string>
     <string name="MZGuideGhostReplyText">Коли ви відповідаєте, ставите реакцію чи голосуєте в чаті, він стає прочитаним для співрозмовника: відповідь і так показує, що ви прочитали.</string>
+    <string name="MZGuideGhostMarkTitle">Прочитане в режимі привида</string>
+    <string name="MZGuideGhostMarkText">Маленький привид позначає те, про прочитання чого знаєте лише ви. Або такі чати можуть лишатися непрочитаними.</string>
     <string name="MZGuideGhostSendTitle">Тихе надсилання</string>
     <string name="MZGuideGhostSendText">Повідомлення можуть приходити без звуку. Поки ваш статус у мережі приховано, вони також можуть іти як заплановані через 12 секунд, тож надсилання не показує вас у мережі.</string>
     <string name="MZGuideGhostHandyTitle">Завжди під рукою</string>

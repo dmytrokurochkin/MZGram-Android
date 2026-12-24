@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Kısayollar, anahtarı sohbet listesi menüsüne ve basılı tutulan Ayarlar sekmesinin menüsüne ekler. Gizliyken gösterge başlığın yanında bir hayalet gösterir.</string>
     <string name="MZGuideGhostHandyTitle">Her zaman elinizin altında</string>
     <string name="MZGuideGhostReplyText">Bir sohbette yanıt verdiğinizde, tepki bıraktığınızda veya oy kullandığınızda sohbet karşı taraf için okunmuş olur: yanıt zaten okuduğunuzu gösterir.</string>
+    <string name="MZGuideGhostMarkTitle">Hayalet Modunda Okunanlar</string>
+    <string name="MZGuideGhostMarkText">Küçük bir hayalet, okuduğunuzu yalnızca sizin bildiğiniz mesajları işaretler. Bu sohbetler okunmamış da kalabilir.</string>
     <string name="MZGuideGhostReplyTitle">Yanıt sohbeti okur</string>
     <string name="MZGuideGhostSendText">Mesajlarınız sessiz ulaşabilir. Çevrimiçi durumunuz gizliyken, gönderme sizi çevrimiçi göstermesin diye 12 saniye sonra zamanlanmış mesaj olarak da gidebilirler.</string>
     <string name="MZGuideGhostSendTitle">Sessiz gönderme</string>

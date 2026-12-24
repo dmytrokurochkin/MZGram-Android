@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Verknüpfungen legen den Schalter ins Menü der Chatliste und ins Menü des gedrückt gehaltenen Einstellungen-Tabs. Die Anzeige zeigt einen Geist neben dem Titel, solange du verborgen bist.</string>
     <string name="MZGuideGhostHandyTitle">Immer zur Hand</string>
     <string name="MZGuideGhostReplyText">Wenn du in einem Chat antwortest, reagierst oder abstimmst, gilt er für die andere Seite als gelesen: Eine Antwort zeigt ohnehin, dass du ihn gelesen hast.</string>
+    <string name="MZGuideGhostMarkTitle">Im Geistermodus gelesen</string>
+    <string name="MZGuideGhostMarkText">Ein kleiner Geist markiert, was nur du als gelesen kennst. Solche Chats können auch ungelesen bleiben.</string>
     <string name="MZGuideGhostReplyTitle">Antworten liest den Chat</string>
     <string name="MZGuideGhostSendText">Deine Nachrichten können ohne Ton ankommen. Solange dein Online-Status verborgen ist, können sie auch als geplante Nachrichten 12 Sekunden später gesendet werden, damit dich das Senden nicht online zeigt.</string>
     <string name="MZGuideGhostSendTitle">Leise senden</string>

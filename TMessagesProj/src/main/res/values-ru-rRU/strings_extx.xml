@@ -348,4 +348,10 @@
     <string name="ForceFontWeightFallback">Принудительная замена толщины шрифта</string>
     <string name="ArcSaveMediaDownloading">Загружается. Файл сохранится, как только будет готов.</string>
     <string name="ArcSaveMediaMissing">Этого файла нет на устройстве, и сервер его больше не отдаёт.</string>
+    <string name="GhostReadMark">Прочитанное в режиме призрака</string>
+    <string name="GhostReadMarkGhost">Прочитано, с призраком</string>
+    <string name="GhostReadMarkUnread">Не прочитано</string>
+    <string name="GhostReadMarkGhostInfo">Маленький призрак у времени и в списке чатов</string>
+    <string name="GhostReadMarkUnreadInfo">Счётчик остаётся, как будто вы не открывали чат</string>
+    <string name="GhostReadMarkNotice">Как для вас выглядит чат, прочитанный в режиме призрака. Действует для сообщений, которые вы прочитаете с этого момента.</string>
 </resources>

@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Ярлыкі дадаюць пераключальнік у меню спісу чатаў і ў меню ўтрыманай укладкі «Налады». Індыкатар паказвае прывіда побач з загалоўкам, пакуль вы схаваны.</string>
     <string name="MZGuideGhostHandyTitle">Заўсёды пад рукой</string>
     <string name="MZGuideGhostReplyText">Калі вы адказваеце, ставіце рэакцыю або галасуеце ў чаце, ён становіцца прачытаным для суразмоўцы: адказ і так паказвае, што вы яго прачыталі.</string>
+    <string name="MZGuideGhostMarkTitle">Прачытанае ў рэжыме прывіда</string>
+    <string name="MZGuideGhostMarkText">Маленькі прывід адзначае тое, пра прачытанне чаго ведаеце толькі вы. Або такія чаты могуць заставацца непрачытанымі.</string>
     <string name="MZGuideGhostReplyTitle">Адказ чытае чат</string>
     <string name="MZGuideGhostSendText">Вашы паведамленні могуць прыходзіць без гуку. Пакуль ваш анлайн схаваны, яны таксама могуць адпраўляцца як адкладзеныя праз 12 секунд, каб адпраўка не паказвала вас у сетцы.</string>
     <string name="MZGuideGhostSendTitle">Ціхая адпраўка</string>

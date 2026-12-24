@@ -176,6 +176,7 @@ public final class SectionGuides {
         rows(out, s, R.string.MZGuideGhostWhatTitle, R.string.MZGuideGhostWhatText,
                 "ghostReadMessages", "ghostReadStories", "ghostOnline", "ghostTyping", "ghostGoOffline");
         rows(out, s, R.string.MZGuideGhostReplyTitle, R.string.MZGuideGhostReplyText, "markReadAfterSend");
+        rows(out, s, R.string.MZGuideGhostMarkTitle, R.string.MZGuideGhostMarkText, "ghostReadMark");
         rows(out, s, R.string.MZGuideGhostSendTitle, R.string.MZGuideGhostSendText,
                 "sendWithoutSound", "ghostScheduledSend");
         rows(out, s, R.string.MZGuideGhostHandyTitle, R.string.MZGuideGhostHandyText,

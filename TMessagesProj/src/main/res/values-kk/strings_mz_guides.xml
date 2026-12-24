@@ -57,6 +57,8 @@
     <string name="MZGuideGhostHandyText">Жарлықтар ауыстырғышты чат тізімі мәзіріне және басып тұрған «Баптаулар» қойындысының мәзіріне қосады. Сіз жасырын кезде индикатор тақырып жанында елесті көрсетеді.</string>
     <string name="MZGuideGhostHandyTitle">Әрқашан қол астында</string>
     <string name="MZGuideGhostReplyText">Чатта жауап бергенде, реакция қойғанда не дауыс бергенде, ол екінші тарап үшін оқылған болады: жауаптың өзі оны оқығаныңызды көрсетеді.</string>
+    <string name="MZGuideGhostMarkTitle">Елес режимінде оқылғандар</string>
+    <string name="MZGuideGhostMarkText">Кішкентай елес оқығаныңызды тек өзіңіз білетін хабарларды белгілейді. Мұндай чаттар оқылмаған болып та қала алады.</string>
     <string name="MZGuideGhostReplyTitle">Жауап чатты оқылған етеді</string>
     <string name="MZGuideGhostSendText">Хабарларыңыз дыбыссыз жетуі мүмкін. Желіде екеніңіз жасырын болғанда, жіберу сізді желіде көрсетпеуі үшін олар 12 секундтан кейін жоспарланған хабар ретінде де кете алады.</string>
     <string name="MZGuideGhostSendTitle">Үнсіз жіберу</string>

@@ -1,5 +1,6 @@
 package org.mzgram.arc.utils;
 
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
@@ -18,6 +19,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.core.CoreConfig;
 
 public class ArcGhostUtils {
@@ -65,11 +67,7 @@ public class ArcGhostUtils {
         return MessagesController.getInstance(UserConfig.selectedAccount);
     }
 
-    public static MessagesStorage getMessagesStorage() {
-        return MessagesStorage.getInstance(UserConfig.selectedAccount);
-    }
-
-    public static void markReadOnServer(int messageId, TLRPC.InputPeer peer, boolean internal) {
+    public static void markReadOnServer(int currentAccount, int messageId, TLRPC.InputPeer peer, boolean internal) {
         TLObject req;
         if (peer instanceof TLRPC.TL_inputPeerChannel) {
             TLRPC.TL_channels_readHistory request = new TLRPC.TL_channels_readHistory();
@@ -84,10 +82,10 @@ public class ArcGhostUtils {
         }
 
         ArcState.setAllowReadPacket(true, 1);
-        getConnectionsManager().sendRequest(req, (response, error) -> {
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             if (error == null) {
                 if (response instanceof TLRPC.TL_messages_affectedMessages res) {
-                    getMessagesController().processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
+                    MessagesController.getInstance(currentAccount).processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
                 }
                 if (internal) FileLog.d("GhostMode: Read-after-send request completed.");
                 // Go offline after sending
@@ -157,9 +155,9 @@ public class ArcGhostUtils {
         getConnectionsManager().sendRequest(offlineRequest, (response, error) -> FileLog.d("GhostMode: Status request completed."));
     }
 
-    public static InterceptResult interceptRequest(TLObject object, RequestDelegate onCompleteOrig) {
+    public static InterceptResult interceptRequest(int currentAccount, TLObject object, RequestDelegate onCompleteOrig) {
         if (bypassed.remove(object)) {
-            return InterceptResult.Proceed(onCompleteOrig);
+            return InterceptResult.Proceed(ArcGhostRead.wrap(currentAccount, object, onCompleteOrig));
         }
         Long dialogId = extractDialogId(object);
         boolean readExcluded = dialogId != null && ArcGhostPreferences.getGhostModeReadExclusion(dialogId);
@@ -199,15 +197,16 @@ public class ArcGhostUtils {
         }
 
         // Handle Mark read after sending
-        handleReadAfterSend(object);
+        handleReadAfterSend(currentAccount, object);
 
         // Go offline after sending
         RequestDelegate effectiveOnComplete = handleOfflineAfterSend(object, onCompleteOrig);
 
-        return InterceptResult.Proceed(effectiveOnComplete);
+        // Remember what was really read, correct the counters that came from the server
+        return InterceptResult.Proceed(ArcGhostRead.wrap(currentAccount, object, effectiveOnComplete));
     }
 
-    private static void handleReadAfterSend(TLObject object) {
+    private static void handleReadAfterSend(int currentAccount, TLObject object) {
         if (CoreConfig.markReadAfterSend.Bool() && !CoreConfig.sendReadMessagePackets.Bool() && isMessageSendRequest(object)) {
             TLRPC.InputPeer peer = extractPeerFromSendObject(object);
 
@@ -216,13 +215,60 @@ public class ArcGhostUtils {
                 if (ArcGhostPreferences.getGhostModeReadExclusion(dialogId)) {
                     return;
                 }
-                getMessagesStorage().getStorageQueue().postRunnable(() ->
-                    getMessagesStorage().getDialogMaxMessageId(dialogId, maxId ->
-                        markReadOnServer(maxId, peer, true)
+                final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
+                storage.getStorageQueue().postRunnable(() ->
+                    storage.getDialogMaxMessageId(dialogId, maxId ->
+                        markReadOnServer(currentAccount, maxId, peer, true)
                     )
                 );
+                markTopicReadOnServer(currentAccount, dialogId, extractTopicId(object), peer);
             }
         }
+    }
+
+    /** Topics of a forum have their own counters, reading the group does not reset them. */
+    private static void markTopicReadOnServer(int currentAccount, long dialogId, int sentTopicId, TLRPC.InputPeer peer) {
+        AndroidUtilities.runOnUIThread(() -> {
+            final MessagesController controller = MessagesController.getInstance(currentAccount);
+            if (dialogId >= 0 || !controller.isForum(dialogId)) {
+                return;
+            }
+            TLRPC.TL_forumTopic topic = sentTopicId != 0 ? controller.getTopicsController().findTopic(-dialogId, sentTopicId) : null;
+            if (topic == null) {
+                // a reply in General carries only the id of the message
+                topic = controller.getTopicsController().findTopic(-dialogId, 1);
+            }
+            if (topic == null || topic.top_message <= 0) {
+                return;
+            }
+            final TLRPC.TL_messages_readDiscussion request = new TLRPC.TL_messages_readDiscussion();
+            request.peer = peer;
+            request.msg_id = topic.id;
+            request.read_max_id = topic.top_message;
+            ConnectionsManager.getInstance(currentAccount).sendRequest(bypass(request), null);
+        });
+    }
+
+    private static int extractTopicId(TLObject object) {
+        TLRPC.InputReplyTo replyTo = null;
+        if (object instanceof TLRPC.TL_messages_sendMessage obj) {
+            replyTo = obj.reply_to;
+        } else if (object instanceof TLRPC.TL_messages_sendMedia obj) {
+            replyTo = obj.reply_to;
+        } else if (object instanceof TLRPC.TL_messages_sendMultiMedia obj) {
+            replyTo = obj.reply_to;
+        } else if (object instanceof TLRPC.TL_messages_sendInlineBotResult obj) {
+            replyTo = obj.reply_to;
+        } else if (object instanceof TLRPC.TL_messages_forwardMessages obj) {
+            if (obj.top_msg_id != 0) {
+                return obj.top_msg_id;
+            }
+            replyTo = obj.reply_to;
+        }
+        if (replyTo == null) {
+            return 0;
+        }
+        return replyTo.top_msg_id != 0 ? replyTo.top_msg_id : replyTo.reply_to_msg_id;
     }
 
     private static RequestDelegate handleOfflineAfterSend(TLObject object, RequestDelegate onCompleteOrig) {
@@ -256,6 +302,8 @@ public class ArcGhostUtils {
             return getDialogId(obj.peer);
         } else if (object instanceof TLRPC.TL_messages_readDiscussion obj) {
             return getDialogId(obj.peer);
+        } else if (object instanceof TLRPC.TL_messages_readSavedHistory obj) {
+            return getDialogId(obj.parent_peer);
         } else if (object instanceof TLRPC.TL_messages_sendMessage obj) {
             return getDialogId(obj.peer);
         } else if (object instanceof TLRPC.TL_messages_sendMedia obj) {
@@ -314,6 +362,7 @@ public class ArcGhostUtils {
         return object instanceof TLRPC.TL_messages_readHistory ||
                 object instanceof TLRPC.TL_messages_readEncryptedHistory ||
                 object instanceof TLRPC.TL_messages_readDiscussion ||
+                object instanceof TLRPC.TL_messages_readSavedHistory ||
                 object instanceof TLRPC.TL_messages_readMessageContents ||
                 object instanceof TLRPC.TL_channels_readMessageContents ||
                 object instanceof TLRPC.TL_channels_readHistory ||

@@ -268,6 +268,7 @@ import java.util.Stack;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.ux.android.animator.BoolAnimator;
 import org.mzgram.ux.android.animator.FactorAnimator;
 import org.mzgram.ux.core.BitwiseUtils;
@@ -1834,6 +1835,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     boolean edited;
     boolean arcDeleted;
     private boolean lastArcDeleted;
+    private boolean ghostRead;
     boolean imageDrawn;
     private boolean photoImageOutOfBounds;
 
@@ -6510,7 +6512,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         arcDeleted = messageObject.isArcDeleted();
         final boolean arcDeletedChanged = arcDeleted != lastArcDeleted;
         lastArcDeleted = arcDeleted;
-        if (messageChanged || dataChanged || groupChanged || pollChanged || widthChanged && messageObject.isPoll() || isPhotoDataChanged(messageObject) || pinnedBottom != bottomNear || pinnedTop != topNear || transChanged || bookmarkChanged || arcDeletedChanged) {
+        final boolean ghostReadChanged = ghostRead != ArcGhostRead.isGhostRead(currentAccount, messageObject);
+        if (ghostReadChanged) {
+            ghostRead = !ghostRead;
+        }
+        if (messageChanged || dataChanged || groupChanged || pollChanged || widthChanged && messageObject.isPoll() || isPhotoDataChanged(messageObject) || pinnedBottom != bottomNear || pinnedTop != topNear || transChanged || bookmarkChanged || arcDeletedChanged || ghostReadChanged) {
             postRunnableHolder.clear();
 
             if (stickerSetIcons != null) {
@@ -16198,6 +16204,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             ((SpannableStringBuilder) timeString).append(" | ").append(String.valueOf(messageObject.messageOwner.id));
         }
         currentTimeString = new SpannableStringBuilder(timeString);
+        final boolean showGhostRead = ghostRead && currentTimeString.length() > 0;
+        if (showGhostRead) {
+            currentTimeString.insert(0, " ").insert(0, TimeStringHelper.getGhostSpan());
+        }
         if (signString != null) {
             if (messageObject.messageOwner.via_business_bot_id != 0) {
                 currentTimeString.append(", ");
@@ -16244,6 +16254,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
         timeTextWidth = timeWidth = (int) Math.ceil(Theme.chat_timePaint.measureText(currentTimeString, 0, currentTimeString == null ? 0 : currentTimeString.length()));
+        if (showGhostRead) {
+            timeTextWidth = timeWidth += TimeStringHelper.ghostDrawable.getIntrinsicWidth();
+        }
         if (timeString instanceof SpannableStringBuilder) {
             if (edited && TimeStringHelper.useEditedIcon() && TimeStringHelper.editedDrawable != null) { // mzGram: + ExtConfig.UseEditedIcon
                 timeTextWidth = timeWidth += TimeStringHelper.editedDrawable.getIntrinsicWidth();
@@ -20015,6 +20028,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     public boolean isDrawNameLayout() {
         return drawNameLayout && nameLayout != null;
+    }
+
+    /** True when the ghost near the time no longer matches the message. */
+    public boolean isGhostReadChanged() {
+        return currentMessageObject != null && ghostRead != ArcGhostRead.isGhostRead(currentAccount, currentMessageObject);
     }
 
     public boolean isAdminLayoutChanged() {

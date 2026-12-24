@@ -337,4 +337,10 @@
     <string name="uploadBoost">Жүктеп жіберуді жылдамдату</string>
     <string name="ArcSaveMediaDownloading">Жүктелуде. Файл дайын болғанда сақталады.</string>
     <string name="ArcSaveMediaMissing">Бұл файл құрылғыда жоқ, сервер де оны енді бермейді.</string>
+    <string name="GhostReadMark">Елес режимінде оқылғандар</string>
+    <string name="GhostReadMarkGhost">Оқылған, елеспен</string>
+    <string name="GhostReadMarkUnread">Оқылмаған</string>
+    <string name="GhostReadMarkGhostInfo">Уақыттың жанында және чаттар тізімінде кішкентай елес</string>
+    <string name="GhostReadMarkUnreadInfo">Санауыш чатты ашпағандай болып қала береді</string>
+    <string name="GhostReadMarkNotice">Елес режимінде оқылған чат сізге қалай көрінеді. Осыдан кейін оқитын хабарларға қолданылады.</string>
 </resources>

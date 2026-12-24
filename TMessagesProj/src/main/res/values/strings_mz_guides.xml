@@ -16,6 +16,8 @@
     <string name="MZGuideGhostWhatText">Reading messages, watching stories, being online and typing. Tick only what you need. Hold an option to lock it: the main switch then leaves it as it is.</string>
     <string name="MZGuideGhostReplyTitle">Replying Reads the Chat</string>
     <string name="MZGuideGhostReplyText">When you reply, react or vote in a chat, it becomes read for the other side: an answer shows you have read it anyway.</string>
+    <string name="MZGuideGhostMarkTitle">Read in Ghost Mode</string>
+    <string name="MZGuideGhostMarkText">A small ghost marks what only you know you have read. You can also have such chats stay unread.</string>
     <string name="MZGuideGhostSendTitle">Sending Quietly</string>
     <string name="MZGuideGhostSendText">Messages can arrive without a sound. While your online status is hidden, they can also go out as scheduled ones 12 seconds later, so sending does not show you online.</string>
     <string name="MZGuideGhostHandyTitle">Always at Hand</string>

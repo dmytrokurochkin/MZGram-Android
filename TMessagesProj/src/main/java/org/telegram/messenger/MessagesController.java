@@ -152,6 +152,7 @@ import org.mzgram.core.utils.AlertUtil;
 import org.mzgram.ext.ExtConfig;
 
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcGhostRead;
 import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.messages.ArcSavePreferences;
 import org.mzgram.arc.messages.ArcMessagesController;
@@ -1103,6 +1104,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (topics != null) {
                     for (int i = 0; i < topics.size(); i++) {
                         TLRPC.TL_forumTopic topic = topics.get(i);
+                        ArcGhostRead.recordTopic(currentAccount, did, isMonoForum(did) ? DialogObject.getPeerDialogId(topic.from_id) : topic.id, topic.top_message, 0);
                         getMessagesController().markDialogAsRead(did, topic.top_message, 0, topic.topMessage != null ? topic.topMessage.date : 0, false, isMonoForum(did) ? DialogObject.getPeerDialogId(topic.from_id) : topic.id, 0, true, 0);
                         getMessagesStorage().updateRepliesMaxReadId(-did, isMonoForum(did) ? DialogObject.getPeerDialogId(topic.from_id) : topic.id, topic.top_message, 0, true);
                     }
@@ -1826,6 +1828,7 @@ public class MessagesController extends BaseController implements NotificationCe
             getNotificationCenter().addObserver(messagesController, NotificationCenter.messageReceivedByServer);
             getNotificationCenter().addObserver(messagesController, NotificationCenter.updateMessageMedia);
             ArcViewOnce.start(currentAccount);
+            ArcGhostRead.start(currentAccount);
         });
         addSupportUser();
         if (currentAccount == 0) {
@@ -10715,6 +10718,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 getSavedMessagesController().deleteAllDialogs();
             }
             getMessagesStorage().deleteDialog(did, onlyHistory);
+            ArcGhostRead.onDialogDeleted(currentAccount, did);
             TLRPC.Dialog dialog = dialogs_dict.get(did);
             if (onlyHistory == 0 || onlyHistory == 3) {
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogDeleted, did, 0);
@@ -19749,6 +19753,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 updatesOnMainThread.add(baseUpdate);
             } else if (baseUpdate instanceof TL_update.TL_updateReadMonoForumInbox) {
                 TL_update.TL_updateReadMonoForumInbox update = (TL_update.TL_updateReadMonoForumInbox) baseUpdate;
+                ArcGhostRead.onUpdate(currentAccount, update);
                 if (savedReadInbox == null) {
                     savedReadInbox = new HashMap<>();
                 }
@@ -19771,6 +19776,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 updatesOnMainThread.add(baseUpdate);
             } else if (baseUpdate instanceof TL_update.TL_updateReadHistoryInbox) {
                 TL_update.TL_updateReadHistoryInbox update = (TL_update.TL_updateReadHistoryInbox) baseUpdate;
+                ArcGhostRead.onUpdate(currentAccount, update);
                 long dialogId;
                 if (markAsReadMessagesInbox == null) {
                     markAsReadMessagesInbox = new LongSparseIntArray();
@@ -20298,6 +20304,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateReadChannelInbox) {
                 TL_update.TL_updateReadChannelInbox update = (TL_update.TL_updateReadChannelInbox) baseUpdate;
+                ArcGhostRead.onUpdate(currentAccount, update);
 
                 long dialogId = -update.channel_id;
                 Integer value = dialogs_read_inbox_max.get(dialogId);
@@ -20671,6 +20678,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 getLocationController().setNewLocationEndWatchTime();
             } else if (baseUpdate instanceof TL_update.TL_updateReadChannelDiscussionInbox) {
                 TL_update.TL_updateReadChannelDiscussionInbox update = (TL_update.TL_updateReadChannelDiscussionInbox) baseUpdate;
+                ArcGhostRead.onUpdate(currentAccount, update);
                 if (updatesOnMainThread == null) {
                     updatesOnMainThread = new ArrayList<>();
                 }

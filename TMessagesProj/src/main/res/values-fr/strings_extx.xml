@@ -335,4 +335,6 @@
     <string name="botCommandConfirmText">Voulez-vous envoyer cette commande ?\n\n%s</string>
     <string name="botCommandConfirmTitle">Envoyer la commande</string>
     <string name="uploadBoost">Accélérer les envois</string>
+    <string name="ArcSaveMediaDownloading">Téléchargement. Le fichier sera enregistré dès qu\'il sera prêt.</string>
+    <string name="ArcSaveMediaMissing">Ce fichier n\'est pas sur l\'appareil et le serveur ne le fournit plus.</string>
 </resources>

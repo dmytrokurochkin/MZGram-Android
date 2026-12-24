@@ -157,6 +157,8 @@ import androidx.viewpager.widget.ViewPager;
 import com.google.zxing.common.detector.MathUtils;
 
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcMediaSave;
+import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.ArcUtils;
 import org.mzgram.arc.database.ArcData;
 import org.mzgram.arc.messages.ArcMessagesController;
@@ -34229,19 +34231,16 @@ public class ChatActivity extends BaseFragment implements
                 icons.add(idx, R.drawable.msg_log);
             }
 
+            if (ArcMediaSave.isNeeded(message) && !options.contains(OPTION_SAVE_TO_GALLERY) && !options.contains(OPTION_SAVE_TO_GALLERY2) && !options.contains(OPTION_SAVE_TO_DOWNLOADS_OR_MUSIC)) {
+                final boolean toGallery = ArcMediaSave.goesToGallery(message);
+                items.add(0, getString(toGallery ? R.string.SaveToGallery : R.string.SaveToDownloads));
+                options.add(0, ArcConstants.OPTION_TTL_SAVE);
+                icons.add(0, toGallery ? R.drawable.msg_gallery : R.drawable.msg_download);
+            }
             if (!isArcDeleted && ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                 if (message.messageOwner.ttl > 0 || message.isVoiceOnce() || message.isRoundOnce()) {
                     boolean isExpiredVideo = ArcMessageUtils.isExpiredDocument(message);
                     boolean isExpiredPhoto = ArcMessageUtils.isExpiredPhoto(message);
-                    if (!isExpiredPhoto && message.isPhoto()) {
-                        items.add(0, getString(R.string.SaveToGallery));
-                        options.add(0, ArcConstants.OPTION_TTL_SAVE);
-                        icons.add(0, R.drawable.msg_gallery);
-                    } else if (message.isVideo() || message.isRoundOnce() || message.isVoiceOnce()) {
-                        items.add(0, getString(R.string.SaveToDownloads));
-                        options.add(0, ArcConstants.OPTION_TTL_SAVE);
-                        icons.add(0, R.drawable.msg_download);
-                    }
                     if (!isExpiredVideo && !isExpiredPhoto) {
                         int idx = options.isEmpty() ? 0 : options.size() - 1;
                         items.add(idx, getString(R.string.BurnTtlMessage));
@@ -36780,115 +36779,15 @@ public class ChatActivity extends BaseFragment implements
 
                 var prefs = new ArcSavePreferences(selectedObject.messageOwner, currentAccount);
                 prefs.setDialogId(selectedObject.getDialogId());
-                ArcMessagesController.getInstance().onMessageDeleted(prefs);
+                if (!ArcViewOnce.isKept(currentAccount, selectedObject.getDialogId(), selectedObject.getId())) {
+                    ArcMessagesController.getInstance().onMessageDeleted(prefs);
+                }
 
                 Utilities.globalQueue.postRunnable(() -> sendSecretMediaDelete(selectedObject, true), 1000);
                 BotWebViewVibrationEffect.SELECTION_CHANGE.vibrate();
                 break;
             case ArcConstants.OPTION_TTL_SAVE:
-                if ((Build.VERSION.SDK_INT <= 28 || BuildVars.NO_SCOPED_STORAGE) && getParentActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                    getParentActivity().requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4);
-                    selectedObject = null;
-                    selectedObjectGroup = null;
-                    selectedObjectToEditCaption = null;
-                    return;
-                }
-                final MessageObject ttlMessage = selectedObject;
-                Utilities.globalQueue.postRunnable(() -> {
-                    File fileToSave = null;
-                    TLRPC.Document document = ttlMessage.getDocument();
-                    // save voiceOnce and roundOnce, see SecretVoicePlayer.setCell
-                    if (ttlMessage.isVoiceOnce() || ttlMessage.isRoundOnce()) {
-                        if (document != null) {
-                            fileToSave = FileLoader.getInstance(currentAccount).getPathToAttach(document);
-                            if (fileToSave != null && !fileToSave.exists()) {
-                                fileToSave = new File(fileToSave.getPath() + ".enc");
-                            }
-                            if (fileToSave == null || !fileToSave.exists()) {
-                                fileToSave = FileLoader.getInstance(currentAccount).getPathToMessage(ttlMessage.messageOwner);
-                                if (fileToSave != null && !fileToSave.exists()) {
-                                    fileToSave = new File(fileToSave.getPath() + ".enc");
-                                }
-                            }
-                            if ((fileToSave == null || !fileToSave.exists()) && ttlMessage.messageOwner.attachPath != null) {
-                                fileToSave = new File(ttlMessage.messageOwner.attachPath);
-                            }
-                            if (fileToSave != null && fileToSave.exists() && fileToSave.getName().endsWith(".enc")) {
-                                File decryptedFile = ArcMessageUtils.decryptAndSaveMedia(fileToSave.getName().replace(".enc", ""), fileToSave, ttlMessage);
-                                if (decryptedFile != null && decryptedFile.exists() && decryptedFile.length() > 0) {
-                                    fileToSave = decryptedFile;
-                                }
-                            }
-                            if (fileToSave != null && fileToSave.exists()) {
-                                MediaController.saveFile(fileToSave.getAbsolutePath(), getParentActivity(), 2, null, null);
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    if (getParentActivity() != null) {
-                                        BulletinFactory.FileType fileType = BulletinFactory.FileType.VIDEO_TO_DOWNLOADS;
-                                        BulletinFactory.of(ChatActivity.this).createDownloadBulletin(fileType, themeDelegate).show();
-                                    }
-                                });
-                            } else {
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    if (getParentActivity() != null) {
-                                        BulletinFactory.of(ChatActivity.this).createErrorBulletin(getString(R.string.UnsupportedAttachment), themeDelegate).show();
-                                    }
-                                });
-                            }
-                        }
-                        return;
-                    }
-                    // TTL media with encryption, see SecretMediaViewer.openMedia
-                    if (document != null) {
-                        if (ttlMessage.messageOwner.attachPath != null) {
-                            fileToSave = new File(ttlMessage.messageOwner.attachPath);
-                            if (!fileToSave.exists()) {
-                                fileToSave = null;
-                            }
-                        }
-                        if (fileToSave == null) {
-                            fileToSave = FileLoader.getInstance(currentAccount).getPathToMessage(ttlMessage.messageOwner);
-                            File encryptedFile = new File(fileToSave.getAbsolutePath() + ".enc");
-                            if (encryptedFile.exists()) {
-                                File decryptedFile = ArcMessageUtils.decryptAndSaveMedia(fileToSave.getName(), encryptedFile, ttlMessage);
-                                if (decryptedFile != null && decryptedFile.exists() && decryptedFile.length() > 0) {
-                                    fileToSave = decryptedFile;
-                                }
-                            }
-                        }
-                    } else {
-                        TLRPC.PhotoSize sizeFull = FileLoader.getClosestPhotoSizeWithSize(ttlMessage.photoThumbs, AndroidUtilities.getPhotoSize());
-                        if (sizeFull != null) {
-                            fileToSave = FileLoader.getInstance(currentAccount).getPathToAttach(sizeFull, true);
-                            if (fileToSave == null || !fileToSave.exists()) {
-                                File encryptedPhotoFile = new File(fileToSave.getAbsolutePath() + ".enc");
-                                if (encryptedPhotoFile.exists()) {
-                                    File decryptedFile = ArcMessageUtils.decryptAndSaveMedia(fileToSave.getName(), encryptedPhotoFile, ttlMessage);
-                                    if (decryptedFile != null && decryptedFile.exists() && decryptedFile.length() > 0) {
-                                        fileToSave = decryptedFile;
-                                    } else {
-                                        fileToSave = null;
-                                    }
-                                } else {
-                                    fileToSave = null;
-                                }
-                            }
-                        }
-                    }
-                    if (fileToSave != null && fileToSave.exists()) {
-                        MediaController.saveFile(fileToSave.getAbsolutePath(), getParentActivity(), ttlMessage.isVideo() ? 2 : 0, null, null);
-                        AndroidUtilities.runOnUIThread(() -> {
-                            if (getParentActivity() != null) {
-                                BulletinFactory.of(ChatActivity.this).createDownloadBulletin(ttlMessage.isVideo() ? BulletinFactory.FileType.VIDEO_TO_DOWNLOADS : BulletinFactory.FileType.PHOTO, themeDelegate).show();
-                            }
-                        });
-                    } else {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            if (getParentActivity() != null) {
-                                BulletinFactory.of(ChatActivity.this).createErrorBulletin(getString(R.string.UnsupportedAttachment), themeDelegate).show();
-                            }
-                        });
-                    }
-                });
+                ArcMediaSave.save(selectedObject, getParentActivity(), () -> getParentActivity() != null && !isFinishing() ? BulletinFactory.of(ChatActivity.this) : null);
                 break;
             case ArcConstants.OPTION_READ_MESSAGE:
                 ArcGhostUtils.markReadOnServer(selectedObject, false);

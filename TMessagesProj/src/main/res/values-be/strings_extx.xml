@@ -335,4 +335,6 @@
     <string name="botCommandConfirmText">Адправіць гэту каманду?\n\n%s</string>
     <string name="botCommandConfirmTitle">Адправіць каманду</string>
     <string name="uploadBoost">Паскорыць запампоўку</string>
+    <string name="ArcSaveMediaDownloading">Спампоўваецца. Файл захаваецца, як толькі будзе гатовы.</string>
+    <string name="ArcSaveMediaMissing">Гэтага файла няма на прыладзе, і сервер яго больш не аддае.</string>
 </resources>

@@ -30,6 +30,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.utils.ArcFileLocation;
 
 public class FileLoader extends BaseController {
@@ -1329,6 +1330,12 @@ public class FileLoader extends BaseController {
                 }
             }
         } else {
+            // --- MZGram hook
+            final File keptFile = ArcViewOnce.findFile(currentAccount, message, useFileDatabaseQueue);
+            if (keptFile != null) {
+                return keptFile;
+            }
+            // --- MZGram hook
             if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaDocument) {
                 return getPathToAttach(MessageObject.getMedia(message).document, null, forceCache || MessageObject.getMedia(message).ttl_seconds != 0, useFileDatabaseQueue);
             } else if (MessageObject.getMedia(message) instanceof TLRPC.TL_messageMediaPhoto) {

@@ -49,9 +49,11 @@ public final class ArcFetch {
                 || !ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
             return;
         }
+        ArcViewOnce.onMessages(account, messages);
         final ArrayList<MessageObject> candidates = new ArrayList<>();
         for (MessageObject message : messages) {
-            if (message != null && !message.isOut() && message.messageOwner != null && downloadable(message.messageOwner)) {
+            if (message != null && !message.isOut() && message.messageOwner != null && downloadable(message.messageOwner)
+                    && message.messageOwner.media.ttl_seconds == 0) {
                 candidates.add(message);
             }
         }
@@ -175,7 +177,7 @@ public final class ArcFetch {
         try {
             final TLRPC.MessageMedia media = message.media;
             if (media instanceof TLRPC.TL_messageMediaPhoto && media.photo != null) {
-                final TLRPC.PhotoSize size = FileLoader.getClosestPhotoSizeWithSize(media.photo.sizes, AndroidUtilities.getPhotoSize());
+                final TLRPC.PhotoSize size = photoSize(media.photo);
                 if (size != null) {
                     FileLoader.getInstance(account).loadFile(ImageLocation.getForPhoto(size, media.photo), parent, "jpg", FileLoader.PRIORITY_LOW, 0);
                 }
@@ -201,10 +203,15 @@ public final class ArcFetch {
         return false;
     }
 
+    /** The size FileLoader.getPathToMessage looks for, so that the archive finds the downloaded photo. */
+    private static TLRPC.PhotoSize photoSize(TLRPC.Photo photo) {
+        return FileLoader.getClosestPhotoSizeWithSize(photo.sizes, AndroidUtilities.getPhotoSize(true), false, null, true);
+    }
+
     private static long fileSize(TLRPC.Message message) {
         final TLRPC.MessageMedia media = message.media;
         if (media instanceof TLRPC.TL_messageMediaPhoto && media.photo != null) {
-            final TLRPC.PhotoSize size = FileLoader.getClosestPhotoSizeWithSize(media.photo.sizes, AndroidUtilities.getPhotoSize());
+            final TLRPC.PhotoSize size = photoSize(media.photo);
             return size != null ? size.size : 0;
         }
         if (media instanceof TLRPC.TL_messageMediaDocument && media.document != null) {
@@ -216,7 +223,7 @@ public final class ArcFetch {
     private static String attachName(TLRPC.Message message) {
         final TLRPC.MessageMedia media = message.media;
         if (media instanceof TLRPC.TL_messageMediaPhoto && media.photo != null) {
-            final TLRPC.PhotoSize size = FileLoader.getClosestPhotoSizeWithSize(media.photo.sizes, AndroidUtilities.getPhotoSize());
+            final TLRPC.PhotoSize size = photoSize(media.photo);
             return size != null ? FileLoader.getAttachFileName(size) : null;
         }
         if (media instanceof TLRPC.TL_messageMediaDocument && media.document != null) {

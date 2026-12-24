@@ -335,4 +335,6 @@
     <string name="botCommandConfirmText">هل تريد إرسال هذا الأمر؟\n\n%s</string>
     <string name="botCommandConfirmTitle">إرسال الأمر</string>
     <string name="uploadBoost">تسريع الرفع</string>
+    <string name="ArcSaveMediaDownloading">جارٍ التنزيل. سيُحفظ الملف عندما يصبح جاهزًا.</string>
+    <string name="ArcSaveMediaMissing">هذا الملف غير موجود على الجهاز ولم يعد الخادم يوفره.</string>
 </resources>

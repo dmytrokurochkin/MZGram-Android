@@ -346,4 +346,6 @@
     <string name="DisableSwipeToNext">Отключить переход к следующему</string>
     <string name="IconReplacementRemix">Линейные иконки</string>
     <string name="ForceFontWeightFallback">Принудительная замена толщины шрифта</string>
+    <string name="ArcSaveMediaDownloading">Загружается. Файл сохранится, как только будет готов.</string>
+    <string name="ArcSaveMediaMissing">Этого файла нет на устройстве, и сервер его больше не отдаёт.</string>
 </resources>

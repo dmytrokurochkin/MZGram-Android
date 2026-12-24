@@ -14,6 +14,7 @@ import android.text.TextUtils;
 
 import org.mzgram.arc.ArcConstants;
 import org.mzgram.arc.ArcUtils;
+import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.database.ArcData;
 import org.mzgram.arc.database.dao.DeletedMessageDao;
 import org.mzgram.arc.database.dao.EditedMessageDao;
@@ -228,6 +229,7 @@ public class ArcMessagesController {
         deletedMessage.entityCreateDate = prefs.getRequestCatchTime();
 
         var msg = prefs.getMessage();
+        ArcViewOnce.restore(prefs.getAccountId(), msg);
 
         FileLog.d("saving message " + prefs.getMessageId() + " for " + prefs.getDialogId() + " with topic " + prefs.getTopicId());
 
@@ -245,6 +247,10 @@ public class ArcMessagesController {
 
         if (msg != null && msg.reactions != null) {
             processDeletedReactions(fakeMsgId, msg.reactions);
+        }
+
+        if (ArcViewOnce.handOver(prefs, deletedMessage.mediaPath)) {
+            return;
         }
 
         // MZGram: count the file the device had, else download it now (Download in advance)
@@ -461,6 +467,7 @@ public class ArcMessagesController {
         refreshDaos();
 
         cleanAttachmentsFolder();
+        ArcViewOnce.reset();
 
         // force to recreate a database to avoid crash
         instance = null;

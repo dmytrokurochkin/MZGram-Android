@@ -600,6 +600,9 @@ public abstract class ArcMessageUtils {
 
     private static File processAttachment(File source, File target) {
         if (source.exists()) {
+            if (ArcMessagesController.attachmentsPath.equals(source.getParentFile())) {
+                return source; // already kept, see ArcViewOnce
+            }
             boolean success = ArcUtils.moveOrCopyFile(source, target);
             if (!success) {
                 FileLog.e("Failed to move/copy media file from " + source.getAbsolutePath() + " to " + target.getAbsolutePath());

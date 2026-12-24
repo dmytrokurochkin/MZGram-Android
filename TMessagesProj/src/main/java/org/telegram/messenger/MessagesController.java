@@ -152,6 +152,7 @@ import org.mzgram.core.utils.AlertUtil;
 import org.mzgram.ext.ExtConfig;
 
 import org.mzgram.arc.ArcConstants;
+import org.mzgram.arc.ArcViewOnce;
 import org.mzgram.arc.messages.ArcSavePreferences;
 import org.mzgram.arc.messages.ArcMessagesController;
 import org.mzgram.arc.utils.ArcGhostUtils;
@@ -1824,6 +1825,7 @@ public class MessagesController extends BaseController implements NotificationCe
             getNotificationCenter().addObserver(messagesController, NotificationCenter.fileLoadFailed);
             getNotificationCenter().addObserver(messagesController, NotificationCenter.messageReceivedByServer);
             getNotificationCenter().addObserver(messagesController, NotificationCenter.updateMessageMedia);
+            ArcViewOnce.start(currentAccount);
         });
         addSupportUser();
         if (currentAccount == 0) {
@@ -8725,7 +8727,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     for (int a = 0, N = taskMedia.size(); a < N; a++) {
                         long dialogId = taskMedia.keyAt(a);
                         ArrayList<Integer> mids = taskMedia.valueAt(a);
-                        if (checkViewer && viewerObject != null && viewerObject.currentAccount == currentAccount && viewerObject.getDialogId() == dialogId && mids.contains(viewerObject.getId())) {
+                        if (checkViewer && viewerObject != null && viewerObject.currentAccount == currentAccount && viewerObject.getDialogId() == dialogId && mids.contains(viewerObject.getId()) && !ArcViewOnce.isKept(currentAccount, dialogId, viewerObject.getId())) {
                             final int id = viewerObject.getId();
                             mids.remove((Integer) id);
                             viewerObject.forceExpired = true;
@@ -9883,6 +9885,15 @@ public class MessagesController extends BaseController implements NotificationCe
                     arcDeletedMessagesCount = existingMessageIds.size();
                 }
             }
+        }
+        if (!scheduled && !quickReplies && !welcomeMessages && taskId == 0 && !cacheOnly && messages != null && !messages.isEmpty()) {
+            final ArrayList<Integer> notArchived = new ArrayList<>();
+            for (int msgId : messages) {
+                if (!ArcState.isDeleteKept(dialogId, msgId)) {
+                    notArchived.add(msgId);
+                }
+            }
+            ArcViewOnce.forget(currentAccount, dialogId, notArchived);
         }
         // --- MZGram hook
 
@@ -12779,6 +12790,9 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
         getFileLoader().checkMediaExistance(objects);
+        if (mode == 0) {
+            ArcViewOnce.onMessages(currentAccount, objects);
+        }
         if (MessageObject.canCreateStripedThubms()) {
             for (int i = 0; i < objects.size(); i++) {
                 objects.get(i).createStrippedThumb();

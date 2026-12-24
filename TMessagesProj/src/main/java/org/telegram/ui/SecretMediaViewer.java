@@ -82,6 +82,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
@@ -97,6 +98,8 @@ import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.AnimationProperties;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.PlayPauseDrawable;
@@ -114,6 +117,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
+import org.mzgram.arc.ArcMediaSave;
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.helpers.MessageHelper;
 
@@ -346,6 +350,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
     private View navigationBar;
     private ImageReceiver centerImage = new ImageReceiver();
     private SecretDeleteTimer secretDeleteTimer;
+    private ImageView saveButton;
     private HintView2 secretHint;
     private boolean isVisible;
     private long currentDialogId;
@@ -794,6 +799,9 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                 if (secretDeleteTimer != null) {
                     int y = (ActionBar.getCurrentActionBarHeight() - secretDeleteTimer.getMeasuredHeight()) / 2 + AndroidUtilities.statusBarHeight;
                     secretDeleteTimer.layout(secretDeleteTimer.getLeft(), y, secretDeleteTimer.getRight(), y + secretDeleteTimer.getMeasuredHeight());
+                    if (saveButton != null) {
+                        saveButton.layout(saveButton.getLeft(), y, saveButton.getRight(), y + saveButton.getMeasuredHeight());
+                    }
                 }
                 if (secretHint != null && secretDeleteTimer != null) {
                     int y = (ActionBar.getCurrentActionBarHeight() - secretDeleteTimer.getMeasuredHeight()) / 2 + AndroidUtilities.statusBarHeight + secretDeleteTimer.getMeasuredHeight() - dp(10);
@@ -861,6 +869,8 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                 super.setAlpha(alpha);
                 secretHint.setAlpha(alpha);
                 secretDeleteTimer.setAlpha(alpha);
+                saveButton.setAlpha(alpha);
+                saveButton.setClickable(alpha > 0);
             }
         };
         actionBar.setTitleColor(0xffffffff);
@@ -870,7 +880,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         actionBar.setItemsBackgroundColor(Theme.ACTION_BAR_WHITE_SELECTOR_COLOR, false);
         actionBar.setItemsColor(Color.WHITE, false);
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        actionBar.setTitleRightMargin(dp(70));
+        actionBar.setTitleRightMargin(dp(110));
         containerView.addView(actionBar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
@@ -888,6 +898,23 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
 
         secretDeleteTimer = new SecretDeleteTimer(activity);
         containerView.addView(secretDeleteTimer, LayoutHelper.createFrame(119, 48, Gravity.TOP | Gravity.RIGHT, 0, 0, 0, 0));
+
+        // --- MZGram hook
+        saveButton = new ImageView(activity);
+        saveButton.setScaleType(ImageView.ScaleType.CENTER);
+        saveButton.setImageResource(R.drawable.msg_download);
+        saveButton.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN));
+        saveButton.setBackground(Theme.createSelectorDrawable(Theme.ACTION_BAR_WHITE_SELECTOR_COLOR));
+        saveButton.setContentDescription(LocaleController.getString(R.string.SaveToGallery));
+        saveButton.setOnClickListener(v -> ArcMediaSave.save(currentMessageObject, parentActivity, () -> isVisible ? BulletinFactory.of(containerView, new DarkThemeResourceProvider()) : null));
+        containerView.addView(saveButton, LayoutHelper.createFrame(48, 48, Gravity.TOP | Gravity.RIGHT, 0, 0, 58, 0));
+        Bulletin.addDelegate(containerView, new Bulletin.Delegate() {
+            @Override
+            public int getBottomOffset(int tag) {
+                return isVideo ? dp(48) : 0;
+            }
+        });
+        // --- MZGram hook
 
         final VideoPlayerSeekBar.SeekBarDelegate seekBarDelegate = new VideoPlayerSeekBar.SeekBarDelegate() {
             @Override
@@ -1420,6 +1447,8 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         containerView.setAlpha(1.0f);
         containerView.setVisibility(View.VISIBLE);
         secretDeleteTimer.setAlpha(1.0f);
+        saveButton.setAlpha(1.0f);
+        saveButton.setClickable(true);
         isVideo = false;
         videoWatchedOneTime = false;
         closeVideoAfterWatch = false;
@@ -1489,6 +1518,18 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         currentDialogId = MessageObject.getPeerId(messageObject.messageOwner.peer_id);
         currentMessageObject = messageObject;
         TLRPC.Document document = messageObject.getDocument();
+        // --- MZGram hook
+        File livePhotoVideo = null;
+        if (messageObject.isLivePhoto() && document != null) {
+            livePhotoVideo = FileLoader.getInstance(currentAccount).getPathToAttach(document, null, true);
+            if (!livePhotoVideo.exists() && !new File(livePhotoVideo.getAbsolutePath() + ".enc").exists()) {
+                livePhotoVideo = FileLoader.getInstance(currentAccount).getPathToAttach(document, null, false);
+                if (!livePhotoVideo.exists()) {
+                    document = null; // only the photo is here
+                }
+            }
+        }
+        // --- MZGram hook
         if (currentThumb != null) {
             currentThumb.release();
             currentThumb = null;
@@ -1521,7 +1562,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                 if (f != null && f.exists()) {
                     preparePlayer(f);
                 } else {
-                    File file = messageObject.isLivePhoto() ? FileLoader.getInstance(currentAccount).getPathToAttach(document, null, true) : FileLoader.getInstance(currentAccount).getPathToMessage(messageObject.messageOwner);
+                    File file = livePhotoVideo != null ? livePhotoVideo : FileLoader.getInstance(currentAccount).getPathToMessage(messageObject.messageOwner);
                     File encryptedFile = file != null ? new File(file.getAbsolutePath() + ".enc") : null;
                     if (encryptedFile != null && encryptedFile.exists()) {
                         // save deleted: try to decrypt and save to attachments path for persistence
@@ -1546,7 +1587,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         } else {
             actionBar.setTitle(LocaleController.getString(R.string.DisappearingPhoto));
             TLRPC.PhotoSize sizeFull = FileLoader.getClosestPhotoSizeWithSize(messageObject.photoThumbs, AndroidUtilities.getPhotoSize(true));
-            centerImage.setImage(ImageLocation.getForObject(sizeFull, messageObject.photoThumbsObject), null, currentThumb != null ? new BitmapDrawable(currentThumb.bitmap) : null, -1, null, messageObject, 2);
+            centerImage.setImage(ImageLocation.getForObject(sizeFull, messageObject.photoThumbsObject), null, currentThumb != null ? new BitmapDrawable(currentThumb.bitmap) : null, -1, null, messageObject, DialogObject.isEncryptedDialog(messageObject.getDialogId()) ? 2 : 0);
             // save deleted: try to decrypt and save photo to attachments path for persistence
             File photoFile = FileLoader.getInstance(currentAccount).getPathToAttach(sizeFull, true);
             File encryptedPhotoFile = new File(photoFile.getAbsolutePath() + ".enc");

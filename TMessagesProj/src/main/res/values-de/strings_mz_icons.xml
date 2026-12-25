@@ -31,9 +31,6 @@
     <string name="IconPickerClipboardEmpty">In der Zwischenablage ist kein Bild.</string>
     <string name="IconPackPriorityUp">Höhere Priorität</string>
     <string name="IconPackPriorityDown">Niedrigere Priorität</string>
-    <string name="IconPackAuthor">Autor</string>
-    <string name="IconPackAuthorOptional">Autor (optional)</string>
-    <string name="IconPackNoAuthor">Unbekannt</string>
     <string name="IconPackVersion">Version</string>
     <string name="IconPackEditInfo">Paketinfo bearbeiten</string>
     <string name="IconPackNameCannotBeEmpty">Der Paketname darf nicht leer sein.</string>
@@ -45,7 +42,6 @@
     <string name="IconPackIconCount_many">%1$d Symbole</string>
     <string name="IconPackIconCount_other">%1$d Symbole</string>
     <string name="IconPacksBuiltInHeader">Integrierte Pakete</string>
-    <string name="IconPacksBaseCredits">Lizenzen: Solar Icon Set (CC BY 4.0) und Remix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">Alle Symbole</string>
     <string name="IconPickerReplacedIcons">Ersetzte Symbole</string>
     <string name="IconPickerNotReplacedIcons">Nicht ersetzte Symbole</string>

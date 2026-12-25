@@ -51,7 +51,6 @@
     <string name="PluginsSortByName">By name</string>
     <string name="PluginsSortByInstallDate">By install date</string>
     <string name="PluginsSortBySize">By size</string>
-    <string name="PluginsSortByAuthor">By author</string>
     <string name="PluginsSortByStatus">By status</string>
     <string name="PluginsCompatibilityMode">Compatibility Mode</string>
     <string name="PluginsCompatibilityModeInfo">Disables ART Profile Saver to keep hooks stable.</string>

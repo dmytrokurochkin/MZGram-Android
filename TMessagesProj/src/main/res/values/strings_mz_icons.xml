@@ -6,7 +6,6 @@
     <string name="IconPackEnable">Enable Custom Packs</string>
     <string name="IconPackInstalledHeader">Custom Packs</string>
     <string name="IconPacksBuiltInHeader">Built-in Packs</string>
-    <string name="IconPacksBaseCredits">Licenses: Solar Icon Set (CC BY 4.0) and Remix Icon (Apache 2.0).</string>
     <string name="IconPackInstall">Install Pack</string>
     <string name="IconPackInstalledToast">Icon pack installed</string>
     <string name="IconPackDelete">Delete Pack</string>
@@ -46,9 +45,6 @@
     <string name="IconPickerClipboardEmpty">There\'s no image in the clipboard.</string>
     <string name="IconPackPriorityUp">Higher priority</string>
     <string name="IconPackPriorityDown">Lower priority</string>
-    <string name="IconPackAuthor">Author</string>
-    <string name="IconPackAuthorOptional">Author (optional)</string>
-    <string name="IconPackNoAuthor">Unknown</string>
     <string name="IconPackVersion">Version</string>
     <string name="IconPackEditInfo">Edit Pack Info</string>
     <string name="IconPackNameCannotBeEmpty">Pack name can\'t be empty.</string>

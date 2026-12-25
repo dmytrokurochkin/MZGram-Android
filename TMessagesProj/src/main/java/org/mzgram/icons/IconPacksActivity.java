@@ -7,8 +7,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.View;
 
@@ -24,7 +22,6 @@ import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Components.BulletinFactory;
-import org.telegram.ui.Components.URLSpanNoUnderline;
 import org.telegram.ui.DocumentSelectActivity;
 
 import java.io.File;
@@ -480,7 +477,7 @@ public class IconPacksActivity extends BaseCoreSettingsActivity {
                     int type = position == baseSolarRow ? BaseIconPacks.BASE_SOLAR
                             : position == baseRemixRow ? BaseIconPacks.BASE_REMIX
                             : BaseIconPacks.BASE_DEFAULT;
-                    cell.setTextAndValueAndCheck(BaseIconPacks.getName(type), BaseIconPacks.getAuthor(type),
+                    cell.setTextAndValueAndCheck(BaseIconPacks.getName(type), BaseIconPacks.getInfo(type),
                             BaseIconPacks.getSelected() == type, false, position != baseRemixRow);
                     break;
                 }
@@ -500,11 +497,7 @@ public class IconPacksActivity extends BaseCoreSettingsActivity {
                 }
                 case TYPE_INFO_PRIVACY: {
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
-                    if (position == basePacksDividerRow) {
-                        cell.setText(buildBasePacksCredits());
-                        cell.setBackground(Theme.getThemedDrawable(mContext,
-                                R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
-                    } else if (position == packsDividerRow) {
+                    if (position == packsDividerRow) {
                         cell.setText(getString(R.string.IconPacksHint));
                         cell.setBackground(Theme.getThemedDrawable(mContext,
                                 editingRow == -1 ? R.drawable.greydivider_bottom : R.drawable.greydivider,
@@ -521,32 +514,15 @@ public class IconPacksActivity extends BaseCoreSettingsActivity {
                 return TYPE_HEADER;
             } else if (position == baseDefaultRow || position == baseSolarRow || position == baseRemixRow) {
                 return TYPE_RADIO;
-            } else if (position == basePacksDividerRow || position == packsDividerRow) {
+            } else if (position == packsDividerRow) {
                 return TYPE_INFO_PRIVACY;
             } else if (position == installRow || position == createRow
                     || (editingRow != -1 && position == editingRow)) {
                 return TYPE_TEXT;
-            } else if (editingDividerRow != -1 && position == editingDividerRow) {
+            } else if (position == basePacksDividerRow || (editingDividerRow != -1 && position == editingDividerRow)) {
                 return TYPE_SHADOW;
             }
             return TYPE_CHECK;
-        }
-    }
-
-    private static CharSequence buildBasePacksCredits() {
-        String text = getString(R.string.IconPacksBaseCredits);
-        SpannableStringBuilder sb = new SpannableStringBuilder(text);
-        linkify(sb, text, "Solar Icon Set", "https://github.com/480-Design/Solar-Icon-Set");
-        linkify(sb, text, "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/");
-        linkify(sb, text, "Remix Icon", "https://github.com/Remix-Design/RemixIcon");
-        linkify(sb, text, "Apache 2.0", "https://www.apache.org/licenses/LICENSE-2.0");
-        return sb;
-    }
-
-    private static void linkify(SpannableStringBuilder sb, String text, String label, String url) {
-        int start = text.indexOf(label);
-        if (start >= 0) {
-            sb.setSpan(new URLSpanNoUnderline(url), start, start + label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
     }
 

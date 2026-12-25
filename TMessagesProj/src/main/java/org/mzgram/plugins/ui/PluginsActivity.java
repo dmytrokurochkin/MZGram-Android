@@ -279,9 +279,6 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
                 .setOnClickListener(view -> swipeBack.closeForeground());
         ActionBarMenuItem.addColoredGap(sortLayout, getResourceProvider());
         for (PluginSortMode mode : PluginSortMode.values()) {
-            if (mode == PluginSortMode.AUTHOR) {
-                continue; // MZGram: plugins show no authors, so there is nothing to sort by
-            }
             sortItems.put(mode, addSortAction(menu, sortLayout, mode.titleRes, () -> selectSortMode(mode)));
         }
         ActionBarMenuItem.addColoredGap(sortLayout, getResourceProvider());

@@ -179,5 +179,4 @@
     <string name="PluginRequiredUpdate">Actualizar</string>
     <string name="PluginRequiredInstalled">Instalado</string>
     <string name="PluginsPythonSdkInfo">El SDK viene incluido en la app, así que no hay nada que descargar ni actualizar.</string>
-    <string name="PluginsSortByAuthor">Por autor</string>
 </resources>

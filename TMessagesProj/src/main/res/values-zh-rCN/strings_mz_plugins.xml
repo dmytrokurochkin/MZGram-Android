@@ -162,7 +162,6 @@
     <string name="PluginsSortByName">按名称</string>
     <string name="PluginsSortByInstallDate">按安装日期</string>
     <string name="PluginsSortBySize">按大小</string>
-    <string name="PluginsSortByAuthor">按作者</string>
     <string name="PluginsSortByStatus">按状态</string>
     <string name="PluginsDexTitle">内嵌 Java 代码 (DEX)</string>
     <string name="PluginsDexLoaded">加载了内嵌 DEX 代码（%1$s），其调用列于下方。</string>

@@ -36,16 +36,12 @@
     <string name="IconPickerClipboardEmpty">No hay ninguna imagen en el portapapeles.</string>
     <string name="IconPackPriorityUp">Mayor prioridad</string>
     <string name="IconPackPriorityDown">Menor prioridad</string>
-    <string name="IconPackAuthor">Autor</string>
-    <string name="IconPackAuthorOptional">Autor (opcional)</string>
-    <string name="IconPackNoAuthor">Desconocido</string>
     <string name="IconPackVersion">Versión</string>
     <string name="IconPackEditInfo">Editar información del paquete</string>
     <string name="IconPackNameCannotBeEmpty">El nombre del paquete no puede estar vacío.</string>
     <string name="IconPackRename">Renombrar</string>
     <string name="IconPackIconsCount">%1$d iconos</string>
     <string name="IconPacksBuiltInHeader">Packs incluidos</string>
-    <string name="IconPacksBaseCredits">Licencias: Solar Icon Set (CC BY 4.0) y Remix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">Todos los iconos</string>
     <string name="IconPickerReplacedIcons">Iconos sustituidos</string>
     <string name="IconPickerNotReplacedIcons">Iconos sin sustituir</string>

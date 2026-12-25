@@ -57,8 +57,8 @@ public final class BaseIconPacks {
         return org.telegram.messenger.LocaleController.getString(R.string.Default);
     }
 
-    public static String getAuthor(int type) {
-        // MZGram names no authors: the line under the set says what it looks like.
+    // What the set looks like. Authors and licences are in THIRD-PARTY.md of the repository, not in the app.
+    public static String getInfo(int type) {
         if (type == BASE_SOLAR) {
             return org.telegram.messenger.LocaleController.getString(R.string.MZIconSetRoundedInfo);
         }

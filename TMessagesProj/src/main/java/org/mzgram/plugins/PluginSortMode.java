@@ -15,7 +15,6 @@ public enum PluginSortMode {
     NAME(R.string.PluginsSortByName, plugins -> byName()),
     INSTALL_DATE(R.string.PluginsSortByInstallDate, plugins -> byFileAttributeDescending(plugins, File::lastModified)),
     SIZE(R.string.PluginsSortBySize, plugins -> byFileAttributeDescending(plugins, File::length)),
-    AUTHOR(R.string.PluginsSortByAuthor, plugins -> byAuthor()),
     STATUS(R.string.PluginsSortByStatus, plugins -> enabledFirst());
 
     public static final PluginSortMode DEFAULT = NAME;
@@ -46,10 +45,6 @@ public enum PluginSortMode {
         return (a, b) -> String.CASE_INSENSITIVE_ORDER.compare(a.getDisplayName(), b.getDisplayName());
     }
 
-    private static Comparator<Plugin> byAuthor() {
-        return Comparator.comparing(PluginSortMode::authorOf, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-    }
-
     private static Comparator<Plugin> enabledFirst() {
         return (a, b) -> Boolean.compare(b.isEnabled(), a.isEnabled());
     }
@@ -64,10 +59,5 @@ public enum PluginSortMode {
 
     private static long fileAttributeOf(Plugin plugin, ToLongFunction<File> attribute) {
         return plugin.path == null ? 0L : attribute.applyAsLong(new File(plugin.path));
-    }
-
-    private static String authorOf(Plugin plugin) {
-        final String author = plugin.author == null ? "" : plugin.author.trim();
-        return author.isEmpty() ? null : author;
     }
 }

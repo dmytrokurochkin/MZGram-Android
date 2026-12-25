@@ -177,5 +177,4 @@
     <string name="PluginRequiredUpdate">تحديث</string>
     <string name="PluginRequiredInstalled">مثبّتة</string>
     <string name="PluginsPythonSdkInfo">حزمة SDK مضمّنة في التطبيق، فلا حاجة إلى تنزيل أو تحديث أي شيء.</string>
-    <string name="PluginsSortByAuthor">حسب المؤلف</string>
 </resources>

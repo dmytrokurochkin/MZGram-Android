@@ -36,16 +36,12 @@
     <string name="IconPickerClipboardEmpty">У буфері обміну немає зображення.</string>
     <string name="IconPackPriorityUp">Вищий пріоритет</string>
     <string name="IconPackPriorityDown">Нижчий пріоритет</string>
-    <string name="IconPackAuthor">Автор</string>
-    <string name="IconPackAuthorOptional">Автор (необов\'язково)</string>
-    <string name="IconPackNoAuthor">Невідомий</string>
     <string name="IconPackVersion">Версія</string>
     <string name="IconPackEditInfo">Змінити дані набору</string>
     <string name="IconPackNameCannotBeEmpty">Назва набору не може бути порожньою.</string>
     <string name="IconPackRename">Перейменувати</string>
     <string name="IconPackIconsCount">Іконок: %1$d</string>
     <string name="IconPacksBuiltInHeader">Вбудовані набори</string>
-    <string name="IconPacksBaseCredits">Ліцензії: Solar Icon Set (CC BY 4.0) і Remix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">Усі іконки</string>
     <string name="IconPickerReplacedIcons">Замінені іконки</string>
     <string name="IconPickerNotReplacedIcons">Не замінені іконки</string>

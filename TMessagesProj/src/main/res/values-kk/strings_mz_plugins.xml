@@ -203,5 +203,4 @@
     <string name="PluginRequiredUpdate">Жаңарту</string>
     <string name="PluginRequiredInstalled">Орнатылған</string>
     <string name="PluginsAiReview">AI тексеруі</string>
-    <string name="PluginsSortByAuthor">Автор бойынша</string>
 </resources>

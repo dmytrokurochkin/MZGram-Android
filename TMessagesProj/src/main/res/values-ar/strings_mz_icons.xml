@@ -36,16 +36,12 @@
     <string name="IconPickerClipboardEmpty">لا توجد صورة في الحافظة.</string>
     <string name="IconPackPriorityUp">أولوية أعلى</string>
     <string name="IconPackPriorityDown">أولوية أدنى</string>
-    <string name="IconPackAuthor">المؤلف</string>
-    <string name="IconPackAuthorOptional">المؤلف (اختياري)</string>
-    <string name="IconPackNoAuthor">غير معروف</string>
     <string name="IconPackVersion">الإصدار</string>
     <string name="IconPackEditInfo">تعديل معلومات الحزمة</string>
     <string name="IconPackNameCannotBeEmpty">لا يمكن أن يكون اسم الحزمة فارغًا.</string>
     <string name="IconPackRename">إعادة التسمية</string>
     <string name="IconPackIconsCount">%1$d أيقونة</string>
     <string name="IconPacksBuiltInHeader">الحزم المدمجة</string>
-    <string name="IconPacksBaseCredits">التراخيص: Solar Icon Set (CC BY 4.0) وRemix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">كل الأيقونات</string>
     <string name="IconPickerReplacedIcons">الأيقونات المستبدلة</string>
     <string name="IconPickerNotReplacedIcons">الأيقونات غير المستبدلة</string>

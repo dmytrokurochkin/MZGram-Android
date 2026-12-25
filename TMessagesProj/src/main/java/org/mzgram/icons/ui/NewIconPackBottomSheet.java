@@ -46,7 +46,6 @@ public class NewIconPackBottomSheet extends BottomSheet {
     private final IconPack packToEdit;
 
     private OutlineEditText nameField;
-    private OutlineEditText authorField;
     private OutlineEditText versionField;
     private ButtonWithCounterView doneButton;
 
@@ -97,26 +96,11 @@ public class NewIconPackBottomSheet extends BottomSheet {
             if (actionId != EditorInfo.IME_ACTION_NEXT) {
                 return false;
             }
-            focus(authorField);
+            focus(versionField);
             return true;
         });
         fields.addView(nameField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 58f,
                 Gravity.LEFT | Gravity.TOP, 0f, 0f, 0f, 0f));
-
-        authorField = new OutlineEditText(context);
-        authorField.getEditText().setInputType(InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT);
-        authorField.getEditText().setImeOptions(EditorInfo.IME_ACTION_NEXT);
-        authorField.setHint(getString(R.string.IconPackAuthorOptional));
-        authorField.getEditText().setText(packToEdit != null ? packToEdit.getAuthor() : defaultAuthor());
-        authorField.getEditText().setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId != EditorInfo.IME_ACTION_NEXT) {
-                return false;
-            }
-            focus(versionField);
-            return true;
-        });
-        fields.addView(authorField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 58f,
-                Gravity.LEFT | Gravity.TOP, 0f, 68f, 0f, 0f));
 
         versionField = new OutlineEditText(context);
         versionField.getEditText().setInputType(InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT);
@@ -131,7 +115,7 @@ public class NewIconPackBottomSheet extends BottomSheet {
             return true;
         });
         fields.addView(versionField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 58f,
-                Gravity.LEFT | Gravity.TOP, 0f, 136f, 0f, 0f));
+                Gravity.LEFT | Gravity.TOP, 0f, 68f, 0f, 0f));
 
         doneButton = new ButtonWithCounterView(context, resourcesProvider);
         doneButton.setRound();
@@ -165,7 +149,6 @@ public class NewIconPackBottomSheet extends BottomSheet {
             return;
         }
         final String name = nameField.getEditText().getText().toString().trim();
-        final String author = authorField.getEditText().getText().toString().trim();
         final String versionText = versionField.getEditText().getText().toString().trim();
         final String version = TextUtils.isEmpty(versionText) ? DEFAULT_VERSION : versionText;
         if (TextUtils.isEmpty(name)) {
@@ -174,12 +157,11 @@ public class NewIconPackBottomSheet extends BottomSheet {
                     .show();
             return;
         }
-        final String finalAuthor = TextUtils.isEmpty(author) ? getString(R.string.IconPackNoAuthor) : author;
         Utilities.globalQueue.postRunnable(() -> {
             if (packToEdit != null) {
-                save(name, finalAuthor, version);
+                save(name, packToEdit.getAuthor(), version);
             } else {
-                create(name, finalAuthor, version);
+                create(name, "", version);
             }
         });
     }
@@ -240,17 +222,6 @@ public class NewIconPackBottomSheet extends BottomSheet {
         AndroidUtilities.runOnUIThread(() -> BulletinFactory.of(topBulletinContainer, resourcesProvider)
                 .createErrorBulletin(getString(R.string.IconPackErrorStorage))
                 .show());
-    }
-
-    private static String defaultAuthor() {
-        try {
-            org.telegram.tgnet.TLRPC.User self = org.telegram.messenger.UserConfig
-                    .getInstance(org.telegram.messenger.UserConfig.selectedAccount).getCurrentUser();
-            String username = self == null ? null : org.telegram.messenger.UserObject.getPublicUsername(self);
-            return TextUtils.isEmpty(username) ? "" : "@" + username;
-        } catch (Throwable ignored) {
-            return "";
-        }
     }
 
     private static String generatePackId(String name) {

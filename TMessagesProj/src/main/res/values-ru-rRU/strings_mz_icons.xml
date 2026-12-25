@@ -10,7 +10,6 @@
     <string name="IconPackDelete">Удалить набор</string>
     <string name="IconPackDeleteInfo">Удалить набор %1$s?</string>
     <string name="IconPacksBuiltInHeader">Встроенные наборы</string>
-    <string name="IconPacksBaseCredits">Лицензии: Solar Icon Set (CC BY 4.0) и Remix Icon (Apache 2.0).</string>
     <string name="IconPackRestartHint">Перезапустите приложение, чтобы применить везде</string>
 
     <string name="IconPackIconCount_one">%1$d иконка</string>
@@ -47,12 +46,9 @@
     <string name="IconPickerClipboardEmpty">В буфере обмена нет изображения.</string>
     <string name="IconPackPriorityUp">Выше приоритет</string>
     <string name="IconPackPriorityDown">Ниже приоритет</string>
-    <string name="IconPackAuthor">Автор</string>
     <string name="IconPackVersion">Версия</string>
     <string name="IconPackRename">Переименовать</string>
     <string name="IconPackIconsCount">иконок: %1$d</string>
-    <string name="IconPackAuthorOptional">Автор (необязательно)</string>
     <string name="IconPackEditInfo">Редактировать информацию</string>
     <string name="IconPackNameCannotBeEmpty">Название не может быть пустым.</string>
-    <string name="IconPackNoAuthor">Неизвестно</string>
 </resources>

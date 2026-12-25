@@ -5,7 +5,6 @@
     <string name="IconPackEnable">启用自定义图标包</string>
     <string name="IconPackInstalledHeader">自定义图标包</string>
     <string name="IconPacksBuiltInHeader">内置图标包</string>
-    <string name="IconPacksBaseCredits">许可协议：Solar Icon Set (CC BY 4.0) 与 Remix Icon (Apache 2.0)。</string>
     <string name="IconPackInstall">安装图标包</string>
     <string name="IconPackInstalledToast">图标包已安装</string>
     <string name="IconPackDelete">删除图标包</string>
@@ -38,9 +37,6 @@
     <string name="IconPickerClipboardEmpty">剪贴板中没有图片。</string>
     <string name="IconPackPriorityUp">提高优先级</string>
     <string name="IconPackPriorityDown">降低优先级</string>
-    <string name="IconPackAuthor">作者</string>
-    <string name="IconPackAuthorOptional">作者（可选）</string>
-    <string name="IconPackNoAuthor">未知</string>
     <string name="IconPackVersion">版本</string>
     <string name="IconPackEditInfo">编辑图标包信息</string>
     <string name="IconPackNameCannotBeEmpty">图标包名称不能为空。</string>

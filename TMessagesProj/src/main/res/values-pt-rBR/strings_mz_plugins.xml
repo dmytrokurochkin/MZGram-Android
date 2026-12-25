@@ -203,5 +203,4 @@
     <string name="PluginRequiredUpdate">Atualizar</string>
     <string name="PluginRequiredInstalled">Instalado</string>
     <string name="PluginsAiReview">Revisão por IA</string>
-    <string name="PluginsSortByAuthor">Por autor</string>
 </resources>

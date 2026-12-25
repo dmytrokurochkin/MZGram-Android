@@ -31,9 +31,6 @@
     <string name="IconPickerClipboardEmpty">Não há imagem na área de transferência.</string>
     <string name="IconPackPriorityUp">Prioridade maior</string>
     <string name="IconPackPriorityDown">Prioridade menor</string>
-    <string name="IconPackAuthor">Autor</string>
-    <string name="IconPackAuthorOptional">Autor (opcional)</string>
-    <string name="IconPackNoAuthor">Desconhecido</string>
     <string name="IconPackVersion">Versão</string>
     <string name="IconPackEditInfo">Editar dados do pacote</string>
     <string name="IconPackNameCannotBeEmpty">O nome do pacote não pode ficar vazio.</string>
@@ -45,7 +42,6 @@
     <string name="IconPackIconCount_many">%1$d ícones</string>
     <string name="IconPackIconCount_other">%1$d ícones</string>
     <string name="IconPacksBuiltInHeader">Pacotes incluídos</string>
-    <string name="IconPacksBaseCredits">Licenças: Solar Icon Set (CC BY 4.0) e Remix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">Todos os ícones</string>
     <string name="IconPickerReplacedIcons">Ícones substituídos</string>
     <string name="IconPickerNotReplacedIcons">Ícones não substituídos</string>

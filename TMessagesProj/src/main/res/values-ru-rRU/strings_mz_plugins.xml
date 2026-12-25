@@ -52,7 +52,6 @@
     <string name="PluginsSortByName">По имени</string>
     <string name="PluginsSortByInstallDate">По дате установки</string>
     <string name="PluginsSortBySize">По размеру</string>
-    <string name="PluginsSortByAuthor">По автору</string>
     <string name="PluginsSortByStatus">По статусу</string>
     <string name="PluginsCompatibilityMode">Режим совместимости</string>
     <string name="PluginsCompatibilityModeInfo">Отключает ART Profile Saver для стабильной работы хуков.</string>

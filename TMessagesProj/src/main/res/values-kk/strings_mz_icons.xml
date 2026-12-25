@@ -31,9 +31,6 @@
     <string name="IconPickerClipboardEmpty">Алмасу буферінде сурет жоқ.</string>
     <string name="IconPackPriorityUp">Жоғарырақ басымдық</string>
     <string name="IconPackPriorityDown">Төменірек басымдық</string>
-    <string name="IconPackAuthor">Автор</string>
-    <string name="IconPackAuthorOptional">Автор (міндетті емес)</string>
-    <string name="IconPackNoAuthor">Белгісіз</string>
     <string name="IconPackVersion">Нұсқа</string>
     <string name="IconPackEditInfo">Жинақ ақпаратын өңдеу</string>
     <string name="IconPackNameCannotBeEmpty">Жинақ атауы бос болмауы керек.</string>
@@ -45,7 +42,6 @@
     <string name="IconPackIconCount_many">%1$d белгіше</string>
     <string name="IconPackIconCount_other">%1$d белгіше</string>
     <string name="IconPacksBuiltInHeader">Кіріктірілген жинақтар</string>
-    <string name="IconPacksBaseCredits">Лицензиялар: Solar Icon Set (CC BY 4.0) және Remix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">Барлық белгішелер</string>
     <string name="IconPickerReplacedIcons">Ауыстырылған белгішелер</string>
     <string name="IconPickerNotReplacedIcons">Ауыстырылмаған белгішелер</string>

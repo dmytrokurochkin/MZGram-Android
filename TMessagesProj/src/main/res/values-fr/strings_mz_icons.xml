@@ -31,9 +31,6 @@
     <string name="IconPickerClipboardEmpty">Aucune image dans le presse-papiers.</string>
     <string name="IconPackPriorityUp">Priorité plus haute</string>
     <string name="IconPackPriorityDown">Priorité plus basse</string>
-    <string name="IconPackAuthor">Auteur</string>
-    <string name="IconPackAuthorOptional">Auteur (facultatif)</string>
-    <string name="IconPackNoAuthor">Inconnu</string>
     <string name="IconPackVersion">Version</string>
     <string name="IconPackEditInfo">Modifier les infos du pack</string>
     <string name="IconPackNameCannotBeEmpty">Le nom du pack ne peut pas être vide.</string>
@@ -45,7 +42,6 @@
     <string name="IconPackIconCount_many">%1$d icônes</string>
     <string name="IconPackIconCount_other">%1$d icônes</string>
     <string name="IconPacksBuiltInHeader">Packs intégrés</string>
-    <string name="IconPacksBaseCredits">Licences : Solar Icon Set (CC BY 4.0) et Remix Icon (Apache 2.0).</string>
     <string name="IconPickerAllIcons">Toutes les icônes</string>
     <string name="IconPickerReplacedIcons">Icônes remplacées</string>
     <string name="IconPickerNotReplacedIcons">Icônes non remplacées</string>

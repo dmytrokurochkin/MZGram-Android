@@ -1085,6 +1085,7 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
             clearButton.setImageResource(R.drawable.ic_close_white);
             clearButton.setBackground(Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_CIRCLE_20DP));
             clearButton.setColorFilter(new PorterDuffColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteGrayIcon), PorterDuff.Mode.MULTIPLY));
+            clearButton.setContentDescription(getString(R.string.Clear));
             clearButton.setLayoutParams(new FrameLayout.LayoutParams(clearSize, clearSize, Gravity.END | Gravity.CENTER_VERTICAL));
             searchFrame.addView(clearButton);
             containerLayout.addView(searchFrame);
@@ -1166,6 +1167,15 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
                 dialog.dismiss();
             });
 
+            android.widget.TextView emptyView = new android.widget.TextView(parent);
+            emptyView.setText(getString(R.string.SettingsNoResults));
+            emptyView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16);
+            emptyView.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
+            emptyView.setGravity(Gravity.CENTER);
+            emptyView.setPadding(dp(24), dp(28), dp(24), dp(12));
+            emptyView.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            emptyView.setVisibility(View.GONE);
+            containerLayout.addView(emptyView, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
             containerLayout.addView(searchListView, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
 
             searchField.addTextChangedListener(new TextWatcher() {
@@ -1200,6 +1210,7 @@ public abstract class BaseCoreSettingsActivity extends BaseFragment implements o
                         }
                     }
                     adapter.notifyDataSetChanged();
+                    emptyView.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
                     searchIcon.setVisibility(q.length() > 20 ? View.GONE : View.VISIBLE);
                     clearButton.setVisibility(q.isEmpty() ? View.GONE : View.VISIBLE);
                 }

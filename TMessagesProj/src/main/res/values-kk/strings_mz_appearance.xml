@@ -155,4 +155,12 @@
     <string name="MZLookApplyRestart">Қолдану және қайта қосу</string>
     <string name="MZLookKeep">Сол күйінде қалдыру</string>
     <string name="MZLookWait">%1$d с кейін қолжетімді</string>
+    <string name="MZWelcomeStart">Хат алмасуды бастау</string>
+    <string name="MZWelcomeHelloText">Telegram үшін тәуелсіз қолданба. Көбірек құпиялық, өз көрінісіңіз және Telegram-да жоқ құралдар.</string>
+    <string name="MZWelcomePrivacy">Байқатпай оқыңыз, бәрін сақтаңыз</string>
+    <string name="MZWelcomePrivacyText">Елес режимі хабарды оқығаныңызды немесе жазып жатқаныңызды жасырады. Жойылған және бір рет көрілетін хабарлар чатта қала алады.</string>
+    <string name="MZWelcomeLook">Барлық жерде Material Design</string>
+    <string name="MZWelcomeLookText">Тұтас панельдер, ықшам чат тізімі және өз түстеріңіз. Немесе Telegram көрінісін қалдырыңыз: таңдау өзіңізде.</string>
+    <string name="MZWelcomePlugins">Плагиндер және ЖИ</string>
+    <string name="MZWelcomePluginsText">Плагиндер арқылы ойындар мен жаңа мүмкіндіктер қосыңыз және кез келген хабар туралы Gemini, Claude немесе ChatGPT-ден сұраңыз.</string>
 </resources>

@@ -105,21 +105,21 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private final Object pagerHeaderTag = new Object(),
             pagerMessageTag = new Object();
 
-    private final int currentAccount = UserConfig.selectedAccount;
+    protected final int currentAccount = UserConfig.selectedAccount;
 
     private ViewPager viewPager;
     private BottomPagesView bottomPages;
-    private TextView switchLanguageTextView;
+    protected TextView switchLanguageTextView; // MZGram: WelcomeActivity uses the protected ones
     private GradientDrawable startMessagingButtonBackground;
-    private TextView startMessagingButton;
+    protected TextView startMessagingButton;
     private FrameLayout frameLayout2;
-    private FrameLayout frameContainerView;
+    protected FrameLayout frameContainerView;
 
     private RLottieDrawable darkThemeDrawable;
 
     private int lastPage = 0;
     private boolean justCreated = false;
-    private boolean startPressed = false;
+    protected boolean startPressed = false;
     private Drawable logoDrawable;
     private CharSequence[] titles;
     private String[] messages;
@@ -130,10 +130,10 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private boolean dragging;
     private int startDragX;
 
-    private LocaleController.LocaleInfo localeInfo;
-    private TLRPC.TL_langPackLanguage suggestedLanguagePack;
+    protected LocaleController.LocaleInfo localeInfo;
+    protected TLRPC.TL_langPackLanguage suggestedLanguagePack;
 
-    private boolean destroyed;
+    protected boolean destroyed;
     private NotificationCenter.NotificationCenterDelegate switchLanguageDelegate;
 
     private boolean isOnLogout;
@@ -403,22 +403,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         switchLanguageTextView.setGravity(Gravity.CENTER);
         switchLanguageTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         frameContainerView.addView(switchLanguageTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 30, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, 0, 0, 20));
-        switchLanguageTextView.setOnClickListener(v -> {
-            if (startPressed || localeInfo == null) {
-                return;
-            }
-            if (suggestedLanguagePack != null && localeInfo.isUnofficial() && getParentActivity() instanceof LaunchActivity) {
-                showDialog(AlertsCreator.createLanguageAlert((LaunchActivity) getParentActivity(), suggestedLanguagePack, () -> AndroidUtilities.runOnUIThread(() -> {
-                    if (!destroyed) {
-                        startPressed = true;
-                        presentFragment(new LoginActivity().setIntroView(frameContainerView, startMessagingButton), true);
-                        destroyed = true;
-                    }
-                }, 100)).create());
-            } else {
-                applySuggestedLanguageAndOpenLogin(v.getContext());
-            }
-        });
+        switchLanguageTextView.setOnClickListener(v -> continueInSuggestedLanguage(v.getContext()));
 
         frameContainerView.addView(themeFrameLayout, LayoutHelper.createFrame(64, 64, Gravity.TOP | Gravity.RIGHT, 0, themeMargin, themeMargin, 0));
 
@@ -478,7 +463,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         MessagesController.getGlobalMainSettings().edit().putLong("intro_crashed_time", 0).apply();
     }
 
-    private void checkContinueText() {
+    protected void checkContinueText() {
         suggestedLanguagePack = null;
         LocaleController.LocaleInfo englishInfo = null;
         LocaleController.LocaleInfo systemInfo = null;
@@ -566,6 +551,23 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             suggestedLanguagePack = language;
             requestContinueText(info, systemLang.toLowerCase());
         }, ConnectionsManager.RequestFlagWithoutLogin);
+    }
+
+    protected void continueInSuggestedLanguage(Context context) {
+        if (startPressed || localeInfo == null) {
+            return;
+        }
+        if (suggestedLanguagePack != null && localeInfo.isUnofficial() && getParentActivity() instanceof LaunchActivity) {
+            showDialog(AlertsCreator.createLanguageAlert((LaunchActivity) getParentActivity(), suggestedLanguagePack, () -> AndroidUtilities.runOnUIThread(() -> {
+                if (!destroyed) {
+                    startPressed = true;
+                    presentFragment(new LoginActivity().setIntroView(frameContainerView, startMessagingButton), true);
+                    destroyed = true;
+                }
+            }, 100)).create());
+        } else {
+            applySuggestedLanguageAndOpenLogin(context);
+        }
     }
 
     private void applySuggestedLanguageAndOpenLogin(Context context) {

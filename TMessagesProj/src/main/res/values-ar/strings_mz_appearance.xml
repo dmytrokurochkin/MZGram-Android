@@ -155,4 +155,12 @@
     <string name="MZLookApplyRestart">تطبيق وإعادة التشغيل</string>
     <string name="MZLookKeep">إبقاؤه كما هو</string>
     <string name="MZLookWait">متاح بعد %1$d ث</string>
+    <string name="MZWelcomeStart">ابدأ المراسلة</string>
+    <string name="MZWelcomeHelloText">تطبيق مستقل لتيليجرام. خصوصية أكبر، ومظهر خاص بك، وأدوات لا توجد في تيليجرام.</string>
+    <string name="MZWelcomePrivacy">اقرأ دون أن يلاحظك أحد، واحتفظ بكل شيء</string>
+    <string name="MZWelcomePrivacyText">يخفي وضع الشبح أنك قرأت رسالة أو أنك تكتب. ويمكن أن تبقى الرسائل المحذوفة ورسائل العرض لمرة واحدة في الدردشة.</string>
+    <string name="MZWelcomeLook">Material Design في كل مكان</string>
+    <string name="MZWelcomeLookText">لوحات متصلة، وقائمة دردشات مدمجة، وألوانك الخاصة. أو أبقِ مظهر تيليجرام: الخيار لك.</string>
+    <string name="MZWelcomePlugins">الإضافات والذكاء الاصطناعي</string>
+    <string name="MZWelcomePluginsText">أضف ألعابًا وميزات جديدة بالإضافات، واسأل Gemini أو Claude أو ChatGPT عن أي رسالة.</string>
 </resources>

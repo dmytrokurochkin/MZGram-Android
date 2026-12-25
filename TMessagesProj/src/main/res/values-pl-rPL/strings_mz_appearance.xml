@@ -156,4 +156,12 @@
     <string name="MZLookApplyRestart">Zastosuj i uruchom ponownie</string>
     <string name="MZLookKeep">Zostaw jak jest</string>
     <string name="MZLookWait">dostępne za %1$d s</string>
+    <string name="MZWelcomeStart">Zacznij rozmawiać</string>
+    <string name="MZWelcomeHelloText">Niezależna aplikacja dla Telegrama. Więcej prywatności, własny wygląd i narzędzia, których Telegram nie ma.</string>
+    <string name="MZWelcomePrivacy">Czytaj niezauważenie, zachowaj wszystko</string>
+    <string name="MZWelcomePrivacyText">Tryb ducha ukrywa, że wiadomość została przeczytana lub że piszesz. Usunięte i jednorazowe wiadomości mogą zostać w czacie.</string>
+    <string name="MZWelcomeLook">Material Design wszędzie</string>
+    <string name="MZWelcomeLookText">Jednolite panele, zwarta lista czatów i własne kolory. Albo zostaw wygląd Telegrama: wybór należy do ciebie.</string>
+    <string name="MZWelcomePlugins">Wtyczki i AI</string>
+    <string name="MZWelcomePluginsText">Dodawaj gry i nowe funkcje dzięki wtyczkom i pytaj Gemini, Claude lub ChatGPT o dowolną wiadomość.</string>
 </resources>

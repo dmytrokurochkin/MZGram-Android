@@ -5,54 +5,34 @@ import static org.telegram.messenger.AndroidUtilities.lerp;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.View;
 
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 
-import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AnimatedFloat;
 import org.telegram.ui.Components.CubicBezierInterpolator;
-import org.telegram.ui.Dictation.DictationMaterial;
 
 /**
  * The live picture of the look window: the chat list, a chat and the player, drawn in the colours of
  * the current theme. Picking the other look turns every part into its counterpart in place. The scenes
  * change by themselves; a tap shows the next one.
  */
-public class MaterialDemoView extends View {
+public class MaterialDemoView extends SceneView {
 
-    /** The scene is drawn on a grid this many units wide; its height follows the view. */
-    private static final float W = 360;
     private static final int MIN_HEIGHT_DP = 268;
     private static final int DOTS_DP = 20;
     private static final int SCENES = 3;
-    private static final long SCENE_MS = 3000, SLIDE_MS = 420;
+    private static final long SCENE_MS = 3000, SHOWCASE_MS = 1800, SLIDE_MS = 420;
 
     private static final float[] NAMES = {104, 78, 126, 92, 112, 84, 98};
     private static final float[] MESSAGES = {190, 214, 158, 202, 176, 208, 164};
     private static final float[] OUT = {0, 1, 1, 0, 0, 1};
     private static final float[] BUBBLES = {168, 132, 196, 214, 144, 176};
-
-    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint layer = new Paint();
-    private final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF rect = new RectF();
-    private final Path clip = new Path();
-    private final SparseArray<Drawable> icons = new SparseArray<>();
 
     private final AnimatedFloat look = new AnimatedFloat(this, 520, CubicBezierInterpolator.EASE_OUT_QUINT);
     private boolean material = true;
@@ -63,16 +43,12 @@ public class MaterialDemoView extends View {
     private boolean running;
     private final Runnable next = this::nextScene;
 
-    /** Pixels in one unit, and the height of the scene in units. */
-    private float s, h;
-    private float alpha = 1f;
-    private int bg, onBg, sub, accent, onAccent, panel, tonal, onTonal, glass;
+    /** The welcome screen: the picture shows both looks by itself, and only while its page is open. */
+    private boolean showcase, paused, turned;
 
     public MaterialDemoView(Context context) {
         super(context);
         setOnClickListener(v -> nextScene());
-        // The two cards below say in words what the picture shows.
-        setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 
     public void setMaterial(boolean value) {
@@ -80,9 +56,31 @@ public class MaterialDemoView extends View {
         invalidate();
     }
 
+    public void setShowcase() {
+        showcase = true;
+        material = false;
+        setClickable(false);
+    }
+
+    public void setPaused(boolean value) {
+        if (paused != value) {
+            paused = value;
+            schedule();
+        }
+    }
+
     // ---- scenes ----
 
     private void nextScene() {
+        if (showcase && !turned) {
+            // Every scene turns into the other look before the next one comes.
+            turned = true;
+            material = !material;
+            schedule();
+            invalidate();
+            return;
+        }
+        turned = false;
         previous = scene;
         scene = (scene + 1) % SCENES;
         changedAt = SystemClock.uptimeMillis();
@@ -92,8 +90,8 @@ public class MaterialDemoView extends View {
 
     private void schedule() {
         removeCallbacks(next);
-        if (running && SharedConfig.animationsEnabled()) {
-            postDelayed(next, SCENE_MS);
+        if (running && !paused && SharedConfig.animationsEnabled()) {
+            postDelayed(next, showcase ? SHOWCASE_MS : SCENE_MS);
         }
     }
 
@@ -120,21 +118,9 @@ public class MaterialDemoView extends View {
 
     // ---- drawing ----
 
-    private void updateColors() {
-        bg = Theme.getColor(Theme.key_windowBackgroundWhite) | 0xFF000000;
-        onBg = Theme.getColor(Theme.key_windowBackgroundWhiteBlackText);
-        sub = Theme.getColor(Theme.key_windowBackgroundWhiteGrayText);
-        accent = Theme.getColor(Theme.key_featuredStickers_addButton);
-        onAccent = Theme.getColor(Theme.key_featuredStickers_buttonText);
-        panel = DictationMaterial.container(null);
-        tonal = DictationMaterial.tonal(accent, null);
-        onTonal = DictationMaterial.onTonal(accent, null);
-        glass = ColorUtils.setAlphaComponent(panel, 0xD9);
-    }
-
     @Override
     protected void onDraw(Canvas canvas) {
-        final int height = getHeight() - dp(DOTS_DP);
+        final int height = getHeight() - (showcase ? 0 : dp(DOTS_DP));
         if (getWidth() == 0 || height <= 0) {
             return;
         }
@@ -161,7 +147,9 @@ public class MaterialDemoView extends View {
         drawScene(canvas, scene, m, t, way * (1f - t));
         canvas.restore();
 
-        drawDots(canvas, height, t);
+        if (!showcase) {
+            drawDots(canvas, height, t);
+        }
         if (t < 1f) {
             invalidate();
         }
@@ -378,62 +366,5 @@ public class MaterialDemoView extends View {
 
     private static float fadeIn(float m) {
         return Math.max(0f, m * 2f - 1f);
-    }
-
-    private float u(float value) {
-        return value * s;
-    }
-
-    private static int tint(int color, float part) {
-        return Theme.multAlpha(color, part);
-    }
-
-    private static int avatarColor(int index) {
-        final int[] keys = {Theme.key_avatar_backgroundBlue, Theme.key_avatar_backgroundGreen, Theme.key_avatar_backgroundOrange,
-                Theme.key_avatar_backgroundViolet, Theme.key_avatar_backgroundCyan, Theme.key_avatar_backgroundPink, Theme.key_avatar_backgroundRed};
-        return Theme.getColor(keys[index % keys.length]);
-    }
-
-    private void fillRect(Canvas canvas, float l, float t, float r, float b, float radius, int color) {
-        fill.setColor(Theme.multAlpha(color, alpha));
-        rect.set(u(l), u(t), u(r), u(b));
-        if (radius <= 0) {
-            canvas.drawRect(rect, fill);
-        } else {
-            canvas.drawRoundRect(rect, u(radius), u(radius), fill);
-        }
-    }
-
-    private void bar(Canvas canvas, float x, float y, float w, float height, int color) {
-        fillRect(canvas, x, y, x + w, y + height, height / 2, color);
-    }
-
-    private void circle(Canvas canvas, float cx, float cy, float r, int color) {
-        fill.setColor(Theme.multAlpha(color, alpha));
-        canvas.drawCircle(u(cx), u(cy), u(r), fill);
-    }
-
-    private void text(Canvas canvas, String value, float x, float baseline, float size, int color) {
-        text.setTextSize(u(size));
-        text.setTypeface(AndroidUtilities.bold());
-        text.setColor(Theme.multAlpha(color, alpha));
-        canvas.drawText(value, u(x), u(baseline), text);
-    }
-
-    private void icon(Canvas canvas, int res, float cx, float cy, float size, int color) {
-        Drawable drawable = icons.get(res);
-        if (drawable == null) {
-            final Drawable loaded = ContextCompat.getDrawable(getContext(), res);
-            if (loaded == null) {
-                return;
-            }
-            drawable = loaded.mutate();
-            icons.put(res, drawable);
-        }
-        drawable.setColorFilter(new PorterDuffColorFilter(color | 0xFF000000, PorterDuff.Mode.SRC_IN));
-        drawable.setAlpha(Math.round((color >>> 24) * alpha));
-        final int half = Math.round(u(size) / 2), x = Math.round(u(cx)), y = Math.round(u(cy));
-        drawable.setBounds(x - half, y - half, x + half, y + half);
-        drawable.draw(canvas);
     }
 }

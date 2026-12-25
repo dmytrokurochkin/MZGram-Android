@@ -539,7 +539,7 @@ public final class ArcViewOnce {
                 AndroidUtilities.runOnUIThread(() -> onFailed(entry, 0));
                 return;
             }
-            ArcMessagesController.getInstance(); // creates the folder
+            ArcMessagesController.initializeAttachmentsFolder();
             target = new File(ArcMessagesController.attachmentsPath, ArcUtils.getFilename(message, source));
             final File part = new File(target.getPath() + ".part");
             if (!AndroidUtilities.copyFile(source, part) || part.length() != source.length() || !part.renameTo(target)) {

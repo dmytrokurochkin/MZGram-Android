@@ -423,7 +423,7 @@ public class PillStackSettingsActivity extends BaseCoreSettingsActivity {
             }
 
             textCell.reset();
-            textCell.setTextAndValueAndColorfulIcon(info.name.toString(), "", false,
+            textCell.setTextAndValueAndColorfulIcon(info.name().toString(), "", false,
                     info.iconRes, info.iconColorTop, info.iconColorBottom, false);
             textCell.setImageLeft(21);
             textCell.setOffsetFromImage(65);

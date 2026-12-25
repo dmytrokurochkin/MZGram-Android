@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Белгішелер жинақтары</string>
-    <string name="IconPacksInfo">Қолданба белгішелерін өзіңіз орнатқан не жасаған жинақтағы белгішелермен ауыстырады.</string>
     <string name="IconPacksHint">Жинақты қосу не өшіру үшін түртіңіз. Басқа әрекеттер үшін басып тұрыңыз. Екі жинақ бір белгішені өзгертсе, жоғарғысы қолданылады.</string>
     <string name="IconPackEnable">Белгішелер жинақтарын қосу</string>
     <string name="IconPackInstalledHeader">Орнатылған жинақтар</string>

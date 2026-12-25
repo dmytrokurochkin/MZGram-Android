@@ -66,7 +66,6 @@
     <string name="MZAppearancePowerSaverActive">Pil %1$d%% altına inince güç tasarrufu açılır, bu yüzden bulanıklık ve animasyonlar duraklatıldı. Ayar kaydedildi ve şarj edince geri gelir.</string>
     <string name="MZAppearancePowerSaverSettings">Güç tasarrufu</string>
     <string name="MZAppearanceIconPacks">Simge paketleri</string>
-    <string name="MZAppearanceIconPacksInfo">Uygulama genelindeki simgeler</string>
     <string name="MZAppearancePillStack">Arama çubuğunda hızlı bilgi</string>
     <string name="MZAppearancePillStackInfo">Arama çubuğundaki küçük düğmeler hava durumunu, ağ hızını, hayalet modunu ve fazlasını gösterir</string>
     <string name="MZAppearanceNavigationSub">Sağ üst menü ve çekmece</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Tüm sohbetler</string>
     <string name="MZAppearanceTabCounterUnmuted">Sessize alınanlar hariç</string>
     <string name="MZAppearanceTabCounterOff">Kapalı</string>
-    <string name="MZAppearanceEmojiSetsInfo">Uygulama genelindeki emojiler</string>
     <string name="MZAppearanceHideSettingsSections">Ayar bölümlerini gizle</string>
     <string name="MZAppearanceHideSections">Bölümleri gizle</string>
     <string name="MZBottomNavigationBar">Alt çubuk</string>

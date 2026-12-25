@@ -66,7 +66,6 @@
     <string name="MZAppearancePowerSaverActive">Заряд %1$d%% төмен болғанда қуат үнемдеу қосылады, сондықтан бұлыңғырлау мен анимациялар тоқтатылды. Параметр сақталған, зарядтағанда қайта қосылады.</string>
     <string name="MZAppearancePowerSaverSettings">Қуат үнемдеу</string>
     <string name="MZAppearanceIconPacks">Белгішелер жинақтары</string>
-    <string name="MZAppearanceIconPacksInfo">Бүкіл қолданбадағы белгішелер</string>
     <string name="MZAppearancePillStack">Іздеу жолағындағы жылдам ақпарат</string>
     <string name="MZAppearancePillStackInfo">Іздеу жолағындағы кішкентай түймелер ауа райын, желі жылдамдығын, елес режимін және т.б. көрсетеді</string>
     <string name="MZAppearanceNavigationSub">Жоғары оң жақ мәзір және бүйір панелі</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Барлық чаттар</string>
     <string name="MZAppearanceTabCounterUnmuted">Дыбысы өшірілгендерден басқа</string>
     <string name="MZAppearanceTabCounterOff">Өшірулі</string>
-    <string name="MZAppearanceEmojiSetsInfo">Бүкіл қолданбадағы эмодзи</string>
     <string name="MZAppearanceHideSettingsSections">Параметр бөлімдерін жасыру</string>
     <string name="MZAppearanceHideSections">Бөлімдерді жасыру</string>
     <string name="MZBottomNavigationBar">Төменгі панель</string>

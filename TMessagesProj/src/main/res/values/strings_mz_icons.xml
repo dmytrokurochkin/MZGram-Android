@@ -2,7 +2,6 @@
 <resources>
     <!-- mzgram: Icon Packs -->
     <string name="IconPacks">Icon Packs</string>
-    <string name="IconPacksInfo">Swap the app’s icons for icons from a pack you installed or made yourself.</string>
     <string name="IconPacksHint">Tap a pack to turn it on or off. Hold it for more actions. When two packs change the same icon, the higher one wins.</string>
     <string name="IconPackEnable">Enable Custom Packs</string>
     <string name="IconPackInstalledHeader">Custom Packs</string>

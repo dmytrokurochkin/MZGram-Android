@@ -66,7 +66,6 @@
     <string name="MZAppearancePowerSaverActive">L’économie d’énergie s’active sous %1$d%% de batterie : le flou et les animations sont en pause. Le réglage est conservé et revient à la recharge.</string>
     <string name="MZAppearancePowerSaverSettings">Économie d’énergie</string>
     <string name="MZAppearanceIconPacks">Packs d’icônes</string>
-    <string name="MZAppearanceIconPacksInfo">Les icônes de toute l’app</string>
     <string name="MZAppearancePillStack">Infos rapides dans la recherche</string>
     <string name="MZAppearancePillStackInfo">De petits boutons dans la recherche affichent la météo, le débit, le mode fantôme et plus</string>
     <string name="MZAppearanceNavigationSub">Menu en haut à droite et tiroir</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Toutes les discussions</string>
     <string name="MZAppearanceTabCounterUnmuted">Sauf en sourdine</string>
     <string name="MZAppearanceTabCounterOff">Désactivé</string>
-    <string name="MZAppearanceEmojiSetsInfo">Les emoji de toute l’app</string>
     <string name="MZAppearanceHideSettingsSections">Masquer des sections des paramètres</string>
     <string name="MZAppearanceHideSections">Masquer des sections</string>
     <string name="MZBottomNavigationBar">Barre inférieure</string>

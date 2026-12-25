@@ -66,7 +66,6 @@
     <string name="MZAppearancePowerSaverActive">Енергозбереження вмикається, коли заряд нижче %1$d%%, тому розмиття й анімації призупинено. Налаштування збережене й повернеться після заряджання.</string>
     <string name="MZAppearancePowerSaverSettings">Енергозбереження</string>
     <string name="MZAppearanceIconPacks">Набори іконок</string>
-    <string name="MZAppearanceIconPacksInfo">Іконки в усьому застосунку</string>
     <string name="MZAppearancePillStack">Швидка інформація в рядку пошуку</string>
     <string name="MZAppearancePillStackInfo">Маленькі кнопки в рядку пошуку показують погоду, швидкість мережі, режим привида тощо</string>
     <string name="MZAppearanceNavigationSub">Меню вгорі праворуч і бічна панель</string>
@@ -114,7 +113,6 @@
     <string name="MZAppearanceTabCounterAll">Усі чати</string>
     <string name="MZAppearanceTabCounterUnmuted">Крім вимкнених</string>
     <string name="MZAppearanceTabCounterOff">Вимк.</string>
-    <string name="MZAppearanceEmojiSetsInfo">Емоджі в усьому застосунку</string>
     <string name="MZAppearanceHideSettingsSections">Сховати розділи налаштувань</string>
     <string name="MZAppearanceHideSections">Сховати розділи</string>
     <string name="MZBottomNavigationBar">Нижня панель</string>

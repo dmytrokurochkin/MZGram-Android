@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Simge paketleri</string>
-    <string name="IconPacksInfo">Uygulama simgelerini yüklediğiniz ya da kendiniz oluşturduğunuz bir paketteki simgelerle değiştirir.</string>
     <string name="IconPacksHint">Bir paketi açıp kapatmak için dokunun. Diğer işlemler için basılı tutun. İki paket aynı simgeyi değiştirirse üstteki geçerli olur.</string>
     <string name="IconPackEnable">Simge paketlerini aç</string>
     <string name="IconPackInstalledHeader">Yüklü paketler</string>

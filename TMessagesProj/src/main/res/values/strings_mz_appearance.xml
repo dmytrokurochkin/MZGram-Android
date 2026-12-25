@@ -160,6 +160,4 @@
     <string name="MZAppearanceFoldersInfo">Icons are synchronized with your account.</string>
     <string name="MZAppearanceBlurInfo">Blur effects will be applied to all themes, overriding their default settings.</string>
     <string name="MZAppearanceCustomThemesInfo">Each chat will display the theme that was specifically chosen for it.</string>
-    <string name="MZAppearanceIconPacksInfo">Customize icons across the app</string>
-    <string name="MZAppearanceEmojiSetsInfo">Change emoji across the app</string>
 </resources>

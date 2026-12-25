@@ -7495,6 +7495,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             return;
         }
         simpleActionBar.setTranslationY(m.headerRowTop - m.insetTop);
+        simpleActionBar.setMzBarAlpha(m.pin);
         final View back = simpleActionBar.getBackButton();
         if (back != null) {
             if (back.getAlpha() != m.pin) {

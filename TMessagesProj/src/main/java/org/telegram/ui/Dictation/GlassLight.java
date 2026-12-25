@@ -63,7 +63,7 @@ final class GlassLight {
 
     /** Lower part of the shape (towards the field) picks up the border colour, brighter while a speech wave passes. */
     static void drawReflection(Canvas c, float l, float t, float rr, float b, float radius, boolean dark, float alpha, float boost) {
-        if (alpha <= 0.01f) return;
+        if (alpha <= 0.01f || DictationMaterial.on()) return; // MZGram: flat surfaces reflect nothing
         reflect.setColorFilter(filter(dark));
         m.setScale(1, (b - t) * .65f);
         m.postTranslate(0, t + (b - t) * .35f);
@@ -74,7 +74,7 @@ final class GlassLight {
     }
 
     static void drawSpecularRim(Canvas c, float l, float t, float rr, float b, float radius, float alpha) {
-        if (alpha <= 0.01f) return;
+        if (alpha <= 0.01f || DictationMaterial.on()) return; // MZGram: flat surfaces reflect nothing
         m.setScale(1, b - t);
         m.postTranslate(0, t);
         rimG.setLocalMatrix(m);

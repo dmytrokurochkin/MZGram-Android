@@ -44,6 +44,7 @@ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.chat.ChatInputViewsContainer;
 import org.telegram.ui.Dictation.DictationController;
 import org.telegram.ui.Dictation.DictationGlow;
+import org.telegram.ui.Dictation.DictationMaterial;
 
 import java.util.List;
 
@@ -299,6 +300,19 @@ public class VoiceFieldOverlay extends View {
         caretPaint.setColor(accent);
         fillPaint.setColor(dark ? 0xD9262A31 : 0xEBFFFFFF);
         rimPaint.setColor(dark ? 0x26FFFFFF : 0x14000000);
+        if (DictationMaterial.on()) { // MZGram: Material, opaque tonal containers and plain theme colours
+            tintGlowR = 0;
+            flatField = DictationMaterial.field(rp);
+            flatPill = DictationMaterial.container(rp);
+            flatSend = DictationMaterial.tonal(rp);
+            flatOnSend = DictationMaterial.onTonal(rp);
+            accent = DictationController.readableTone(sendColor, flatField, dark);
+            highlight = Theme.multAlpha(accent, .16f);
+            cutText = accent;
+            caretPaint.setColor(accent);
+            hintPaint.setColor(DictationMaterial.onFieldVariant(rp));
+            hintBaseA = 255;
+        }
         if (fieldGlass != null) fieldGlass.updateColors();
         if (pillGlass != null) pillGlass.updateColors();
         hintLayout = null;
@@ -636,6 +650,7 @@ public class VoiceFieldOverlay extends View {
     /** the dictation's "Listening…" colours: a muted pastel gradient drifting with the flow (Night), the placeholder grey
      *  with a light palette tint (Day) */
     private void updateHintShader() {
+        if (DictationMaterial.on()) return; // MZGram: "Listening…" in one calm colour, no drifting gradient
         if (hintGrad == null) {
             final int[] pal = glow.getDayPalette();
             final int base = (dark ? DictationGlow.nightHued(Theme.getColor(Theme.key_chat_messagePanelHint, rp)) : Theme.getColor(Theme.key_chat_messagePanelHint, rp)) | 0xFF000000;
@@ -702,6 +717,7 @@ public class VoiceFieldOverlay extends View {
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         checkThemeColors(); // [VOICE-FIELD-WALLPAPER]
+        drawnButtons.onFrame(); // MZGram
         final long now = SystemClock.uptimeMillis();
         final float dt = lastFrame == 0 ? .016f : Math.min(.05f, (now - lastFrame) / 1000f);
         lastFrame = now;
@@ -804,6 +820,7 @@ public class VoiceFieldOverlay extends View {
             final int hint = Theme.getColor(Theme.key_chat_messagePanelHint, rp);
             emptyPaint.setTextSize(hintPaint.getTextSize());
             emptyPaint.setColor(dark ? ColorUtils.blendARGB(DictationGlow.nightHued(hint) | 0xFF000000, DictationGlow.nightTint(0xFF8FB4FF), .30f) : hint);
+            if (DictationMaterial.on()) emptyPaint.setColor(DictationMaterial.onFieldVariant(rp)); // MZGram
             emptyBaseA = android.graphics.Color.alpha(emptyPaint.getColor());
             emptyLayout = build(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.SpeechToTextNoText), emptyPaint);
         }
@@ -876,7 +893,9 @@ public class VoiceFieldOverlay extends View {
         }
 
         // 1. glass
-        if (fieldGlass != null) {
+        if (DictationMaterial.on()) { // MZGram: one opaque tonal field, no blur, shadow or rim
+            drawFlat(canvas, field, rad, flatField, alpha);
+        } else if (fieldGlass != null) {
             if (Math.abs(fieldGlassRad - rad) > .5f) {
                 fieldGlassRad = rad;
                 fieldGlass.setRadius(rad);
@@ -1060,7 +1079,8 @@ public class VoiceFieldOverlay extends View {
         canvas.restore();
         }
         if (rbDust.isAlive()) {
-            rbDust.draw(canvas, alpha);
+            if (DictationMaterial.on()) rbDust.clear(); // MZGram: the text changes by its own fade, no stardust
+            else rbDust.draw(canvas, alpha);
         }
 
         // the busy look of the send button: in with "Enhancing…", out on the rebuild's clock
@@ -1261,7 +1281,9 @@ public class VoiceFieldOverlay extends View {
         canvas.save();
         canvas.scale(s, s, pill.left + dp(18), pill.bottom);
         final float rad = tmp.height() / 2f;
-        if (pillGlass != null) {
+        if (DictationMaterial.on()) { // MZGram
+            drawFlat(canvas, tmp, rad, flatPill, glassA);
+        } else if (pillGlass != null) {
             if (Math.abs(pillGlassRad - rad) > .5f) {
                 pillGlassRad = rad;
                 pillGlass.setRadius(rad);
@@ -1481,15 +1503,18 @@ public class VoiceFieldOverlay extends View {
             canvas.scale(sc, sc, sendTextRect.left, sendTextRect.centerY());
             drawIsland(canvas, sendTextGlass, sendTextRect, sa);
             if (sendTextIcon == null) sendTextIcon = getContext().getResources().getDrawable(R.drawable.voice_field_send_text).mutate();
-            sendTextIcon.setColorFilter(new PorterDuffColorFilter(fg, PorterDuff.Mode.SRC_IN));
+            final int sfg = DictationMaterial.on() ? flatOnSend : fg; // MZGram
+            sendTextIcon.setColorFilter(new PorterDuffColorFilter(sfg, PorterDuff.Mode.SRC_IN));
             sendTextIcon.setAlpha((int) (255 * sa));
             final int ix = (int) (sendTextRect.left + dp(12)), iy = (int) (sendTextRect.centerY() - dp(11));
             sendTextIcon.setBounds(ix, iy, ix + dp(22), iy + dp(22));
             sendTextIcon.draw(canvas);
             final int la = labelPaint.getAlpha();
+            labelPaint.setColor(sfg); // MZGram
             labelPaint.setAlpha((int) (255 * sa));
             final Paint.FontMetrics fm = labelPaint.getFontMetrics();
             canvas.drawText(send, sendTextRect.left + dp(12) + dp(22) + dp(8), sendTextRect.centerY() - (fm.ascent + fm.descent) / 2f, labelPaint);
+            labelPaint.setColor(fg); // MZGram
             labelPaint.setAlpha(la);
             canvas.restore();
         } else {
@@ -1500,7 +1525,9 @@ public class VoiceFieldOverlay extends View {
     /** a glass island (or the plain fill without glass) */
     private void drawIsland(Canvas canvas, BlurredBackgroundDrawable glass, RectF r, float a) {
         final float rad = r.height() / 2f;
-        if (glass != null) {
+        if (DictationMaterial.on()) { // MZGram: "Send" is the one pill that acts at once: secondary container
+            drawFlat(canvas, r, rad, r == sendTextRect ? flatSend : flatPill, a);
+        } else if (glass != null) {
             glass.setRadius(rad);
             glass.setBounds((int) r.left, (int) r.top, (int) r.right, (int) r.bottom);
             glass.setAlpha((int) (255 * a));
@@ -1509,6 +1536,16 @@ public class VoiceFieldOverlay extends View {
             fillPaint.setAlpha((int) ((dark ? 0xD9 : 0xEB) * a));
             canvas.drawRoundRect(r, rad, rad, fillPaint);
         }
+    }
+
+    // MZGram: Material's containers (see updateColors)
+    private int flatField, flatPill, flatSend, flatOnSend;
+    private final Paint flatPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private void drawFlat(Canvas canvas, RectF r, float rad, int color, float a) {
+        flatPaint.setColor(color);
+        flatPaint.setAlpha(Math.round(255 * Math.max(0f, Math.min(1f, a))));
+        canvas.drawRoundRect(r, rad, rad, flatPaint);
     }
 
     private void drawLangContent(Canvas canvas, RectF r, float a) {
@@ -1529,7 +1566,7 @@ public class VoiceFieldOverlay extends View {
         final int la = labelPaint.getAlpha();
         final float tx0 = r.left + dp(12) + dp(18) + dp(6);
         // user 11-14: "Detecting…" isn't just faded — a soft light glint runs through it now and then
-        final boolean glint = languageName == null && languageKnownT < .99f;
+        final boolean glint = languageName == null && languageKnownT < .99f && !DictationMaterial.on(); // MZGram: plain on Material
         if (glint) {
             if (detectGlint == null) {
                 detectGlint = new LinearGradient(0, 0, 1, 0, new int[]{0x00FFFFFF, 0xFFFFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP);
@@ -1568,7 +1605,8 @@ public class VoiceFieldOverlay extends View {
                 canvas.drawText(languageShown, tx0, ty0, labelPaint);
             }
         } else {
-            labelPaint.setAlpha((int) (255 * a * (.5f + .5f * languageKnownT)));
+            final float pale = DictationMaterial.on() ? .68f : .5f; // MZGram: on surface variant, readable on the flat pill
+            labelPaint.setAlpha((int) (255 * a * (pale + (1f - pale) * languageKnownT)));
             canvas.drawText(languageShown != null ? languageShown : DETECTING, tx0, ty0, labelPaint);
         }
         if (glint && (SystemClock.uptimeMillis() % 2200L) < 1100L) {
@@ -1617,7 +1655,7 @@ public class VoiceFieldOverlay extends View {
     private final RectF spinRect = new RectF();
 
     private void drawGem(Canvas canvas, float cx, float cy, float r, float a, long now) {
-        if (!dark) return; // Day: the plain send blue (as the first VTT)
+        if (!dark || DictationMaterial.on()) return; // Day: the plain send blue (as the first VTT); MZGram: Material too
         if (gem == null) {
             final int ga = DictationGlow.nightTint(0xFF2F7BFF), gb = DictationGlow.nightTint(0xFF8E5BFF), c = DictationGlow.nightTint(0xFF2FB8FF);
             gem = new LinearGradient(-1, 0, 1, 0, new int[]{gb, c, ga}, null, Shader.TileMode.MIRROR);
@@ -1713,7 +1751,9 @@ public class VoiceFieldOverlay extends View {
         final float sc = (.7f + .3f * revertT * pv) * (1f - .06f * pressRevert);
         canvas.save();
         canvas.scale(sc, sc, revert.centerX(), revert.centerY());
-        if (revertGlass != null) {
+        if (DictationMaterial.on()) { // MZGram
+            drawFlat(canvas, revert, h / 2f, flatPill, a);
+        } else if (revertGlass != null) {
             revertGlass.setBounds((int) revert.left, (int) revert.top, (int) revert.right, (int) revert.bottom);
             revertGlass.setAlpha((int) (255 * a));
             revertGlass.draw(canvas);
@@ -1722,7 +1762,7 @@ public class VoiceFieldOverlay extends View {
             canvas.drawRoundRect(revert, h / 2, h / 2, fillPaint);
         }
         // user 11-14: ↶ in the mic's own colour / recipe (Night: the vibrant white added onto the glass), not the label white
-        final int ic = delegate.getIconColor();
+        final int ic = DictationMaterial.on() ? 0 : delegate.getIconColor(); // MZGram: the pills' own icon colour
         final int col = ic != 0 ? ic : labelPaint.getColor();
         revertIcon.setColorFilter(new PorterDuffColorFilter(col | 0xFF000000, PorterDuff.Mode.SRC_IN));
         final int is = dp(24);
@@ -2308,7 +2348,7 @@ public class VoiceFieldOverlay extends View {
     private final Matrix shimmerM = new Matrix();
 
     private void shimmerOn(long now) {
-        if (!busy) return;
+        if (!busy || DictationMaterial.on()) return; // MZGram: the spinner on the button shows the work, the text stays calm
         if (shimmer == null) {
             // [VOICE-FIELD-SHIMMER-ACCENT] user 11-24: Day — a brighter coloured accent while Enhance loads, in the theme's
             // own accent (a deeper and a lighter tone of it) instead of fixed blue / teal at 75 %
@@ -2375,7 +2415,7 @@ public class VoiceFieldOverlay extends View {
             rbMaskPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
             rbTintPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
         }
-        rbTintPaint.setColorFilter(new PorterDuffColorFilter(DictationGlow.nightTint(dark ? 0xFF8FB6FF : 0xFF1593A8), PorterDuff.Mode.SRC_IN));
+        rbTintPaint.setColorFilter(new PorterDuffColorFilter(DictationMaterial.on() ? accent : DictationGlow.nightTint(dark ? 0xFF8FB6FF : 0xFF1593A8), PorterDuff.Mode.SRC_IN)); // MZGram: the plain accent on Material
         rbOldTx = rbLastTx;
         rbOldTy = rbLastTy;
         rbOldScroll = rbLastScroll;
@@ -2631,14 +2671,7 @@ public class VoiceFieldOverlay extends View {
                 invalidate();
                 if (p >= 0 && hit(e.getX(), e.getY()) == p) {
                     org.mzgram.core.utils.AndroidUtil.hapticTap(this, android.view.HapticFeedbackConstants.KEYBOARD_TAP);
-                    if (p == 0) delegate.onSendText();
-                    else if (p == 1) delegate.onEnhance();
-                    else if (p == 4) delegate.onStylesMenu();
-                    else if (p == 5) delegate.onRevert();
-                    else if (p == 6) delegate.onLanguageClick();
-                    else if (p == 7) delegate.onSpeechSettingsClick();
-                    else if (p == 8) delegate.onSendText();
-                    else delegate.onFieldTap();
+                    press(p);
                 }
                 return true;
             }
@@ -2650,6 +2683,59 @@ public class VoiceFieldOverlay extends View {
                 return true;
         }
         return false;
+    }
+
+    private void press(int p) {
+        if (p == 0) delegate.onSendText();
+        else if (p == 1) delegate.onEnhance();
+        else if (p == 4) delegate.onStylesMenu();
+        else if (p == 5) delegate.onRevert();
+        else if (p == 6) delegate.onLanguageClick();
+        else if (p == 7) delegate.onSpeechSettingsClick();
+        else if (p == 8) delegate.onSendText();
+        else delegate.onFieldTap();
+    }
+
+    // MZGram: the drawn buttons for TalkBack, under the same conditions as hit()
+    private final org.telegram.ui.Dictation.DrawnButtons drawnButtons = new org.telegram.ui.Dictation.DrawnButtons(this, new org.telegram.ui.Dictation.DrawnButtons.Source() {
+        @Override
+        public int buttons() {
+            if (!shown || visT < .6f || coverT > .3f) return 0;
+            int b = field.isEmpty() ? 0 : 1 << 2;
+            if (langT > .7f) {
+                if (!gearRect.isEmpty()) b |= 1 << 7;
+                if (!paused && !langRect.isEmpty() && !langHidden) b |= 1 << 6;
+                if (sendTextT > .7f && !paused && !sendTextRect.isEmpty()) b |= 1 << 8;
+            }
+            if (pausedT > .7f && sendT > .7f && !busy && !send.isEmpty()) b |= 1;
+            if (!revert.isEmpty() && revertT > .7f) b |= 1 << 5;
+            if (pausedT > .7f && !busy && !pill.isEmpty()) b |= 1 << 1 | 1 << 4;
+            return b;
+        }
+
+        @Override
+        public void bounds(int id, RectF out) {
+            out.set(id == 0 ? send : id == 2 ? field : id == 5 ? revert : id == 6 ? langRect : id == 7 ? gearRect : id == 8 ? sendTextRect : pill);
+            if (id == 1) out.right = Math.max(out.left, chevronX);
+            else if (id == 4) out.left = Math.min(out.right, chevronX);
+        }
+
+        @Override
+        public CharSequence label(int id) {
+            if (id == 2) return shownText != null && shownText.length() > 0 ? shownText : org.telegram.messenger.LocaleController.getString(R.string.SpeechToTextListening);
+            if (id == 6) return languageName != null ? languageName : DETECTING;
+            return id == 1 ? org.telegram.messenger.LocaleController.getString(R.string.SpeechToTextEnhance) : id == 4 ? org.telegram.messenger.LocaleController.getString(R.string.SpeechToTextAllStyles) : id == 5 ? org.telegram.messenger.LocaleController.getString(R.string.Undo) : id == 7 ? org.telegram.messenger.LocaleController.getString(R.string.SpeechToTextSettings) : org.telegram.messenger.LocaleController.getString(R.string.SpeechToTextSendAsText);
+        }
+
+        @Override
+        public void press(int id) {
+            VoiceFieldOverlay.this.press(id);
+        }
+    });
+
+    @Override
+    protected boolean dispatchHoverEvent(MotionEvent event) {
+        return drawnButtons.dispatchHoverEvent(event); // past the buttons the chat under us gets it
     }
 
     private final Runnable sendLongPress = this::onSendHeld;

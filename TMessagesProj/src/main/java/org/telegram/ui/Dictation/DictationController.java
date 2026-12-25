@@ -286,6 +286,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         if (controls != null) {
             controls.setColors(Theme.getColor(Theme.key_glass_defaultIcon, rp), Theme.getColor(Theme.key_chat_messagePanelSend, rp));
             controls.setPalette(dark, Theme.getColor(Theme.key_glass_defaultIcon, rp));
+            controls.setFlatFill(DictationMaterial.container(rp)); // MZGram
             controls.setSendIconColor(Theme.getColor(Theme.key_chat_messagePanelVoicePressed, rp)); // = the native icon's tint
         }
         if (textAnimator != null) {
@@ -894,6 +895,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         float sweep = -1f;
         if (busy) {
             // thinking: no linear band — soft colour light drifting inside the field, tinting the text
+            if (!DictationMaterial.on()) // MZGram: the text stays calm on Material, the button's spinner shows the work
             textAnimator.setOrganic((SystemClock.uptimeMillis() - busyStart) / 1000f);
         } else if (rebuilding) {
             sweep = rebuild.sweep(); // the band IS the rebuild front
@@ -908,7 +910,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         setReflection(t * mul, setReflectionPending); // the islands' reflection = the border's CURRENT glow
         // the smiley (when shown) takes the light border colour at its position, at the glow's current strength
         final View em = host.getEmojiButton();
-        if (em != null && em.getVisibility() == View.VISIBLE && em.getAlpha() > 0.01f && getBubbleRectInWindow(borderRectTmp)) {
+        if (em != null && !DictationMaterial.on() && em.getVisibility() == View.VISIBLE && em.getAlpha() > 0.01f && getBubbleRectInWindow(borderRectTmp)) { // MZGram: no tint on Material
             em.getLocationInWindow(bubbleLoc);
             final int c = glow.borderColorAt(bubbleLoc[0] + em.getWidth() / 2f, bubbleLoc[1] + em.getHeight() / 2f, borderRectTmp);
             final boolean dk = DictationGlow.isDark(Theme.getColor(Theme.key_windowBackgroundWhite, rp));
@@ -932,7 +934,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         final EditText et = host.getEditText();
         if (!(et instanceof org.telegram.ui.Components.EditTextBoldCursor)) return;
         final org.telegram.ui.Components.EditTextBoldCursor e = (org.telegram.ui.Components.EditTextBoldCursor) et;
-        if (state != LISTENING) {
+        if (state != LISTENING || DictationMaterial.on()) { // MZGram: the plain hint colour on Material
             if (e.hintShaderOverride != null) {
                 e.hintShaderOverride = null;
                 e.invalidate();
@@ -1556,7 +1558,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
                 final float cy = r.centerY() - off[1];
                 final float b0 = r.left + -0.35f * r.width() - off[0] + 0.9f * cy;
                 final float b1 = r.left + 1.35f * r.width() - off[0] + 0.9f * cy;
-                ok = rebuild.begin(b0, b1, dark, DictationGlow.nightTint(dark ? 0xFF8FB6FF : 0xFF1593A8)); // [DICT-NIGHT-HUE] (Day too)
+                ok = rebuild.begin(b0, b1, dark, DictationMaterial.on() ? readableTone(Theme.getColor(Theme.key_chat_messagePanelSend, rp), Theme.getColor(Theme.key_windowBackgroundWhite, rp), dark) : DictationGlow.nightTint(dark ? 0xFF8FB6FF : 0xFF1593A8)); // [DICT-NIGHT-HUE] (Day too)
             }
         }
         // the snapshot above kept the shimmer tint on the old glyphs; from here the tint lives only in the rebuild

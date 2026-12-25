@@ -98,6 +98,7 @@ public class DictationOverlay extends FrameLayout {
         addView(anchorView, new LayoutParams(dp(10), dp(10)));
         languageAnchorView = new View(context);
         addView(languageAnchorView, new LayoutParams(dp(10), dp(10)));
+        addView(buttonsView = new ButtonsView(context), new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)); // MZGram
         aiIcon = new AiButtonDrawable(context);
         aiIcon.setCallback(this);
         chevron = context.getResources().getDrawable(R.drawable.arrow_more).mutate();
@@ -170,6 +171,7 @@ public class DictationOverlay extends FrameLayout {
         fillPaint.setColor(dark ? 0xD9262A31 : 0xEBFFFFFF);
         rimPaint.setColor(dark ? 0x26FFFFFF : 0x14000000);
         dividerPaint.setColor(Theme.multAlpha(textColor, .14f));
+        flatFill = DictationMaterial.container(rp); // MZGram
         shadowPaint.setColor(0x01000000);
         shadowPaint.setShadowLayer(dp(8), 0, dp(2), dark ? 0x55000000 : 0x22000000);
         if (pillGlass != null) pillGlass.updateColors();
@@ -277,6 +279,7 @@ public class DictationOverlay extends FrameLayout {
         } else {
             settings.setEmpty();
         }
+        buttonsView.drawn.onFrame(); // MZGram
         super.dispatchDraw(canvas);
     }
 
@@ -552,7 +555,7 @@ public class DictationOverlay extends FrameLayout {
         globeIcon.draw(canvas);
         final float chevCx = settings.right - dp(13) - dp(4);
         final float x = settings.left + dp(12) + dp(18) + dp(6);
-        languageLabel.setAlpha((int) (255 * sa * lerp(.5f, 1f, languageKnownT.set(languageKnown))));
+        languageLabel.setAlpha((int) (255 * sa * lerp(DictationMaterial.on() ? .68f : .5f, 1f, languageKnownT.set(languageKnown))));
         final float ty = cy - dpf2(1); // the line box centres the caps ~1 dp below the icons' centre
         languageLabel.setBounds((int) x, (int) (ty - dp(12)), (int) (x + dp(240)), (int) (ty + dp(12)));
         canvas.save();
@@ -575,6 +578,12 @@ public class DictationOverlay extends FrameLayout {
     private void drawGlass(Canvas canvas, BlurredBackgroundDrawable glass, RectF r, float alpha) {
         if (alpha <= 0) return;
         final float rad = r.height() / 2f;
+        if (DictationMaterial.on()) { // MZGram: Material, one opaque container: no blur, shadow or rim
+            flatPaint.setColor(flatFill);
+            flatPaint.setAlpha(Math.round(255 * Math.min(1f, alpha)));
+            canvas.drawRoundRect(r, rad, rad, flatPaint);
+            return;
+        }
         if (glass != null) {
             if (glass == pillGlass && Math.abs(pillGlassRad - rad) > .5f) { // the drop's height changes while it forms
                 pillGlassRad = rad;
@@ -594,6 +603,61 @@ public class DictationOverlay extends FrameLayout {
             rimPaint.setAlpha((int) (ra * alpha));
             canvas.drawRoundRect(r, rad, rad, rimPaint);
             rimPaint.setAlpha(ra);
+        }
+    }
+
+    private final ButtonsView buttonsView;
+    private int flatFill; // MZGram: the pills' Material container
+    private final Paint flatPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private void press(int p) {
+        if (p == 0) delegate.onIslandMain();
+        else if (p == 1) delegate.onIslandMenu(anchorView);
+        else if (p == 3) delegate.onIslandSettings();
+        else if (p == 4) delegate.onIslandLanguage(languageAnchorView);
+        else delegate.onIslandReset();
+    }
+
+    /** MZGram: the drawn buttons for TalkBack. A leaf of its own, as a view with children can't have drawn ones too. */
+    private final class ButtonsView extends View implements DrawnButtons.Source {
+        private final DrawnButtons drawn = new DrawnButtons(this, this);
+
+        ButtonsView(Context context) {
+            super(context);
+        }
+
+        @Override
+        protected boolean dispatchHoverEvent(MotionEvent event) {
+            return currentMenu == null && drawn.dispatchHoverEvent(event);
+        }
+
+        @Override
+        public int buttons() {
+            if (currentMenu != null) return 0;
+            int b = settingsShown && settingsT.get() > .7f && !settings.isEmpty() ? 1 << 3 | 1 << 4 : 0;
+            if (!islandShown || islandT.get() < .7f) return b;
+            if (!revert.isEmpty()) b |= 1 << 2;
+            if (!pill.isEmpty()) b |= 1;
+            if (!pill.isEmpty() && !menuHit.isEmpty()) b |= 1 << 1;
+            return b;
+        }
+
+        @Override
+        public void bounds(int id, RectF out) {
+            out.set(id == 0 ? pill : id == 1 ? menuHit : id == 2 ? revert : id == 3 ? gearHit : settings);
+            if (id == 0 && !menuHit.isEmpty()) out.right = Math.max(out.left, menuHit.left);
+        }
+
+        @Override
+        public CharSequence label(int id) {
+            if (id == 0 && !stopMode) return label.getText();
+            if (id == 4) return languageLabel.getText();
+            return org.telegram.messenger.LocaleController.getString(id == 0 ? R.string.Stop : id == 1 ? R.string.SpeechToTextAllStyles : id == 2 ? R.string.Undo : R.string.SpeechToTextSettings);
+        }
+
+        @Override
+        public void press(int id) {
+            DictationOverlay.this.press(id);
         }
     }
 
@@ -646,11 +710,7 @@ public class DictationOverlay extends FrameLayout {
                 try {
                     org.mzgram.core.utils.AndroidUtil.hapticTap(this, HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignore) {}
-                if (p == 0) delegate.onIslandMain();
-                else if (p == 1) delegate.onIslandMenu(anchorView);
-                else if (p == 3) delegate.onIslandSettings();
-                else if (p == 4) delegate.onIslandLanguage(languageAnchorView);
-                else delegate.onIslandReset();
+                press(p);
             }
         } else if (a == MotionEvent.ACTION_CANCEL) {
             pressed = -1;

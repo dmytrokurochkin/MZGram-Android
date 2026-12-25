@@ -399,7 +399,8 @@ public class DictationRebuild {
             c.restoreToCount(s2);
         }
         spawn(front);
-        dust.draw(c, 1f);
+        if (DictationMaterial.on()) dust.clear(); // MZGram: Material, the words change in one sweep without stardust
+        else dust.draw(c, 1f);
         c.restore();
 
         // hard end: everything (incl. dust) is over at start + sweepMs — the height animation ends on the same frame

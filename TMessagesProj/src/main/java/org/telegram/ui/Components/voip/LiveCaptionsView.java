@@ -266,7 +266,7 @@ public class LiveCaptionsView extends LinearLayout {
             bubblePath.addRoundRect(bubble, dp(BUBBLE_RADIUS), dp(BUBBLE_RADIUS), Path.Direction.CW);
 
             canvas.drawPath(bubblePath, bgPaint);
-            if (Build.VERSION.SDK_INT >= 29 && renderNode != null && canvas.isHardwareAccelerated()) {
+            if (Build.VERSION.SDK_INT >= 29 && renderNode != null && canvas.isHardwareAccelerated() && !org.telegram.ui.Dictation.DictationMaterial.on()) { // MZGram: a solid bubble on Material
                 float x = 0, y = 0;
                 View view = this;
                 boolean found = true;

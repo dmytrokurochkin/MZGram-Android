@@ -32,9 +32,11 @@ public class DictationGlow {
     // green / azure, as bright and saturated as the stock. Grey / near-stock accents keep the stock blues.
     private static final float STOCK_HUE = 205f;
     private static float hueDeg;
+    private static int flatAccent; // MZGram: Material surfaces draw one plain outline in the accent itself
 
     /** set from the theme's send colour (Night); 0 / a grey or stock-blue colour = the stock palette */
     public static void setNightAccent(int accent) {
+        flatAccent = accent;
         float deg = 0;
         if (accent != 0) {
             final float[] hsv = new float[3];
@@ -284,6 +286,7 @@ public class DictationGlow {
     private final Matrix fallbackMatrix = new Matrix();
     private final Paint particlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF tmp = new RectF();
+    private final Paint flatPaint = new Paint(Paint.ANTI_ALIAS_FLAG); // MZGram: Material's outline
     private boolean dark = true;
     private final long t0 = SystemClock.uptimeMillis();
 
@@ -386,6 +389,7 @@ public class DictationGlow {
      * that pick up the border light. {@code bubble} = the field's rect in the same coordinates. Allocation-free.
      */
     public int borderColorAt(float x, float y, RectF bubble) {
+        if (DictationMaterial.on()) return 0; // MZGram: no border light to pick up, icons keep their own colour
         if (bubble == null || bubble.width() <= 0 || bubble.height() <= 0) return 0;
         final float t = ((SystemClock.uptimeMillis() - t0) % 3_600_000L) / 1000f * (dark ? 1f : DictationGlowConfig.get(DictationGlowConfig.SPEED));
         final float hx = bubble.width() / 2f, hy = bubble.height() / 2f;
@@ -432,6 +436,12 @@ public class DictationGlow {
     public void draw(Canvas canvas, RectF bubble, float radius, float intensity, float sweep, float level) {
         if (intensity <= 0.001f || bubble.width() <= 0 || bubble.height() <= 0) {
             lastFrame = 0;
+            return;
+        }
+        if (DictationMaterial.on()) { // MZGram: Material, a focused field: one accent outline, thicker with the voice
+            lastFrame = 0;
+            final int bg = dark ? 0xFF2A2A2C : 0xFFF2F2F2;
+            DictationMaterial.drawOutline(canvas, bubble, radius, intensity, level, DictationController.readableTone(flatAccent, bg, dark), flatPaint, tmp);
             return;
         }
         // wave speed (Day constructor) scales the shader clock; Dark keeps 1×
@@ -525,6 +535,7 @@ public class DictationGlow {
 
     /** A few sparkles where a word just started forming (container coordinates, the word's box). */
     public void emitWord(float left, float top, float right, float bottom, float level) {
+        if (DictationMaterial.on()) return; // MZGram: no sparkles on Material surfaces
         final int n = 2 + (int) (level * 2.5f) + (random.nextFloat() < .5f ? 1 : 0);
         for (int k = 0; k < n; k++) {
             final float x = left + random.nextFloat() * Math.max(1, right - left);

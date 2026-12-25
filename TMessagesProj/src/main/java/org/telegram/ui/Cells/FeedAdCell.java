@@ -686,8 +686,11 @@ public class FeedAdCell extends View implements ItemOptions.ScrimView {
 
     private void drawPhotoButton(Canvas canvas, float p, int radiusTop, int radiusBottom) {
         float alpha = range(p, .45f, 1f);
-        if (blurred == null && image.getBitmap() != null) blurred = NewsAds.blurred(image.getBitmap());
-        if (alpha <= 0 || blurred == null) return;
+        // MZGram: Material surfaces, solid tonal pills instead of glass
+        final boolean solid = org.mzgram.feed.NewsMaterial.surfaces();
+        if (!solid && blurred == null && image.getBitmap() != null) blurred = NewsAds.blurred(image.getBitmap());
+        if (alpha <= 0 || !solid && blurred == null) return;
+        final int label = solid ? org.mzgram.feed.NewsMaterial.onTonal(resourcesProvider) : 0xffffffff;
         currentButton(rect, p);
         if (style.button == NewsAds.BUTTON_PHOTO_BAR) {
             // The picture's whole bottom strip, frosted, no line over it: the domain on the left, Open on the right.
@@ -697,18 +700,23 @@ public class FeedAdCell extends View implements ItemOptions.ScrimView {
             clip.addRoundRect(imageRect, radii, Path.Direction.CW);
             canvas.clipPath(clip);
             canvas.clipRect(rect);
-            bitmapPaint.setAlpha((int) (255 * alpha));
-            canvas.drawBitmap(blurred, null, imageRect, bitmapPaint);
-            fill.setColor(0x000000);
-            fill.setAlpha((int) (0x55 * alpha));
+            if (solid) {
+                fill.setColor(org.mzgram.feed.NewsMaterial.tonal(resourcesProvider));
+                fill.setAlpha((int) (255 * alpha));
+            } else {
+                bitmapPaint.setAlpha((int) (255 * alpha));
+                canvas.drawBitmap(blurred, null, imageRect, bitmapPaint);
+                fill.setColor(0x000000);
+                fill.setAlpha((int) (0x55 * alpha));
+            }
             canvas.drawRect(rect, fill);
             canvas.restore();
             domainPaint.setTextSize(dp(14));
-            domainPaint.setColor(0xffffffff);
+            domainPaint.setColor(label);
             domainPaint.setAlpha((int) (0xCC * alpha));
             CharSequence domain = TextUtils.ellipsize(ad.domain(), domainPaint, rect.width() - buttonWidth - dp(14 * 3), TextUtils.TruncateAt.END);
             canvas.drawText(domain, 0, domain.length(), rect.left + dp(14), centreY(domainPaint, rect.centerY()), domainPaint);
-            drawButtonLabel(canvas, rect.right - dp(14) - buttonWidth, rect.centerY(), 0xffffffff, alpha);
+            drawButtonLabel(canvas, rect.right - dp(14) - buttonWidth, rect.centerY(), label, alpha);
         } else if (style.button == NewsAds.BUTTON_PHOTO_ISLANDS) {
             domainPaint.setTextSize(dp(13));
             float room = rect.left - dp(8) - (imageRect.left + dp(10)) - dp(12 * 2);
@@ -717,21 +725,27 @@ public class FeedAdCell extends View implements ItemOptions.ScrimView {
                 float w = domainPaint.measureText(domain, 0, domain.length()) + dp(12 * 2);
                 domainRect.set(imageRect.left + dp(10), rect.top, imageRect.left + dp(10) + w, rect.bottom);
                 drawIsland(canvas, domainRect, alpha);
-                domainPaint.setColor(0xffffffff);
+                domainPaint.setColor(label);
                 domainPaint.setAlpha((int) (0xD9 * alpha));
                 canvas.drawText(domain, 0, domain.length(), domainRect.left + dp(12), centreY(domainPaint, domainRect.centerY()), domainPaint);
             }
             drawIsland(canvas, rect, alpha);
-            drawButtonLabel(canvas, rect.left + dp(16), rect.centerY(), 0xffffffff, alpha);
+            drawButtonLabel(canvas, rect.left + dp(16), rect.centerY(), label, alpha);
         } else {
             drawIsland(canvas, rect, alpha);
-            drawButtonLabel(canvas, rect.centerX() - buttonWidth / 2f, rect.centerY(), 0xffffffff, alpha);
+            drawButtonLabel(canvas, rect.centerX() - buttonWidth / 2f, rect.centerY(), label, alpha);
         }
     }
 
     /** One glass island on the picture: its blurred copy, a dark tint, a thin light rim inside the edge. */
     private void drawIsland(Canvas canvas, RectF r, float alpha) {
         float radius = r.height() / 2f;
+        if (org.mzgram.feed.NewsMaterial.surfaces()) {
+            fill.setColor(org.mzgram.feed.NewsMaterial.tonal(resourcesProvider));
+            fill.setAlpha((int) (255 * alpha));
+            canvas.drawRoundRect(r, radius, radius, fill);
+            return;
+        }
         canvas.save();
         clip.rewind();
         clip.addRoundRect(r, radius, radius, Path.Direction.CW);

@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">لقد عدّلت هذه الفئة. هل تريد حفظ التغييرات؟</string>
     <string name="FeedHiddenFromAll">مخفية من الكل</string>
     <string name="FeedAllChannelsExcludedInfo">تظل القنوات المخفية ظاهرة في فئاتها.</string>
-    <string name="FeedSource">مصدر الموجز</string>
+    <string name="FeedSource">أي موجز</string>
     <string name="FeedSourceAuto">تلقائي</string>
-    <string name="FeedSourceLocal">قنواتي</string>
+    <string name="FeedSourceLocal">موجز MZGram</string>
     <string name="FeedSourceTelegram">أخبار تيليجرام</string>
     <string name="FeedSwitchToTelegramNews">التبديل إلى أخبار تيليجرام</string>
-    <string name="FeedSwitchToLocal">التبديل إلى قنواتي</string>
+    <string name="FeedSwitchToLocal">التبديل إلى موجز MZGram</string>
     <string name="FeedNewsSettings">إعدادات أخبار تيليجرام</string>
+    <string name="FeedAndNews">الموجز</string>
+    <string name="FeedTabShow">إظهار تبويب الموجز</string>
+    <string name="NewsHideAds">إخفاء الإعلانات في الأخبار</string>
+    <string name="FeedSourceInfo">يفتح الخيار التلقائي أخبار تيليجرام حيث يوفرها تيليجرام، وموجز MZGram في الحالات الأخرى. يحل التبويب محل جهات الاتصال.</string>
 </resources>

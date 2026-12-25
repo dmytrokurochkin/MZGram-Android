@@ -175,6 +175,7 @@ public class NewsAds {
     // MARK: settings
 
     public static int getDesign() {
+        if (org.mzgram.appearance.AppearanceConfig.hideNewsAds()) return DESIGN_OFF; // MZGram: "Hide Ads in News"
         // The feed's ads wear Post only; Card and Banner stay in the code, out of the menu.
         return DESIGN_POST;
     }

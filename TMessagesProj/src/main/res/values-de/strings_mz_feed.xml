@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">Du hast diese Kategorie bearbeitet. Änderungen speichern?</string>
     <string name="FeedHiddenFromAll">In „Alle“ ausgeblendet</string>
     <string name="FeedAllChannelsExcludedInfo">Ausgeblendete Kanäle erscheinen weiterhin in ihren Kategorien.</string>
-    <string name="FeedSource">Feed-Quelle</string>
+    <string name="FeedSource">Welcher Feed</string>
     <string name="FeedSourceAuto">Automatisch</string>
-    <string name="FeedSourceLocal">Meine Kanäle</string>
+    <string name="FeedSourceLocal">MZGram-Feed</string>
     <string name="FeedSourceTelegram">Telegram-News</string>
     <string name="FeedSwitchToTelegramNews">Zu Telegram-News wechseln</string>
-    <string name="FeedSwitchToLocal">Zu meinen Kanälen wechseln</string>
+    <string name="FeedSwitchToLocal">Zum MZGram-Feed wechseln</string>
     <string name="FeedNewsSettings">Telegram-News-Einstellungen</string>
+    <string name="FeedAndNews">Feed</string>
+    <string name="FeedTabShow">Feed-Tab anzeigen</string>
+    <string name="NewsHideAds">Werbung in News ausblenden</string>
+    <string name="FeedSourceInfo">Automatisch öffnet Telegram-News, wo Telegram sie anbietet, sonst den MZGram-Feed. Der Tab ersetzt Kontakte.</string>
 </resources>

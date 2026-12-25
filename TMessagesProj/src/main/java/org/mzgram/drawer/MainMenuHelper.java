@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.function.IntPredicate;
 
 import org.mzgram.components.QRCodeSheet;
-import org.mzgram.feed.ui.FeedActivity;
+import org.mzgram.feed.FeedChoice;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildVars;
@@ -282,7 +282,7 @@ public final class MainMenuHelper {
                 }, null);
             case FEED:
                 return new MenuItemInfo(R.drawable.ic_feed, LocaleController.getString(R.string.Feed),
-                        () -> FeedActivity.presentFeed(fragment), null);
+                        () -> FeedChoice.present(fragment), null);
             case SETTINGS:
                 return new MenuItemInfo(R.drawable.msg_settings, LocaleController.getString(R.string.Settings),
                         () -> fragment.presentFragment(new SettingsActivity()), null);

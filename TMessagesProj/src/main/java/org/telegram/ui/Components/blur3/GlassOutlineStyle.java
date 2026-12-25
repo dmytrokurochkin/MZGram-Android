@@ -14,7 +14,6 @@ public enum GlassOutlineStyle {
     private static final GlassOutlineStyle[] VALUES = values();
     private static final Set<Listener> listeners = Collections.newSetFromMap(new WeakHashMap<>());
 
-    // made with <3 from uzbekgram
     public interface Listener {
         void onGlassOutlineStyleChanged();
     }

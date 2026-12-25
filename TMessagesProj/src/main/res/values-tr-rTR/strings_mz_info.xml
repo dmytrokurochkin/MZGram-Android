@@ -309,6 +309,9 @@
     <string name="MZInfo_useSystemEmoji">Tüm uygulamadaki emojiler MZGram seti yerine telefonunuzun kendi emojileriyle çizilir. Bu durumda aşağıdaki emoji setleri seçilemez.</string>
     <string name="MZInfo_customEmojiAdd">Telefonunuzdaki bir yazı tipi dosyasından (.ttf) kendi emoji setinizi ekleyin. Ardından listede görünür ve diğerleri gibi seçilebilir.</string>
     <string name="MZInfo_downloadEmojiPacks">İndirebileceğiniz ek emoji setlerini gösterir. Listeleri MZGram\'ın Telegram kanalından gelir ve bir set seçtiğinizde Telegram üzerinden indirilir. Kapalıyken liste gizlenir ve hiçbir şey yüklenmez.</string>
+    <string name="MZInfo_showFeedTab">Alt çubuğa, Kişiler\'in yerine kanallarınızın gönderilerini gösteren bir sekme ekler. Kapalıyken akış yan menüde kalır.</string>
+    <string name="MZInfo_feedSource">Akışın neyi açacağını belirler. MZGram akışı seçtiğiniz kanalları kendi kategorilerinizde gösterir ve Telegram\'ın seçkisi olmadan çalışır. Telegram Haberleri, ilgi alanları ve öneriler içeren Telegram\'ın kendi akışıdır.</string>
+    <string name="MZInfo_hideNewsAds">Telegram Haberleri\'ndeki sponsorlu gönderileri kaldırır. Diğer gönderiler yerinde kalır.</string>
     <string name="MZInfo_translator">Çevirmen ayarlarını açar: hangi hizmetin çevireceği, hangi dile ve Çevir düğmesinin nerede görüneceği.</string>
     <string name="MZInfo_translateInSheet">Çevir, resmî uygulamadaki gibi çeviri hizmetini değiştirebileceğiniz ayrı bir pencere açar. Kapalıyken çeviri doğrudan mesajın içinde görünür.</string>
     <string name="MZInfo_disableNumberRounding">Görüntülenme, üye ve abone sayıları tam gösterilir, örneğin 1,2B yerine 1 234.</string>

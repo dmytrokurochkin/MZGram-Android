@@ -38,11 +38,15 @@
     <string name="FeedCategoryUnsavedChanges">Save changes to this category?</string>
     <string name="FeedHiddenFromAll">Hidden from All</string>
     <string name="FeedAllChannelsExcludedInfo">Hidden channels still appear in their categories.</string>
-    <string name="FeedSource">Feed Source</string>
+    <string name="FeedSource">Which Feed</string>
     <string name="FeedSourceAuto">Auto</string>
-    <string name="FeedSourceLocal">My Channels</string>
+    <string name="FeedSourceLocal">MZGram Feed</string>
     <string name="FeedSourceTelegram">Telegram News</string>
     <string name="FeedSwitchToTelegramNews">Switch to Telegram News</string>
-    <string name="FeedSwitchToLocal">Switch to My Channels</string>
+    <string name="FeedSwitchToLocal">Switch to MZGram Feed</string>
     <string name="FeedNewsSettings">Telegram News Settings</string>
+    <string name="FeedAndNews">Feed</string>
+    <string name="FeedTabShow">Show Feed Tab</string>
+    <string name="NewsHideAds">Hide Ads in News</string>
+    <string name="FeedSourceInfo">Auto opens Telegram News where Telegram offers it, and the MZGram feed elsewhere. The tab takes the place of Contacts.</string>
 </resources>

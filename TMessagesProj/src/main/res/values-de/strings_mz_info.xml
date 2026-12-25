@@ -309,6 +309,9 @@
     <string name="MZInfo_useSystemEmoji">Emoji in der ganzen App werden mit den eigenen Emoji deines Telefons statt mit dem MZGram-Set gezeichnet. Die Emoji-Sets darunter lassen sich dann nicht wählen.</string>
     <string name="MZInfo_customEmojiAdd">Füge dein eigenes Emoji-Set aus einer Schriftdatei (.ttf) auf deinem Telefon hinzu. Es erscheint dann in der Liste und lässt sich wie die anderen wählen.</string>
     <string name="MZInfo_downloadEmojiPacks">Zeigt zusätzliche Emoji-Sets, die du herunterladen kannst. Ihre Liste kommt aus dem Telegram-Kanal von MZGram, und ein Set wird beim Auswählen über Telegram geladen. Solange es aus ist, ist die Liste verborgen und nichts wird geladen.</string>
+    <string name="MZInfo_showFeedTab">Fügt der unteren Leiste einen Tab mit den Beiträgen deiner Kanäle hinzu, an der Stelle der Kontakte. Ist dies aus, bleibt der Feed im Seitenmenü.</string>
+    <string name="MZInfo_feedSource">Legt fest, was der Feed öffnet. Der MZGram-Feed zeigt die von dir gewählten Kanäle in deinen eigenen Kategorien und kommt ohne die Auswahl von Telegram aus. Telegram-News ist der eigene Feed von Telegram mit Interessen und Empfehlungen.</string>
+    <string name="MZInfo_hideNewsAds">Entfernt die gesponserten Beiträge aus Telegram-News. Die anderen Beiträge bleiben an ihrem Platz.</string>
     <string name="MZInfo_translator">Öffnet die Übersetzer-Einstellungen: welcher Dienst übersetzt, in welche Sprache und wo die Übersetzen-Taste erscheint.</string>
     <string name="MZInfo_translateInSheet">Übersetzen öffnet ein eigenes Fenster wie in der offiziellen App, in dem du den Übersetzungsdienst wechseln kannst. Ist es aus, erscheint die Übersetzung direkt in der Nachricht.</string>
     <string name="MZInfo_disableNumberRounding">Zahlen von Aufrufen, Mitgliedern und Abonnenten werden vollständig gezeigt, zum Beispiel 1 234 statt 1,2K.</string>

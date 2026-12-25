@@ -45,6 +45,7 @@ import androidx.dynamicanimation.animation.SpringForce;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.mzgram.feed.NewsMaterial;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FeedReports;
 import org.telegram.messenger.FileLoader;
@@ -157,6 +158,21 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
     private static final int RETRY_CATEGORIES = -2;
     private static final int ADDED = 1, SEARCH = 2;
     private static final int MODE_TOGGLE = 1;
+    private static final int STANDALONE_SETTINGS = 2;
+
+    /** MZGram: News opened as a page of its own (the side menu, tablets), not as a tab: a back button, the settings on the right. */
+    private boolean standalone;
+
+    public static NewsActivity standalone() {
+        final NewsActivity fragment = new NewsActivity();
+        fragment.standalone = true;
+        return fragment;
+    }
+
+    /** MZGram: the room the main tab bar takes at the bottom, in dp; none on a page of its own. */
+    private int mainTabsHeight() {
+        return standalone ? 0 : DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS;
+    }
     private static final String EXPANDED_KEY = "news_expanded";
     private static final float MORPH_STIFFNESS = 460f;
     private final FeedState[] feeds = {new FeedState(), new FeedState(), new FeedState()};
@@ -251,6 +267,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
     // [NEWS-ADS] For you's and Added's ads (feed.getSponsoredMessages, for_you as the tab); search has none.
     private final NewsAds.Queue[] adQueues = new NewsAds.Queue[2];
+    private boolean adsHidden = org.mzgram.appearance.AppearanceConfig.hideNewsAds(); // MZGram
 
     @Override public boolean onFragmentCreate() {
         if (!super.onFragmentCreate()) return false;
@@ -354,6 +371,8 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override public void onItemClick(int id) {
                 if (id == MODE_TOGGLE) setExpandedMode(!expandedMode);
+                else if (id == STANDALONE_SETTINGS) openNewsSettings();
+                else if (id == -1 && standalone) finishFragment();
                 else if (id == -1 && NewsAds.CONSTRUCTOR) showAdsMenu(); // [NEWS-ADS] the trial ads' constructor in the left corner
                 else if (id == -1) openNewsSettings(); // [NEWS-SETTINGS] the gear
             }
@@ -364,7 +383,11 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         modeToggle = menu.addItem(MODE_TOGGLE, expandedMode ? R.drawable.news_compact : R.drawable.news_expanded);
         updateModeToggle(false);
         // [NEWS-ADS] The left corner island switches the trial ad designs.
-        if (NewsAds.CONSTRUCTOR) {
+        if (standalone) {
+            menu.addItem(STANDALONE_SETTINGS, R.drawable.news_customize).setContentDescription(getString(R.string.NewsSettings));
+            simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            simpleActionBar.setBackButtonContentDescription(getString(R.string.AccDescrGoBack));
+        } else if (NewsAds.CONSTRUCTOR) {
             simpleActionBar.setBackButtonImage(R.drawable.msg_palette);
             simpleActionBar.setBackButtonContentDescription("Ad designs");
         } else {
@@ -471,7 +494,8 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
                     }
                 };
                 // The drop wears the tabs pill's glass: its fill, rim and tight shadow.
-                state.refreshLayout.setIndicatorGlass(getBaseSimpleGlass().factory, BlurredBackgroundProviderImpl.topPanelTabs(resourceProvider));
+                if (NewsMaterial.surfaces()) state.refreshLayout.setMzFlatIndicator();
+                else state.refreshLayout.setIndicatorGlass(getBaseSimpleGlass().factory, BlurredBackgroundProviderImpl.topPanelTabs(resourceProvider));
                 createNewPostsPill(context, viewType);
                 state.refreshLayout.addView(state.newPostsPillContainer, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 60, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
                 updateNewPostsPillPosition(viewType);
@@ -515,6 +539,11 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
             private int fadeColor, fadeHeight;
             @Override protected void onDraw(Canvas canvas) {
                 int color = getThemedColor(Theme.key_windowBackgroundWhite);
+                if (NewsMaterial.bars()) {
+                    // MZGram: Material bars, the header is a solid top bar in the page colour
+                    canvas.drawColor(color);
+                    return;
+                }
                 if (fadePaint.getShader() == null || fadeColor != color || fadeHeight != getHeight()) {
                     fadeColor = color;
                     fadeHeight = getHeight();
@@ -537,13 +566,15 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         simpleActionBar.setBackground(null);
         tabs = createTabs(context);
         simpleActionBar.addView(tabs, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
-        BlurredBackgroundDrawableViewFactory factory = whiteIslandFactory();
         saveInterestsPill = new ProfileActivity.Button2(context);
-        BlurredBackgroundDrawable background = factory.create(saveInterestsPill,
-                new BlurredBackgroundColorProviderThemed(resourceProvider, Theme.key_windowBackgroundWhite));
-        background.setPadding(dp(8));
-        background.setRadius(dp(22));
-        saveInterestsPill.setBackground(background);
+        if (!NewsMaterial.surfaces()) { // MZGram: Material surfaces, the filled button alone
+            BlurredBackgroundDrawableViewFactory factory = whiteIslandFactory();
+            BlurredBackgroundDrawable background = factory.create(saveInterestsPill,
+                    new BlurredBackgroundColorProviderThemed(resourceProvider, Theme.key_windowBackgroundWhite));
+            background.setPadding(dp(8));
+            background.setRadius(dp(22));
+            saveInterestsPill.setBackground(background);
+        }
         ScaleStateListAnimator.apply(saveInterestsPill, .02f, 1.2f);
         saveInterestsButton = new ButtonWithCounterView(context, resourceProvider);
         saveInterestsButton.setUseWrapContent(true);
@@ -566,7 +597,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         loadCategories();
         Bulletin.addDelegate(this, new Bulletin.Delegate() {
             @Override public int getBottomOffset(int tag) {
-                return navigationBarHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS + (isInterestsButtonVisible() ? 60 : 0));
+                return navigationBarHeight + dp(mainTabsHeight() + (isInterestsButtonVisible() ? 60 : 0));
             }
         });
         // [NEWS-SETTINGS] the tab the user left News on
@@ -884,8 +915,9 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
             if (state.refreshLayout != null) state.refreshLayout.setIndicatorTop(listTop);
         }
         updateSearchField();
-        if (headerFade != null && headerFade.getLayoutParams().height != top + dp(8)) {
-            headerFade.getLayoutParams().height = top + dp(8);
+        final int fadeHeight = top + (NewsMaterial.bars() ? 0 : dp(8)); // MZGram: a solid bar ends with the header
+        if (headerFade != null && headerFade.getLayoutParams().height != fadeHeight) {
+            headerFade.getLayoutParams().height = fadeHeight;
             headerFade.requestLayout();
         }
     }
@@ -1215,6 +1247,11 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         super.onResume();
         if (parentLayout == null || !parentLayout.isInPreviewMode()) hidePreviewBlur();
         checkFontSize();
+        // MZGram: "Hide Ads in News" was changed outside News's own settings
+        if (adsHidden != org.mzgram.appearance.AppearanceConfig.hideNewsAds()) {
+            adsHidden = !adsHidden;
+            updateAds();
+        }
         if (wasSelected && pager != null) {
             maybeRefreshOnOpen(pager.getCurrentPosition());
         }
@@ -1368,7 +1405,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
     }
 
     private int getListBottomPadding(int page) {
-        int padding = navigationBarHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS + (isInterestsButtonVisible() ? 60 : 0));
+        int padding = navigationBarHeight + dp(mainTabsHeight() + (isInterestsButtonVisible() ? 60 : 0));
         return page == SEARCH ? Math.max(padding, imeHeight) : padding;
     }
 
@@ -1432,7 +1469,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
             saveInterestsButton.setCount(count, animated);
             saveInterestsPill.setContentDescription(label + ", " + count);
             FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) saveInterestsPill.getLayoutParams();
-            params.bottomMargin = navigationBarHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS);
+            params.bottomMargin = navigationBarHeight + dp(mainTabsHeight());
             saveInterestsPill.setLayoutParams(params);
         }
         for (int i = 0; i < feeds.length; i++) {
@@ -1846,6 +1883,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         presentFragment(new NewsSettingsActivity(new NewsSettingsActivity.Delegate() {
             @Override
             public void onNewsSettingsChanged() {
+                if (destroyed) return; // MZGram: the page can hide the tab or change the feed under itself
                 // back from the settings with a change: the feeds follow it
                 sourcesFrozenOut = null;
                 update(feeds[0]);
@@ -1871,7 +1909,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
     /** "Settings saved" under the gear (the header glass tooltip). */
     private void showSettingsSavedHint() {
-        if (destroyed || !(fragmentView instanceof FrameLayout) || simpleActionBar == null || NewsAds.CONSTRUCTOR) return;
+        if (destroyed || !(fragmentView instanceof FrameLayout) || simpleActionBar == null || NewsAds.CONSTRUCTOR || standalone) return;
         View gear = simpleActionBar.getBackButton();
         if (gear == null || gear.getVisibility() != View.VISIBLE || !gear.isAttachedToWindow()) return;
         if (settingsHint != null) settingsHint.hide();
@@ -1890,7 +1928,8 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         hint.setPadding(Math.round(gear.getLeft() + simpleActionBar.getLeft()), 0, dp(8), 0);
         // [TOOLTIP-GLASS] frosted over the feed (Android 12+), else the header hints' glass
         FeedState current = feeds[pager != null ? pager.getCurrentPosition() : 0];
-        if (Build.VERSION.SDK_INT >= 31 && current.list != null) hint.setFrostedBackdrop(current.list);
+        if (NewsMaterial.surfaces()) hint.setBgColor(getThemedColor(Theme.key_undo_background)); // MZGram: a solid Material tooltip
+        else if (Build.VERSION.SDK_INT >= 31 && current.list != null) hint.setFrostedBackdrop(current.list);
         else hint.setGlass(getBaseSimpleGlass().factory);
         android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(getString(R.string.NewsSettingsSaved));
         text.setSpan(new org.telegram.ui.Components.TypefaceSpan(AndroidUtilities.bold()), 0, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -2202,14 +2241,14 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         int[] location = new int[2];
         fragmentView.getLocationInWindow(location);
         int insetTop = location[1] + getHeaderHeight();
-        int insetBottom = fragmentView.getRootView().getHeight() - location[1] - fragmentView.getHeight() + navigationBarHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS);
+        int insetBottom = fragmentView.getRootView().getHeight() - location[1] - fragmentView.getHeight() + navigationBarHeight + dp(mainTabsHeight());
         int width = cell.getWidth();
         // [NEWS-PREVIEW] 8dp margins at the sides; a taller post moves with a drag (setMoveScrimScrollable), not shrunk to fit.
         float scale = (width - dp(16)) / (float) width;
         // [NEWS-ADS] The lifted card and its menu share the header menu's corners (22dp) and the menu glass's shadow.
-        float radius = dp(22) / scale;
+        float radius = NewsMaterial.menuRadius() / scale;
         options.setScrimViewBackground(new CardBackground(getThemedColor(Theme.key_windowBackgroundWhite), radius, scale))
-            .setMenuGlassRadius(dp(22))
+            .setMenuGlassRadius(NewsMaterial.menuRadius())
             .menuFollowsMovingScrim()
             .moveScrimNearPlace()
             .setMenuGlassShadowAlpha(.5f)
@@ -2257,7 +2296,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
         @Override public void draw(Canvas canvas) {
             rect.set(getBounds());
-            paint.setShadowLayer(dp(4) / scale, 0, 0, Theme.multAlpha(0x13000000, progress)); // the menu glass's, at half
+            if (!NewsMaterial.surfaces()) paint.setShadowLayer(dp(4) / scale, 0, 0, Theme.multAlpha(0x13000000, progress)); // the menu glass's, at half
             canvas.drawRoundRect(rect, radius * progress, radius * progress, paint);
         }
 
@@ -2663,13 +2702,13 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         int[] location = new int[2];
         fragmentView.getLocationInWindow(location);
         int insetTop = location[1] + getHeaderHeight();
-        int insetBottom = fragmentView.getRootView().getHeight() - location[1] - fragmentView.getHeight() + navigationBarHeight + dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS);
+        int insetBottom = fragmentView.getRootView().getHeight() - location[1] - fragmentView.getHeight() + navigationBarHeight + dp(mainTabsHeight());
         int available = fragmentView.getRootView().getHeight() - insetTop - insetBottom;
         int width = cell.getWidth(), height = cell.getHeight();
         float scale = Math.min((width - dp(16)) / (float) width, (available - menuHeight - dp(16)) / (float) height); // [NEWS-PREVIEW] the most of the screen: 8dp margins
         scale = Math.max(.3f, scale);
         // [NEWS-ADS] The lifted card has the header menu's corners (22dp); its menu a menu's own, as the preview's had.
-        float radius = dp(22) / scale;
+        float radius = NewsMaterial.menuRadius() / scale;
         haptic();
         options.setScrimViewBackground(new CardBackground(getThemedColor(Theme.key_windowBackgroundWhite), radius, scale))
             .menuFollowsMovingScrim()
@@ -3874,7 +3913,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
     /** As far under the header's buttons as the chat list's pill is under its header row. */
     private int getSearchFieldTop() {
-        return getHeaderHeight() - dp(9);
+        return getHeaderHeight() - (NewsMaterial.bars() ? 0 : dp(9)); // MZGram: under a solid bar it starts where the bar ends
     }
 
     /** Distance the page's list has scrolled from its top, up to the pill's height. */
@@ -3897,6 +3936,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
      * [NEWS-HEADER] The top-panel glass with a denser white in Day (85% / 90% instead of 76% / 85%), so pictures under the header tint it less.
      */
     private org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProvider headerGlassColors(boolean tabs) {
+        if (NewsMaterial.surfaces()) return NewsMaterial.flat(resourceProvider);
         return new org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder(resourceProvider)
             .setBackgroundColor((r, isDark) -> {
                 final float alpha = isDark ? org.mzgram.appearance.AppearanceConfig.glassAlpha(.85f, .76f) : org.mzgram.appearance.AppearanceConfig.glassAlpha(.90f, .85f); // MZGram: solid with Material surfaces
@@ -3976,7 +4016,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
     private FilterTabsView createTabs(Context context) {
         FilterTabsView view = new FilterTabsView(context, resourceProvider) {
             @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-                int width = 2 * dp(23.5f - 12) + getPaddingLeft() + getPaddingRight(), tabs = 0;
+                int width = 2 * (isCompactHeader() ? dp(4) : dp(23.5f - 12)) + getPaddingLeft() + getPaddingRight(), tabs = 0;
                 for (int i = 0; i < getTabsCount(); i++) tabs += getTab(i).getWidth(false) + dp(24);
                 // each tab 25% wider than its text + padding (designer 11-20)
                 final int extra = getTabsCount() > 0 ? Math.round(tabs * .25f / getTabsCount()) : 0;
@@ -3989,10 +4029,16 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
                 return super.onInterceptTouchEvent(ev);
             }
         };
-        view.setBlurredBackground(getBaseSimpleGlass().factory.create(view)
-            .setColorProvider(headerGlassColors(true))
-            .setRadius(dp(18))
-            .setPadding(dp(6.666f)));
+        if (NewsMaterial.bars()) {
+            // MZGram: Material bars, tabs in the bar itself with a line under the selected one
+            view.setCompactHeader(true);
+        } else {
+            view.setBlurredBackground(getBaseSimpleGlass().factory.create(view)
+                .setColorProvider(headerGlassColors(true))
+                .setRadius(dp(18))
+                .setPadding(dp(6.666f)));
+        }
+        view.setMzTitlesOnly();
         view.setPadding(0, dp(7), 0, dp(7));
         view.setDelegate(new FilterTabsView.FilterTabsViewDelegate() {
             @Override public void onPageSelected(FilterTabsView.Tab tab, boolean forward) {
@@ -4322,11 +4368,13 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
         // [NEWS-NEW-POSTS] a white glass island around the accent pill with a white label
         ProfileActivity.Button2 pill = new NewPostsPill(context);
-        BlurredBackgroundDrawable background = whiteIslandFactory().create(pill,
-                new BlurredBackgroundColorProviderThemed(resourceProvider, Theme.key_windowBackgroundWhite));
-        background.setPadding(dp(8));
-        background.setRadius(dp(22));
-        pill.setBackground(background);
+        if (!NewsMaterial.surfaces()) { // MZGram: Material surfaces, the filled button alone
+            BlurredBackgroundDrawable background = whiteIslandFactory().create(pill,
+                    new BlurredBackgroundColorProviderThemed(resourceProvider, Theme.key_windowBackgroundWhite));
+            background.setPadding(dp(8));
+            background.setRadius(dp(22));
+            pill.setBackground(background);
+        }
         pill.setPadding(dp(11), dp(11), dp(11), dp(11));
         ScaleStateListAnimator.apply(pill, .02f, 1.2f);
 
@@ -4378,9 +4426,19 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
 
         @Override
         public void getScrimOcclusions(Utilities.Callback<Path> shapes) {
-            if (getAlpha() <= 0 || !(getBackground() instanceof BlurredBackgroundDrawable)) return;
+            if (getAlpha() <= 0) return;
             // placed by its (transformed) top-left: its appearing scale applies about it
             occlusionMatrix.setScale(getScaleX(), getScaleY());
+            if (!(getBackground() instanceof BlurredBackgroundDrawable)) {
+                // MZGram: no island around it with Material surfaces, the filled pill itself covers the post
+                if (getChildCount() == 0) return;
+                final View content = getChildAt(0);
+                occlusion.rewind();
+                occlusion.addRoundRect(content.getLeft(), content.getTop(), content.getRight(), content.getBottom(), content.getHeight() / 2f, content.getHeight() / 2f, Path.Direction.CW);
+                occlusion.transform(occlusionMatrix);
+                shapes.run(occlusion);
+                return;
+            }
             ((BlurredBackgroundDrawable) getBackground()).getPath().transform(occlusionMatrix, occlusion);
             shapes.run(occlusion);
         }

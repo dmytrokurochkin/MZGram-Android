@@ -464,3 +464,48 @@ ru: Показывает дополнительные наборы эмодзи 
 be: Паказвае дадатковыя наборы эмодзі для спампоўвання. Іх спіс прыходзіць з Telegram-канала MZGram, а набор спампоўваецца праз Telegram, калі вы яго выбіраеце. Пакуль выключана, спіс схаваны і нічога не загружаецца.
 kk: Жүктеуге болатын қосымша эмодзи жинақтарын көрсетеді. Олардың тізімі MZGram-ның Telegram арнасынан келеді, ал жинақты таңдағанда ол Telegram арқылы жүктеледі. Өшірулі кезде тізім жасырылады және ештеңе жүктелмейді.
 ar: يعرض مجموعات رموز تعبيرية إضافية يمكنك تنزيلها. تأتي قائمتها من قناة MZGram على Telegram، وتُنزَّل المجموعة عبر Telegram حين تختارها. ما دام هذا متوقفًا تبقى القائمة مخفية ولا يُحمَّل شيء.
+
+## showFeedTab
+scene: cap|cap(i=channel)
+en: Adds a tab with the posts of your channels to the bottom tab bar, in the place of Contacts. When this is off, the feed is still in the side menu.
+uk: Додає на нижню панель вкладку з дописами ваших каналів, на місце «Контактів». Коли це вимкнено, стрічка лишається в бічному меню.
+es: Añade a la barra inferior una pestaña con las publicaciones de tus canales, en lugar de Contactos. Si está desactivado, el feed sigue en el menú lateral.
+de: Fügt der unteren Leiste einen Tab mit den Beiträgen deiner Kanäle hinzu, an der Stelle der Kontakte. Ist dies aus, bleibt der Feed im Seitenmenü.
+fr: Ajoute à la barre du bas un onglet avec les publications de vos canaux, à la place des Contacts. Si c’est désactivé, le fil reste dans le menu latéral.
+pt: Adiciona à barra inferior uma aba com as publicações dos seus canais, no lugar de Contatos. Desativado, o feed continua no menu lateral.
+pl: Dodaje do dolnego paska kartę z wpisami Twoich kanałów, w miejsce Kontaktów. Gdy wyłączone, strumień pozostaje w menu bocznym.
+tr: Alt çubuğa, Kişiler'in yerine kanallarınızın gönderilerini gösteren bir sekme ekler. Kapalıyken akış yan menüde kalır.
+ru: Добавляет на нижнюю панель вкладку с публикациями ваших каналов, на место «Контактов». Когда выключено, лента остаётся в боковом меню.
+be: Дадае на ніжнюю панэль укладку з допісамі вашых каналаў, на месца «Кантактаў». Калі выключана, стужка застаецца ў бакавым меню.
+kk: Төменгі жолаққа «Контактілер» орнына арналарыңыздың жазбалары бар қойынды қосады. Өшірулі болса, лента бүйір мәзірде қалады.
+ar: يضيف إلى الشريط السفلي تبويبًا بمنشورات قنواتك بدلًا من جهات الاتصال. عند الإيقاف تبقى الخلاصة في القائمة الجانبية.
+
+## feedSource
+scene: cap|cap(i=list)
+en: Chooses what the feed opens. The MZGram feed shows the channels you pick, sorted into your own categories, and works without Telegram's selection. Telegram News is Telegram's own feed with interests and recommendations.
+uk: Визначає, що відкриває стрічка. Стрічка MZGram показує вибрані вами канали у ваших категоріях і працює без добірки Telegram. Новини Telegram - це власна стрічка Telegram з інтересами й рекомендаціями.
+es: Elige qué abre el feed. El feed de MZGram muestra los canales que elijas, ordenados en tus categorías, y funciona sin la selección de Telegram. Noticias de Telegram es el feed propio de Telegram, con intereses y recomendaciones.
+de: Legt fest, was der Feed öffnet. Der MZGram-Feed zeigt die von dir gewählten Kanäle in deinen eigenen Kategorien und kommt ohne die Auswahl von Telegram aus. Telegram-News ist der eigene Feed von Telegram mit Interessen und Empfehlungen.
+fr: Choisit ce qu’ouvre le fil. Le fil MZGram montre les canaux que vous choisissez, rangés dans vos catégories, sans la sélection de Telegram. Actualités Telegram est le fil de Telegram, avec centres d’intérêt et recommandations.
+pt: Escolhe o que o feed abre. O feed do MZGram mostra os canais que você escolher, nas suas categorias, e funciona sem a seleção do Telegram. Notícias do Telegram é o feed do próprio Telegram, com interesses e recomendações.
+pl: Określa, co otwiera strumień. Strumień MZGram pokazuje wybrane przez Ciebie kanały w Twoich kategoriach i działa bez doboru Telegrama. Wiadomości Telegrama to jego własny strumień z zainteresowaniami i poleceniami.
+tr: Akışın neyi açacağını belirler. MZGram akışı seçtiğiniz kanalları kendi kategorilerinizde gösterir ve Telegram'ın seçkisi olmadan çalışır. Telegram Haberleri, ilgi alanları ve öneriler içeren Telegram'ın kendi akışıdır.
+ru: Определяет, что открывает лента. Лента MZGram показывает выбранные вами каналы в ваших категориях и работает без подборки Telegram. Новости Telegram - это собственная лента Telegram с интересами и рекомендациями.
+be: Вызначае, што адкрывае стужка. Стужка MZGram паказвае выбраныя вамі каналы ў вашых катэгорыях і працуе без падборкі Telegram. Навіны Telegram - гэта ўласная стужка Telegram з інтарэсамі і рэкамендацыямі.
+kk: Лента нені ашатынын белгілейді. MZGram лентасы сіз таңдаған арналарды өз санаттарыңызда көрсетеді және Telegram таңдауынсыз жұмыс істейді. Telegram жаңалықтары - қызығушылықтар мен ұсыныстары бар Telegram-ның өз лентасы.
+ar: يحدد ما تفتحه الخلاصة. تعرض خلاصة MZGram القنوات التي تختارها ضمن فئاتك وتعمل دون اختيارات تيليجرام. أما أخبار تيليجرام فهي خلاصة تيليجرام نفسها مع الاهتمامات والتوصيات.
+
+## hideNewsAds
+scene: cap|cap(i=message,+x)
+en: Removes the sponsored posts from Telegram News. The other posts stay in their places.
+uk: Прибирає рекламні дописи з Новин Telegram. Інші дописи лишаються на своїх місцях.
+es: Quita las publicaciones patrocinadas de Noticias de Telegram. Las demás publicaciones siguen en su sitio.
+de: Entfernt die gesponserten Beiträge aus Telegram-News. Die anderen Beiträge bleiben an ihrem Platz.
+fr: Retire les publications sponsorisées d’Actualités Telegram. Les autres publications restent à leur place.
+pt: Remove as publicações patrocinadas de Notícias do Telegram. As outras publicações continuam no lugar.
+pl: Usuwa sponsorowane wpisy z Wiadomości Telegrama. Pozostałe wpisy zostają na swoich miejscach.
+tr: Telegram Haberleri'ndeki sponsorlu gönderileri kaldırır. Diğer gönderiler yerinde kalır.
+ru: Убирает рекламные публикации из Новостей Telegram. Остальные публикации остаются на своих местах.
+be: Прыбірае рэкламныя допісы з Навін Telegram. Астатнія допісы застаюцца на сваіх месцах.
+kk: Telegram жаңалықтарынан демеушілік жазбаларды алып тастайды. Қалған жазбалар орнында қалады.
+ar: يزيل المنشورات المموّلة من أخبار تيليجرام. تبقى المنشورات الأخرى في أماكنها.

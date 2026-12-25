@@ -9,6 +9,8 @@ import android.view.View;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.mzgram.appearance.AppearanceConfig;
+import org.mzgram.feed.FeedChoice;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.LocaleController;
@@ -50,6 +52,8 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
     private static final int ID_ARCHIVE = 1, ID_TRANSLATE = 2, ID_HIDDEN_PAGE = 3;
     /** every row needs its own id: the adapter's diff matches rows of a type by id (all spaces would be one row) */
     private static final int ID_TRANSLATE_HEADER = 10, ID_GAP_TRANSLATE = 11, ID_GAP_LANGUAGES = 12, ID_TOP = 13;
+    /** MZGram: which feed is used, its tab, and News without ads */
+    private static final int ID_FEED_TAB = 20, ID_FEED_SOURCE = 21, ID_HIDE_ADS = 22;
 
     /** how long rows wait for the rows sliding through their place: a moving row isn't seen through a fading one */
     private static final long SLIDE_WAIT = 150;
@@ -251,6 +255,10 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
         // the list keeps its first row in place as rows are added above it: an empty first row makes the interests,
         // added on top once loaded, slide in on screen instead of above it
         items.add(UItem.asSpace(ID_TOP, 0));
+        items.add(UItem.asCheck(ID_HIDE_ADS, getString(R.string.NewsHideAds)).setChecked(AppearanceConfig.hideNewsAds()));
+        items.add(UItem.asCheck(ID_FEED_TAB, getString(R.string.FeedTabShow)).setChecked(AppearanceConfig.showFeedTab()));
+        items.add(UItem.asSettingsCell(ID_FEED_SOURCE, getString(R.string.FeedSource), FeedChoice.title(AppearanceConfig.feedSource())));
+        items.add(UItem.asShadow(getString(R.string.FeedSourceInfo)));
         // the interests island shows once they are known: cached, else once the server sent them
         if (categoriesLoaded && !categories.isEmpty()) {
             items.add(UItem.asHeader(getString(R.string.NewsSettingsInterests)));
@@ -397,7 +405,19 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
             }));
             return;
         }
-        if (id == ID_ARCHIVE) {
+        if (id == ID_FEED_TAB) {
+            FeedChoice.setTabShown(currentAccount, !AppearanceConfig.showFeedTab());
+            listView.adapter.update(true);
+            return;
+        }
+        if (id == ID_FEED_SOURCE) {
+            FeedChoice.showPicker(this, () -> listView.adapter.update(true));
+            return;
+        }
+        if (id == ID_HIDE_ADS) {
+            AppearanceConfig.hideNewsAds.toggleConfigBool();
+            if (delegate == null) FeedChoice.notifyTabs(currentAccount);
+        } else if (id == ID_ARCHIVE) {
             NewsSettings.setIncludesArchive(currentAccount, !NewsSettings.includesArchive(currentAccount));
             sourcesChanged = true;
         } else if (id == ID_TRANSLATE) {

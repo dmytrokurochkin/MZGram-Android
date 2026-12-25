@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">Você editou esta categoria. Salvar alterações?</string>
     <string name="FeedHiddenFromAll">Ocultos de Todos</string>
     <string name="FeedAllChannelsExcludedInfo">Canais ocultos ainda aparecem nas categorias deles.</string>
-    <string name="FeedSource">Origem do feed</string>
+    <string name="FeedSource">Qual feed</string>
     <string name="FeedSourceAuto">Automático</string>
-    <string name="FeedSourceLocal">Meus canais</string>
+    <string name="FeedSourceLocal">Feed do MZGram</string>
     <string name="FeedSourceTelegram">Notícias do Telegram</string>
     <string name="FeedSwitchToTelegramNews">Mudar para Notícias do Telegram</string>
-    <string name="FeedSwitchToLocal">Mudar para Meus canais</string>
+    <string name="FeedSwitchToLocal">Mudar para o feed do MZGram</string>
     <string name="FeedNewsSettings">Configurações das notícias do Telegram</string>
+    <string name="FeedAndNews">Feed</string>
+    <string name="FeedTabShow">Mostrar aba Feed</string>
+    <string name="NewsHideAds">Ocultar anúncios nas Notícias</string>
+    <string name="FeedSourceInfo">A opção automática abre as Notícias do Telegram onde o Telegram as oferece e o feed do MZGram nos demais casos. A aba ocupa o lugar de Contatos.</string>
 </resources>

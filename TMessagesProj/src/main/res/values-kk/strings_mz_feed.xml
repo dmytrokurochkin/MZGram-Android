@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">Сіз бұл санатты өзгерттіңіз. Өзгерістерді сақтау керек пе?</string>
     <string name="FeedHiddenFromAll">«Барлығы» ішінен жасырын</string>
     <string name="FeedAllChannelsExcludedInfo">Жасырын арналар өз санаттарында бәрібір көрінеді.</string>
-    <string name="FeedSource">Лента көзі</string>
+    <string name="FeedSource">Қай лента</string>
     <string name="FeedSourceAuto">Автоматты</string>
-    <string name="FeedSourceLocal">Менің арналарым</string>
+    <string name="FeedSourceLocal">MZGram лентасы</string>
     <string name="FeedSourceTelegram">Telegram жаңалықтары</string>
     <string name="FeedSwitchToTelegramNews">Telegram жаңалықтарына ауысу</string>
-    <string name="FeedSwitchToLocal">Менің арналарыма ауысу</string>
+    <string name="FeedSwitchToLocal">MZGram лентасына ауысу</string>
     <string name="FeedNewsSettings">Telegram жаңалықтарының параметрлері</string>
+    <string name="FeedAndNews">Лента</string>
+    <string name="FeedTabShow">Лента қойындысын көрсету</string>
+    <string name="NewsHideAds">Жаңалықтардағы жарнаманы жасыру</string>
+    <string name="FeedSourceInfo">«Автоматты» нұсқасы Telegram ұсынатын жерде Telegram жаңалықтарын, ал қалған жағдайда MZGram лентасын ашады. Қойынды «Контактілер» орнын алады.</string>
 </resources>

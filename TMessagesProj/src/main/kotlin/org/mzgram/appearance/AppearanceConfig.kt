@@ -564,6 +564,16 @@ object AppearanceConfig {
         return feedSource.Int()
     }
 
+    /** Telegram News without its sponsored posts: they are neither asked for nor shown. */
+    @JvmField
+    val hideNewsAds = addConfig("MZAppearanceHideNewsAds", ConfigItem.configTypeBool, true)
+
+    @JvmStatic
+    fun hideNewsAds(): Boolean {
+        ensureLoaded()
+        return hideNewsAds.Bool()
+    }
+
     @JvmField
     val showFeedUnreadCounter =
         addConfig("MZAppearanceFeedUnreadCounter", ConfigItem.configTypeBool, true)

@@ -138,4 +138,9 @@
     <string name="MZAppearancePowerSaverSettings">Ahorro de energía</string>
     <string name="MZAppearanceIosDesign">Diseño de iOS</string>
     <string name="MZAppearanceMd3QrScanner">Código QR y escáner</string>
+    <string name="MZAppearanceSavedButton">Botón de Mensajes guardados</string>
+    <string name="MZAppearanceSavedButtonInfo">Junto a la búsqueda en la cabecera de la lista de chats</string>
+    <string name="MZAppearancePinInSelection">Fijar en la barra de selección</string>
+    <string name="MZAppearancePinInSelectionInfo">Un botón arriba en vez de una opción del menú ⋮</string>
+    <string name="MZNavigationDrawerHeader">Menú lateral</string>
 </resources>

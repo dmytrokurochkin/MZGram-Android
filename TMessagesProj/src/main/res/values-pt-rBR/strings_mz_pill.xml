@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Adicionar cotação</string>
     <string name="PillStackRemoveRate">Remover esta cotação da barra de busca?</string>
     <string name="PillStackLastSeen">Meu status</string>
+    <string name="PillStackResetConfirm">Restaurar as pílulas e a ordem padrão?</string>
 </resources>

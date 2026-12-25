@@ -137,4 +137,9 @@
     <string name="MZAppearanceIosDesign">Дызайн iOS</string>
     <string name="MZAppearanceMd3QrScanner">QR-код і сканер</string>
     <string name="MonetStyleTelemone">Telemone</string>
+    <string name="MZAppearanceSavedButton">Кнопка «Захаванае»</string>
+    <string name="MZAppearanceSavedButtonInfo">Побач з пошукам у шапцы спіса чатаў</string>
+    <string name="MZAppearancePinInSelection">Замацаванне на панэлі выбару</string>
+    <string name="MZAppearancePinInSelectionInfo">Кнопка зверху замест пункта ў меню ⋮</string>
+    <string name="MZNavigationDrawerHeader">Бакавое меню</string>
 </resources>

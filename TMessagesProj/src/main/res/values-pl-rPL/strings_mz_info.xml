@@ -39,6 +39,7 @@
     <string name="MZInfo_forceSnow">Na górnym pasku, w menu bocznym i w tłach czatów padają płatki śniegu, o każdej porze roku.</string>
     <string name="MZInfo_centerTitle">Tytuł na górze listy czatów jest na środku zamiast po lewej.</string>
     <string name="MZInfo_senderMiniAvatars">W grupach na liście czatów przed wiadomością pojawia się małe zdjęcie autora ostatniej wiadomości.</string>
+    <string name="MZInfo_pinInSelection">Gdy zaznaczasz czaty, a karty folderów są widoczne, przycisk przypinania jest na górnym pasku, a nie w menu ⋮. Przypięcie wymaga jednego dotknięcia mniej.</string>
     <string name="MZInfo_titleText">Co pokazuje tytuł nad listą czatów: nazwę aplikacji, twoją nazwę użytkownika, twoje imię lub własny tekst.</string>
     <string name="MZInfo_MZHeaderStyle">Standardowy: tytuł u góry, pod nim pasek wyszukiwania i karty folderów. Kompaktowy: przycisk menu, karty folderów i przycisk wyszukiwania dzielą jeden górny pasek, więc mieści się więcej czatów.</string>
     <string name="MZInfo_MZHeaderStyle_off">Standardowy</string>
@@ -46,6 +47,7 @@
     <string name="MZInfo_MZSearchStyle">Jak wygląda wyszukiwanie nad listą czatów: szeroki pasek wyszukiwania, przycisk lupy na górnym pasku lub nic (Ukryte).</string>
     <string name="MZInfo_MZSearchStyle_off">Pasek wyszukiwania</string>
     <string name="MZInfo_MZSearchStyle_on">Przycisk</string>
+    <string name="MZInfo_savedButton">Dodaje przycisk na górnym pasku listy czatów. Dotknięcie od razu otwiera Zapisane wiadomości.</string>
     <string name="MZInfo_MZShowFolderTabs">Pokazuje foldery czatów jako karty u góry listy czatów. Gdy wyłączone, lista pokazuje wszystkie czaty, a folderów nie widać.</string>
     <string name="MZInfo_tabTitleStyle">Co pokazują karty folderów: nazwy, ikony lub jedno i drugie. Przy samych ikonach tytuł u góry pokazuje nazwę otwartego folderu.</string>
     <string name="MZInfo_tabTitleStyle_off">Tylko nazwy</string>
@@ -99,7 +101,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Gdy ktoś edytuje wiadomość, MZGram zachowuje wcześniejsze wersje. Wiadomość dostaje znak ✏️, a „Historia edycji” w jej menu pokazuje, co było wcześniej.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">W których czatach zachowywana jest historia edycji: we wszystkich poza oznaczonymi albo tylko w oznaczonych. Czat oznaczasz w menu ⋮ jego profilu.</string>
     <string name="MZInfo_saveInArchived">Zachowywane są też usunięte i edytowane wiadomości z czatów w archiwum. Gdy wyłączone, zarchiwizowane czaty są pomijane.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Zachowywane są też zdjęcia, filmy i pliki usuniętych wiadomości, więc nadal się otwierają. Jednorazowe media zostają na czacie, nawet gdy „Zapisz usunięte wiadomości” jest wyłączone. Dotknij wiersza, by wybrać rodzaje czatów.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Zachowywane są też zdjęcia, filmy i pliki usuniętych wiadomości, więc nadal się otwierają. Dotknij wiersza, by wybrać rodzaje czatów.</string>
     <string name="MZInfo_SaveLocalLastSeen">Gdy ktoś ukrywa czas ostatniej aktywności, MZGram zapamiętuje, kiedy ostatnio pisał lub reagował, i pokazuje to jako „ostatnia aktywność”. Jest to przechowywane 7 dni.</string>
     <string name="MZInfo_MZArcSaveReadDate">Zapamiętuje, kiedy twoje wiadomości zostały przeczytane i odsłuchane. Czas pojawia się w menu wiadomości, gdy Telegram go nie podaje.</string>
     <string name="MZInfo_keepPrivateChats">Usunięte i edytowane wiadomości są zachowywane w prywatnych czatach z ludźmi. Wyłączenie zatrzymuje nowe zapisy; to, co zachowane, zostaje.</string>
@@ -162,6 +164,7 @@
     <string name="MZInfo_deleteChatForBothSides">Przy usuwaniu czatu lub wiadomości pole „Usuń także dla” jest już zaznaczone, więc znikają też u drugiej osoby.</string>
     <string name="MZInfo_sendCommentAfterForward">Przy przekazywaniu z komentarzem komentarz jest wysyłany po przekazanych wiadomościach, nie przed nimi.</string>
     <string name="MZInfo_unreadBadgeOnBackButton">W czacie strzałka wstecz pokazuje, ile nieprzeczytanych wiadomości czeka w innych czatach.</string>
+    <string name="MZInfo_dontScrollOnSend">Gdy przewiniesz czat w górę i wyślesz wiadomość, czat zostaje tam, gdzie czytasz. Na samym dole podąża za nowymi wiadomościami jak zwykle.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Przewijanie wiadomości zamyka klawiaturę, więc widzisz więcej czatu.</string>
     <string name="MZInfo_addCommaAfterMention">Gdy wybierzesz kogoś z listy @, po jego nazwie dodawany jest przecinek, byś mógł pisać dalej.</string>
     <string name="MZInfo_inlineMathResult">Wpisz wyrażenie i „=” w polu wiadomości, by zobaczyć wynik; naciśnij spację, by wstawić go do tekstu. Przelicza też waluty po kursach z Coinbase, gdy zezwolisz na to w ustawieniach wyników inline.</string>
@@ -213,6 +216,7 @@
     <string name="MZInfo_videoMessagesCamera">Który aparat startuje przy nagrywaniu wiadomości wideo: przedni, tylny albo Pytaj, gdzie MZGram za każdym razem daje ci wybór.</string>
     <string name="MZInfo_rememberLastUsedCamera">Następna wiadomość wideo startuje z aparatem użytym ostatnio, przednim lub tylnym.</string>
     <string name="MZInfo_staticZoom">Gdy nagrywasz wiadomość wideo i puszczasz ekran, przybliżenie zostaje tam, gdzie je zostawiłeś, zamiast wracać.</string>
+    <string name="MZInfo_saveCameraToGallery">Zdjęcia i filmy zrobione aparatem w MZGram trafiają też do galerii telefonu. Gdy wyłączone, zostają tylko w aplikacji. Tajne czaty nigdy nie zapisują w galerii.</string>
     <string name="MZInfo_zoomSlider">Pokazuje suwak przybliżenia pod aparatem podczas nagrywania wiadomości wideo.</string>
     <string name="MZInfo_alwaysSendInHD">Zdjęcia są zawsze wysyłane w HD, najlepszej jakości. Zwykle aplikacja wysyła mniejszą kopię, chyba że wybierzesz HD.</string>
     <string name="MZInfo_hdrPhotos">Zdjęcia HDR są pokazywane z pełną jasnością na ekranach, które to obsługują. Wyłącz, jeśli takie zdjęcia wyglądają na zbyt ciemne lub zbyt jasne.</string>
@@ -353,7 +357,6 @@
     <string name="MZInfo_ghostTyping">Inni nie widzą „pisze…” ani „wysyła zdjęcie…”, gdy do nich piszesz lub coś wgrywasz.</string>
     <string name="MZInfo_ghostGoOffline">Około sekundy po wysłaniu lub edycji wiadomości MZGram mówi Telegramowi, że znów jesteś offline, więc jesteś online tylko przez chwilę.</string>
     <string name="MZInfo_markReadAfterSend">Gdy „Nie odczytuj wiadomości” jest włączone, czat i tak staje się przeczytany dla drugiej strony, gdy tylko wyślesz tam wiadomość, zareagujesz lub zagłosujesz w ankiecie: odpowiedź i tak pokazuje, że przeczytałeś.</string>
-    <string name="MZInfo_ghostReadMark">To, co czytasz w trybie ducha, jest przeczytane tylko dla ciebie: druga strona nadal widzi to jako nieprzeczytane. Domyślnie taki czat nie ma licznika, a przypomina o tym mały duch przy godzinie wiadomości i na liście czatów, także po ponownym uruchomieniu. Zamiast tego takie czaty mogą po prostu pozostać nieprzeczytane. Otwórz czat bez trybu ducha, a stanie się przeczytany dla wszystkich i duch zniknie.</string>
     <string name="MZInfo_sendWithoutSound">Każda wysłana wiadomość przychodzi bez dźwięku powiadomienia, jakbyś za każdym razem wybierał „Wyślij bez dźwięku”.</string>
     <string name="MZInfo_ghostScheduledSend">Dopóki „Nie wysyłaj statusu online” jest włączone, wiadomość jest wysyłana jako zaplanowana 12 sekund później, więc jej wysłanie nie pokazuje cię online. Działa to też w Zapisanych wiadomościach i czatach z botami; tylko czaty sekretne są wysyłane od razu.</string>
     <string name="MZInfo_ghostShortcuts">Dodaje „Włącz tryb ducha” do górnego menu listy czatów i do menu przytrzymanej karty Ustawienia: dotknięcie przełącza tryb ducha, przytrzymanie otwiera ten ekran. Menu ⋮ w profilu czatu dostaje „Tryb ducha”, by zrobić z tego czatu wyjątek.</string>

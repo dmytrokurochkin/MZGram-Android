@@ -128,6 +128,8 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
     private int iosChatHeaderRow;
     private boolean iosExpanded;
     private int senderMiniAvatarsRow;
+    private int pinInSelectionRow;
+    private int savedButtonRow = -1;
     private int titleTextRow;
     private int chatListDividerRow;
 
@@ -182,6 +184,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         forceSnowRow = addRow("forceSnow");
         centerTitleRow = addRow("centerTitle");
         senderMiniAvatarsRow = addRow("senderMiniAvatars");
+        pinInSelectionRow = addRow("pinInSelection");
         titleTextRow = addRow("titleText");
         chatListDividerRow = addRow();
 
@@ -189,6 +192,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         headerHeaderRow = addRow("MZHeaderSection");
         headerStyleRow = addRow("MZHeaderStyle");
         searchStyleRow = addRow("MZSearchStyle");
+        savedButtonRow = addRow("savedButton");
         folderTabsRow = addRow("MZShowFolderTabs");
         headerDividerRow = addRow();
 
@@ -968,6 +972,11 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
             rebuild = true;
         } else if (position == senderMiniAvatarsRow) {
             item = AppearanceConfig.senderMiniAvatars;
+        } else if (position == pinInSelectionRow) {
+            item = AppearanceConfig.pinInSelectionBar;
+        } else if (position == savedButtonRow) {
+            item = AppearanceConfig.savedMessagesHeaderButton;
+            rebuild = true;
         } else if (position == localPremiumFolderIconsRow) {
             item = AppearanceConfig.localPremiumFolderIcons;
         }
@@ -1125,7 +1134,13 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                                 AppearanceConfig.localPremiumFolderIcons(), false);
                     } else if (position == senderMiniAvatarsRow) {
                         cell.setTextAndValueAndCheck(getString(R.string.MZAppearanceSenderMiniAvatars),
-                                getString(R.string.MZAppearanceSenderMiniAvatarsInfo), AppearanceConfig.senderMiniAvatars.Bool(), true, false);
+                                getString(R.string.MZAppearanceSenderMiniAvatarsInfo), AppearanceConfig.senderMiniAvatars.Bool(), true, true);
+                    } else if (position == pinInSelectionRow) {
+                        cell.setTextAndValueAndCheck(getString(R.string.MZAppearancePinInSelection),
+                                getString(R.string.MZAppearancePinInSelectionInfo), AppearanceConfig.pinInSelectionBar.Bool(), true, true);
+                    } else if (position == savedButtonRow) {
+                        cell.setTextAndValueAndCheck(getString(R.string.MZAppearanceSavedButton),
+                                getString(R.string.MZAppearanceSavedButtonInfo), AppearanceConfig.savedMessagesHeaderButton.Bool(), true, true);
                     }
                     break;
                 }

@@ -39,6 +39,7 @@
     <string name="MZInfo_forceSnow">Üst çubukta, yan menüde ve sohbet arka planlarında yılın her zamanı kar taneleri düşer.</string>
     <string name="MZInfo_centerTitle">Sohbet listesinin üstündeki başlık solda değil ortada durur.</string>
     <string name="MZInfo_senderMiniAvatars">Sohbet listesindeki gruplarda, mesajın önünde son mesajı yazanın küçük fotoğrafı görünür.</string>
+    <string name="MZInfo_pinInSelection">Sohbet seçerken klasör sekmeleri görünüyorsa sabitleme düğmesi ⋮ menüsünde değil üst çubukta durur; sabitlemek bir dokunuş daha az sürer.</string>
     <string name="MZInfo_titleText">Sohbet listesi üstündeki başlığın gösterdiği: uygulama adı, kullanıcı adınız, adınız veya kendi metniniz.</string>
     <string name="MZInfo_MZHeaderStyle">Standart: üstte başlık, sonra arama çubuğu ve klasör sekmeleri. Kompakt: menü düğmesi, klasör sekmeleri ve arama düğmesi tek üst çubuğu paylaşır; ekrana daha çok sohbet sığar.</string>
     <string name="MZInfo_MZHeaderStyle_off">Standart</string>
@@ -46,6 +47,7 @@
     <string name="MZInfo_MZSearchStyle">Sohbet listesi üstünde aramanın görünümü: geniş bir arama çubuğu, üst çubukta büyüteç düğmesi veya hiçbir şey (Gizli).</string>
     <string name="MZInfo_MZSearchStyle_off">Arama çubuğu</string>
     <string name="MZInfo_MZSearchStyle_on">Düğme</string>
+    <string name="MZInfo_savedButton">Sohbet listesinin üst çubuğuna bir düğme ekler. Dokununca Kayıtlı Mesajlar hemen açılır.</string>
     <string name="MZInfo_MZShowFolderTabs">Sohbet klasörlerinizi sohbet listesinin üstünde sekmeler olarak gösterir. Kapalıyken liste tüm sohbetleri gösterir ve klasörler görünmez.</string>
     <string name="MZInfo_tabTitleStyle">Klasör sekmelerinin gösterdiği: adlar, simgeler veya ikisi. Yalnızca simgelerle üstteki başlık açık klasörün adını gösterir.</string>
     <string name="MZInfo_tabTitleStyle_off">Yalnızca adlar</string>
@@ -99,7 +101,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Biri bir mesajı düzenleyince MZGram önceki sürümleri saklar. Mesaj ✏️ işareti alır ve menüsündeki \"Düzenleme geçmişi\" daha önce ne yazdığını gösterir.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">Düzenleme geçmişinin hangi sohbetlerde saklandığı: işaretledikleriniz hariç hepsinde veya yalnızca işaretlediklerinizde. Bir sohbeti profilinin ⋮ menüsünden işaretlersiniz.</string>
     <string name="MZInfo_saveInArchived">Arşivdeki sohbetlerin silinen ve düzenlenen mesajları da saklanır. Kapalıyken arşivlenmiş sohbetler atlanır.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Silinen mesajların fotoğraf, video ve dosyaları da saklanır; böylece hâlâ açılırlar. Tek seferlik medya, “Silinen Mesajları Kaydet” kapalıyken de sohbette kalır. Hangi sohbet türlerinde olacağını seçmek için satıra dokunun.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Silinen mesajların fotoğraf, video ve dosyaları da saklanır; böylece hâlâ açılırlar. Hangi sohbet türlerinde olacağını seçmek için satıra dokunun.</string>
     <string name="MZInfo_SaveLocalLastSeen">Biri son görülme zamanını gizlediğinde MZGram son ne zaman yazdığını veya tepki verdiğini hatırlar ve bunu \"son etkinlik\" olarak gösterir. 7 gün saklanır.</string>
     <string name="MZInfo_MZArcSaveReadDate">Mesajlarınızın ne zaman okunduğunu ve dinlendiğini hatırlar. Telegram vermediğinde zaman mesaj menüsünde görünür.</string>
     <string name="MZInfo_keepPrivateChats">Kişilerle özel sohbetlerde silinen ve düzenlenen mesajlar saklanır. Kapatmak yeni kayıtları durdurur; saklananlar kalır.</string>
@@ -162,6 +164,7 @@
     <string name="MZInfo_deleteChatForBothSides">Bir sohbeti veya mesajları silerken \"Şunun için de sil\" kutusu zaten işaretlidir; böylece karşı taraf için de kaybolurlar.</string>
     <string name="MZInfo_sendCommentAfterForward">Yorumla iletirken yorum, iletilen mesajlardan önce değil sonra gönderilir.</string>
     <string name="MZInfo_unreadBadgeOnBackButton">Bir sohbetin içinde geri oku, diğer sohbetlerinizde kaç okunmamış mesaj beklediğini gösterir.</string>
+    <string name="MZInfo_dontScrollOnSend">Yukarı kaydırmışken mesaj gönderirseniz sohbet okuduğunuz yerde kalır. En alttaysanız her zamanki gibi yeni mesajları izler.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Mesajlarda kaydırmak klavyeyi kapatır; böylece sohbetin daha fazlasını görürsünüz.</string>
     <string name="MZInfo_addCommaAfterMention">@ listesinden birini seçince adından sonra virgül eklenir; böylece yazmaya devam edebilirsiniz.</string>
     <string name="MZInfo_inlineMathResult">Sonucu görmek için mesaj alanına bir ifade ve \"=\" yazın; metne koymak için Boşluk\'a basın. Satır içi sonuç ayarlarında izin verdiğinizde Coinbase kurlarıyla döviz de çevirir.</string>
@@ -213,6 +216,7 @@
     <string name="MZInfo_videoMessagesCamera">Görüntülü mesaj kaydederken hangi kameranın başlayacağı: ön, arka veya MZGram\'ın her seferinde seçmenize izin verdiği Sor.</string>
     <string name="MZInfo_rememberLastUsedCamera">Sonraki görüntülü mesaj, en son kullandığınız kamerayla (ön veya arka) başlar.</string>
     <string name="MZInfo_staticZoom">Görüntülü mesaj kaydederken ekranı bırakınca yakınlaştırma geri dönmek yerine bıraktığınız yerde kalır.</string>
+    <string name="MZInfo_saveCameraToGallery">MZGram içindeki kamerayla çektiğiniz fotoğraf ve videolar telefonun galerisinde de saklanır. Kapalıyken yalnızca uygulamada kalırlar. Gizli sohbetler galeriye hiçbir zaman kaydetmez.</string>
     <string name="MZInfo_zoomSlider">Görüntülü mesaj kaydederken kameranın altında bir yakınlaştırma kontrolü gösterir.</string>
     <string name="MZInfo_alwaysSendInHD">Fotoğraflar her zaman en iyi kalite olan HD olarak gönderilir. Normalde HD seçmezseniz uygulama daha küçük bir kopya gönderir.</string>
     <string name="MZInfo_hdrPhotos">HDR fotoğraflar, destekleyen ekranlarda tam parlaklıkta gösterilir. Bu fotoğraflar fazla karanlık veya fazla parlak görünüyorsa kapatın.</string>
@@ -353,7 +357,6 @@
     <string name="MZInfo_ghostTyping">Onlara yazarken veya bir şey yüklerken insanlar \"yazıyor…\" ya da \"fotoğraf gönderiyor…\" görmez.</string>
     <string name="MZInfo_ghostGoOffline">Bir mesajı gönderdikten veya düzenledikten yaklaşık bir saniye sonra MZGram, Telegram\'a yeniden çevrimdışı olduğunuzu söyler; böylece yalnızca bir anlığına çevrimiçi görünürsünüz.</string>
     <string name="MZInfo_markReadAfterSend">\"Mesajları Okundu İşaretleme\" açıkken, bir sohbette mesaj gönderdiğiniz, tepki verdiğiniz veya ankette oy kullandığınız anda sohbet karşı taraf için yine de okunmuş olur: yanıt vermek zaten okuduğunuzu gösterir.</string>
-    <string name="MZInfo_ghostReadMark">Hayalet modunda okuduklarınız yalnızca sizin için okunmuştur: karşı taraf onları hâlâ okunmamış görür. Varsayılan olarak böyle bir sohbetin sayacı olmaz; mesaj saatinin yanındaki ve sohbet listesindeki küçük hayalet, yeniden başlattıktan sonra da bunu size hatırlatır. İsterseniz bu sohbetler okunmamış olarak kalabilir. Sohbeti hayalet modu kapalıyken açın: herkes için okunmuş olur ve hayalet kaybolur.</string>
     <string name="MZInfo_sendWithoutSound">Gönderdiğiniz her mesaj, her seferinde \"Sessiz Gönder\"i seçmişsiniz gibi bildirim sesi olmadan ulaşır.</string>
     <string name="MZInfo_ghostScheduledSend">\"Çevrimiçi Bilgisini Gönderme\" açıkken bir mesaj 12 saniye sonrasına zamanlanmış olarak gönderilir, böylece göndermek sizi çevrimiçi göstermez. Bu Kayıtlı Mesajlar\'da ve botlarla sohbetlerde de çalışır; yalnızca gizli sohbetler hemen gönderilir.</string>
     <string name="MZInfo_ghostShortcuts">Sohbet listesinin üst menüsüne ve basılı tutulan Ayarlar sekmesinin menüsüne \"Hayaleti Etkinleştir\" ekler: dokunmak Hayalet Modu\'nu değiştirir, basılı tutmak bu ekranı açar. Bir sohbet profilinin ⋮ menüsüne o sohbeti istisna yapmak için \"Hayalet Modu\" eklenir.</string>

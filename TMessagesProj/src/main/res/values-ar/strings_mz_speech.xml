@@ -22,4 +22,6 @@
     <string name="TranscribeSetupAction">إعداد</string>
     <string name="TranscribeSetupCredentials">لم يتم إعداد مفتاح لتحويل الصوت إلى نص</string>
     <string name="TranscribeSetupVosk">لم يتم تنزيل أي نموذج دون اتصال</string>
+    <string name="VoskDownloaded">المُنزَّلة</string>
+    <string name="VoskAvailable">المتاحة</string>
 </resources>

@@ -245,4 +245,5 @@
     <string name="useCustomEmoji">Уласныя эмодзі</string>
     <string name="useCustomEmojiInvalid">Гэта не набор эмодзі.</string>
     <string name="useOSMDroidMap">Карта OSMDroid</string>
+    <string name="SaveCameraToGallery">Захоўваць здымкі камеры ў галерэю</string>
 </resources>

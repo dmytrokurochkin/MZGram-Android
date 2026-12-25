@@ -343,4 +343,13 @@
     <string name="GhostReadMarkGhostInfo">Ein kleiner Geist neben der Uhrzeit und in der Chatliste</string>
     <string name="GhostReadMarkUnreadInfo">Der Zähler bleibt, als hättest du den Chat nicht geöffnet</string>
     <string name="GhostReadMarkNotice">Wie ein im Geistermodus gelesener Chat für dich aussieht. Gilt für Nachrichten, die du ab jetzt liest.</string>
+    <string name="RegexFiltersExclusions">Ausnahmen</string>
+    <string name="RegexFiltersExclusionsAdd">Chat hinzufügen</string>
+    <string name="RegexFiltersExclusionsEmpty">Noch keine Ausnahmen</string>
+    <string name="RegexFiltersExclusionsInfo">In diesen Chats gelten Filter und Shadow Bans nicht. Tippe auf einen Chat, um ihn zu entfernen.</string>
+    <string name="RegexFiltersExclusionsRemove">Aus Ausnahmen entfernen</string>
+    <string name="RegexFiltersExclusionsRemoveText">In **%1$s** gelten die Filter wieder.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">Unbekannter Chat</string>
+    <string name="RegexFiltersExclusionsSecretChat">Geheimer Chat</string>
+    <string name="RegexFiltersExclusionsPopupInfo">In ausgenommenen Chats gelten Nachrichtenfilter und Shadow Bans nicht.</string>
 </resources>

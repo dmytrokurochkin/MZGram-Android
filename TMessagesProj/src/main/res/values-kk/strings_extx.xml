@@ -343,4 +343,13 @@
     <string name="GhostReadMarkGhostInfo">Уақыттың жанында және чаттар тізімінде кішкентай елес</string>
     <string name="GhostReadMarkUnreadInfo">Санауыш чатты ашпағандай болып қала береді</string>
     <string name="GhostReadMarkNotice">Елес режимінде оқылған чат сізге қалай көрінеді. Осыдан кейін оқитын хабарларға қолданылады.</string>
+    <string name="RegexFiltersExclusions">Ерекшеліктер</string>
+    <string name="RegexFiltersExclusionsAdd">Чат қосу</string>
+    <string name="RegexFiltersExclusionsEmpty">Ерекше чаттар әлі жоқ</string>
+    <string name="RegexFiltersExclusionsInfo">Бұл чаттарда сүзгілер мен жасырын бандар жұмыс істемейді. Алып тастау үшін чатты түртіңіз.</string>
+    <string name="RegexFiltersExclusionsRemove">Ерекшеліктерден алып тастау</string>
+    <string name="RegexFiltersExclusionsRemoveText">**%1$s** чатында сүзгілер қайта жұмыс істейді.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">Белгісіз чат</string>
+    <string name="RegexFiltersExclusionsSecretChat">Құпия чат</string>
+    <string name="RegexFiltersExclusionsPopupInfo">Ерекше чаттарда хабар сүзгілері мен жасырын бандар жұмыс істемейді.</string>
 </resources>

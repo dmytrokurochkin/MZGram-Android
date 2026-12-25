@@ -45,4 +45,10 @@
     <string name="IconPackIconCount_few">%1$d значкі</string>
     <string name="IconPackIconCount_many">%1$d значкоў</string>
     <string name="IconPackIconCount_other">%1$d значка</string>
+    <string name="IconPacksBuiltInHeader">Убудаваныя наборы</string>
+    <string name="IconPacksBaseCredits">Ліцэнзіі: Solar Icon Set (CC BY 4.0) і Remix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">Усе значкі</string>
+    <string name="IconPickerReplacedIcons">Замененыя значкі</string>
+    <string name="IconPickerNotReplacedIcons">Незамененыя значкі</string>
+    <string name="IconPickerSaveAndExit">Захаваць і выйсці</string>
 </resources>

@@ -343,4 +343,13 @@
     <string name="GhostReadMarkGhostInfo">Un pequeño fantasma junto a la hora y en la lista de chats</string>
     <string name="GhostReadMarkUnreadInfo">El contador se queda como si no hubieras abierto el chat</string>
     <string name="GhostReadMarkNotice">Cómo ves un chat que leíste en modo fantasma. Se aplica a los mensajes que leas a partir de ahora.</string>
+    <string name="RegexFiltersExclusions">Exclusiones</string>
+    <string name="RegexFiltersExclusionsAdd">Añadir chat</string>
+    <string name="RegexFiltersExclusionsEmpty">Aún no hay chats excluidos</string>
+    <string name="RegexFiltersExclusionsInfo">En estos chats no actúan los filtros ni los bloqueos ocultos. Toca un chat para quitarlo.</string>
+    <string name="RegexFiltersExclusionsRemove">Quitar de las exclusiones</string>
+    <string name="RegexFiltersExclusionsRemoveText">Los filtros volverán a aplicarse en **%1$s**.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">Chat desconocido</string>
+    <string name="RegexFiltersExclusionsSecretChat">Chat secreto</string>
+    <string name="RegexFiltersExclusionsPopupInfo">En los chats excluidos no actúan los filtros de mensajes ni los bloqueos ocultos.</string>
 </resources>

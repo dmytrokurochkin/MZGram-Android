@@ -489,6 +489,21 @@ be: Унутры чата стрэлка «назад» паказвае, кол
 kk: Чат ішінде артқа көрсеткісі басқа чаттарыңызда қанша оқылмаған хабар күтіп тұрғанын көрсетеді.
 ar: داخل المحادثة يعرض سهم الرجوع عدد الرسائل غير المقروءة التي تنتظر في محادثاتك الأخرى.
 
+## dontScrollOnSend DontScrollOnSend
+scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|in(l=1,t)|down|inp(emo,txt,send)
+en: When you have scrolled up and send a message, the chat stays where you are reading. If you are at the bottom, it follows new messages as usual.
+uk: Якщо ви прогорнули чат угору й надсилаєте повідомлення, чат лишається там, де ви читаєте. Коли ви внизу, він іде за новими повідомленнями, як завжди.
+es: Si has subido por el chat y envías un mensaje, el chat se queda donde estás leyendo. Si estás abajo del todo, sigue los mensajes nuevos como siempre.
+de: Wenn du nach oben gescrollt hast und eine Nachricht sendest, bleibt der Chat an deiner Lesestelle. Bist du ganz unten, folgt er neuen Nachrichten wie gewohnt.
+fr: Si vous êtes remonté dans le chat et envoyez un message, le chat reste là où vous lisez. Tout en bas, il suit les nouveaux messages comme d’habitude.
+pt: Se você subiu no chat e envia uma mensagem, o chat fica onde você está lendo. No fim do chat, ele acompanha as mensagens novas como sempre.
+pl: Gdy przewiniesz czat w górę i wyślesz wiadomość, czat zostaje tam, gdzie czytasz. Na samym dole podąża za nowymi wiadomościami jak zwykle.
+tr: Yukarı kaydırmışken mesaj gönderirseniz sohbet okuduğunuz yerde kalır. En alttaysanız her zamanki gibi yeni mesajları izler.
+ru: Если вы прокрутили чат вверх и отправляете сообщение, чат остаётся там, где вы читаете. Внизу он следует за новыми сообщениями, как обычно.
+be: Калі вы прагарнулі чат уверх і адпраўляеце паведамленне, чат застаецца там, дзе вы чытаеце. Унізе ён ідзе за новымі паведамленнямі, як звычайна.
+kk: Чатты жоғары айналдырып тұрып хабар жіберсеңіз, чат оқып жатқан жеріңізде қалады. Ең төменде болсаңыз, ол жаңа хабарларға әдеттегідей ілеседі.
+ar: إذا مررت إلى الأعلى وأرسلت رسالة، تبقى المحادثة حيث تقرأ. وإذا كنت في الأسفل، فإنها تتبع الرسائل الجديدة كالمعتاد.
+
 ## hideKeyboardOnScroll HideKeyboardOnChatScroll
 scene: chat|hdr|in(l=2,t)|out(l=1,t,k)|in(l=1,t)|inp(emo,txt,att,mic)
 en: Scrolling through messages closes the keyboard, so you see more of the chat.
@@ -1217,6 +1232,21 @@ ru: Когда вы записываете видеосообщение и от�
 be: Калі вы запісваеце відэапаведамленне і адпускаеце экран, маштаб застаецца там, дзе вы яго пакінулі, а не вяртаецца.
 kk: Бейне хабар жазып, экранды жібергенде масштаб қайтып кетпей, қалдырған жеріңізде қалады.
 ar: عند تسجيل رسالة مرئية ورفع إصبعك عن الشاشة، يبقى التكبير حيث تركته بدل أن يعود.
+
+## saveCameraToGallery SaveCameraToGallery
+scene: cap|cap(i=camera)
+en: Photos and videos you take with the camera inside MZGram are also kept in the phone’s gallery. When this is off, they stay only in the app. Secret chats never save to the gallery.
+uk: Фото й відео, які ви знімаєте камерою в MZGram, лишаються й у галереї телефону. Коли це вимкнено, вони є тільки в застосунку. Секретні чати ніколи не зберігають у галерею.
+es: Las fotos y los vídeos que haces con la cámara dentro de MZGram se guardan también en la galería del teléfono. Si está desactivado, se quedan solo en la aplicación. Los chats secretos nunca guardan en la galería.
+de: Fotos und Videos, die du mit der Kamera in MZGram aufnimmst, landen auch in der Galerie des Telefons. Ist dies aus, bleiben sie nur in der App. Geheime Chats speichern nie in der Galerie.
+fr: Les photos et vidéos prises avec la caméra dans MZGram sont aussi gardées dans la galerie du téléphone. Si c’est désactivé, elles restent seulement dans l’application. Les échanges secrets n’enregistrent jamais dans la galerie.
+pt: As fotos e os vídeos que você faz com a câmera dentro do MZGram também ficam na galeria do telefone. Desativado, eles ficam só no app. Chats secretos nunca salvam na galeria.
+pl: Zdjęcia i filmy zrobione aparatem w MZGram trafiają też do galerii telefonu. Gdy wyłączone, zostają tylko w aplikacji. Tajne czaty nigdy nie zapisują w galerii.
+tr: MZGram içindeki kamerayla çektiğiniz fotoğraf ve videolar telefonun galerisinde de saklanır. Kapalıyken yalnızca uygulamada kalırlar. Gizli sohbetler galeriye hiçbir zaman kaydetmez.
+ru: Фото и видео, снятые камерой в MZGram, остаются и в галерее телефона. Когда выключено, они есть только в приложении. Секретные чаты никогда не сохраняют в галерею.
+be: Фота і відэа, знятыя камерай у MZGram, застаюцца і ў галерэі тэлефона. Калі выключана, яны ёсць толькі ў праграме. Сакрэтныя чаты ніколі не захоўваюць у галерэю.
+kk: MZGram ішіндегі камерамен түсірген фото мен бейнелер телефон галереясында да сақталады. Өшірулі болса, олар тек қолданбада қалады. Құпия чаттар галереяға ешқашан сақтамайды.
+ar: تُحفظ الصور ومقاطع الفيديو التي تلتقطها بالكاميرا داخل MZGram في معرض الهاتف أيضًا. عند الإيقاف تبقى في التطبيق فقط. المحادثات السرية لا تحفظ في المعرض أبدًا.
 
 ## zoomSlider
 scene: chat|hdr|in(l=1,t)|round(out,s=70)

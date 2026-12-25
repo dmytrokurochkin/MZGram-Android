@@ -265,4 +265,5 @@
     <string name="CloudConfigDesc">Gelişmiş ayarlarınızı Telegram bulutuna kaydedin.</string>
     <string name="GoogleCloudTransKey">Google Cloud Translate Anahtarı</string>
     <string name="PasscodeShowInSettings">Gelişmiş ayarlarda göster</string>
+    <string name="SaveCameraToGallery">Kamera çekimlerini galeriye kaydet</string>
 </resources>

@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Kurs hinzufügen</string>
     <string name="PillStackRemoveRate">Diesen Kurs aus der Suchleiste entfernen?</string>
     <string name="PillStackLastSeen">Mein Status</string>
+    <string name="PillStackResetConfirm">Pillen und ihre Reihenfolge zurücksetzen?</string>
 </resources>

@@ -55,4 +55,5 @@
     <string name="MZEnergyProfilerShareLast">مشاركة آخر تقرير للطاقة</string>
     <string name="MZPluginToggleLogShare">مشاركة سجل تبديل الإضافات</string>
     <string name="MZGramDesignSection">التصميم</string>
+    <string name="EditAndForward">تعديل وإعادة توجيه</string>
 </resources>

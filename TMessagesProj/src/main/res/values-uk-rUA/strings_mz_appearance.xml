@@ -137,4 +137,9 @@
     <string name="MZStartupFolderReset">Під час запуску відкриватиметься перша папка</string>
     <string name="MZAppearanceIosDesign">Дизайн iOS</string>
     <string name="MZAppearanceMd3QrScanner">QR-код і сканер</string>
+    <string name="MZAppearanceSavedButton">Кнопка «Збережене»</string>
+    <string name="MZAppearanceSavedButtonInfo">Поруч із пошуком у шапці списку чатів</string>
+    <string name="MZAppearancePinInSelection">Закріплення на панелі вибору</string>
+    <string name="MZAppearancePinInSelectionInfo">Кнопка зверху замість пункту в меню ⋮</string>
+    <string name="MZNavigationDrawerHeader">Бічне меню</string>
 </resources>

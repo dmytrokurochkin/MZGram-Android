@@ -265,4 +265,5 @@
     <string name="Chat">Чати</string>
     <string name="Appearance">Зовнішній вигляд</string>
     <string name="GoogleCloudTransKey">Ключ Google Cloud Translate</string>
+    <string name="SaveCameraToGallery">Зберігати знімки камери в галерею</string>
 </resources>

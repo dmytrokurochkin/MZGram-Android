@@ -265,4 +265,5 @@
     <string name="CloudConfigDesc">Zapisz swoje ustawienia zaawansowane w chmurze Telegram.</string>
     <string name="GoogleCloudTransKey">Klucz Google Cloud Translate</string>
     <string name="PasscodeShowInSettings">Pokaż w ustawieniach zaawansowanych</string>
+    <string name="SaveCameraToGallery">Zapisuj zdjęcia z aparatu w galerii</string>
 </resources>

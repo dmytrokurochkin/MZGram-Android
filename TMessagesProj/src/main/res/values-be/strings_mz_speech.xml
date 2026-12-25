@@ -22,4 +22,6 @@
     <string name="SystemSttServiceDefault">Сістэмны па змаўчанні</string>
     <string name="SystemSttServiceNone">Сэрвіс распазнавання не знойдзены</string>
     <string name="SystemSttRequiresAndroid13">Сістэмнае распазнаванне аўдыяфайла патрабуе Android 13 або навейшы</string>
+    <string name="VoskDownloaded">Спампаваныя</string>
+    <string name="VoskAvailable">Даступныя</string>
 </resources>

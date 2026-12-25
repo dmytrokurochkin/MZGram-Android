@@ -39,6 +39,7 @@
     <string name="MZInfo_forceSnow">Fallende Schneeflocken erscheinen in der oberen Leiste, im Seitenmenü und in Chat-Hintergründen, zu jeder Jahreszeit.</string>
     <string name="MZInfo_centerTitle">Der Titel oben in der Chatliste steht in der Mitte statt links.</string>
     <string name="MZInfo_senderMiniAvatars">Bei Gruppen in der Chatliste erscheint vor der Nachricht ein kleines Bild dessen, der die letzte Nachricht schrieb.</string>
+    <string name="MZInfo_pinInSelection">Wenn du Chats auswählst und Ordner-Tabs zu sehen sind, liegt die Anheften-Taste in der oberen Leiste statt im Menü ⋮. Anheften braucht so einen Tipp weniger.</string>
     <string name="MZInfo_titleText">Was der Titel über der Chatliste zeigt: den App-Namen, deinen Benutzernamen, deinen Vornamen oder einen eigenen Text.</string>
     <string name="MZInfo_MZHeaderStyle">Standard: oben der Titel, darunter die Suchleiste und die Ordner-Tabs. Kompakt: Menütaste, Ordner-Tabs und Suchtaste teilen sich eine obere Leiste, sodass mehr Chats auf den Bildschirm passen.</string>
     <string name="MZInfo_MZHeaderStyle_off">Standard</string>
@@ -46,6 +47,7 @@
     <string name="MZInfo_MZSearchStyle">Wie die Suche über der Chatliste aussieht: eine breite Suchleiste, eine Lupentaste in der oberen Leiste oder nichts (Ausgeblendet).</string>
     <string name="MZInfo_MZSearchStyle_off">Suchleiste</string>
     <string name="MZInfo_MZSearchStyle_on">Taste</string>
+    <string name="MZInfo_savedButton">Fügt der oberen Leiste der Chatliste eine Taste hinzu. Ein Tipp öffnet sofort das Gespeicherte.</string>
     <string name="MZInfo_MZShowFolderTabs">Zeigt deine Chatordner als Tabs oben in der Chatliste. Ist es aus, zeigt die Liste alle Chats und keine Ordner.</string>
     <string name="MZInfo_tabTitleStyle">Was die Ordner-Tabs zeigen: Namen, Symbole oder beides. Nur mit Symbolen zeigt der Titel oben den Namen des offenen Ordners.</string>
     <string name="MZInfo_tabTitleStyle_off">Nur Namen</string>
@@ -99,7 +101,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Bearbeitet jemand eine Nachricht, behält MZGram die früheren Fassungen. Die Nachricht bekommt eine ✏️-Markierung, und „Bearbeitungsverlauf“ im Menü zeigt, was vorher dastand.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">In welchen Chats der Bearbeitungsverlauf behalten wird: in allen außer den markierten oder nur in den markierten. Einen Chat markierst du im ⋮-Menü seines Profils.</string>
     <string name="MZInfo_saveInArchived">Gelöschte und bearbeitete Nachrichten aus archivierten Chats werden auch behalten. Ist es aus, werden archivierte Chats übersprungen.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Fotos, Videos und Dateien gelöschter Nachrichten werden auch behalten, damit sie sich weiter öffnen lassen. Einmalig ansehbare Medien bleiben im Chat, auch wenn „Gelöschte Nachrichten speichern“ aus ist. Tippe auf die Zeile, um die Chatarten zu wählen.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Fotos, Videos und Dateien gelöschter Nachrichten werden auch behalten, damit sie sich weiter öffnen lassen. Tippe auf die Zeile, um die Chatarten zu wählen.</string>
     <string name="MZInfo_SaveLocalLastSeen">Verbirgt jemand seine Zuletzt-online-Zeit, merkt sich MZGram, wann er zuletzt schrieb oder reagierte, und zeigt das als „letzte Aktivität“. Das wird 7 Tage behalten.</string>
     <string name="MZInfo_MZArcSaveReadDate">Merkt sich, wann deine Nachrichten gelesen und angehört wurden. Die Zeit steht im Nachrichtenmenü, wenn Telegram sie nicht liefert.</string>
     <string name="MZInfo_keepPrivateChats">Gelöschte und bearbeitete Nachrichten werden in privaten Chats mit Personen behalten. Ausschalten stoppt neues Speichern; Behaltenes bleibt.</string>
@@ -162,6 +164,7 @@
     <string name="MZInfo_deleteChatForBothSides">Beim Löschen eines Chats oder von Nachrichten ist „Auch löschen für“ schon angehakt, sodass sie auch für die andere Person verschwinden.</string>
     <string name="MZInfo_sendCommentAfterForward">Beim Weiterleiten mit Kommentar wird der Kommentar nach den weitergeleiteten Nachrichten gesendet, nicht davor.</string>
     <string name="MZInfo_unreadBadgeOnBackButton">In einem Chat zeigt der Zurück-Pfeil, wie viele ungelesene Nachrichten in deinen anderen Chats warten.</string>
+    <string name="MZInfo_dontScrollOnSend">Wenn du nach oben gescrollt hast und eine Nachricht sendest, bleibt der Chat an deiner Lesestelle. Bist du ganz unten, folgt er neuen Nachrichten wie gewohnt.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Scrollen durch Nachrichten schließt die Tastatur, sodass du mehr vom Chat siehst.</string>
     <string name="MZInfo_addCommaAfterMention">Wählst du jemanden aus der @-Liste, wird nach dem Namen ein Komma gesetzt, damit du weiterschreiben kannst.</string>
     <string name="MZInfo_inlineMathResult">Gib einen Ausdruck und „=“ ins Nachrichtenfeld ein, um das Ergebnis zu sehen; mit Leertaste kommt es in den Text. Es rechnet auch Währungen mit Kursen von Coinbase um, sobald du das in den Einstellungen der Inline-Ergebnisse erlaubst.</string>
@@ -213,6 +216,7 @@
     <string name="MZInfo_videoMessagesCamera">Welche Kamera beim Aufnehmen einer Videonachricht startet: vorne, hinten oder Fragen, wobei MZGram dich jedes Mal wählen lässt.</string>
     <string name="MZInfo_rememberLastUsedCamera">Die nächste Videonachricht startet mit der Kamera, die du zuletzt genutzt hast, vorne oder hinten.</string>
     <string name="MZInfo_staticZoom">Wenn du eine Videonachricht aufnimmst und den Bildschirm loslässt, bleibt der Zoom, wo du ihn gelassen hast, statt zurückzuspringen.</string>
+    <string name="MZInfo_saveCameraToGallery">Fotos und Videos, die du mit der Kamera in MZGram aufnimmst, landen auch in der Galerie des Telefons. Ist dies aus, bleiben sie nur in der App. Geheime Chats speichern nie in der Galerie.</string>
     <string name="MZInfo_zoomSlider">Zeigt beim Aufnehmen einer Videonachricht einen Zoomregler unter der Kamera.</string>
     <string name="MZInfo_alwaysSendInHD">Fotos werden immer in HD gesendet, der besten Qualität. Normalerweise sendet die App eine kleinere Kopie, außer du wählst HD.</string>
     <string name="MZInfo_hdrPhotos">HDR-Fotos werden auf Bildschirmen, die das können, mit voller Helligkeit gezeigt. Schalte das aus, wenn solche Fotos zu dunkel oder zu hell aussehen.</string>
@@ -353,7 +357,6 @@
     <string name="MZInfo_ghostTyping">Andere sehen kein „schreibt…“ oder „sendet ein Foto…“, während du ihnen schreibst oder etwas hochlädst.</string>
     <string name="MZInfo_ghostGoOffline">Etwa eine Sekunde nach dem Senden oder Bearbeiten einer Nachricht teilt MZGram Telegram mit, dass du wieder offline bist, sodass du nur kurz online erscheinst.</string>
     <string name="MZInfo_markReadAfterSend">Ist „Nachrichten nicht als gelesen markieren“ an, wird ein Chat für die andere Seite trotzdem gelesen, sobald du dort eine Nachricht sendest, reagierst oder in einer Umfrage abstimmst: Antworten zeigt ja, dass du gelesen hast.</string>
-    <string name="MZInfo_ghostReadMark">Was du im Geistermodus liest, ist nur für dich gelesen: Die andere Seite sieht es weiter als ungelesen. Standardmäßig hat ein solcher Chat keinen Zähler, und ein kleiner Geist neben der Uhrzeit der Nachrichten und in der Chatliste erinnert dich daran, auch nach einem Neustart. Stattdessen können solche Chats einfach ungelesen bleiben. Öffne den Chat ohne Geistermodus, dann gilt er für alle als gelesen und der Geist verschwindet.</string>
     <string name="MZInfo_sendWithoutSound">Jede gesendete Nachricht kommt ohne Benachrichtigungston an, als hättest du jedes Mal „Ohne Ton senden“ gewählt.</string>
     <string name="MZInfo_ghostScheduledSend">Solange »„Online“ nicht senden« an ist, wird eine Nachricht als geplante 12 Sekunden später gesendet, sodass das Senden dich nicht online zeigt. Das gilt auch in Gespeicherte Nachrichten und Chats mit Bots; nur geheime Chats werden sofort gesendet.</string>
     <string name="MZInfo_ghostShortcuts">Fügt „Geistermodus einschalten“ zum oberen Menü der Chatliste und zum Menü des gehaltenen Einstellungen-Tabs hinzu: Tippen schaltet den Geistermodus um, Halten öffnet diesen Bildschirm. Das ⋮-Menü im Profil eines Chats bekommt „Geistermodus“, um diesen Chat zur Ausnahme zu machen.</string>

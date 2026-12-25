@@ -97,4 +97,5 @@
     <string name="VideoPlayerDecoderPreferSW">Пераважна SW</string>
     <string name="ZalgoFilter">Фільтраваць сімвалы «Zalgo»</string>
     <string name="ZalgoFilterNotice">Усе сімвалы «Z̷͍͌ā̸̜l̸̞̂g̷̝͘o̶̩̓» у імёнах ці паведамленнях будуць выдалены.</string>
+    <string name="DontScrollOnSend">Заставацца на месцы пры адпраўцы</string>
 </resources>

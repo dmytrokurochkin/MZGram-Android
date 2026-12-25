@@ -39,6 +39,7 @@
     <string name="MZInfo_forceSnow">Des flocons de neige tombent dans la barre du haut, le menu latéral et les fonds de chat, en toute saison.</string>
     <string name="MZInfo_centerTitle">Le titre en haut de la liste des chats est au centre au lieu d’être à gauche.</string>
     <string name="MZInfo_senderMiniAvatars">Dans les groupes de la liste des chats, une petite photo de l’auteur du dernier message apparaît devant le message.</string>
+    <string name="MZInfo_pinInSelection">Quand vous sélectionnez des chats et que les onglets de dossiers sont affichés, le bouton d’épinglage est dans la barre du haut et non dans le menu ⋮ : un geste de moins.</string>
     <string name="MZInfo_titleText">Ce que montre le titre au-dessus de la liste des chats : le nom de l’app, votre nom d’utilisateur, votre prénom ou votre propre texte.</string>
     <string name="MZInfo_MZHeaderStyle">Standard : le titre en haut, puis la barre de recherche et les onglets de dossiers. Compact : le bouton de menu, les onglets de dossiers et le bouton de recherche partagent une barre, donc plus de chats tiennent à l’écran.</string>
     <string name="MZInfo_MZHeaderStyle_off">Standard</string>
@@ -46,6 +47,7 @@
     <string name="MZInfo_MZSearchStyle">L’aspect de la recherche au-dessus de la liste des chats : une large barre de recherche, un bouton loupe dans la barre du haut, ou rien (Masquée).</string>
     <string name="MZInfo_MZSearchStyle_off">Barre de recherche</string>
     <string name="MZInfo_MZSearchStyle_on">Bouton</string>
+    <string name="MZInfo_savedButton">Ajoute un bouton dans la barre du haut de la liste des chats. Un toucher ouvre aussitôt les Messages enregistrés.</string>
     <string name="MZInfo_MZShowFolderTabs">Affiche vos dossiers de chats en onglets en haut de la liste. Si c’est désactivé, la liste montre tous les chats et les dossiers ne sont pas affichés.</string>
     <string name="MZInfo_tabTitleStyle">Ce que montrent les onglets de dossiers : noms, icônes ou les deux. Avec les icônes seules, le titre en haut affiche le nom du dossier ouvert.</string>
     <string name="MZInfo_tabTitleStyle_off">Noms seuls</string>
@@ -99,7 +101,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Quand quelqu’un modifie un message, MZGram garde les versions précédentes. Le message reçoit une marque ✏️ et « Historique des modifications » dans son menu montre ce qu’il disait avant.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">Dans quels chats l’historique des modifications est gardé : tous sauf ceux que vous marquez, ou seulement ceux que vous marquez. On marque un chat dans le menu ⋮ de son profil.</string>
     <string name="MZInfo_saveInArchived">Les messages supprimés et modifiés des chats archivés sont aussi gardés. Si c’est désactivé, les chats archivés sont ignorés.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Les photos, vidéos et fichiers des messages supprimés sont aussi gardés, pour qu’ils s’ouvrent encore. Les médias à vue unique restent dans le chat même si « Enregistrer les messages supprimés » est désactivé. Touchez la ligne pour choisir les types de chats.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Les photos, vidéos et fichiers des messages supprimés sont aussi gardés, pour qu’ils s’ouvrent encore. Touchez la ligne pour choisir les types de chats.</string>
     <string name="MZInfo_SaveLocalLastSeen">Quand quelqu’un masque sa dernière connexion, MZGram retient quand il a écrit ou réagi pour la dernière fois et l’affiche comme « dernière activité ». C’est gardé 7 jours.</string>
     <string name="MZInfo_MZArcSaveReadDate">Retient quand vos messages ont été lus et écoutés. L’heure s’affiche dans le menu du message quand Telegram ne la donne pas.</string>
     <string name="MZInfo_keepPrivateChats">Les messages supprimés et modifiés sont gardés dans les chats privés avec des personnes. Désactiver arrête les nouvelles sauvegardes ; ce qui est gardé reste.</string>
@@ -162,6 +164,7 @@
     <string name="MZInfo_deleteChatForBothSides">Quand vous supprimez un chat ou des messages, la case « Supprimer aussi pour » est déjà cochée, ils disparaissent donc aussi chez l’autre personne.</string>
     <string name="MZInfo_sendCommentAfterForward">Quand vous transférez avec un commentaire, le commentaire part après les messages transférés, pas avant.</string>
     <string name="MZInfo_unreadBadgeOnBackButton">Dans un chat, la flèche retour montre combien de messages non lus attendent dans vos autres chats.</string>
+    <string name="MZInfo_dontScrollOnSend">Si vous êtes remonté dans le chat et envoyez un message, le chat reste là où vous lisez. Tout en bas, il suit les nouveaux messages comme d’habitude.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Faire défiler les messages ferme le clavier, pour voir plus du chat.</string>
     <string name="MZInfo_addCommaAfterMention">Quand vous choisissez quelqu’un dans la liste @, une virgule est ajoutée après son nom pour continuer à écrire.</string>
     <string name="MZInfo_inlineMathResult">Tapez une expression et « = » dans le champ de message pour voir le résultat ; appuyez sur Espace pour l’insérer. Il convertit aussi les devises avec les taux de Coinbase, une fois autorisé dans les réglages des résultats inline.</string>
@@ -213,6 +216,7 @@
     <string name="MZInfo_videoMessagesCamera">Quelle caméra démarre quand vous enregistrez un message vidéo : avant, arrière ou Demander, où MZGram vous laisse choisir à chaque fois.</string>
     <string name="MZInfo_rememberLastUsedCamera">Le message vidéo suivant démarre avec la caméra utilisée la dernière fois, avant ou arrière.</string>
     <string name="MZInfo_staticZoom">Quand vous enregistrez un message vidéo et lâchez l’écran, le zoom reste là où vous l’avez laissé au lieu de revenir.</string>
+    <string name="MZInfo_saveCameraToGallery">Les photos et vidéos prises avec la caméra dans MZGram sont aussi gardées dans la galerie du téléphone. Si c’est désactivé, elles restent seulement dans l’application. Les échanges secrets n’enregistrent jamais dans la galerie.</string>
     <string name="MZInfo_zoomSlider">Affiche un réglage de zoom sous la caméra pendant l’enregistrement d’un message vidéo.</string>
     <string name="MZInfo_alwaysSendInHD">Les photos sont toujours envoyées en HD, la meilleure qualité. Normalement l’app envoie une copie plus petite si vous ne choisissez pas HD.</string>
     <string name="MZInfo_hdrPhotos">Les photos HDR s’affichent à pleine luminosité sur les écrans compatibles. Désactivez-le si ces photos paraissent trop sombres ou trop claires.</string>
@@ -353,7 +357,6 @@
     <string name="MZInfo_ghostTyping">Les gens ne voient pas « écrit… » ou « envoie une photo… » pendant que vous leur écrivez ou envoyez quelque chose.</string>
     <string name="MZInfo_ghostGoOffline">Environ une seconde après l’envoi ou la modification d’un message, MZGram dit à Telegram que vous êtes de nouveau hors ligne, donc vous n’apparaissez en ligne qu’un instant.</string>
     <string name="MZInfo_markReadAfterSend">Quand « Ne pas marquer les messages comme lus » est activé, un chat devient quand même lu pour l’autre côté dès que vous y envoyez un message, réagissez ou votez dans un sondage : répondre montre de toute façon que vous avez lu.</string>
-    <string name="MZInfo_ghostReadMark">Ce que vous lisez en mode fantôme n’est lu que pour vous : l’autre personne le voit toujours non lu. Par défaut, un tel chat n’a pas de compteur, et un petit fantôme près de l’heure des messages et dans la liste des chats vous le rappelle, même après un redémarrage. Ces chats peuvent aussi rester simplement non lus. Ouvrez le chat sans le mode fantôme : il devient lu pour tous et le fantôme disparaît.</string>
     <string name="MZInfo_sendWithoutSound">Chaque message que vous envoyez arrive sans son de notification, comme si vous choisissiez « Envoyer sans son » à chaque fois.</string>
     <string name="MZInfo_ghostScheduledSend">Tant que “Ne pas envoyer « en ligne »” est activé, un message est envoyé comme programmé 12 secondes plus tard, donc l’envoyer ne vous montre pas en ligne. Cela marche aussi dans Messages enregistrés et les chats avec des bots ; seuls les chats secrets partent tout de suite.</string>
     <string name="MZInfo_ghostShortcuts">Ajoute « Activer le mode fantôme » au menu du haut de la liste des chats et au menu de l’onglet Réglages maintenu : un toucher bascule le mode fantôme, un appui long ouvre cet écran. Le menu ⋮ du profil d’un chat reçoit « Mode fantôme » pour faire de ce chat une exception.</string>

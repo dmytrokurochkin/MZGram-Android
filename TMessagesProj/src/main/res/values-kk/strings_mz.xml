@@ -54,4 +54,6 @@
     <string name="MZProfileJoinedChannel">Сіз **%1$s** арнасына %2$s жазылдыңыз</string>
     <string name="MZProfileChatCreated">**%1$s** %2$s құрылды</string>
     <string name="MZProfileJoinDateUnknown">Қосылу күні қолжетімсіз</string>
+    <string name="MZBotWebViewInitFailed">WebView іске қосылмады. Қолданбаны қайта іске қосыңыз.\n\n%1$s\n%2$s</string>
+    <string name="EditAndForward">Өңдеп, қайта жіберу</string>
 </resources>

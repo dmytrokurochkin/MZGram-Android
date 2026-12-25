@@ -89,7 +89,7 @@
     <string name="RegexFiltersAddDescription">Проверка regex: <![CDATA[<a href="https://regex101.com">regex101.com</a>]]>. Обычный текст тоже подходит (экранируйте скобки).</string>
     <string name="RegexFiltersAddError">Синтаксическая ошибка регулярного выражения</string>
     <string name="ShowTimeHint">Подробности по нажатию на время</string>
-    <string name="DontScrollOnSend">Не прокручивать вниз при отправке</string>
+    <string name="DontScrollOnSend">Оставаться на месте при отправке</string>
     <string name="SearchHashtagDefaultPageChannel">Хэштеги в каналах</string>
     <string name="SearchHashtagDefaultPageChat">Хэштеги в чатах</string>
     <string name="EnablePanguOnSending">Включить Pangu при отправке</string>

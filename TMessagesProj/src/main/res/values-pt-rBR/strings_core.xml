@@ -266,4 +266,5 @@
     <string name="CloudConfigAutoSyncDesc">Sincronizar com a nuvem automaticamente após alterar as configurações avançadas.</string>
     <string name="CloudConfigDesc">Salve suas configurações avançadas na nuvem do Telegram.</string>
     <string name="PasscodeShowInSettings">Mostrar nas configurações avançadas</string>
+    <string name="SaveCameraToGallery">Salvar fotos da câmera na galeria</string>
 </resources>

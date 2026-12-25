@@ -45,4 +45,10 @@
     <string name="IconPackIconCount_few">%1$d simge</string>
     <string name="IconPackIconCount_many">%1$d simge</string>
     <string name="IconPackIconCount_other">%1$d simge</string>
+    <string name="IconPacksBuiltInHeader">Yerleşik paketler</string>
+    <string name="IconPacksBaseCredits">Lisanslar: Solar Icon Set (CC BY 4.0) ve Remix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">Tüm simgeler</string>
+    <string name="IconPickerReplacedIcons">Değiştirilen simgeler</string>
+    <string name="IconPickerNotReplacedIcons">Değiştirilmeyen simgeler</string>
+    <string name="IconPickerSaveAndExit">Kaydet ve çık</string>
 </resources>

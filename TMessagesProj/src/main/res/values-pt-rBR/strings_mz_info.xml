@@ -39,6 +39,7 @@
     <string name="MZInfo_forceSnow">Flocos de neve caem na barra superior, no menu lateral e nos fundos de chat, em qualquer época do ano.</string>
     <string name="MZInfo_centerTitle">O título no topo da lista de chats fica no centro em vez de à esquerda.</string>
     <string name="MZInfo_senderMiniAvatars">Nos grupos da lista de chats aparece uma pequena foto de quem escreveu a última mensagem antes dela.</string>
+    <string name="MZInfo_pinInSelection">Ao selecionar chats com as abas de pastas visíveis, o botão de fixar fica na barra de cima e não no menu ⋮, então fixar leva um toque a menos.</string>
     <string name="MZInfo_titleText">O que o título acima da lista de chats mostra: o nome do app, seu nome de usuário, seu nome ou um texto seu.</string>
     <string name="MZInfo_MZHeaderStyle">Padrão: o título em cima, depois a barra de busca e as abas de pastas. Compacto: o botão de menu, as abas de pastas e o botão de busca dividem uma barra superior, então cabem mais chats na tela.</string>
     <string name="MZInfo_MZHeaderStyle_off">Padrão</string>
@@ -46,6 +47,7 @@
     <string name="MZInfo_MZSearchStyle">Como a busca aparece acima da lista de chats: uma barra de busca larga, um botão de lupa na barra superior ou nada (Oculta).</string>
     <string name="MZInfo_MZSearchStyle_off">Barra de busca</string>
     <string name="MZInfo_MZSearchStyle_on">Botão</string>
+    <string name="MZInfo_savedButton">Adiciona um botão à barra de cima da lista de chats. Um toque abre na hora as Mensagens salvas.</string>
     <string name="MZInfo_MZShowFolderTabs">Mostra suas pastas de chats como abas no topo da lista de chats. Desativado, a lista mostra todos os chats e as pastas não aparecem.</string>
     <string name="MZInfo_tabTitleStyle">O que as abas de pastas mostram: nomes, ícones ou os dois. Só com ícones, o título no topo mostra o nome da pasta aberta.</string>
     <string name="MZInfo_tabTitleStyle_off">Só nomes</string>
@@ -99,7 +101,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Quando alguém edita uma mensagem, o MZGram guarda as versões anteriores. A mensagem ganha uma marca ✏️ e \"Histórico de edições\" no menu dela mostra o que dizia antes.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">Em quais chats o histórico de edições é guardado: em todos menos os que você marcar, ou só nos que você marcar. Um chat é marcado no menu ⋮ do perfil dele.</string>
     <string name="MZInfo_saveInArchived">Mensagens apagadas e editadas de chats arquivados também são guardadas. Desativado, os chats arquivados são ignorados.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">Fotos, vídeos e arquivos de mensagens apagadas também são guardados, para ainda abrirem. Mídias de visualização única ficam no chat mesmo com “Salvar mensagens apagadas” desativado. Toque na linha para escolher em quais tipos de chat.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">Fotos, vídeos e arquivos de mensagens apagadas também são guardados, para ainda abrirem. Toque na linha para escolher em quais tipos de chat.</string>
     <string name="MZInfo_SaveLocalLastSeen">Quando alguém oculta o visto por último, o MZGram lembra quando a pessoa escreveu ou reagiu pela última vez e mostra como \"última atividade\". Isso é guardado por 7 dias.</string>
     <string name="MZInfo_MZArcSaveReadDate">Lembra quando suas mensagens foram lidas e ouvidas. A hora aparece no menu da mensagem quando o Telegram não informa.</string>
     <string name="MZInfo_keepPrivateChats">Mensagens apagadas e editadas são guardadas em chats privados com pessoas. Desativar para novos salvamentos; o que já foi guardado fica.</string>
@@ -162,6 +164,7 @@
     <string name="MZInfo_deleteChatForBothSides">Ao apagar um chat ou mensagens, a caixa \"Apagar também para\" já vem marcada, então somem também para a outra pessoa.</string>
     <string name="MZInfo_sendCommentAfterForward">Ao encaminhar com comentário, o comentário é enviado depois das mensagens encaminhadas, não antes.</string>
     <string name="MZInfo_unreadBadgeOnBackButton">Dentro de um chat, a seta de voltar mostra quantas mensagens não lidas esperam nos seus outros chats.</string>
+    <string name="MZInfo_dontScrollOnSend">Se você subiu no chat e envia uma mensagem, o chat fica onde você está lendo. No fim do chat, ele acompanha as mensagens novas como sempre.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Rolar as mensagens fecha o teclado, para você ver mais do chat.</string>
     <string name="MZInfo_addCommaAfterMention">Ao escolher alguém da lista @, uma vírgula é adicionada depois do nome, para você continuar digitando.</string>
     <string name="MZInfo_inlineMathResult">Digite uma expressão e \"=\" no campo de mensagem para ver o resultado; toque em Espaço para colocá-lo no texto. Também converte moedas com cotações da Coinbase, depois que você permitir nas configurações de resultados inline.</string>
@@ -213,6 +216,7 @@
     <string name="MZInfo_videoMessagesCamera">Qual câmera abre ao gravar uma mensagem de vídeo: frontal, traseira ou Perguntar, em que o MZGram deixa você escolher a cada vez.</string>
     <string name="MZInfo_rememberLastUsedCamera">A próxima mensagem de vídeo começa com a câmera usada da última vez, frontal ou traseira.</string>
     <string name="MZInfo_staticZoom">Ao gravar uma mensagem de vídeo e soltar a tela, o zoom fica onde você deixou em vez de voltar.</string>
+    <string name="MZInfo_saveCameraToGallery">As fotos e os vídeos que você faz com a câmera dentro do MZGram também ficam na galeria do telefone. Desativado, eles ficam só no app. Chats secretos nunca salvam na galeria.</string>
     <string name="MZInfo_zoomSlider">Mostra um controle de zoom sob a câmera enquanto você grava uma mensagem de vídeo.</string>
     <string name="MZInfo_alwaysSendInHD">As fotos são sempre enviadas em HD, a melhor qualidade. Normalmente o app envia uma cópia menor, a menos que você escolha HD.</string>
     <string name="MZInfo_hdrPhotos">Fotos HDR aparecem com brilho total em telas compatíveis. Desative se essas fotos parecerem escuras ou claras demais.</string>
@@ -353,7 +357,6 @@
     <string name="MZInfo_ghostTyping">As pessoas não veem \"digitando…\" ou \"enviando uma foto…\" enquanto você escreve para elas ou envia algo.</string>
     <string name="MZInfo_ghostGoOffline">Cerca de um segundo depois de enviar ou editar uma mensagem, o MZGram avisa o Telegram que você está offline de novo, então você aparece online só por um instante.</string>
     <string name="MZInfo_markReadAfterSend">Com \"Não ler mensagens\" ativado, um chat ainda fica lido para o outro lado assim que você envia uma mensagem, reage ou vota numa enquete ali: responder mostra que você leu de qualquer jeito.</string>
-    <string name="MZInfo_ghostReadMark">O que você lê no modo fantasma fica lido só para você: a outra pessoa continua vendo como não lido. Por padrão, esse chat não tem contador, e um pequeno fantasma ao lado da hora das mensagens e na lista de chats lembra você disso, também depois de reiniciar. Se preferir, esses chats podem simplesmente continuar não lidos. Abra o chat sem o modo fantasma e ele fica lido para todos, e o fantasma some.</string>
     <string name="MZInfo_sendWithoutSound">Toda mensagem que você envia chega sem som de notificação, como se você escolhesse \"Enviar sem som\" toda vez.</string>
     <string name="MZInfo_ghostScheduledSend">Enquanto \"Ocultar status online\" estiver ativado, uma mensagem é enviada como agendada 12 segundos depois, então enviá-la não mostra você online. Funciona também em Mensagens Salvas e chats com bots; só os chats secretos são enviados na hora.</string>
     <string name="MZInfo_ghostShortcuts">Adiciona \"Ativar fantasma\" ao menu superior da lista de chats e ao menu da aba Configurações ao segurá-la: um toque alterna o modo fantasma, segurar abre esta tela. O menu ⋮ do perfil de um chat ganha \"Modo fantasma\" para tornar esse chat uma exceção.</string>

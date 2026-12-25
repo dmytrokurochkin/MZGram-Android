@@ -203,4 +203,5 @@
     <string name="PluginRequiredDownload">Завантажити</string>
     <string name="PluginRequiredUpdate">Оновити</string>
     <string name="PluginRequiredInstalled">Встановлено</string>
+    <string name="PluginsSortByAuthor">За автором</string>
 </resources>

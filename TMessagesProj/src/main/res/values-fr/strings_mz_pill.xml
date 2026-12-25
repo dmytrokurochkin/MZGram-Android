@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Ajouter un taux</string>
     <string name="PillStackRemoveRate">Retirer ce taux de la barre de recherche ?</string>
     <string name="PillStackLastSeen">Mon statut</string>
+    <string name="PillStackResetConfirm">Rétablir les pastilles et leur ordre par défaut ?</string>
 </resources>

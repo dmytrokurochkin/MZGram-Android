@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">إضافة سعر صرف</string>
     <string name="PillStackRemoveRate">إزالة سعر الصرف هذا من شريط البحث؟</string>
     <string name="PillStackLastSeen">حالتي</string>
+    <string name="PillStackResetConfirm">هل تريد استعادة الكبسولات وترتيبها الافتراضي؟</string>
 </resources>

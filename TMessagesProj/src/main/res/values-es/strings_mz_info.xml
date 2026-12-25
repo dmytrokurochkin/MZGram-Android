@@ -39,6 +39,7 @@
     <string name="MZInfo_forceSnow">Caen copos de nieve en la barra superior, el menú lateral y los fondos de chat, en cualquier época del año.</string>
     <string name="MZInfo_centerTitle">El título de la parte superior de la lista de chats queda en el centro en lugar de a la izquierda.</string>
     <string name="MZInfo_senderMiniAvatars">En los grupos de la lista de chats aparece una pequeña foto de quien escribió el último mensaje antes del mensaje.</string>
+    <string name="MZInfo_pinInSelection">Al seleccionar chats con las pestañas de carpetas visibles, el botón de fijar está en la barra superior y no en el menú ⋮, así fijar cuesta un toque menos.</string>
     <string name="MZInfo_titleText">Qué muestra el título sobre la lista de chats: el nombre de la app, tu nombre de usuario, tu nombre o tu propio texto.</string>
     <string name="MZInfo_MZHeaderStyle">Estándar: el título arriba, luego la barra de búsqueda y las pestañas de carpetas. Compacto: el botón de menú, las pestañas de carpetas y el botón de búsqueda comparten una barra superior, así caben más chats en pantalla.</string>
     <string name="MZInfo_MZHeaderStyle_off">Estándar</string>
@@ -46,6 +47,7 @@
     <string name="MZInfo_MZSearchStyle">Cómo se ve la búsqueda sobre la lista de chats: una barra de búsqueda ancha, un botón de lupa en la barra superior o nada (Oculta).</string>
     <string name="MZInfo_MZSearchStyle_off">Barra de búsqueda</string>
     <string name="MZInfo_MZSearchStyle_on">Botón</string>
+    <string name="MZInfo_savedButton">Añade un botón a la barra superior de la lista de chats. Un toque abre enseguida Mensajes guardados.</string>
     <string name="MZInfo_MZShowFolderTabs">Muestra tus carpetas de chats como pestañas arriba de la lista de chats. Si está desactivado, la lista muestra todos los chats y no se ven las carpetas.</string>
     <string name="MZInfo_tabTitleStyle">Qué muestran las pestañas de carpetas: nombres, iconos o ambos. Con solo iconos, el título de arriba muestra el nombre de la carpeta abierta.</string>
     <string name="MZInfo_tabTitleStyle_off">Solo nombres</string>
@@ -99,7 +101,7 @@
     <string name="MZInfo_EnableSaveEditsHistory">Cuando alguien edita un mensaje, MZGram guarda las versiones anteriores. El mensaje recibe una marca ✏️ y «Historial de ediciones» en su menú muestra lo que decía antes.</string>
     <string name="MZInfo_SaveEditedExceptionsMode">En qué chats se guarda el historial de ediciones: en todos menos los que marques, o solo en los que marques. Un chat se marca en el menú ⋮ de su perfil.</string>
     <string name="MZInfo_saveInArchived">También se guardan los mensajes eliminados y editados de los chats archivados. Si está desactivado, los chats archivados se omiten.</string>
-    <string name="MZInfo_MessageSavingSaveMedia">También se guardan las fotos, vídeos y archivos de los mensajes eliminados, así se siguen abriendo. Los medios de una sola visualización se quedan en el chat aunque «Guardar mensajes eliminados» esté desactivado. Toca la fila para elegir en qué tipos de chats.</string>
+    <string name="MZInfo_MessageSavingSaveMedia">También se guardan las fotos, vídeos y archivos de los mensajes eliminados, así se siguen abriendo. Toca la fila para elegir en qué tipos de chats.</string>
     <string name="MZInfo_SaveLocalLastSeen">Cuando alguien oculta su última conexión, MZGram recuerda cuándo escribió o reaccionó por última vez y lo muestra como «última actividad». Se guarda 7 días.</string>
     <string name="MZInfo_MZArcSaveReadDate">Recuerda cuándo se leyeron y escucharon tus mensajes. La hora aparece en el menú del mensaje cuando Telegram no la da.</string>
     <string name="MZInfo_keepPrivateChats">Se guardan los mensajes eliminados y editados en chats privados con personas. Al desactivarlo se dejan de guardar nuevos; lo ya guardado se queda.</string>
@@ -162,6 +164,7 @@
     <string name="MZInfo_deleteChatForBothSides">Al eliminar un chat o mensajes, la casilla «Eliminar también para» ya está marcada, así desaparecen también para la otra persona.</string>
     <string name="MZInfo_sendCommentAfterForward">Al reenviar con un comentario, el comentario se envía después de los mensajes reenviados, no antes.</string>
     <string name="MZInfo_unreadBadgeOnBackButton">Dentro de un chat, la flecha atrás muestra cuántos mensajes no leídos esperan en tus otros chats.</string>
+    <string name="MZInfo_dontScrollOnSend">Si has subido por el chat y envías un mensaje, el chat se queda donde estás leyendo. Si estás abajo del todo, sigue los mensajes nuevos como siempre.</string>
     <string name="MZInfo_hideKeyboardOnScroll">Desplazarte por los mensajes cierra el teclado, así ves más del chat.</string>
     <string name="MZInfo_addCommaAfterMention">Al elegir a alguien de la lista @, se añade una coma tras su nombre para que sigas escribiendo.</string>
     <string name="MZInfo_inlineMathResult">Escribe una expresión y «=» en el campo de mensaje para ver el resultado; pulsa Espacio para ponerlo en el texto. También convierte divisas con tasas de Coinbase, cuando lo permites en los ajustes de resultados en línea.</string>
@@ -213,6 +216,7 @@
     <string name="MZInfo_videoMessagesCamera">Qué cámara se inicia al grabar un mensaje de vídeo: frontal, trasera o Preguntar, donde MZGram te deja elegir cada vez.</string>
     <string name="MZInfo_rememberLastUsedCamera">El siguiente mensaje de vídeo empieza con la cámara que usaste la última vez, frontal o trasera.</string>
     <string name="MZInfo_staticZoom">Al grabar un mensaje de vídeo y soltar la pantalla, el zoom se queda donde lo dejaste en lugar de volver.</string>
+    <string name="MZInfo_saveCameraToGallery">Las fotos y los vídeos que haces con la cámara dentro de MZGram se guardan también en la galería del teléfono. Si está desactivado, se quedan solo en la aplicación. Los chats secretos nunca guardan en la galería.</string>
     <string name="MZInfo_zoomSlider">Muestra un control de zoom bajo la cámara mientras grabas un mensaje de vídeo.</string>
     <string name="MZInfo_alwaysSendInHD">Las fotos se envían siempre en HD, la mejor calidad. Normalmente la app envía una copia más pequeña si no eliges HD.</string>
     <string name="MZInfo_hdrPhotos">Las fotos HDR se muestran con brillo completo en pantallas que lo admiten. Desactívalo si esas fotos se ven demasiado oscuras o demasiado brillantes.</string>
@@ -353,7 +357,6 @@
     <string name="MZInfo_ghostTyping">La gente no ve «escribiendo…» ni «enviando una foto…» mientras les escribes o subes algo.</string>
     <string name="MZInfo_ghostGoOffline">Un segundo después de enviar o editar un mensaje, MZGram le dice a Telegram que vuelves a estar desconectado, así que apareces en línea solo un momento.</string>
     <string name="MZInfo_markReadAfterSend">Con «No marcar mensajes como leídos» activado, un chat igualmente queda leído para la otra parte en cuanto envías un mensaje, reaccionas o votas en una encuesta allí: responder muestra que lo leíste.</string>
-    <string name="MZInfo_ghostReadMark">Lo que lees en modo fantasma solo está leído para ti: la otra persona sigue viéndolo sin leer. Por defecto, ese chat no tiene contador y un pequeño fantasma junto a la hora de los mensajes y en la lista de chats te lo recuerda, también tras reiniciar. Si lo prefieres, esos chats pueden quedarse simplemente como no leídos. Abre el chat sin el modo fantasma y quedará leído para todos, y el fantasma desaparecerá.</string>
     <string name="MZInfo_sendWithoutSound">Cada mensaje que envías llega sin sonido de notificación, como si eligieras «Enviar sin sonido» cada vez.</string>
     <string name="MZInfo_ghostScheduledSend">Mientras “No enviar «en línea»” está activado, un mensaje se envía como programado 12 segundos después, así enviarlo no te muestra en línea. Funciona también en Mensajes guardados y en chats con bots; solo los chats secretos se envían al momento.</string>
     <string name="MZInfo_ghostShortcuts">Añade «Activar modo fantasma» al menú superior de la lista de chats y al menú de la pestaña Ajustes al mantenerla pulsada: un toque cambia el modo fantasma y mantener pulsado abre esta pantalla. El menú ⋮ del perfil de un chat recibe «Modo fantasma» para hacer de ese chat una excepción.</string>

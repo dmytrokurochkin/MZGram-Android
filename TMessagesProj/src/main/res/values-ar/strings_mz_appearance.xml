@@ -137,4 +137,9 @@
     <string name="MZAppearancePowerSaverSettings">توفير الطاقة</string>
     <string name="MZAppearanceIosDesign">تصميم iOS</string>
     <string name="MZAppearanceMd3QrScanner">رمز QR والماسح</string>
+    <string name="MZAppearanceSavedButton">زر الرسائل المحفوظة</string>
+    <string name="MZAppearanceSavedButtonInfo">بجانب البحث في رأس قائمة المحادثات</string>
+    <string name="MZAppearancePinInSelection">التثبيت في شريط التحديد</string>
+    <string name="MZAppearancePinInSelectionInfo">زر في الأعلى بدلًا من عنصر في قائمة ⋮</string>
+    <string name="MZNavigationDrawerHeader">القائمة الجانبية</string>
 </resources>

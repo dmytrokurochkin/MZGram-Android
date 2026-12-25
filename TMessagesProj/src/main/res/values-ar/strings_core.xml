@@ -245,4 +245,5 @@
     <string name="useCustomEmoji">استخدام رموز تعبيرية مخصصة</string>
     <string name="useCustomEmojiInvalid">ليست حزمة رموز تعبيرية صالحة.</string>
     <string name="useOSMDroidMap">استخدام خريطة OSMDroid</string>
+    <string name="SaveCameraToGallery">حفظ لقطات الكاميرا في المعرض</string>
 </resources>

@@ -54,4 +54,6 @@
     <string name="MZProfileJoinedChannel">**%1$s** kanalına %2$s tarihinde abone oldunuz</string>
     <string name="MZProfileChatCreated">**%1$s** %2$s tarihinde oluşturuldu</string>
     <string name="MZProfileJoinDateUnknown">Katılma tarihi mevcut değil</string>
+    <string name="MZBotWebViewInitFailed">WebView başlatılamadı. Uygulamayı yeniden başlatın.\n\n%1$s\n%2$s</string>
+    <string name="EditAndForward">Düzenle ve ilet</string>
 </resources>

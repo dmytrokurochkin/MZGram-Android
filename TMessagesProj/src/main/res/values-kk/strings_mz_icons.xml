@@ -45,4 +45,10 @@
     <string name="IconPackIconCount_few">%1$d белгіше</string>
     <string name="IconPackIconCount_many">%1$d белгіше</string>
     <string name="IconPackIconCount_other">%1$d белгіше</string>
+    <string name="IconPacksBuiltInHeader">Кіріктірілген жинақтар</string>
+    <string name="IconPacksBaseCredits">Лицензиялар: Solar Icon Set (CC BY 4.0) және Remix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">Барлық белгішелер</string>
+    <string name="IconPickerReplacedIcons">Ауыстырылған белгішелер</string>
+    <string name="IconPickerNotReplacedIcons">Ауыстырылмаған белгішелер</string>
+    <string name="IconPickerSaveAndExit">Сақтап, шығу</string>
 </resources>

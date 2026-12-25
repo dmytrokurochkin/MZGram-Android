@@ -137,4 +137,9 @@
     <string name="MZAppearanceIosDesign">Design iOS</string>
     <string name="MZAppearanceMd3QrScanner">Code QR et scanner</string>
     <string name="MonetStyleTelemone">Telemone</string>
+    <string name="MZAppearanceSavedButton">Bouton Messages enregistrés</string>
+    <string name="MZAppearanceSavedButtonInfo">À côté de la recherche, en haut de la liste des chats</string>
+    <string name="MZAppearancePinInSelection">Épingler dans la barre de sélection</string>
+    <string name="MZAppearancePinInSelectionInfo">Un bouton en haut au lieu d’une entrée du menu ⋮</string>
+    <string name="MZNavigationDrawerHeader">Menu latéral</string>
 </resources>

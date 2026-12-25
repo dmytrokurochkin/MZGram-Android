@@ -40,4 +40,11 @@
     <string name="FeedCategoryUnsavedChanges">Вы змянілі гэту катэгорыю. Захаваць змены?</string>
     <string name="FeedHiddenFromAll">Схаваныя з «Усіх»</string>
     <string name="FeedAllChannelsExcludedInfo">Схаваныя каналы ўсё адно з\'яўляюцца ў сваіх катэгорыях.</string>
+    <string name="FeedSource">Крыніца стужкі</string>
+    <string name="FeedSourceAuto">Аўтаматычна</string>
+    <string name="FeedSourceLocal">Мае каналы</string>
+    <string name="FeedSourceTelegram">Навіны Telegram</string>
+    <string name="FeedSwitchToTelegramNews">Перайсці на навіны Telegram</string>
+    <string name="FeedSwitchToLocal">Перайсці на мае каналы</string>
+    <string name="FeedNewsSettings">Налады навін Telegram</string>
 </resources>

@@ -40,4 +40,11 @@
     <string name="FeedCategoryUnsavedChanges">لقد عدّلت هذه الفئة. هل تريد حفظ التغييرات؟</string>
     <string name="FeedHiddenFromAll">مخفية من الكل</string>
     <string name="FeedAllChannelsExcludedInfo">تظل القنوات المخفية ظاهرة في فئاتها.</string>
+    <string name="FeedSource">مصدر الموجز</string>
+    <string name="FeedSourceAuto">تلقائي</string>
+    <string name="FeedSourceLocal">قنواتي</string>
+    <string name="FeedSourceTelegram">أخبار تيليجرام</string>
+    <string name="FeedSwitchToTelegramNews">التبديل إلى أخبار تيليجرام</string>
+    <string name="FeedSwitchToLocal">التبديل إلى قنواتي</string>
+    <string name="FeedNewsSettings">إعدادات أخبار تيليجرام</string>
 </resources>

@@ -354,4 +354,13 @@
     <string name="GhostReadMarkGhostInfo">Mały duch przy godzinie i na liście czatów</string>
     <string name="GhostReadMarkUnreadInfo">Licznik zostaje, jakby czat nie był otwierany</string>
     <string name="GhostReadMarkNotice">Jak wygląda dla ciebie czat przeczytany w trybie ducha. Dotyczy wiadomości czytanych od teraz.</string>
+    <string name="RegexFiltersExclusions">Wyjątki</string>
+    <string name="RegexFiltersExclusionsAdd">Dodaj czat</string>
+    <string name="RegexFiltersExclusionsEmpty">Brak wyjątków</string>
+    <string name="RegexFiltersExclusionsInfo">W tych czatach filtry i shadow bany nie działają. Dotknij czatu, aby go usunąć.</string>
+    <string name="RegexFiltersExclusionsRemove">Usuń z wyjątków</string>
+    <string name="RegexFiltersExclusionsRemoveText">W **%1$s** znów będą działać filtry.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">Nieznany czat</string>
+    <string name="RegexFiltersExclusionsSecretChat">Tajny czat</string>
+    <string name="RegexFiltersExclusionsPopupInfo">W czatach wyjątkach filtry wiadomości i shadow bany nie działają.</string>
 </resources>

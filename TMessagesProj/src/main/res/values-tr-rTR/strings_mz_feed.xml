@@ -40,4 +40,11 @@
     <string name="FeedCategoryUnsavedChanges">Bu kategoriyi düzenlediniz. Değişiklikler kaydedilsin mi?</string>
     <string name="FeedHiddenFromAll">Tümü\'nden gizli</string>
     <string name="FeedAllChannelsExcludedInfo">Gizli kanallar kendi kategorilerinde yine görünür.</string>
+    <string name="FeedSource">Akış kaynağı</string>
+    <string name="FeedSourceAuto">Otomatik</string>
+    <string name="FeedSourceLocal">Kanallarım</string>
+    <string name="FeedSourceTelegram">Telegram Haberleri</string>
+    <string name="FeedSwitchToTelegramNews">Telegram Haberleri’ne geç</string>
+    <string name="FeedSwitchToLocal">Kanallarıma geç</string>
+    <string name="FeedNewsSettings">Telegram Haberleri ayarları</string>
 </resources>

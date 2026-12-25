@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Дадаць курс</string>
     <string name="PillStackRemoveRate">Прыбраць гэты курс з радка пошуку?</string>
     <string name="PillStackLastSeen">Мой статус</string>
+    <string name="PillStackResetConfirm">Вярнуць звычайныя плашкі і іх парадак?</string>
 </resources>

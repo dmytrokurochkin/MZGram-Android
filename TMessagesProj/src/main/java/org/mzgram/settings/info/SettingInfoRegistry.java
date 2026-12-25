@@ -42,9 +42,11 @@ final class SettingInfoRegistry {
         m.put("forceSnow", new SettingInfo(R.string.MZInfo_forceSnow, "list|hdr(+snow)|search|row|row|row"));
         m.put("centerTitle", new SettingInfo(R.string.MZInfo_centerTitle, "list|hdr(+c)|search|row|row|row"));
         m.put("senderMiniAvatars", new SettingInfo(R.string.MZInfo_senderMiniAvatars, "list|hdr|search|row(+mini)|row(+mini)|row|row"));
+        m.put("pinInSelection", new SettingInfo(R.string.MZInfo_pinInSelection, "list|hdr(back,more,delete,+pin,mute)|tabs|row(rad=5)|row(rad=5)|row(rad=5)"));
         m.put("titleText", new SettingInfo(R.string.MZInfo_titleText, "list|hdr(*t=MZGram)|search|row|row|row"));
         m.put("MZHeaderStyle", new SettingInfo(R.string.MZInfo_MZHeaderStyle, "list|hdr(+compact)|-search|-tabs|row|row|row", R.string.MZInfo_MZHeaderStyle_off, R.string.MZInfo_MZHeaderStyle_on));
         m.put("MZSearchStyle", new SettingInfo(R.string.MZInfo_MZSearchStyle, "list|hdr(+search)|-search|tabs|row|row|row", R.string.MZInfo_MZSearchStyle_off, R.string.MZInfo_MZSearchStyle_on));
+        m.put("savedButton", new SettingInfo(R.string.MZInfo_savedButton, "list|hdr(search,+saved)|row|row|row|row"));
         m.put("MZShowFolderTabs", new SettingInfo(R.string.MZInfo_MZShowFolderTabs, "list|hdr|search|+tabs|row|row|row"));
         put(m, new SettingInfo(R.string.MZInfo_tabTitleStyle, "list|hdr|search|tabs(-ic,+ic)|row|row|row", R.string.MZInfo_tabTitleStyle_off, R.string.MZInfo_tabTitleStyle_on), "tabTitleStyle", "TabTitleType");
         m.put("startupFolder", new SettingInfo(R.string.MZInfo_startupFolder, "list|hdr|search|tabs|row|row|row"));
@@ -149,6 +151,7 @@ final class SettingInfoRegistry {
         put(m, new SettingInfo(R.string.MZInfo_deleteChatForBothSides, "cap|cap(i=delete)"), "deleteChatForBothSides", "DeleteChatForBothSides");
         put(m, new SettingInfo(R.string.MZInfo_sendCommentAfterForward, "chat|hdr|in(l=1,t)|-out(l=1,t,k)|out(fw,l=2,t,k)|+out(l=1,t,k)"), "sendCommentAfterForward", "SendCommentAfterForward");
         m.put("unreadBadgeOnBackButton", new SettingInfo(R.string.MZInfo_unreadBadgeOnBackButton, "chat|hdr(+bk)|in(l=2,t)|out(l=1,t,k)"));
+        put(m, new SettingInfo(R.string.MZInfo_dontScrollOnSend, "chat|hdr|in(l=2,t)|out(l=1,t,k)|in(l=1,t)|down|inp(emo,txt,send)"), "dontScrollOnSend", "DontScrollOnSend");
         put(m, new SettingInfo(R.string.MZInfo_hideKeyboardOnScroll, "chat|hdr|in(l=2,t)|out(l=1,t,k)|in(l=1,t)|inp(emo,txt,att,mic)"), "hideKeyboardOnScroll", "HideKeyboardOnChatScroll");
         m.put("addCommaAfterMention", new SettingInfo(R.string.MZInfo_addCommaAfterMention, "chat|hdr|in(nm,l=1,t)|inp(emo,txt,att,send)"));
         m.put("inlineMathResult", new SettingInfo(R.string.MZInfo_inlineMathResult, "chat|hdr|in(l=1,t)|svc(+t=2+2*3 = 8)|inp(emo,txt,att,send)"));
@@ -196,6 +199,7 @@ final class SettingInfoRegistry {
         put(m, new SettingInfo(R.string.MZInfo_videoMessagesCamera, "chat|hdr|in(l=1,t)|round(out,s=70)"), "videoMessagesCamera", "CameraInVideoMessages");
         m.put("rememberLastUsedCamera", new SettingInfo(R.string.MZInfo_rememberLastUsedCamera, "chat|hdr|in(l=1,t)|round(out,s=70)"));
         m.put("staticZoom", new SettingInfo(R.string.MZInfo_staticZoom, "chat|hdr|in(l=1,t)|round(out,s=70)"));
+        put(m, new SettingInfo(R.string.MZInfo_saveCameraToGallery, "cap|cap(i=camera)"), "saveCameraToGallery", "SaveCameraToGallery");
         m.put("zoomSlider", new SettingInfo(R.string.MZInfo_zoomSlider, "chat|hdr|in(l=1,t)|round(out,s=70)"));
         m.put("alwaysSendInHD", new SettingInfo(R.string.MZInfo_alwaysSendInHD, "chat|hdr|in(l=1,t)|out(img,l=0,t,k)"));
         m.put("hdrPhotos", new SettingInfo(R.string.MZInfo_hdrPhotos, "chat|hdr|in(img,l=0,t)|out(l=1,t,k)"));
@@ -332,7 +336,6 @@ final class SettingInfoRegistry {
         put(m, new SettingInfo(R.string.MZInfo_ghostTyping, "cap|cap(i=kbd,+x)"), "ghostTyping", "DontSendUploadProgress");
         put(m, new SettingInfo(R.string.MZInfo_ghostGoOffline, "cap|cap(i=send)"), "ghostGoOffline", "SendOfflinePacketAfterOnline");
         put(m, new SettingInfo(R.string.MZInfo_markReadAfterSend, "cap|cap(i=markread)"), "markReadAfterSend", "MarkReadAfterSend");
-        put(m, new SettingInfo(R.string.MZInfo_ghostReadMark, "cap|cap(i=ghost)"), "ghostReadMark", "GhostReadMark");
         put(m, new SettingInfo(R.string.MZInfo_sendWithoutSound, "cap|cap(i=mute)"), "sendWithoutSound", "SilentMessageByDefault");
         put(m, new SettingInfo(R.string.MZInfo_ghostScheduledSend, "cap|cap(i=sched)"), "ghostScheduledSend", "GhostScheduledSend");
         put(m, new SettingInfo(R.string.MZInfo_ghostShortcuts, "cap|cap(i=ghost)"), "ghostShortcuts", "GhostModeInDrawer");

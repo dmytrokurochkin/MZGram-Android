@@ -45,4 +45,10 @@
     <string name="IconPackIconCount_few">%1$d ícones</string>
     <string name="IconPackIconCount_many">%1$d ícones</string>
     <string name="IconPackIconCount_other">%1$d ícones</string>
+    <string name="IconPacksBuiltInHeader">Pacotes incluídos</string>
+    <string name="IconPacksBaseCredits">Licenças: Solar Icon Set (CC BY 4.0) e Remix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">Todos os ícones</string>
+    <string name="IconPickerReplacedIcons">Ícones substituídos</string>
+    <string name="IconPickerNotReplacedIcons">Ícones não substituídos</string>
+    <string name="IconPickerSaveAndExit">Salvar e sair</string>
 </resources>

@@ -22,4 +22,6 @@
     <string name="SystemSttServiceDefault">Жүйелік әдепкі</string>
     <string name="SystemSttServiceNone">Тану қызметі табылмады</string>
     <string name="SystemSttRequiresAndroid13">Аудиофайлды жүйелік тану үшін Android 13 немесе жаңарағы қажет</string>
+    <string name="VoskDownloaded">Жүктелгендер</string>
+    <string name="VoskAvailable">Қолжетімді</string>
 </resources>

@@ -45,4 +45,10 @@
     <string name="IconPackNameCannotBeEmpty">لا يمكن أن يكون اسم الحزمة فارغًا.</string>
     <string name="IconPackRename">إعادة التسمية</string>
     <string name="IconPackIconsCount">%1$d أيقونة</string>
+    <string name="IconPacksBuiltInHeader">الحزم المدمجة</string>
+    <string name="IconPacksBaseCredits">التراخيص: Solar Icon Set (CC BY 4.0) وRemix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">كل الأيقونات</string>
+    <string name="IconPickerReplacedIcons">الأيقونات المستبدلة</string>
+    <string name="IconPickerNotReplacedIcons">الأيقونات غير المستبدلة</string>
+    <string name="IconPickerSaveAndExit">حفظ وخروج</string>
 </resources>

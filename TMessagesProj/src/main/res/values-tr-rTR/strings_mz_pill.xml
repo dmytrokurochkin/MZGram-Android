@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Kur ekle</string>
     <string name="PillStackRemoveRate">Bu kur arama çubuğundan kaldırılsın mı?</string>
     <string name="PillStackLastSeen">Durumum</string>
+    <string name="PillStackResetConfirm">Haplar ve sıraları varsayılana döndürülsün mü?</string>
 </resources>

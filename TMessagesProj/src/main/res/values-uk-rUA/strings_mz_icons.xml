@@ -45,4 +45,10 @@
     <string name="IconPackNameCannotBeEmpty">Назва набору не може бути порожньою.</string>
     <string name="IconPackRename">Перейменувати</string>
     <string name="IconPackIconsCount">Іконок: %1$d</string>
+    <string name="IconPacksBuiltInHeader">Вбудовані набори</string>
+    <string name="IconPacksBaseCredits">Ліцензії: Solar Icon Set (CC BY 4.0) і Remix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">Усі іконки</string>
+    <string name="IconPickerReplacedIcons">Замінені іконки</string>
+    <string name="IconPickerNotReplacedIcons">Не замінені іконки</string>
+    <string name="IconPickerSaveAndExit">Зберегти й вийти</string>
 </resources>

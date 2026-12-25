@@ -160,4 +160,19 @@
     <string name="MZAppearanceFoldersInfo">Icons are synchronized with your account.</string>
     <string name="MZAppearanceBlurInfo">Blur effects will be applied to all themes, overriding their default settings.</string>
     <string name="MZAppearanceCustomThemesInfo">Each chat will display the theme that was specifically chosen for it.</string>
+    <!-- The look window -->
+    <string name="MZLookRow">Overall Look</string>
+    <string name="MZLookRowInfo">Full Material Design or standard Telegram</string>
+    <string name="MZLookTitle">Choose the Look</string>
+    <string name="MZLookTextOffered">You can change it any time in MZGram Preferences &gt; Appearance.</string>
+    <string name="MZLookText">Sets all look settings at once. Colors, icons and fonts stay as they are.</string>
+    <string name="MZLookFull">Full Material Design</string>
+    <string name="MZLookFullInfo">Solid panels, compact chat list, side menu and Material player</string>
+    <string name="MZLookStandard">Standard Telegram Design</string>
+    <string name="MZLookStandardInfo">Floating glass panels, search field and folders above the chats</string>
+    <string name="MZLookNever">Don\'t show again after updates</string>
+    <string name="MZLookApply">Apply</string>
+    <string name="MZLookApplyRestart">Apply and Restart</string>
+    <string name="MZLookKeep">Keep as It Is</string>
+    <string name="MZLookWait">available in %1$d s</string>
 </resources>

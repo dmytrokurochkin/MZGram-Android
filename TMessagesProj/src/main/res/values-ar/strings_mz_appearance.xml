@@ -140,4 +140,19 @@
     <string name="MZAppearancePinInSelection">التثبيت في شريط التحديد</string>
     <string name="MZAppearancePinInSelectionInfo">زر في الأعلى بدلًا من عنصر في قائمة ⋮</string>
     <string name="MZNavigationDrawerHeader">القائمة الجانبية</string>
+    <!-- The look window -->
+    <string name="MZLookRow">المظهر العام</string>
+    <string name="MZLookRowInfo">Material Design كامل أو تيليجرام القياسي</string>
+    <string name="MZLookTitle">اختر المظهر</string>
+    <string name="MZLookTextOffered">يمكنك تغييره في أي وقت من تفضيلات MZGram &gt; المظهر.</string>
+    <string name="MZLookText">يغيّر كل إعدادات المظهر دفعة واحدة. تبقى الألوان والأيقونات والخطوط كما هي.</string>
+    <string name="MZLookFull">Material Design كامل</string>
+    <string name="MZLookFullInfo">لوحات صلبة وقائمة محادثات مضغوطة وقائمة جانبية ومشغل Material</string>
+    <string name="MZLookStandard">تصميم تيليجرام القياسي</string>
+    <string name="MZLookStandardInfo">لوحات زجاجية عائمة وحقل بحث ومجلدات فوق المحادثات</string>
+    <string name="MZLookNever">لا تُظهر هذا بعد التحديثات</string>
+    <string name="MZLookApply">تطبيق</string>
+    <string name="MZLookApplyRestart">تطبيق وإعادة التشغيل</string>
+    <string name="MZLookKeep">إبقاؤه كما هو</string>
+    <string name="MZLookWait">متاح بعد %1$d ث</string>
 </resources>

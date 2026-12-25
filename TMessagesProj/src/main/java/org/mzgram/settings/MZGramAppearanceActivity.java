@@ -37,6 +37,8 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.MainTabsLayout;
 
+import org.mzgram.appearance.MaterialChoiceActivity;
+import org.mzgram.appearance.MaterialPreset;
 import org.mzgram.appearance.AppearanceConfig;
 import org.mzgram.appearance.AvatarCornersPreviewCell;
 import org.mzgram.appearance.AvatarCornersSeekBar;
@@ -150,6 +152,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
     // Links
     private int linksHeaderRow;
     private int appNavigationRow;
+    private int lookChoiceRow;
     private int iconPacksRow;
     private int emojiSetsRow;
     private int pillStackRow;
@@ -211,6 +214,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         foldersDividerRow = addRow();
 
         linksHeaderRow = addRow("linksHeader");
+        lookChoiceRow = addRow("lookChoice");
         appNavigationRow = addRow("appNavigation");
         iconPacksRow = addRow("iconPacks");
         emojiSetsRow = addRow("emojiSets", "EmojiSets");
@@ -697,7 +701,10 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
 
     @Override
     protected void onItemClick(View view, int position, float x, float y) {
-        if (position == iconPacksRow) {
+        if (position == lookChoiceRow) {
+            presentFragment(new MaterialChoiceActivity(false));
+            return;
+        } else if (position == iconPacksRow) {
             presentFragment(new IconPacksActivity());
             return;
         } else if (position == pillStackRow) {
@@ -1265,7 +1272,10 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                     // MZGram: the links are the same Material list item as the section rows
                     // (icon, title, one-line summary, 64 dp, text at 72 dp).
                     TextCell cell = (TextCell) holder.itemView;
-                    if (position == appNavigationRow) {
+                    if (position == lookChoiceRow) {
+                        cell.setTextAndIcon(getString(R.string.MZLookRow), R.drawable.msg_customize, true);
+                        cell.setSubtitle(getString(R.string.MZLookRowInfo));
+                    } else if (position == appNavigationRow) {
                         cell.setTextAndIcon(getString(R.string.MZAppearanceNavigation), R.drawable.msg_newphone, true);
                         cell.setSubtitle(getString(R.string.MZAppearanceNavigationSub));
                     } else if (position == iconPacksRow) {
@@ -1350,7 +1360,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                 return TYPE_INFO_PRIVACY;
             } else if (position == fabShapeRow) {
                 return TYPE_FAB_SHAPE;
-            } else if (position == appNavigationRow || position == iconPacksRow
+            } else if (position == lookChoiceRow || position == appNavigationRow || position == iconPacksRow
                     || position == emojiSetsRow || position == pillStackRow || position == playerStyleRow || position == hidingRow) {
                 return TYPE_TEXT;
             } else if (position == md3GroupRow || position == iosGroupRow) {
@@ -1375,7 +1385,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         }
     }
 
-    private static final int MD3_STYLE_COUNT = 13;
+    private static final int MD3_STYLE_COUNT = MaterialPreset.SWITCH_COUNT;
     private static final int STYLE_MD3 = 2;
 
     private static final int SWITCH_STYLE_M3 = org.telegram.ui.Components.Switch.SWITCH_STYLE_M3;
@@ -1389,21 +1399,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
     }
 
     private int md3SelectedCount() {
-        int n = 0;
-        if (AppearanceConfig.newLoadingStyle.Bool()) n++;
-        if (isMd3(ExtConfig.INSTANCE.getSliderStyle().Int())) n++;
-        if (isMd3Switch(ExtConfig.INSTANCE.getSwitchStyle().Int())) n++;
-        if (AppearanceConfig.newChatHeaderStyle.Bool()) n++;
-        if (md3NavBarShown()) n++;
-        if (AppearanceConfig.m3ListItems.Bool()) n++;
-        if (AppearanceConfig.md3Player.Bool()) n++;
-        if (AppearanceConfig.md3MiniPlayer.Bool()) n++;
-        if (AppearanceConfig.materialSurfaces.Bool()) n++;
-        if (AppearanceConfig.materialDialogs.Bool()) n++;
-        if (AppearanceConfig.materialBars.Bool()) n++;
-        if (AppearanceConfig.materialInput.Bool()) n++;
-        if (AppearanceConfig.md3QrScanner.Bool()) n++;
-        return n;
+        return MaterialPreset.selectedCount();
     }
 
     private void onM3ListItemsChanged() {
@@ -1427,7 +1423,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
      * floating bar, as before.
      */
     private static boolean md3NavBarShown() {
-        return AppearanceConfig.newNavigationBarStyle.Bool() && !MainTabsLayout.isBottomNavigationFloating();
+        return MaterialPreset.navBarShown();
     }
 
     private static void leaveFloatingBottomNavigation() {
@@ -1459,25 +1455,8 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
 
     private void toggleAllMd3Styles() {
         boolean enable = md3SelectedCount() == 0;
-        AppearanceConfig.newLoadingStyle.setConfigBool(enable);
-        AppearanceConfig.newChatHeaderStyle.setConfigBool(enable);
-        AppearanceConfig.newNavigationBarStyle.setConfigBool(enable);
-        AppearanceConfig.m3ListItems.setConfigBool(enable);
-        AppearanceConfig.md3Player.setConfigBool(enable);
-        AppearanceConfig.md3MiniPlayer.setConfigBool(enable);
-        AppearanceConfig.materialSurfaces.setConfigBool(enable);
-        AppearanceConfig.materialDialogs.setConfigBool(enable);
-        AppearanceConfig.materialBars.setConfigBool(enable);
-        AppearanceConfig.materialInput.setConfigBool(enable);
-        AppearanceConfig.md3QrScanner.setConfigBool(enable);
+        MaterialPreset.setAll(enable);
         onM3ListItemsChanged();
-        if (enable) {
-            AppearanceConfig.iosNavigationBarStyle.setConfigBool(false);
-            AppearanceConfig.iosChatHeader.setConfigBool(false);
-            leaveFloatingBottomNavigation();
-        }
-        ExtConfig.INSTANCE.getSliderStyle().setConfigInt(enable ? STYLE_MD3 : 0);
-        ExtConfig.INSTANCE.getSwitchStyle().setConfigInt(enable ? SWITCH_STYLE_M3 : 0);
         if (avatarCornersPreviewCell != null) {
             avatarCornersPreviewCell.invalidate();
         }

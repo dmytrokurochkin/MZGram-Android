@@ -141,4 +141,19 @@
     <string name="MZAppearancePinInSelection">Fijar en la barra de selección</string>
     <string name="MZAppearancePinInSelectionInfo">Un botón arriba en vez de una opción del menú ⋮</string>
     <string name="MZNavigationDrawerHeader">Menú lateral</string>
+    <!-- The look window -->
+    <string name="MZLookRow">Aspecto general</string>
+    <string name="MZLookRowInfo">Material Design completo o Telegram estándar</string>
+    <string name="MZLookTitle">Elige el aspecto</string>
+    <string name="MZLookTextOffered">Puedes cambiarlo cuando quieras en Ajustes de MZGram &gt; Apariencia.</string>
+    <string name="MZLookText">Cambia todos los ajustes de aspecto a la vez. Los colores, iconos y fuentes no cambian.</string>
+    <string name="MZLookFull">Material Design completo</string>
+    <string name="MZLookFullInfo">Paneles sólidos, lista de chats compacta, menú lateral y reproductor Material</string>
+    <string name="MZLookStandard">Diseño estándar de Telegram</string>
+    <string name="MZLookStandardInfo">Paneles de cristal flotantes, campo de búsqueda y carpetas sobre los chats</string>
+    <string name="MZLookNever">No volver a mostrar tras actualizar</string>
+    <string name="MZLookApply">Aplicar</string>
+    <string name="MZLookApplyRestart">Aplicar y reiniciar</string>
+    <string name="MZLookKeep">Dejar como está</string>
+    <string name="MZLookWait">disponible en %1$d s</string>
 </resources>

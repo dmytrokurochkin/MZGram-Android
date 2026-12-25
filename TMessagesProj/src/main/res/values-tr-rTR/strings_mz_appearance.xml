@@ -140,4 +140,19 @@
     <string name="MZAppearancePinInSelection">Seçim çubuğunda sabitleme</string>
     <string name="MZAppearancePinInSelectionInfo">⋮ menüsündeki öğe yerine üstte bir düğme</string>
     <string name="MZNavigationDrawerHeader">Yan menü</string>
+    <!-- The look window -->
+    <string name="MZLookRow">Genel görünüm</string>
+    <string name="MZLookRowInfo">Tam Material Design veya standart Telegram</string>
+    <string name="MZLookTitle">Görünümü seçin</string>
+    <string name="MZLookTextOffered">İstediğiniz zaman değiştirebilirsiniz: MZGram tercihleri &gt; Görünüm.</string>
+    <string name="MZLookText">Tüm görünüm ayarlarını birden değiştirir. Renkler, simgeler ve yazı tipleri aynı kalır.</string>
+    <string name="MZLookFull">Tam Material Design</string>
+    <string name="MZLookFullInfo">Düz paneller, sıkışık sohbet listesi, yan menü ve Material oynatıcı</string>
+    <string name="MZLookStandard">Standart Telegram tasarımı</string>
+    <string name="MZLookStandardInfo">Yüzen cam paneller, arama alanı ve sohbetlerin üstünde klasörler</string>
+    <string name="MZLookNever">Güncellemelerden sonra gösterme</string>
+    <string name="MZLookApply">Uygula</string>
+    <string name="MZLookApplyRestart">Uygula ve yeniden başlat</string>
+    <string name="MZLookKeep">Olduğu gibi bırak</string>
+    <string name="MZLookWait">%1$d sn sonra kullanılabilir</string>
 </resources>

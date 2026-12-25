@@ -52,6 +52,7 @@ final class SettingInfoRegistry {
         m.put("startupFolder", new SettingInfo(R.string.MZInfo_startupFolder, "list|hdr|search|tabs|row|row|row"));
         put(m, new SettingInfo(R.string.MZInfo_tabCounter, "list|hdr|search|tabs(+cnt)|row|row|row"), "tabCounter", "IgnoreUnreadCount");
         m.put("appNavigation", new SettingInfo(R.string.MZInfo_appNavigation, "drawer|drawer(settings,saved,contacts,calls)"));
+        m.put("lookChoice", new SettingInfo(R.string.MZInfo_lookChoice, "list|hdr|search|tabs|row|row|row|nav(*ios=1,+ios=0)"));
         m.put("iconPacks", new SettingInfo(R.string.MZInfo_iconPacks, "cap|cap(i=palette)"));
         put(m, new SettingInfo(R.string.MZInfo_emojiSets, "cap|cap(i=emo)"), "emojiSets", "EmojiSets");
         m.put("pillStack", new SettingInfo(R.string.MZInfo_pillStack, "list|hdr|search|tabs|row|row"));

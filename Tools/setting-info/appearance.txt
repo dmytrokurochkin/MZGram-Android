@@ -273,6 +273,21 @@ be: Адкрывае налады пераходаў у праграме: ніж
 kk: Қолданбада жылжу баптауларын ашады: төменгі панель, элементтерімен бірге бүйір мәзір және артқа қайту анимациясы.
 ar: يفتح إعدادات التنقل في التطبيق: الشريط السفلي، والقائمة الجانبية بعناصرها، وحركة الرجوع.
 
+## lookChoice
+scene: list|hdr|search|tabs|row|row|row|nav(*ios=1,+ios=0)
+en: Opens a window with a live picture of two ready looks: full Material Design and the standard Telegram design. One tap sets all look switches, the chat list header and the side menu.
+uk: Відкриває вікно з живою картинкою двох готових виглядів: повний Material Design і стандартний дизайн Telegram. Один дотик змінює всі перемикачі вигляду, шапку списку чатів і бічну панель.
+es: Abre una ventana con una imagen animada de dos aspectos listos: Material Design completo y el diseño estándar de Telegram. Un toque ajusta todos los interruptores de aspecto, la cabecera de la lista de chats y el menú lateral.
+de: Öffnet ein Fenster mit einem lebendigen Bild zweier fertiger Designs: volles Material Design und das Standarddesign von Telegram. Ein Tippen stellt alle Schalter für das Aussehen, die Kopfzeile der Chatliste und die Seitenleiste ein.
+fr: Ouvre une fenêtre avec une image animée de deux styles prêts : Material Design complet et le style standard de Telegram. Un appui règle tous les interrupteurs d’apparence, l’en-tête de la liste des chats et le menu latéral.
+pt: Abre uma janela com uma imagem animada de dois visuais prontos: Material Design completo e o design padrão do Telegram. Um toque ajusta todas as chaves de visual, o cabeçalho da lista de chats e o menu lateral.
+pl: Otwiera okno z ruchomym obrazem dwóch gotowych wyglądów: pełny Material Design i standardowy wygląd Telegrama. Jedno dotknięcie ustawia wszystkie przełączniki wyglądu, nagłówek listy czatów i menu boczne.
+tr: İki hazır görünümün canlı resmini gösteren bir pencere açar: tam Material Design ve standart Telegram tasarımı. Tek dokunuş tüm görünüm anahtarlarını, sohbet listesi başlığını ve yan menüyü ayarlar.
+ru: Открывает окно с живой картинкой двух готовых видов: полный Material Design и стандартный дизайн Telegram. Одно касание меняет все переключатели вида, шапку списка чатов и боковое меню.
+be: Адкрывае акно з жывой карцінкай двух гатовых выглядаў: поўны Material Design і стандартны дызайн Telegram. Адзін дотык мяняе ўсе пераключальнікі выгляду, шапку спіса чатаў і бакавую панэль.
+kk: Екі дайын көріністің қозғалмалы суреті бар терезені ашады: толық Material Design және стандартты Telegram дизайны. Бір түрту көріністің барлық қосқышын, чаттар тізімінің тақырыбын және бүйір панелін өзгертеді.
+ar: يفتح نافذة بصورة حية لمظهرين جاهزين: Material Design كامل وتصميم تيليجرام القياسي. لمسة واحدة تضبط كل مفاتيح المظهر وترويسة قائمة المحادثات والقائمة الجانبية.
+
 ## iconPacks
 scene: cap|cap(i=palette)
 en: Opens icon packs: choose how icons look in the whole app.

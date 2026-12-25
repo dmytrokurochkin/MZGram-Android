@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s хоче показати вікно поверх інших застосунків. Дозвольте це в системних налаштуваннях і спробуйте ще раз.</string>
     <string name="PluginOverlayOpen">Відкрити налаштування</string>
     <string name="PluginsSafeModeEnabledNow">Безпечний режим увімкнено, усі плагіни вимкнено.</string>
-    <string name="PluginsSafeModeDisabledNow">Безпечний режим вимкнено, плагіни завантажуються.</string>
     <string name="PluginActivityExport">Експортувати журнал</string>
     <string name="MZPluginLinkEngineDisabled">Увімкніть **рушій плагінів**, щоб відкрити налаштування **%1$s**.</string>
     <string name="MZPluginLinkNotFound">Плагін **%1$s** не встановлено.</string>

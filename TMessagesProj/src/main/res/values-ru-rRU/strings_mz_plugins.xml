@@ -160,7 +160,6 @@
     <string name="PluginOverlayText">%1$s запрашивает показ поверх других приложений. Разрешите доступ в настройках.</string>
     <string name="PluginOverlayOpen">Открыть настройки</string>
     <string name="PluginsSafeModeEnabledNow">Безопасный режим включён, все плагины выключены.</string>
-    <string name="PluginsSafeModeDisabledNow">Безопасный режим выключен, плагины загружаются.</string>
     <string name="PluginActivityExport">Выгрузить журнал</string>
     <string name="MZPluginLinkEngineDisabled">Включите **движок плагинов**, чтобы открыть настройки **%1$s**.</string>
     <string name="MZPluginLinkNotFound">Плагин **%1$s** не установлен.</string>

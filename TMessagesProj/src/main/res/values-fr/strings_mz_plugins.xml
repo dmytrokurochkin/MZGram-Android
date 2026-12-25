@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s veut afficher une fenêtre par-dessus les autres apps. Autorisez-le dans les réglages système et réessayez.</string>
     <string name="PluginOverlayOpen">Ouvrir les réglages</string>
     <string name="PluginsSafeModeEnabledNow">Mode sans échec activé, tous les plugins sont désactivés.</string>
-    <string name="PluginsSafeModeDisabledNow">Mode sans échec désactivé, chargement des plugins.</string>
     <string name="PluginActivityExport">Exporter le journal</string>
     <string name="MZPluginLinkEngineDisabled">Activez le **moteur de plugins** pour ouvrir les réglages de **%1$s**.</string>
     <string name="MZPluginLinkNotFound">Le plugin **%1$s** n’est pas installé.</string>

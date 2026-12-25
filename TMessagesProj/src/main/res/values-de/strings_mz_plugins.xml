@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s möchte ein Fenster über anderen Apps zeigen. Erlaube es in den Systemeinstellungen und versuche es erneut.</string>
     <string name="PluginOverlayOpen">Einstellungen öffnen</string>
     <string name="PluginsSafeModeEnabledNow">Abgesicherter Modus ist an, alle Plugins sind aus.</string>
-    <string name="PluginsSafeModeDisabledNow">Abgesicherter Modus ist aus, Plugins werden geladen.</string>
     <string name="PluginActivityExport">Protokoll exportieren</string>
     <string name="MZPluginLinkEngineDisabled">Schalte die **Plugin-Engine** ein, um die Einstellungen von **%1$s** zu öffnen.</string>
     <string name="MZPluginLinkNotFound">Plugin **%1$s** ist nicht installiert.</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="AccDescrSwitchToDayTheme">Cambiar al tema claro</string>
+    <string name="AccDescrSwitchToNightTheme">Cambiar al tema oscuro</string>
+    <string name="StartTextPasskey">Introduce tu número de teléfono\no **inicia sesión con una llave de acceso &gt;**</string>
+</resources>

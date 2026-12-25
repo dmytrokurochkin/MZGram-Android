@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="AccDescrSwitchToDayTheme">التبديل إلى المظهر الفاتح</string>
+    <string name="AccDescrSwitchToNightTheme">التبديل إلى المظهر الداكن</string>
+    <string name="StartTextPasskey">أدخل رقم هاتفك\nأو **سجّل الدخول بمفتاح مرور &gt;**</string>
+</resources>

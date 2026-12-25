@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="YourNumber">Telefon numaranız</string>
+    <string name="StartText">Ülke kodunu kontrol edin ve telefon numaranızı girin.</string>
+    <string name="Country">Ülke</string>
+    <string name="PhoneNumber">Telefon numarası</string>
+    <string name="LoginAccessibilityCountryCode">Ülke kodu</string>
+    <string name="AllowFillNumber">Telefon numaranızı otomatik olarak doğrulamak için MZGram\'ın çağrı almasına izin verin.</string>
+    <string name="Continue">Devam et</string>
+    <string name="AccDescrSwitchToDayTheme">Açık temaya geç</string>
+    <string name="AccDescrSwitchToNightTheme">Koyu temaya geç</string>
+    <string name="Done">Bitti</string>
+    <string name="SyncContacts">Kişileri eşitle</string>
+    <string name="WrongCountry">Geçersiz ülke kodu</string>
+    <string name="YourPhone">Telefonunuz</string>
+    <string name="StartTextPasskey">Telefon numaranızı girin\nveya **geçiş anahtarıyla giriş yapın &gt;**</string>
+    <string name="SyncContactsOn">Bu cihazdaki kişiler bu hesaba eklenecek.</string>
+    <string name="SyncContactsOff">Bu cihazdaki kişiler bu hesaba eklenmeyecek.</string>
+</resources>

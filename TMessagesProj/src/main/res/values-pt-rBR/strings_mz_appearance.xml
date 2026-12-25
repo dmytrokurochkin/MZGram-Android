@@ -155,4 +155,12 @@
     <string name="MZLookApplyRestart">Aplicar e reiniciar</string>
     <string name="MZLookKeep">Deixar como está</string>
     <string name="MZLookWait">disponível em %1$d s</string>
+    <string name="MZWelcomeStart">Começar a conversar</string>
+    <string name="MZWelcomeHelloText">Um aplicativo independente para o Telegram. Mais privacidade, o seu próprio visual e ferramentas que o Telegram não tem.</string>
+    <string name="MZWelcomePrivacy">Leia sem ser visto, guarde tudo</string>
+    <string name="MZWelcomePrivacyText">O modo fantasma esconde que você leu uma mensagem ou está digitando. Mensagens apagadas e de visualização única podem continuar no chat.</string>
+    <string name="MZWelcomeLook">Material Design em tudo</string>
+    <string name="MZWelcomeLookText">Painéis sólidos, uma lista de chats compacta e suas próprias cores. Ou mantenha o visual do Telegram: a escolha é sua.</string>
+    <string name="MZWelcomePlugins">Plugins e IA</string>
+    <string name="MZWelcomePluginsText">Adicione jogos e novos recursos com plugins e pergunte ao Gemini, Claude ou ChatGPT sobre qualquer mensagem.</string>
 </resources>

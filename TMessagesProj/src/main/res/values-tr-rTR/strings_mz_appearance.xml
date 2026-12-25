@@ -155,4 +155,12 @@
     <string name="MZLookApplyRestart">Uygula ve yeniden başlat</string>
     <string name="MZLookKeep">Olduğu gibi bırak</string>
     <string name="MZLookWait">%1$d sn sonra kullanılabilir</string>
+    <string name="MZWelcomeStart">Mesajlaşmaya Başla</string>
+    <string name="MZWelcomeHelloText">Telegram için bağımsız bir uygulama. Daha fazla gizlilik, kendi görünümünüz ve Telegram\'da olmayan araçlar.</string>
+    <string name="MZWelcomePrivacy">Görünmeden oku, her şeyi sakla</string>
+    <string name="MZWelcomePrivacyText">Hayalet modu bir mesajı okuduğunuzu veya yazdığınızı gizler. Silinen ve tek seferlik mesajlar sohbette kalabilir.</string>
+    <string name="MZWelcomeLook">Her yerde Material Design</string>
+    <string name="MZWelcomeLookText">Düz paneller, sıkı bir sohbet listesi ve kendi renkleriniz. Ya da Telegram görünümünü koruyun: seçim sizin.</string>
+    <string name="MZWelcomePlugins">Eklentiler ve yapay zeka</string>
+    <string name="MZWelcomePluginsText">Eklentilerle oyunlar ve yeni özellikler ekleyin; herhangi bir mesajı Gemini, Claude veya ChatGPT\'ye sorun.</string>
 </resources>

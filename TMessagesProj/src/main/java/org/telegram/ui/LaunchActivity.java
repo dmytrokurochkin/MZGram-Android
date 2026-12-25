@@ -1203,7 +1203,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         if (LoginActivity.loadCurrentState(false, currentAccount).getInt("currentViewNum", 0) != 0) {
             return new LoginActivity();
         }
-        return new IntroActivity();
+        return new org.mzgram.welcome.WelcomeActivity(); // MZGram: instead of IntroActivity
     }
 
     public FireworksOverlay getFireworksOverlay() {
@@ -1389,7 +1389,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 layersActionBarLayout.rebuildLogout();
                 rightActionBarLayout.rebuildLogout();
             }
-            presentFragment(new IntroActivity().setOnLogout());
+            presentFragment(new org.mzgram.welcome.WelcomeActivity().setOnLogout()); // MZGram
         }
     }
 

@@ -155,4 +155,12 @@
     <string name="MZLookApplyRestart">Застосувати й перезапустити</string>
     <string name="MZLookKeep">Залишити як є</string>
     <string name="MZLookWait">доступно через %1$d с</string>
+    <string name="MZWelcomeStart">Почати спілкування</string>
+    <string name="MZWelcomeHelloText">Незалежний застосунок для Telegram. Більше приватності, власний вигляд та інструменти, яких у Telegram немає.</string>
+    <string name="MZWelcomePrivacy">Читай непомітно, зберігай усе</string>
+    <string name="MZWelcomePrivacyText">Режим привида приховує, що ви прочитали повідомлення або друкуєте. Видалені й одноразові повідомлення можуть залишатися в чаті.</string>
+    <string name="MZWelcomeLook">Material Design усюди</string>
+    <string name="MZWelcomeLookText">Суцільні панелі, компактний список чатів і власні кольори. Або залиште вигляд Telegram: вибір за вами.</string>
+    <string name="MZWelcomePlugins">Плагіни та ШІ</string>
+    <string name="MZWelcomePluginsText">Додавайте ігри й нові функції плагінами та питайте Gemini, Claude або ChatGPT про будь-яке повідомлення.</string>
 </resources>

@@ -205,10 +205,6 @@
     <string name="GroupedMessageMenuNotice">Gruplama, ana eylemleri mesaj menüsünün altına taşır.</string>
     <string name="CopySticker">Çıkartmayı Kopyala</string>
     <string name="CheckUpdate">Güncellemeleri Kontrol Et</string>
-    <string name="AutoCheckUpdateOFF">KAPALI</string>
-    <string name="AutoCheckUpdateSwitch">Güncelleme Kanalı</string>
-    <string name="AutoCheckUpdateRelease">Kararlı (Release)</string>
-    <string name="AutoCheckUpdateBeta">Beta</string>
     <string name="MZUpdateLatest">Sürümünüz güncel.</string>
     <string name="PremiumElements">Premium Öğeler</string>
     <string name="PremiumItemBoosts">Takviye Sayacı</string>

@@ -8,10 +8,6 @@
     <string name="ApiNotSupportedOnAndroidVersion">Гэты пастаўшчык API не падтрымліваецца вашай версіяй Android (патрэбны Android 8.0 або навейшы).</string>
     <string name="AppIconTelegramOriginal">Арыгінальны</string>
     <string name="ArticleTranslationProvider">Пастаўшчык перакладу артыкулаў</string>
-    <string name="AutoCheckUpdateBeta">Бэта</string>
-    <string name="AutoCheckUpdateOFF">ВЫКЛ</string>
-    <string name="AutoCheckUpdateRelease">Стабільная</string>
-    <string name="AutoCheckUpdateSwitch">Канал абнаўленняў</string>
     <string name="BackAnimationClassic">Класічная</string>
     <string name="BackAnimationPredictive">Прадказальная</string>
     <string name="BackAnimationSpring">Спружына</string>

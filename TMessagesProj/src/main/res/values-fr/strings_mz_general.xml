@@ -157,12 +157,8 @@
     <string name="MZUpdaterCheckedAt">Vérifié %1$s</string>
     <string name="MZUpdaterCheckAgain">Vérifier à nouveau</string>
     <string name="MZUpdaterChannel">Vérification automatique</string>
-    <string name="MZUpdaterChannelOff">Désactivée</string>
-    <string name="MZUpdaterChannelStable">Versions</string>
-    <string name="MZUpdaterChannelBeta">Bêta</string>
     <string name="MZUpdaterChannelOffInfo">Les mises à jour ne sont vérifiées qu’en touchant le logo.</string>
     <string name="MZUpdaterChannelStableInfo">Les nouvelles versions sur GitHub sont vérifiées toutes les 6 heures.</string>
-    <string name="MZUpdaterChannelBetaInfo">Propose aussi les préversions GitHub avant leur publication.</string>
     <string name="MZUpdaterAllReleases">Toutes les versions sur GitHub</string>
     <string name="MZLiteFollowSystemSaver">Suivre l’économiseur du système</string>
     <string name="MZLiteFollowSystemSaverInfo">L’économie d’énergie s’active avec l’économiseur de batterie du système.</string>

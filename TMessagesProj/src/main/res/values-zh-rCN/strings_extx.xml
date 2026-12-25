@@ -209,10 +209,6 @@
     <string name="GroupedMessageMenuNotice">将主要操作选项移至消息菜单的底部。</string>
     <string name="CopySticker">复制贴纸</string>
     <string name="CheckUpdate">检查更新</string>
-    <string name="AutoCheckUpdateOFF">禁用</string>
-    <string name="AutoCheckUpdateSwitch">更新通道</string>
-    <string name="AutoCheckUpdateRelease">稳定版</string>
-    <string name="AutoCheckUpdateBeta">测试版</string>
     <string name="MZUpdateLatest">已是最新版本。</string>
     <string name="PremiumElements">Premium 元素</string>
     <string name="PremiumItemBoosts">助推者标识</string>

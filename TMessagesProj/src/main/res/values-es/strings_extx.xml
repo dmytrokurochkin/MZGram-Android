@@ -8,10 +8,6 @@
     <string name="ApiNotSupportedOnAndroidVersion">Este proveedor de API no es compatible con tu versión de Android (requiere Android 8.0 o superior).</string>
     <string name="AppIconTelegramOriginal">Original</string>
     <string name="ArticleTranslationProvider">Proveedor de traducción de artículos</string>
-    <string name="AutoCheckUpdateBeta">Beta</string>
-    <string name="AutoCheckUpdateOFF">NO</string>
-    <string name="AutoCheckUpdateRelease">Estable</string>
-    <string name="AutoCheckUpdateSwitch">Canal de actualizaciones</string>
     <string name="BackAnimationClassic">Clásica</string>
     <string name="BackAnimationPredictive">Predictiva</string>
     <string name="BackAnimationSpring">Resorte</string>

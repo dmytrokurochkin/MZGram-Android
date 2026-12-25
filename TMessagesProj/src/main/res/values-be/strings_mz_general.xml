@@ -157,12 +157,8 @@
     <string name="MZUpdaterCheckedAt">Праверана %1$s</string>
     <string name="MZUpdaterCheckAgain">Праверыць зноў</string>
     <string name="MZUpdaterChannel">Аўтаматычная праверка</string>
-    <string name="MZUpdaterChannelOff">Выкл.</string>
-    <string name="MZUpdaterChannelStable">Рэлізы</string>
-    <string name="MZUpdaterChannelBeta">Бэта</string>
     <string name="MZUpdaterChannelOffInfo">Абнаўленні правяраюцца толькі, калі вы націскаеце на лагатып.</string>
     <string name="MZUpdaterChannelStableInfo">Новыя рэлізы на GitHub правяраюцца кожныя 6 гадзін.</string>
-    <string name="MZUpdaterChannelBetaInfo">Таксама прапануе папярэднія рэлізы GitHub да таго, як яны стануць рэлізамі.</string>
     <string name="MZUpdaterAllReleases">Усе рэлізы на GitHub</string>
     <string name="MZLiteFollowSystemSaver">Як сістэмная эканомія энергіі</string>
     <string name="MZLiteFollowSystemSaverInfo">Эканомія энергіі ўключаецца разам з сістэмнай.</string>

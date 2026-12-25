@@ -157,12 +157,8 @@
     <string name="MZUpdaterCheckedAt">Тексерілді: %1$s</string>
     <string name="MZUpdaterCheckAgain">Қайта тексеру</string>
     <string name="MZUpdaterChannel">Автоматты тексеру</string>
-    <string name="MZUpdaterChannelOff">Өшірулі</string>
-    <string name="MZUpdaterChannelStable">Релиздер</string>
-    <string name="MZUpdaterChannelBeta">Бета</string>
     <string name="MZUpdaterChannelOffInfo">Жаңартулар тек логотипті түрткенде тексеріледі.</string>
     <string name="MZUpdaterChannelStableInfo">GitHub-тағы жаңа релиздер әр 6 сағат сайын тексеріледі.</string>
-    <string name="MZUpdaterChannelBetaInfo">GitHub алдын ала релиздерін релиз болмай тұрып та ұсынады.</string>
     <string name="MZUpdaterAllReleases">GitHub-тағы барлық релиздер</string>
     <string name="MZLiteFollowSystemSaver">Жүйелік қуат үнемдеуге еру</string>
     <string name="MZLiteFollowSystemSaverInfo">Қуат үнемдеу жүйелік үнемдеумен бірге қосылады.</string>

@@ -206,10 +206,6 @@
     <string name="GroupedMessageMenuNotice">Po włączeniu główne akcje są wyświetlane na dole menu wiadomości.</string>
     <string name="CopySticker">Kopiuj naklejkę</string>
     <string name="CheckUpdate">Sprawdź aktualizacje</string>
-    <string name="AutoCheckUpdateOFF">Wyłącz</string>
-    <string name="AutoCheckUpdateSwitch">Kanał aktualizacji</string>
-    <string name="AutoCheckUpdateRelease">Stabilny</string>
-    <string name="AutoCheckUpdateBeta">Beta</string>
     <string name="MZUpdateLatest">Twoja wersja jest aktualna.</string>
     <string name="PremiumElements">Elementy premium</string>
     <string name="PremiumItemBoosts">Licznik wzmocnienia</string>

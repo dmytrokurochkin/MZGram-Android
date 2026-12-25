@@ -157,12 +157,8 @@
     <string name="MZUpdaterCheckedAt">Denetlendi: %1$s</string>
     <string name="MZUpdaterCheckAgain">Yeniden denetle</string>
     <string name="MZUpdaterChannel">Otomatik denetim</string>
-    <string name="MZUpdaterChannelOff">Kapalı</string>
-    <string name="MZUpdaterChannelStable">Sürümler</string>
-    <string name="MZUpdaterChannelBeta">Beta</string>
     <string name="MZUpdaterChannelOffInfo">Güncellemeler yalnızca logoya dokunduğunuzda denetlenir.</string>
     <string name="MZUpdaterChannelStableInfo">GitHub\'daki yeni sürümler 6 saatte bir denetlenir.</string>
-    <string name="MZUpdaterChannelBetaInfo">GitHub ön sürümlerini sürüm olmadan önce de sunar.</string>
     <string name="MZUpdaterAllReleases">GitHub\'daki tüm sürümler</string>
     <string name="MZLiteFollowSystemSaver">Sistem pil tasarrufunu izle</string>
     <string name="MZLiteFollowSystemSaverInfo">Güç tasarrufu, sistem pil tasarrufuyla birlikte açılır.</string>

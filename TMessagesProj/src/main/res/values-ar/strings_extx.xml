@@ -8,10 +8,6 @@
     <string name="ApiNotSupportedOnAndroidVersion">مزوّد API هذا غير مدعوم في إصدار أندرويد لديك (يتطلب أندرويد 8.0 أو أحدث).</string>
     <string name="AppIconTelegramOriginal">الأصلي</string>
     <string name="ArticleTranslationProvider">مزوّد ترجمة المقالات</string>
-    <string name="AutoCheckUpdateBeta">تجريبي</string>
-    <string name="AutoCheckUpdateOFF">إيقاف</string>
-    <string name="AutoCheckUpdateRelease">مستقر</string>
-    <string name="AutoCheckUpdateSwitch">قناة التحديثات</string>
     <string name="BackAnimationClassic">كلاسيكي</string>
     <string name="BackAnimationPredictive">تنبؤي</string>
     <string name="BackAnimationSpring">نابض</string>

@@ -10,7 +10,6 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.transition.AutoTransition;
@@ -18,6 +17,7 @@ import android.transition.TransitionManager;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -38,6 +38,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LineProgressView;
 import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.Components.Switch;
 
 import org.mzgram.icons.IconShapeHelper;
 import org.mzgram.settings.AboutHeaderCell;
@@ -51,22 +52,6 @@ public class UpdaterSheet extends BottomSheet {
     private static final int STATE_AVAILABLE = 2;
     private static final int STATE_FAILED = 3;
 
-    private static final int[] CHANNELS = {
-            UpdateHelper.UPDATE_OFF,
-            UpdateHelper.UPDATE_CHANNEL_RELEASE,
-            UpdateHelper.UPDATE_CHANNEL_BETA,
-    };
-    private static final int[] CHANNEL_NAMES = {
-            R.string.MZUpdaterChannelOff,
-            R.string.MZUpdaterChannelStable,
-            R.string.MZUpdaterChannelBeta,
-    };
-    private static final int[] CHANNEL_INFO = {
-            R.string.MZUpdaterChannelOffInfo,
-            R.string.MZUpdaterChannelStableInfo,
-            R.string.MZUpdaterChannelBetaInfo,
-    };
-
     private final BaseFragment fragment;
     private final int accent;
     private final LinearLayout content;
@@ -78,8 +63,8 @@ public class UpdaterSheet extends BottomSheet {
     private final ScrollView notesScroll;
     private final LineProgressView progressView;
     private final TextView actionButton;
-    private final TextView channelInfo;
-    private final TextView[] channelSegments = new TextView[CHANNELS.length];
+    private final TextView autoCheckInfo;
+    private final Switch autoCheckSwitch;
 
     private int state = -1;
     private int requestId;
@@ -186,44 +171,46 @@ public class UpdaterSheet extends BottomSheet {
         actionButton.setOnClickListener(v -> onAction());
         content.addView(actionButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 0, 12, 0, 0));
 
-        TextView channelHeader = new TextView(context);
-        channelHeader.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
-        channelHeader.setTypeface(AndroidUtilities.bold());
-        channelHeader.setTextColor(accent);
-        channelHeader.setText(getString(R.string.MZUpdaterChannel));
-        content.addView(channelHeader, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 4, 24, 4, 0));
-
-        LinearLayout segments = new LinearLayout(context);
-        segments.setOrientation(LinearLayout.HORIZONTAL);
-        segments.setPadding(dp(3), dp(3), dp(3), dp(3));
-        GradientDrawable segmentsBg = new GradientDrawable();
-        segmentsBg.setCornerRadius(dp(22));
-        segmentsBg.setStroke(dp(1), ColorUtils.setAlphaComponent(getThemedColor(Theme.key_dialogTextGray2), 0x55));
-        segments.setBackground(segmentsBg);
-        for (int i = 0; i < CHANNELS.length; i++) {
-            final int index = i;
-            TextView segment = new TextView(context);
-            segment.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
-            segment.setGravity(Gravity.CENTER);
-            segment.setSingleLine(true);
-            segment.setEllipsize(TextUtils.TruncateAt.END);
-            segment.setText(getString(CHANNEL_NAMES[i]));
-            segment.setOnClickListener(v -> selectChannel(index));
-            channelSegments[i] = segment;
-            segments.addView(segment, LayoutHelper.createLinear(0, LayoutHelper.MATCH_PARENT, 1f));
-        }
-        content.addView(segments, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 44, 0, 10, 0, 0));
-
-        channelInfo = new TextView(context);
-        channelInfo.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-        channelInfo.setTextColor(getThemedColor(Theme.key_dialogTextGray2));
-        content.addView(channelInfo, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 4, 8, 4, 0));
+        // One switch: only releases are offered, with it off they are looked for by hand
+        LinearLayout autoCheck = new LinearLayout(context) {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(info);
+                info.setClassName("android.widget.Switch");
+                info.setCheckable(true);
+                info.setChecked(autoCheckOn());
+            }
+        };
+        autoCheck.setOrientation(LinearLayout.HORIZONTAL);
+        autoCheck.setGravity(Gravity.CENTER_VERTICAL);
+        autoCheck.setMinimumHeight(dp(72));
+        autoCheck.setPadding(dp(16), dp(12), dp(16), dp(12));
+        autoCheck.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(20),
+                getThemedColor(Theme.key_graySection), getThemedColor(Theme.key_listSelector)));
+        LinearLayout autoCheckTexts = new LinearLayout(context);
+        autoCheckTexts.setOrientation(LinearLayout.VERTICAL);
+        TextView autoCheckTitle = new TextView(context);
+        autoCheckTitle.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+        autoCheckTitle.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
+        autoCheckTitle.setText(getString(R.string.MZUpdaterChannel));
+        autoCheckTexts.addView(autoCheckTitle, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        autoCheckInfo = new TextView(context);
+        autoCheckInfo.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+        autoCheckInfo.setTextColor(getThemedColor(Theme.key_dialogTextGray2));
+        autoCheckTexts.addView(autoCheckInfo, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 2, 0, 0));
+        autoCheck.addView(autoCheckTexts, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL));
+        autoCheckSwitch = new Switch(context, resourcesProvider);
+        autoCheckSwitch.setColors(Theme.key_switchTrack, Theme.key_switchTrackChecked, Theme.key_windowBackgroundWhite, Theme.key_windowBackgroundWhite);
+        autoCheckSwitch.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        autoCheck.addView(autoCheckSwitch, LayoutHelper.createLinear(37, 40, Gravity.CENTER_VERTICAL, 16, 0, 0, 0));
+        autoCheck.setOnClickListener(v -> toggleAutoCheck());
+        content.addView(autoCheck, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 16, 0, 0));
 
         content.addView(createLink(context, R.drawable.msg_link, getString(R.string.MZUpdaterAllReleases), () ->
-                Browser.openUrl(getContext(), GitHubUpdater.RELEASES_URL)), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 0, 20, 0, 0));
+                Browser.openUrl(getContext(), GitHubUpdater.RELEASES_URL)), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 0, 12, 0, 0));
 
         setCustomView(content);
-        updateChannel();
+        updateAutoCheck(false);
         check();
     }
 
@@ -270,43 +257,24 @@ public class UpdaterSheet extends BottomSheet {
         return link;
     }
 
-    private static int currentChannelIndex() {
-        int channel = ExtConfig.INSTANCE.getAutoUpdateChannel().Int();
-        for (int i = 0; i < CHANNELS.length; i++) {
-            if (CHANNELS[i] == channel) {
-                return i;
-            }
-        }
-        return 0;
+    private static boolean autoCheckOn() {
+        return ExtConfig.INSTANCE.getAutoUpdateChannel().Int() != UpdateHelper.UPDATE_OFF;
     }
 
-    private void selectChannel(int index) {
-        if (index == currentChannelIndex()) {
-            return;
-        }
-        ExtConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(CHANNELS[index]);
-        if (CHANNELS[index] == UpdateHelper.UPDATE_OFF) {
+    private void toggleAutoCheck() {
+        boolean on = !autoCheckOn();
+        ExtConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(on ? UpdateHelper.UPDATE_CHANNEL_RELEASE : UpdateHelper.UPDATE_OFF);
+        if (!on) {
             UpdateHelper.cleanAppUpdate();
         }
         animateLayout();
-        updateChannel();
-        if (!downloading) {
-            check();
-        }
+        updateAutoCheck(true);
     }
 
-    private void updateChannel() {
-        int selected = currentChannelIndex();
-        for (int i = 0; i < channelSegments.length; i++) {
-            TextView segment = channelSegments[i];
-            boolean on = i == selected;
-            segment.setTypeface(on ? AndroidUtilities.bold() : null);
-            segment.setTextColor(on ? accent : getThemedColor(Theme.key_dialogTextBlack));
-            segment.setBackground(on
-                    ? Theme.AdaptiveRipple.filledRect(ColorUtils.setAlphaComponent(accent, 0x26), 19)
-                    : Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_ROUNDRECT_6DP));
-        }
-        channelInfo.setText(getString(CHANNEL_INFO[selected]));
+    private void updateAutoCheck(boolean animated) {
+        boolean on = autoCheckOn();
+        autoCheckSwitch.setChecked(on, animated);
+        autoCheckInfo.setText(getString(on ? R.string.MZUpdaterChannelStableInfo : R.string.MZUpdaterChannelOffInfo));
     }
 
     private void check() {

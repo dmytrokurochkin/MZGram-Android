@@ -206,10 +206,6 @@
     <string name="GroupedMessageMenuNotice">將主要操作選項移至訊息選單的底部。</string>
     <string name="CopySticker">複製貼圖</string>
     <string name="CheckUpdate">檢查更新</string>
-    <string name="AutoCheckUpdateOFF">停用</string>
-    <string name="AutoCheckUpdateSwitch">更新通道</string>
-    <string name="AutoCheckUpdateRelease">穩定版</string>
-    <string name="AutoCheckUpdateBeta">測試版</string>
     <string name="MZUpdateLatest">已是最新版本。</string>
     <string name="PremiumElements">Premium 元素</string>
     <string name="PremiumItemBoosts">助推標誌</string>

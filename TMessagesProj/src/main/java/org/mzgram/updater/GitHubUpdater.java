@@ -149,13 +149,12 @@ public final class GitHubUpdater {
     }
 
     public static void fetch(CheckCallback callback) {
-        final boolean prerelease = ExtConfig.INSTANCE.getAutoUpdateChannel().Int() == UpdateHelper.UPDATE_CHANNEL_BETA;
         new Thread(() -> {
             Release release = null;
             Boolean newer = null;
             boolean failed = false;
             try {
-                release = latest(prerelease);
+                release = latest();
                 if (release != null) {
                     newer = isNewer(release);
                 }
@@ -216,7 +215,7 @@ public final class GitHubUpdater {
         }
     }
 
-    private static Release latest(boolean prerelease) throws Exception {
+    private static Release latest() throws Exception {
         JSONObject wrapper = getJson(API + "/releases?per_page=10");
         JSONArray releases = wrapper == null ? null : wrapper.optJSONArray("items");
         if (releases == null) {
@@ -224,7 +223,7 @@ public final class GitHubUpdater {
         }
         for (int i = 0; i < releases.length(); i++) {
             JSONObject item = releases.optJSONObject(i);
-            if (item == null || item.optBoolean("draft") || item.optBoolean("prerelease") && !prerelease) {
+            if (item == null || item.optBoolean("draft") || item.optBoolean("prerelease")) {
                 continue;
             }
             JSONObject asset = pickAsset(item.optJSONArray("assets"));

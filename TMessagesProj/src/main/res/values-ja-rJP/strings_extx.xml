@@ -206,10 +206,6 @@
     <string name="GroupedMessageMenuNotice">グループ化すると、メインアクションがメッセージメニューの下部に移動します。</string>
     <string name="CopySticker">ステッカーをコピー</string>
     <string name="CheckUpdate">アップデートを確認</string>
-    <string name="AutoCheckUpdateOFF">オフ</string>
-    <string name="AutoCheckUpdateSwitch">更新チャネル</string>
-    <string name="AutoCheckUpdateRelease">リリース</string>
-    <string name="AutoCheckUpdateBeta">ベータ</string>
     <string name="MZUpdateLatest">お使いのバージョンは最新です。</string>
     <string name="PremiumElements">プレミアム要素</string>
     <string name="PremiumItemBoosts">後押し者標示</string>

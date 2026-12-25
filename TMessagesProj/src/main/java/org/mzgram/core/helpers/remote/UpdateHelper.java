@@ -25,7 +25,6 @@ public class UpdateHelper extends BaseRemoteHelper {
 
     public static final int UPDATE_OFF = 0;
     public static final int UPDATE_CHANNEL_RELEASE = 1;
-    public static final int UPDATE_CHANNEL_BETA = 2;
     private boolean updateAlways = false;
 
     public static UpdateHelper getInstance() {
@@ -57,7 +56,7 @@ public class UpdateHelper extends BaseRemoteHelper {
     @Override
     protected String getTag() {
         if (BuildConfig.DEBUG) return "updateDebug";
-        return ExtConfig.INSTANCE.getAutoUpdateChannel().Int() == UPDATE_CHANNEL_RELEASE ? "updateRelease" : "updateBeta";
+        return "updateRelease";
     }
 
     @SuppressWarnings("ConstantConditions")

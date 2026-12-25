@@ -1326,7 +1326,7 @@ object ExtConfig {
         addConfig(
             "AutoUpdateChannel",
             ConfigItem.configTypeInt,
-            1 // 0: off; 1: release; 2: beta
+            1 // 0: off, anything else: releases are checked
         )
     val sendLockedCustomEmojiAsSticker =
         addConfig(

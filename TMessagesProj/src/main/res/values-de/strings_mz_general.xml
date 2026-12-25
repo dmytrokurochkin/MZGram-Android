@@ -157,12 +157,8 @@
     <string name="MZUpdaterCheckedAt">Geprüft %1$s</string>
     <string name="MZUpdaterCheckAgain">Erneut prüfen</string>
     <string name="MZUpdaterChannel">Automatische Prüfung</string>
-    <string name="MZUpdaterChannelOff">Aus</string>
-    <string name="MZUpdaterChannelStable">Releases</string>
-    <string name="MZUpdaterChannelBeta">Beta</string>
     <string name="MZUpdaterChannelOffInfo">Updates werden nur geprüft, wenn du aufs Logo tippst.</string>
     <string name="MZUpdaterChannelStableInfo">Neue Releases auf GitHub werden alle 6 Stunden geprüft.</string>
-    <string name="MZUpdaterChannelBetaInfo">Bietet auch GitHub-Vorabversionen an, bevor sie zu Releases werden.</string>
     <string name="MZUpdaterAllReleases">Alle Releases auf GitHub</string>
     <string name="MZLiteFollowSystemSaver">System-Energiesparen folgen</string>
     <string name="MZLiteFollowSystemSaverInfo">Energiesparen schaltet sich zusammen mit dem System-Energiesparmodus ein.</string>

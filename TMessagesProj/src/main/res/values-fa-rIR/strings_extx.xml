@@ -206,10 +206,6 @@
     <string name="GroupedMessageMenuNotice">گروه‌بندی، اقدامات اصلی را به پایین منوی پیام منتقل می‌کند.</string>
     <string name="CopySticker">کپی کردن استیکر</string>
     <string name="CheckUpdate">بررسی برای به‌روزرسانی</string>
-    <string name="AutoCheckUpdateOFF">خاموش</string>
-    <string name="AutoCheckUpdateSwitch">کانال به‌روزرسانی</string>
-    <string name="AutoCheckUpdateRelease">نسخه نهایی</string>
-    <string name="AutoCheckUpdateBeta">نسخه بتا</string>
     <string name="MZUpdateLatest">نسخه شما به‌روز است.</string>
     <string name="PremiumElements">عناصر پریمیوم</string>
     <string name="PremiumItemBoosts">شمارنده بوست</string>

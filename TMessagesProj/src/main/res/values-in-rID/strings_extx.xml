@@ -206,10 +206,6 @@
     <string name="GroupedMessageMenuNotice">Pengelompokan memindahkan tindakan utama ke bagian bawah menu pesan.</string>
     <string name="CopySticker">Salin Stiker</string>
     <string name="CheckUpdate">Periksa Pembaruan</string>
-    <string name="AutoCheckUpdateOFF">MATI</string>
-    <string name="AutoCheckUpdateSwitch">Saluran Pembaruan</string>
-    <string name="AutoCheckUpdateRelease">Rilis</string>
-    <string name="AutoCheckUpdateBeta">Beta</string>
     <string name="MZUpdateLatest">Versi Anda sudah terbaru.</string>
     <string name="PremiumElements">Elemen Premium</string>
     <string name="PremiumItemBoosts">Penghitung Peningkatan</string>

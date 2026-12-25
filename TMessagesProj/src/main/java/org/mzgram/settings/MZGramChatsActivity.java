@@ -726,13 +726,18 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
 
         transcribeHeaderRow = addRow("transcribeHeader");
         transcribeProviderRow = addRow("transcribeProvider", "TranscribeProviderShort");
-        cloudflareCredentialsRow = addRow("cloudflareCredentials", "CloudflareCredentials");
-        geminiApiKeyRow = addRow("llmProviderGeminiKey", "LlmProviderGeminiKey");
-        openAiCredentialsRow = ExtConfig.INSTANCE.getTranscribeProvider().Int() == TranscribeHelper.TRANSCRIBE_OPENAI
+        // only what the chosen service needs; Auto takes whichever of the three has its keys filled in
+        int transcribeProvider = ExtConfig.INSTANCE.getTranscribeProvider().Int();
+        boolean transcribeAuto = transcribeProvider == TranscribeHelper.TRANSCRIBE_AUTO;
+        cloudflareCredentialsRow = transcribeAuto || transcribeProvider == TranscribeHelper.TRANSCRIBE_WORKERSAI
+                ? addRow("cloudflareCredentials", "CloudflareCredentials") : -1;
+        geminiApiKeyRow = transcribeAuto || transcribeProvider == TranscribeHelper.TRANSCRIBE_GEMINI
+                ? addRow("llmProviderGeminiKey", "LlmProviderGeminiKey") : -1;
+        openAiCredentialsRow = transcribeAuto || transcribeProvider == TranscribeHelper.TRANSCRIBE_OPENAI
                 ? addRow("transcribeProviderOpenAI", "TranscribeProviderOpenAI") : -1;
-        voskModelsRow = ExtConfig.INSTANCE.getTranscribeProvider().Int() == TranscribeHelper.TRANSCRIBE_VOSK
+        voskModelsRow = transcribeProvider == TranscribeHelper.TRANSCRIBE_VOSK
                 ? addRow("voskModels", "VoskModelsShort") : -1;
-        systemSttServiceRow = ExtConfig.INSTANCE.getTranscribeProvider().Int() == TranscribeHelper.TRANSCRIBE_SYSTEM
+        systemSttServiceRow = transcribeProvider == TranscribeHelper.TRANSCRIBE_SYSTEM
                 ? addRow("systemSttService", "SystemSttService") : -1;
         transcribeDividerRow = addRow();
     }
@@ -3153,12 +3158,12 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             } else if (position == transcribeProviderRow) {
                 CharSequence[] options = transcribeProviderOptions();
                 cell.setTextAndValue(getString(R.string.TranscribeProviderShort),
-                        options[clampIndex(ExtConfig.INSTANCE.getTranscribeProvider().Int(), options.length)], true);
+                        options[clampIndex(ExtConfig.INSTANCE.getTranscribeProvider().Int(), options.length)],
+                        position + 1 != transcribeDividerRow);
             } else if (position == cloudflareCredentialsRow) {
-                cell.setText(getString(R.string.CloudflareCredentials), true);
+                cell.setText(getString(R.string.CloudflareCredentials), position + 1 != transcribeDividerRow);
             } else if (position == geminiApiKeyRow) {
-                cell.setText(getString(R.string.LlmProviderGeminiKey),
-                        openAiCredentialsRow != -1 || voskModelsRow != -1 || systemSttServiceRow != -1);
+                cell.setText(getString(R.string.LlmProviderGeminiKey), position + 1 != transcribeDividerRow);
             } else if (position == openAiCredentialsRow) {
                 cell.setText(getString(R.string.TranscribeProviderOpenAI), false);
             } else if (position == voskModelsRow) {

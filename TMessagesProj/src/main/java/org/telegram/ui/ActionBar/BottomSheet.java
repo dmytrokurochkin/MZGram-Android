@@ -960,7 +960,8 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
                 }
                 if (containerView.getY() + containerView.getMeasuredHeight() < getMeasuredHeight()) {
                     backgroundPaint.setColor(behindKeyboardColorKey >= 0 ? getThemedColor(behindKeyboardColorKey) : behindKeyboardColor);
-                    canvas.drawRect(containerView.getLeft() + backgroundPaddingLeft, containerView.getY() + containerView.getMeasuredHeight(), containerView.getRight() - backgroundPaddingLeft, getMeasuredHeight(), backgroundPaint);
+                    // MZGram: one row higher, for on some densities the last row of the sheet's scaled background is transparent and showed as a thin line
+                    canvas.drawRect(containerView.getLeft() + backgroundPaddingLeft, containerView.getY() + containerView.getMeasuredHeight() - 1, containerView.getRight() - backgroundPaddingLeft, getMeasuredHeight(), backgroundPaint);
                 }
             } else {
                 if ((getMeasuredHeight() - containerView.getY() - containerView.getMeasuredHeight()) > dp(48)) {
@@ -1038,9 +1039,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
                 if (alpha < 1f) {
                     backgroundPaint.setAlpha((int) (wasAlpha * alpha));
                 }
-                // MZGram: on densities the sheet's picture is scaled for, its last row of pixels comes out half transparent, and the page showed through as a thin line
-                final int overlap = backgroundPaint.getAlpha() == 255 ? 1 : 0;
-                canvas.drawRect(left + backgroundPaddingLeft, getMeasuredHeight() - navBarHeight + translation - currentPanTranslationY - overlap, containerView.getRight() - backgroundPaddingLeft, getMeasuredHeight() + translation, backgroundPaint);
+                canvas.drawRect(left + backgroundPaddingLeft, getMeasuredHeight() - navBarHeight + translation - currentPanTranslationY, containerView.getRight() - backgroundPaddingLeft, getMeasuredHeight() + translation, backgroundPaint);
                 backgroundPaint.setAlpha(wasAlpha);
 
                 if (overlayDrawNavBarColor != 0) {

@@ -20,8 +20,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.mzgram.settings.MZGramAppNavigationActivity;
 import org.mzgram.settings.MZGramAppearanceActivity;
+import org.mzgram.settings.MZGramArcMomentsActivity;
 import org.mzgram.settings.MZGramChatsActivity;
+import org.mzgram.settings.MZGramCloudActivity;
 import org.mzgram.settings.MZGramGeneralActivity;
+import org.mzgram.settings.MZGramGlyphActivity;
 import org.mzgram.settings.MZGramOtherActivity;
 import org.mzgram.settings.MZGramSettingsActivity;
 
@@ -144,6 +147,9 @@ public class SettingsRegistry {
         icons.put(MZGramChatsActivity.class, R.drawable.msg_discussion);
         icons.put(MZGramOtherActivity.class, R.drawable.msg_fave);
         icons.put(MZGramAppNavigationActivity.class, R.drawable.msg_list);
+        icons.put(MZGramArcMomentsActivity.class, R.drawable.arc_ghost);
+        icons.put(MZGramCloudActivity.class, R.drawable.cloud_sync);
+        icons.put(MZGramGlyphActivity.class, R.drawable.deproko_baseline_lamp_filled_24);
         return icons;
     }
 

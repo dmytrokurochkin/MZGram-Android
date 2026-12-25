@@ -73,18 +73,18 @@ public class MZGramCloudActivity extends BaseCoreSettingsActivity {
     protected void updateRows() {
         super.updateRows();
         heroRow = addRow();
-        statusHeaderRow = addRow("cloudStatus");
+        statusHeaderRow = addRow("statusHeader");
         localDateRow = addRow();
         cloudDateRow = addRow();
         statusShadowRow = addRow();
-        actionsHeaderRow = addRow("cloudActions");
-        uploadRow = addRow("cloudUpload");
-        restoreRow = addRow("cloudRestore");
-        clearRow = addRow("cloudClear");
+        actionsHeaderRow = addRow("actionsHeader");
+        uploadRow = addRow("upload", "cloudUpload");
+        restoreRow = addRow("restore", "cloudRestore");
+        clearRow = addRow("clear", "cloudClear");
         actionsShadowRow = addRow();
-        optionsHeaderRow = addRow("cloudOptions");
-        autoSyncRow = addRow("cloudAutoSync");
-        apiKeysRow = addRow("cloudApiKeys");
+        optionsHeaderRow = addRow("optionsHeader");
+        autoSyncRow = addRow("autoSync", "cloudAutoSync");
+        apiKeysRow = addRow("CloudConfigIncludeApiKeys", "cloudApiKeys");
         bottomShadowRow = addRow();
     }
 
@@ -149,6 +149,10 @@ public class MZGramCloudActivity extends BaseCoreSettingsActivity {
         notifyRows(uploadRow, restoreRow, clearRow, localDateRow, cloudDateRow);
     }
 
+    private boolean isUiAlive() {
+        return getParentActivity() != null && fragmentView != null && !isFinished;
+    }
+
     private void showError(int title, String error) {
         if (error == null) {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.error, getString(title)).show();
@@ -190,6 +194,9 @@ public class MZGramCloudActivity extends BaseCoreSettingsActivity {
     private void upload() {
         setState(UPLOADING);
         helper().sync((success, error) -> {
+            if (!isUiAlive()) {
+                return;
+            }
             setState(IDLE);
             if (success) {
                 BulletinFactory.of(this).createSimpleBulletin(R.raw.done, getString(R.string.MZCloudUploaded)).show();
@@ -214,6 +221,9 @@ public class MZGramCloudActivity extends BaseCoreSettingsActivity {
     private void restore() {
         setState(RESTORING);
         helper().restore((success, error) -> {
+            if (!isUiAlive()) {
+                return;
+            }
             setState(IDLE);
             if (!success) {
                 showError(R.string.CloudConfigRestoreFailed, error);
@@ -243,6 +253,9 @@ public class MZGramCloudActivity extends BaseCoreSettingsActivity {
     private void clear() {
         setState(CLEARING);
         helper().delete((success, error) -> {
+            if (!isUiAlive()) {
+                return;
+            }
             setState(IDLE);
             if (success) {
                 BulletinFactory.of(this).createSimpleBulletin(R.raw.done, getString(R.string.DeleteCloudBackupSuccess)).show();
@@ -369,8 +382,8 @@ public class MZGramCloudActivity extends BaseCoreSettingsActivity {
                 case TYPE_CHECK: {
                     TextCheckCell cell = (TextCheckCell) holder.itemView;
                     if (position == autoSyncRow) {
-                        cell.setTextAndValueAndCheck(getString(R.string.MZCloudAutoSync),
-                                getString(R.string.MZCloudAutoSyncInfo), helper().isAutoSync(), true, true);
+                        cell.setTextAndCheck(getString(R.string.MZCloudAutoSync),
+                                helper().isAutoSync(), true);
                     } else if (position == apiKeysRow) {
                         cell.setTextAndValueAndCheck(getString(R.string.CloudConfigIncludeApiKeys),
                                 getString(R.string.CloudConfigIncludeApiKeysDesc), helper().isIncludeApiKeys(), true, false);

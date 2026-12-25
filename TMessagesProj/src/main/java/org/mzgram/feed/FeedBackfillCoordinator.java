@@ -38,9 +38,16 @@ final class FeedBackfillCoordinator {
 
     private void onRoundTimeout(int startedRoundId) {
         if (startedRoundId == roundId && running) {
-            exhausted.addAll(pending);
             finishRound();
         }
+    }
+
+    private static boolean isFinalError(Object error) {
+        if (!(error instanceof TLRPC.TL_error)) {
+            return false;
+        }
+        int code = ((TLRPC.TL_error) error).code;
+        return code >= 400 && code < 500 && code != 420;
     }
 
     private void onResult(long dialogId) {
@@ -64,6 +71,8 @@ final class FeedBackfillCoordinator {
         return new HashSet<>(exhausted);
     }
 
+    /**
+     */
     public void onLoadingMessagesFailed(Object... args) {
         if ((Integer) args[0] != guid) {
             return;
@@ -77,7 +86,7 @@ final class FeedBackfillCoordinator {
                 dialogId = -peerId;
             }
         }
-        if (dialogId != 0) {
+        if (dialogId != 0 && isFinalError(args.length > 2 ? args[2] : null)) {
             exhausted.add(dialogId);
         }
         onResult(dialogId);

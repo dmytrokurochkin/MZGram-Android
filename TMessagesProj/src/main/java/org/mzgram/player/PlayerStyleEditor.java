@@ -160,22 +160,19 @@ public class PlayerStyleEditor extends LinearLayout {
         addChip(actionChips, R.string.MZPlayerShowLike, AppearanceConfig.playerShowLike);
         layoutBlockCards();
 
-        section = sections[1];
-        addInfo(R.string.MZPlayerLayoutInfo);
-
         section = sections[2];
         miniPreview = PlayerMiniView.preview(context);
         section.addView(miniPreview, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, PlayerMiniView.HEIGHT_DP + 16));
         addInfo(R.string.MZPlayerMiniMoveHint);
-        addInfo(R.string.MZPlayerStyleCover);
+        addHeader(R.string.MZPlayerStyleCover);
         addSegmented(new String[]{
                 getString(R.string.MZPlayerMiniCoverRounded), getString(R.string.MZPlayerMiniCoverRound), getString(R.string.MZPlayerMiniCoverHidden)
         }, PlayerStyle::miniCover, value -> AppearanceConfig.playerMiniCover.setConfigInt(value));
-        addInfo(R.string.MZPlayerMiniShape);
+        addHeader(R.string.MZPlayerMiniShape);
         addSegmented(new String[]{
                 getString(R.string.MZPlayerMiniShapeRounded), getString(R.string.MZPlayerMiniShapePill), getString(R.string.MZPlayerMiniShapeSquare)
         }, PlayerStyle::miniShape, value -> AppearanceConfig.playerMiniShape.setConfigInt(value));
-        addInfo(R.string.MZPlayerMiniProgress);
+        addHeader(R.string.MZPlayerMiniProgress);
         addSegmented(new String[]{
                 getString(R.string.MZPlayerMiniProgressRing), getString(R.string.MZPlayerMiniProgressLine),
                 getString(R.string.MZPlayerMiniProgressBorder), getString(R.string.MZPlayerMiniProgressNone)
@@ -184,7 +181,7 @@ public class PlayerStyleEditor extends LinearLayout {
             return value == PlayerStyle.MINI_PROGRESS_BORDER ? 2 : value == PlayerStyle.MINI_PROGRESS_NONE ? 3 : value;
         }, value -> AppearanceConfig.playerMiniProgress.setConfigInt(
                 value == 2 ? PlayerStyle.MINI_PROGRESS_BORDER : value == 3 ? PlayerStyle.MINI_PROGRESS_NONE : value));
-        addInfo(R.string.MZPlayerMiniColors);
+        addHeader(R.string.MZPlayerMiniColors);
         addSegmented(new String[]{getString(R.string.MZPlayerColorsCover), getString(R.string.MZPlayerColorsTheme)},
                 () -> PlayerStyle.miniThemeColors() ? 1 : 0, value -> AppearanceConfig.playerMiniColors.setConfigInt(value));
         ChipGroup miniChips = addChips();

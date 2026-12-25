@@ -57,6 +57,9 @@
     <string name="MZAiReplaceSummariesInfo">Кароткі змест доўгіх паведамленняў і допісаў</string>
     <string name="MZAiTelegramInfo">Выбраныя функцыі выкарыстоўваюць ваш AI-сэрвіс замест сервераў Telegram, без абмежаванняў Premium.</string>
     <string name="MZAiRoleAssistant">Асістэнт</string>
+    <string name="MZAiRoleAssistantInfo">Універсальны памочнік у чаце</string>
     <string name="MZAiRoleSummarizer">Падсумкі</string>
+    <string name="MZAiRoleSummarizerInfo">Кароткі змест паведамленняў</string>
     <string name="MZAiRoleProofreader">Карэктар</string>
+    <string name="MZAiRoleProofreaderInfo">Выпраўляе памылкі і паляпшае стыль</string>
 </resources>

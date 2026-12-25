@@ -5,19 +5,12 @@
 
     <!-- Translate Messages -->
     <string name="MZGeneralTranslateHeader">Translate Messages</string>
-    <string name="MZGeneralTranslateButton">Translate Button</string>
-    <string name="MZGeneralTranslateWholeChat">Translate Whole Chat</string>
-    <string name="MZGeneralTranslationProvider">Translation Provider</string>
-    <string name="MZGeneralTranslationTarget">Target Language</string>
-    <string name="MZGeneralTranslationTargetDefault">App Language</string>
-    <string name="MZGeneralDoNotTranslate">Do Not Translate</string>
-    <string name="MZGeneralTranslateInfo">The \'Translate\' button will appear in the message context menu.</string>
 
     <!-- App Navigation -->
     <string name="MZBottomNavigationModeFloating">Floating</string>
 
     <!-- General -->
-    <string name="MZGeneralSectionHeader">General</string>
+    <string name="MZGeneralSectionHeader">Interface and Formats</string>
     <string name="MZGeneralDisableNumberRounding">Show Exact Numbers</string>
     <string name="MZGeneralDisableNumberRoundingValue">1.23K → 1,234</string>
     <string name="MZGeneralFormatTimeWithSeconds">Format Time with Seconds</string>
@@ -30,7 +23,6 @@
 
     <!-- Download Speed Boost -->
     <string name="MZGeneralSpeedHeader">Download Speed Boost</string>
-    <string name="MZGeneralNetworkSpeedHeader">Network and downloads</string>
     <string name="MZGeneralBackupHeader">Backup</string>
     <string name="MZGeneralSpeedOff">Off</string>
     <string name="MZGeneralSpeedFast">Fast</string>
@@ -43,21 +35,20 @@
     <string name="MZGeneralSavePath">Save Path</string>
     <string name="MZGeneralSavePathDefault">Default</string>
     <string name="MZGeneralSavePathHint">Folder name</string>
-    <string name="MZGeneralSavePathInfo">Name of the folder inside Downloads where saved files are placed. Letters, digits, spaces, dot, dash and underscore only.</string>
-    <string name="MZGeneralSavePathInfoFolder">Saved files are placed in Downloads/%1$s. Letters, digits, spaces, dot, dash and underscore only.</string>
+    <string name="MZGeneralSavePathAllowedChars">Letters, digits, spaces, . - _</string>
+    <string name="MZGeneralSavePathInfo">Folder inside Downloads for saved files.</string>
+    <string name="MZGeneralSavePathInfoFolder">Files are saved to Downloads/%1$s.</string>
 
     <!-- Profile -->
     <string name="MZGeneralProfileHeader">Profile</string>
     <string name="MZGeneralHidePhone">Hide Phone Number</string>
     <string name="MZGeneralShowIdAndDc">Show ID and Data Center</string>
-    <string name="MZGeneralShowIdAndDcInfo">Shows the user or chat ID and the data center number on the profile page.</string>
 
     <!-- Archive -->
     <string name="MZGeneralArchiveHeader">Chat List and Archive</string>
     <string name="MZGeneralHideArchive">Hide Archive Folder</string>
     <string name="MZGeneralArchiveOnPull">Open Archive on Pull-down</string>
     <string name="MZGeneralDisableUnarchiveSwipe">Disable \"Unarchive\" Swipe</string>
-    <string name="MZGeneralDisableUnarchiveSwipeInfo">Swiping left will not remove a chat from the archive.</string>
 
     <!-- Google -->
 
@@ -67,19 +58,17 @@
     <string name="MZGeneralResetSettings">Reset Settings</string>
     <string name="MZGeneralResetSettingsInfo">All settings will be reset to their default values, and the app will restart.</string>
     <string name="MZGeneralResetSettingsDone">MZGram preferences have been reset.</string>
-    <string name="MZGeneralDeleteAccount">Delete Account</string>
     <string name="DeepLFormality">Tone</string>
     <string name="DeepLFormalityDefault">As it comes</string>
     <string name="DeepLFormalityInformal">Informal</string>
     <string name="DeepLFormalityFormal">Formal</string>
     <string name="MZGeneralMZGramHeader">Extras</string>
-    <string name="MZGeneralMZGramSettings">Advanced settings</string>
     <string name="MZGeneralArcMoments">Message archive</string>
     <string name="MZGeneralArcMomentsInfo">Saving deleted and edited messages, ghost mode and message filters. The features keep working while they are on, whether or not you open this screen.</string>
     <string name="MZGeneralArcMomentsDisableAll">Turn off all message archive features</string>
     <string name="MZLastActivityFormatted">last activity %1$s</string>
     <string name="MZLastActivityDateFormatted">last activity %1$s</string>
-    <string name="MZGeneralNotificationsHeader">Notifications</string>
+    <string name="MZGeneralNotificationsHeader">Notifications and Device</string>
     <string name="MZGeneralPushStatus">Notification Status</string>
     <string name="MZGeneralPushStatusBlocked">blocked by system</string>
     <string name="MZGeneralPushStatusNoToken">not connected yet</string>
@@ -87,21 +76,23 @@
     <string name="MZGeneralPushStatusNothing">nothing received</string>
     <string name="MZGeneralBatteryOptimization">Battery Optimization</string>
     <string name="MZGeneralBatteryOptimizationOn">On — notifications may be late</string>
-    <string name="MZGeneralBatteryOptimizationOff">Disabled</string>
+    <string name="MZGeneralBatteryOptimizationOff">Unrestricted</string>
     <string name="MZGeneralBatteryOptimizationUnavailable">Battery settings are unavailable on this device</string>
     <string name="MZGeneralNotificationsInfo">Tap Notification Status to copy a report, and attach it when you tell us about a notification problem. If battery optimization is on, Android may delay or drop notifications while the app is in the background.</string>
     <string name="MZGeneralGoogleHeader">System</string>
     <string name="MZGeneralCrashReports">Crash reports</string>
-    <string name="MZGeneralCrashReportsInfo">Sends crash stack traces to Firebase Crashlytics so failures can be fixed without a manual report. Off by default; nothing leaves the device while it is off.</string>
+    <string name="MZGeneralCrashReportsInfo">Send crash reports to Firebase Crashlytics to help fix bugs.</string>
     <string name="MZGeneralContentCapture">Share screen content with Android</string>
-    <string name="MZGeneralContentCaptureInfo">Needed for Pixel Live Translate and system on-screen suggestions. While off, the system does not see chat text and lists scroll smoother.</string>
+    <string name="MZGeneralContentCaptureInfo">For Pixel Live Translate and system suggestions. Turning off improves scrolling.</string>
+    <string name="MZGeneralNoBlurMedia">Disable spoiler blur on media</string>
+    <string name="MZGeneralNoBlurMediaInfo">Also reveals hidden sensitive media.</string>
     <string name="MZGeneralMapsHeader">Maps</string>
-    <string name="MZGeneralUseOsmMapInfo">Draws the location picker and live locations with OpenStreetMap tiles instead of Google Maps. Location previews inside messages still come from Telegram servers.</string>
     <string name="MZGeneralMapProvider">Map provider</string>
     <string name="MZGeneralMapPreview">Location previews</string>
     <string name="MZGeneralMapDriftingFix">Fix map drifting</string>
     <string name="MZCrashTitle">MZGram crashed</string>
-    <string name="MZGeneralNetworkHeader">Network</string>
+    <string name="MZGeneralNetworkHeader">Network and Storage</string>
+    <string name="MZGeneralMapDriftingFixInfo">For mainland China</string>
     <string name="MZGeneralDnsOverHttps" translatable="false">DNS over HTTPS</string>
     <string name="MZPrivacyFalseBottom">False Bottom</string>
     <string name="MZPrivacyFalseBottomShowIn">Show in %1$s</string>
@@ -112,10 +103,10 @@
     <string name="AskBeforeOpeningStoryNormal">View</string>
     <string name="GhostScheduledSend">Send as scheduled</string>
     <string name="GhostScheduledSendNotice">While your online status is hidden, messages are sent as scheduled ones 12 seconds later, so you don\'t appear online.</string>
-    <string name="CloudConfigIncludeApiKeys">Save AI keys</string>
-    <string name="CloudConfigIncludeApiKeysDesc">API keys of AI and translation services are uploaded to the cloud too.</string>
+    <string name="CloudConfigIncludeApiKeys">Include API keys</string>
+    <string name="CloudConfigIncludeApiKeysDesc">Sync AI and translation keys.</string>
     <string name="MZCloudTitle">Cloud</string>
-    <string name="MZCloudHeroTitle">Settings in the cloud</string>
+    <string name="MZCloudHeroTitle">Cloud Sync</string>
     <string name="MZCloudHeroText">Keep your MZGram settings in Telegram and restore them on any device signed in to this account.</string>
     <string name="MZCloudStatus">Status</string>
     <string name="MZCloudLocal">This device</string>
@@ -128,14 +119,13 @@
     <string name="MZCloudRestore">Restore from cloud</string>
     <string name="MZCloudRestoring">Restoring…</string>
     <string name="MZCloudRestoreAction">Restore</string>
-    <string name="MZCloudRestoreConfirm">Your current settings will be replaced with the cloud copy, then the app restarts.</string>
+    <string name="MZCloudRestoreConfirm">Current settings will be replaced with the cloud copy and the app will restart.</string>
     <string name="MZCloudClear">Clear cloud</string>
     <string name="MZCloudClearing">Clearing…</string>
     <string name="MZCloudClearAction">Clear</string>
     <string name="MZCloudClearConfirm">The cloud copy will be deleted. Settings on this device stay as they are.</string>
     <string name="MZCloudOptions">Options</string>
     <string name="MZCloudAutoSync">Auto-sync</string>
-    <string name="MZCloudAutoSyncInfo">Upload after every settings change</string>
     <string name="MZArcSaveReadDate">Save Read Date</string>
     <string name="MZArcGhostHeader">Ghost</string>
     <string name="MZArcSavingHeader">Saving</string>
@@ -149,7 +139,6 @@
     <string name="MZArcForwardLoadingMedia">Loading media</string>
     <string name="MZArcForwardLoadingCount">Files: %1$d of %2$d</string>
     <string name="MZArcForwardLoadFailed">Couldn\'t load media for forwarding</string>
-    <string name="MZUpdateAvailable">Update available: %1$s</string>
     <string name="MZUpdateInstall">Update</string>
     <string name="MZUpdateInstallSize">Update (%1$s)</string>
     <string name="MZUpdateLater">Later</string>
@@ -164,7 +153,6 @@
     <string name="MZUpdateTitle">Update available</string>
     <string name="MZUpdateDownloadProgress">%1$s of %2$s</string>
     <string name="MZArcSaveInArchived">Save in archived chats</string>
-    <string name="MZArcSaveInArchivedInfo">Deleted and edited messages from chats in the archive are saved too.</string>
     <string name="MZArcDatabaseExport">Export database</string>
     <string name="MZArcDatabaseImport">Import database</string>
     <string name="MZArcDatabaseImportInfo">Deleted and edited messages from this file will be added to the ones already saved. Exports from MZGram and other clients are supported. Media from another app may be unavailable.</string>
@@ -259,4 +247,10 @@
     <string name="MZClearIncompleteDownloads">Clear Incomplete Downloads</string>
     <string name="MZClearIncompleteDownloadsTitle">Clear incomplete downloads?</string>
     <string name="MZClearIncompleteDownloadsMessage">Active and paused downloads will be cancelled and their incomplete files will be deleted.</string>
+    <string name="MZGeneralNetworkSpeedHeader">Network and downloads</string>
+    <string name="MZGeneralShowIdAndDcInfo">Shows the user or chat ID and the data center number on the profile page.</string>
+    <string name="MZGeneralDisableUnarchiveSwipeInfo">Swiping left will not remove a chat from the archive.</string>
+    <string name="MZGeneralDeleteAccount">Delete Account</string>
+    <string name="MZGeneralUseOsmMapInfo">Draws the location picker and live locations with OpenStreetMap tiles instead of Google Maps. Location previews inside messages still come from Telegram servers.</string>
+    <string name="MZArcSaveInArchivedInfo">Deleted and edited messages from chats in the archive are saved too.</string>
 </resources>

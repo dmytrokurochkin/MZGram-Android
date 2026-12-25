@@ -116,6 +116,17 @@ public class DrawerAccountPickerView extends FrameLayout {
                 bgRect.set(0.0f, 0.0f, getWidth(), getHeight());
                 canvas.drawRoundRect(bgRect, cornerRadius, cornerRadius, bgPaint);
 
+                final int fade = AndroidUtilities.dp(16.0f);
+                final int scrollOffset = recyclerView.computeVerticalScrollOffset();
+                final int scrollLeft = Math.max(0,
+                        recyclerView.computeVerticalScrollRange() - recyclerView.computeVerticalScrollExtent() - scrollOffset);
+                final float topAlpha = Math.min(1.0f, Math.max(0.0f, scrollOffset / (float) fade));
+                final float bottomAlpha = Math.min(1.0f, scrollLeft / (float) fade);
+                if (topAlpha <= 0.0f && bottomAlpha <= 0.0f) {
+                    super.dispatchDraw(canvas);
+                    return;
+                }
+
                 final int save = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
                 super.dispatchDraw(canvas);
 
@@ -129,12 +140,6 @@ public class DrawerAccountPickerView extends FrameLayout {
                     bottomGradientPaint.setShader(bottomGradient);
                 }
 
-                final int fade = AndroidUtilities.dp(16.0f);
-                final int scrollOffset = recyclerView.computeVerticalScrollOffset();
-                final int scrollLeft = Math.max(0,
-                        recyclerView.computeVerticalScrollRange() - recyclerView.computeVerticalScrollExtent() - scrollOffset);
-                final float topAlpha = Math.min(1.0f, Math.max(0.0f, scrollOffset / (float) fade));
-                final float bottomAlpha = Math.min(1.0f, scrollLeft / (float) fade);
                 if (topAlpha > 0.0f) {
                     topGradientPaint.setAlpha((int) (topAlpha * 255.0f));
                     canvas.drawRect(0.0f, 0.0f, getWidth(), fade, topGradientPaint);
@@ -419,6 +424,8 @@ public class DrawerAccountPickerView extends FrameLayout {
         return getAvailableAccountForAdd() != null;
     }
 
+    /**
+     */
     private int freeAccountsForAdd() {
         int free = 0;
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -426,7 +433,7 @@ public class DrawerAccountPickerView extends FrameLayout {
                 free++;
             }
         }
-        return UserConfig.hasPremiumOnAccounts() ? free : free - UserConfig.MAX_ACCOUNT_COUNT / 2;
+        return UserConfig.hasPremiumOnAccounts() ? free : free - (UserConfig.MAX_ACCOUNT_COUNT - UserConfig.MAX_ACCOUNT_DEFAULT_COUNT);
     }
 
     private Integer getAvailableAccountForAdd() {

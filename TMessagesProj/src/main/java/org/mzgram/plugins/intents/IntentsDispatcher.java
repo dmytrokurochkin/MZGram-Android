@@ -22,6 +22,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
+import org.mzgram.plugins.PluginRuntime;
 import org.mzgram.plugins.PluginsController;
 import org.mzgram.plugins.PluginsWatchdog;
 
@@ -180,6 +181,7 @@ public final class IntentsDispatcher {
             }
             PluginsWatchdog watchdog = PluginsController.getInstance().getWatchdog();
             watchdog.notePluginEnter(handler.pluginId);
+            String previous = PluginRuntime.enter(handler.pluginId);
             try {
                 PyObject result = handler.callback.callAttr("__call__", handlerContext);
                 if (isStrictTrue(result)) {
@@ -189,6 +191,7 @@ public final class IntentsDispatcher {
                 FileLog.e("IntentsDispatcher: before-handler failed (" + handler.pluginId + ")", t);
                 watchdog.handlePluginError(handler.pluginId, t);
             } finally {
+                PluginRuntime.exit(previous);
                 watchdog.notePluginExit(handler.pluginId);
             }
         }
@@ -212,12 +215,14 @@ public final class IntentsDispatcher {
             }
             PluginsWatchdog watchdog = PluginsController.getInstance().getWatchdog();
             watchdog.notePluginEnter(handler.pluginId);
+            String previous = PluginRuntime.enter(handler.pluginId);
             try {
                 handler.callback.callAttr("__call__", handlerContext);
             } catch (Throwable t) {
                 FileLog.e("IntentsDispatcher: after-handler failed (" + handler.pluginId + ")", t);
                 watchdog.handlePluginError(handler.pluginId, t);
             } finally {
+                PluginRuntime.exit(previous);
                 watchdog.notePluginExit(handler.pluginId);
             }
         }

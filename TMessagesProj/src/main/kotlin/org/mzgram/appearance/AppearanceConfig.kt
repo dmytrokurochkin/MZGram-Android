@@ -60,6 +60,16 @@ object AppearanceConfig {
         addConfig("MZAppearanceHideActionBarStatus", ConfigItem.configTypeBool, false)
 
     @JvmField
+    val savedMessagesHeaderButton =
+        addConfig("MZAppearanceSavedMessagesHeaderButton", ConfigItem.configTypeBool, false)
+
+    @JvmField
+    val pinInSelectionBar =
+        addConfig("MZAppearancePinInSelectionBar", ConfigItem.configTypeBool, false)
+
+    /**
+     */
+    @JvmField
     val titleText =
         addConfig("MZAppearanceTitleText", ConfigItem.configTypeInt, 0)
 
@@ -541,6 +551,19 @@ object AppearanceConfig {
         return showFeedTab.Bool()
     }
 
+    const val FEED_SOURCE_AUTO = 0
+    const val FEED_SOURCE_LOCAL = 1
+    const val FEED_SOURCE_TELEGRAM = 2
+
+    @JvmField
+    val feedSource = addConfig("MZAppearanceFeedSource", ConfigItem.configTypeInt, FEED_SOURCE_AUTO)
+
+    @JvmStatic
+    fun feedSource(): Int {
+        ensureLoaded()
+        return feedSource.Int()
+    }
+
     @JvmField
     val showFeedUnreadCounter =
         addConfig("MZAppearanceFeedUnreadCounter", ConfigItem.configTypeBool, true)
@@ -605,6 +628,18 @@ object AppearanceConfig {
     fun hideActionBarStatus(): Boolean {
         ensureLoaded()
         return hideActionBarStatus.Bool()
+    }
+
+    @JvmStatic
+    fun savedMessagesHeaderButton(): Boolean {
+        ensureLoaded()
+        return savedMessagesHeaderButton.Bool()
+    }
+
+    @JvmStatic
+    fun pinInSelectionBar(): Boolean {
+        ensureLoaded()
+        return pinInSelectionBar.Bool()
     }
 
     @JvmStatic

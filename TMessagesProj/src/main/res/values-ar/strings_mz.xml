@@ -20,7 +20,6 @@
     <string name="QrLoginHint">هذا الرمز يسجّل الدخول إلى حساب. استخدم الإعدادات ← الأجهزة ← ربط جهاز سطح المكتب، فهذه الشاشة تتحقق من الرمز وتحمي حسابك.</string>
     <string name="QrLoginConfirm">هذا الرمز يسجّل دخول جهاز جديد إلى حسابك. اسمح بذلك فقط إذا كنت تسجّل الدخول بنفسك على جهازك.</string>
     <string name="MZGramPreferences">تفضيلات MZGram</string>
-    <string name="MZGramDesignSection">التصميم</string>
     <string name="MZDownloadEmojiPacks">تنزيل حزم الإيموجي</string>
     <string name="MZSubtitles">الترجمة المصاحبة</string>
     <string name="MZChooseSubtitles">اختيار الترجمة المصاحبة</string>
@@ -36,6 +35,7 @@
     <string name="MainTabsHideCallsSettings">إخفاء تبويب المكالمات</string>
     <string name="MainTabsHideProfile">إخفاء تبويب الملف الشخصي</string>
     <string name="MZBotWebViewUpdate">تحديث WebView</string>
+    <string name="MZBotWebViewInitFailed">تعذّر تشغيل WebView. جرّب إعادة تشغيل التطبيق.\n\n%1$s\n%2$s</string>
     <string name="MZProfilerStart">تشغيل محلل التقطّع</string>
     <string name="MZProfilerStop">إيقاف المحلل ومشاركة التقرير</string>
     <string name="MZProfilerStarted">المحلل يعمل. استخدم التطبيق كالمعتاد ثم أوقفه من هنا.</string>
@@ -54,4 +54,5 @@
     <string name="MZEnergyProfilerShareCurrent">مشاركة تقرير الطاقة حتى الآن</string>
     <string name="MZEnergyProfilerShareLast">مشاركة آخر تقرير للطاقة</string>
     <string name="MZPluginToggleLogShare">مشاركة سجل تبديل الإضافات</string>
+    <string name="MZGramDesignSection">التصميم</string>
 </resources>

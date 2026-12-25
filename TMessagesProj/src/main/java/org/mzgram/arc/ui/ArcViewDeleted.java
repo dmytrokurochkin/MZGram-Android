@@ -46,7 +46,6 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
-import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBar;
@@ -113,6 +112,17 @@ public class ArcViewDeleted extends CoreDelegateFragment {
     private ChatActionCell floatingDateView;
     private TextView emptyView;
     private Runnable showEmptyViewRunnable;
+    private final ArrayList<Integer> pendingDeletedMessageIds = new ArrayList<>();
+    private final Runnable pendingDeletedMessagesRunnable = () -> {
+        if (isFinished) {
+            pendingDeletedMessageIds.clear();
+            return;
+        }
+        ArrayList<Integer> ids = new ArrayList<>(pendingDeletedMessageIds);
+        pendingDeletedMessageIds.clear();
+        updateDeletedMessages(ids);
+        updateActionBarCount();
+    };
     private ActionBarMenuItem searchItem;
     private String searchQuery = "";
     private AnimatorSet floatingDateAnimation;
@@ -216,7 +226,7 @@ public class ArcViewDeleted extends CoreDelegateFragment {
 
     private void reloadDeletedMessages(Runnable onComplete) {
         long userId = getUserConfig().getClientUserId();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             List<DeletedMessageFull> latest = ArcMessagesController.getInstance().getLatestMessages(userId, dialogId, isEncrypted ? pageSizeEncrypted : pageSize);
             if (latest == null) {
                 latest = new ArrayList<>();
@@ -254,7 +264,7 @@ public class ArcViewDeleted extends CoreDelegateFragment {
             return;
         }
         long userId = getUserConfig().getClientUserId();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             List<DeletedMessageFull> loaded = ArcMessagesController.getInstance().getMessagesByIds(userId, dialogId, messageIds);
             SparseArray<DeletedMessageFull> loadedById = new SparseArray<>();
             ArrayList<DeletedMessageFull> added = new ArrayList<>(loaded == null ? 0 : loaded.size());
@@ -449,7 +459,7 @@ public class ArcViewDeleted extends CoreDelegateFragment {
 
         listView.setLayoutManager(layoutManager);
         listView.setVerticalScrollBarEnabled(true);
-        listView.setAdapter(new ListAdapter(context, UserConfig.selectedAccount));
+        listView.setAdapter(new ListAdapter(context, getCurrentAccount()));
         setupMessageListItemAnimator(listView);
         listView.setSelectorType(9);
         listView.setSelectorDrawableColor(0);
@@ -535,7 +545,7 @@ public class ArcViewDeleted extends CoreDelegateFragment {
         int top = firstView != null ? firstView.getTop() : 0;
         DeletedMessageFull anchorMessage = firstPos >= 0 && firstPos < filteredMessages.size() ? filteredMessages.get(firstPos) : null;
 
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             List<DeletedMessageFull> olderDesc = ArcMessagesController.getInstance().getOlderMessagesBefore(userId, dialogId, currentOldestId, isEncrypted ? pageSizeEncrypted : pageSize);
             if (olderDesc == null || olderDesc.isEmpty()) {
                 AndroidUtilities.runOnUIThread(() -> {
@@ -605,9 +615,9 @@ public class ArcViewDeleted extends CoreDelegateFragment {
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
 
-        NotificationCenter.getInstance(UserConfig.selectedAccount).addObserver(this, ArcConstants.MESSAGES_DELETED_NOTIFICATION);
-        NotificationCenter.getInstance(UserConfig.selectedAccount).addObserver(this, ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION);
-        NotificationCenter.getInstance(UserConfig.selectedAccount).addObserver(this, NotificationCenter.voiceTranscriptionUpdate);
+        getNotificationCenter().addObserver(this, ArcConstants.MESSAGES_DELETED_NOTIFICATION);
+        getNotificationCenter().addObserver(this, ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION);
+        getNotificationCenter().addObserver(this, NotificationCenter.voiceTranscriptionUpdate);
 
         return true;
     }
@@ -616,9 +626,9 @@ public class ArcViewDeleted extends CoreDelegateFragment {
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
 
-        NotificationCenter.getInstance(UserConfig.selectedAccount).removeObserver(this, ArcConstants.MESSAGES_DELETED_NOTIFICATION);
-        NotificationCenter.getInstance(UserConfig.selectedAccount).removeObserver(this, ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION);
-        NotificationCenter.getInstance(UserConfig.selectedAccount).removeObserver(this, NotificationCenter.voiceTranscriptionUpdate);
+        getNotificationCenter().removeObserver(this, ArcConstants.MESSAGES_DELETED_NOTIFICATION);
+        getNotificationCenter().removeObserver(this, ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION);
+        getNotificationCenter().removeObserver(this, NotificationCenter.voiceTranscriptionUpdate);
         if (scrimPopupWindow != null) {
             scrimPopupWindow.dismiss();
             scrimPopupWindow = null;
@@ -635,6 +645,8 @@ public class ArcViewDeleted extends CoreDelegateFragment {
         }
 
         AndroidUtilities.cancelRunOnUIThread(updateFloatingDateRunnable);
+        AndroidUtilities.cancelRunOnUIThread(pendingDeletedMessagesRunnable);
+        pendingDeletedMessageIds.clear();
 
         if (listView != null) {
             listView.removeCallbacks(updateFloatingDateRunnable);
@@ -678,11 +690,9 @@ public class ArcViewDeleted extends CoreDelegateFragment {
         if (id == ArcConstants.MESSAGES_DELETED_NOTIFICATION) {
             long did = (long) args[0];
             if (did == dialogId) {
-                ArrayList<Integer> messageIds = new ArrayList<>((ArrayList<Integer>) args[1]);
-                AndroidUtilities.runOnUIThread(() -> {
-                    updateDeletedMessages(messageIds);
-                    updateActionBarCount();
-                }, 500);
+                pendingDeletedMessageIds.addAll((ArrayList<Integer>) args[1]);
+                AndroidUtilities.cancelRunOnUIThread(pendingDeletedMessagesRunnable);
+                AndroidUtilities.runOnUIThread(pendingDeletedMessagesRunnable, 500);
             }
         } else if (id == ArcConstants.DELETED_MEDIA_LOADED_NOTIFICATION) {
             try {
@@ -798,7 +808,7 @@ public class ArcViewDeleted extends CoreDelegateFragment {
                     long userId = getUserConfig().getClientUserId();
                     long dialogId = msg.getDialogId();
                     int messageId = msg.getId();
-                    Utilities.globalQueue.postRunnable(() -> ArcMessagesController.getInstance().delete(userId, dialogId, messageId));
+                    ArcMessagesController.getInstance().delete(userId, dialogId, messageId);
                     if (pos >= 0 && pos < filteredMessages.size()) {
                         DeletedMessageFull toRemove = filteredMessages.remove(pos);
                         int removedMessageId = toRemove != null && toRemove.message != null ? toRemove.message.messageId : 0;
@@ -991,7 +1001,7 @@ public class ArcViewDeleted extends CoreDelegateFragment {
             return;
         }
         long userId = getUserConfig().getClientUserId();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             int count = ArcMessagesController.getInstance().getDeletedCount(userId, dialogId);
             AndroidUtilities.runOnUIThread(() -> {
                 if (actionBar != null) {

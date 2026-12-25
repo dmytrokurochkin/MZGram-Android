@@ -57,6 +57,9 @@
     <string name="MZAiReplaceSummariesInfo">Lange Nachrichten und Beiträge zusammenfassen</string>
     <string name="MZAiTelegramInfo">Ausgewählte Funktionen nutzen deinen KI-Dienst statt der Telegram-Server, ohne Premium-Grenzen.</string>
     <string name="MZAiRoleAssistant">Assistent</string>
+    <string name="MZAiRoleAssistantInfo">Hilfreicher Assistent für den Alltag</string>
     <string name="MZAiRoleSummarizer">Zusammenfassung</string>
+    <string name="MZAiRoleSummarizerInfo">Kurze Zusammenfassung von Nachrichten</string>
     <string name="MZAiRoleProofreader">Korrektor</string>
+    <string name="MZAiRoleProofreaderInfo">Korrigiert Fehler und verbessert den Stil</string>
 </resources>

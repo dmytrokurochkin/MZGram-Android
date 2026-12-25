@@ -315,6 +315,11 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
         lastTotalSizeCalculated = null;
     }
 
+    public static Long getCalculatedTotalSize(long maxAge) {
+        final Long size = lastTotalSizeCalculated;
+        return size != null && System.currentTimeMillis() - lastTotalSizeCalculatedTime < maxAge ? size : null;
+    }
+
     public static void getDeviceTotalSize(Utilities.Callback2<Long, Long> onDone) {
         if (lastDeviceTotalSize != null && lastDeviceTotalFreeSize != null) {
             if (onDone != null) {
@@ -861,6 +866,7 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
         getNotificationCenter().removeObserver(this, NotificationCenter.didClearDatabase);
+        org.mzgram.pillstack.pills.CachePill.invalidateStoredSize();
         try {
             if (progressDialog != null) {
                 progressDialog.dismiss();

@@ -3,24 +3,14 @@ package org.mzgram.plugins.ui;
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.StyleSpan;
-import android.view.Gravity;
-import android.view.MotionEvent;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
 
-import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
-import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.SlideChooseView;
 import org.telegram.ui.Components.UItem;
@@ -74,23 +64,6 @@ public class PluginPermissionsActivity extends BaseFragment {
             case PluginPermissions.HOOKS: return getString(R.string.PluginPermHooks);
             case PluginPermissions.NATIVE: return getString(R.string.PluginPermNative);
             default: return PluginPermissions.describe(perm);
-        }
-    }
-
-    public static CharSequence shortTitleOf(String perm) {
-        if (perm == null) {
-            return "";
-        }
-        switch (perm) {
-            case PluginPermissions.MESSAGES_READ: return getString(R.string.PluginPermShortMessagesRead);
-            case PluginPermissions.MESSAGES_SEND: return getString(R.string.PluginPermShortMessagesSend);
-            case PluginPermissions.NETWORK: return getString(R.string.PluginPermShortNetwork);
-            case PluginPermissions.FILES: return getString(R.string.PluginPermShortFiles);
-            case PluginPermissions.INTENTS: return getString(R.string.PluginPermShortIntents);
-            case PluginPermissions.SETTINGS: return getString(R.string.PluginPermShortSettings);
-            case PluginPermissions.HOOKS: return getString(R.string.PluginPermShortHooks);
-            case PluginPermissions.NATIVE: return getString(R.string.PluginPermShortNative);
-            default: return titleOf(perm);
         }
     }
 
@@ -178,7 +151,6 @@ public class PluginPermissionsActivity extends BaseFragment {
                 listView.adapter.update(true);
             }
         });
-        boolean legacy = !plugin.permissionsDeclared;
         List<String> requested = requestedFor(plugin);
         int level = PluginTrustLevel.getLevel(pluginId);
 
@@ -186,13 +158,8 @@ public class PluginPermissionsActivity extends BaseFragment {
         items.add(UItem.asCustom(levelSlider(level)));
         items.add(UItem.asShadow(getString(levelFooter(level))));
 
-        items.add(UItem.asHeader(getString(R.string.PluginPermissionsHeader)));
-        if (requested.isEmpty()) {
-            items.add(UItem.asShadow(getString(R.string.PluginPermissionsNothing)));
-        }
+        items.add(UItem.asHeader(getString(R.string.PluginPermissions)));
 
-        List<String> unenforced = new ArrayList<>();
-        boolean hooks = false;
         final Map<String, List<String>> capabilities = PluginCapabilityScan.load(pluginId);
         if (PluginCapabilityScan.isObfuscated(capabilities)) {
             if (obfuscationView == null) {
@@ -223,15 +190,12 @@ public class PluginPermissionsActivity extends BaseFragment {
         }
         List<String> enforced = new ArrayList<>();
         for (String perm : requested) {
-            if (!isEnforced(perm)) {
-                unenforced.add(perm);
-                continue;
+            if (isEnforced(perm)) {
+                enforced.add(perm);
             }
-            enforced.add(perm);
         }
         for (int i = 0; i < enforced.size(); i++) {
             final String perm = enforced.get(i);
-            hooks |= PluginPermissions.isDangerous(perm);
             final boolean allowed = PluginTrustLevel.allows(level, perm);
             PluginPermissionCell cell = cells.get(perm);
             if (cell == null) {
@@ -260,40 +224,19 @@ public class PluginPermissionsActivity extends BaseFragment {
             switchable.add(perm);
         }
 
-        CharSequence note = null;
-        if (hooks) {
-            note = getString(R.string.PluginPermissionsHooksWarning);
-        } else if (legacy) {
-            note = getString(R.string.PluginPermissionsLegacyInfo);
-        } else if (!unenforced.isEmpty()) {
-            List<CharSequence> titles = new ArrayList<>();
-            for (String perm : unenforced) {
-                titles.add(titleOf(perm));
-            }
-            note = LocaleController.formatString(
-                    R.string.PluginPermissionsUnenforcedInfo, TextUtils.join(", ", titles));
-        }
-        items.add(UItem.asShadow(note));
+        items.add(UItem.asShadow(enforced.isEmpty() ? getString(R.string.PluginPermissionsNothing) : null));
 
-        items.add(UItem.asHeader(getString(R.string.PluginActivityHeader)));
-        items.add(UItem.asButton(ID_ACTIVITY_LOG, R.drawable.msg_log,
-                getString(R.string.PluginActivityLog)));
-        items.add(UItem.asShadow(getString(R.string.PluginActivityLogInfo)));
+        if (PluginsController.getInstance().isDeveloperMode()) {
+            items.add(UItem.asHeader(getString(R.string.PluginActivityHeader)));
+            items.add(UItem.asButton(ID_ACTIVITY_LOG, R.drawable.msg_log,
+                    getString(R.string.PluginActivityLog)));
+            items.add(UItem.asShadow(null));
+        }
     }
 
     private View levelSlider(int level) {
         if (slider == null) {
-            slider = new SlideChooseView(getContext(), getResourceProvider()) {
-                @Override
-                public boolean onTouchEvent(MotionEvent event) {
-                    if (event.getAction() == MotionEvent.ACTION_UP
-                            && event.getY() < AndroidUtilities.dp(34)) {
-                        showLevelInfo(labelIndexAt(this, event.getX()), this);
-                        return true;
-                    }
-                    return super.onTouchEvent(event);
-                }
-            };
+            slider = new SlideChooseView(getContext(), getResourceProvider());
             slider.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundWhite));
             slider.setCallback(index -> {
                 if (index == PluginTrustLevel.getLevel(pluginId)) {
@@ -313,51 +256,9 @@ public class PluginPermissionsActivity extends BaseFragment {
         return slider;
     }
 
-    private static int labelIndexAt(View view, float x) {
-        int side = AndroidUtilities.dp(22);
-        int span = Math.max(1, view.getMeasuredWidth() - side * 2);
-        int index = Math.round((x - side) / (span / 2f));
-        return Math.max(PluginTrustLevel.ISOLATED, Math.min(PluginTrustLevel.TRUSTED, index));
-    }
-
-    private void showLevelInfo(int level, View anchor) {
-        SpannableStringBuilder text = new SpannableStringBuilder();
-        int start = text.length();
-        text.append(getString(levelTitle(level)));
-        text.setSpan(new StyleSpan(Typeface.BOLD), start, text.length(),
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.append("\n").append(getString(levelInfo(level)));
-
-        ItemOptions options = ItemOptions.makeOptions(this, anchor)
-                .addText(text, 13);
-        if (level != PluginTrustLevel.getLevel(pluginId)) {
-            options.add(R.drawable.msg_select, getString(R.string.PluginLevelApply), () -> {
-                PluginTrustLevel.setLevel(pluginId, level);
-                applyNow();
-                if (listView != null) {
-                    listView.adapter.update(true);
-                }
-            });
-        }
-        options.setGravity(Gravity.LEFT).show();
-    }
-
-    private static int levelTitle(int level) {
-        switch (level) {
-            case PluginTrustLevel.ISOLATED: return R.string.PluginLevelIsolated;
-            case PluginTrustLevel.TRUSTED: return R.string.PluginLevelTrusted;
-            default: return R.string.PluginLevelGated;
-        }
-    }
-
-    private static int levelInfo(int level) {
-        switch (level) {
-            case PluginTrustLevel.ISOLATED: return R.string.PluginLevelIsolatedInfo;
-            case PluginTrustLevel.TRUSTED: return R.string.PluginLevelTrustedInfo;
-            default: return R.string.PluginLevelGatedInfo;
-        }
-    }
-
+    /**
+     *
+     */
     private int levelFooter(int level) {
         switch (level) {
             case PluginTrustLevel.ISOLATED:
@@ -415,6 +316,9 @@ public class PluginPermissionsActivity extends BaseFragment {
             return;
         }
         controller.reloadPlugin(pluginId, () -> {
+            if (fragmentView == null || isFinished) {
+                return;
+            }
             if (getContext() != null) {
                 BulletinFactory.of(this)
                         .createSimpleBulletin(R.raw.info, getString(R.string.PluginPermissionsApplied))

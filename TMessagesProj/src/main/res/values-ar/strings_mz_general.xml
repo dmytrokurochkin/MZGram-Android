@@ -168,7 +168,6 @@
     <string name="MZLiteFollowSystemSaver">اتباع موفر البطارية في النظام</string>
     <string name="MZLiteFollowSystemSaverInfo">يُفعَّل توفير الطاقة مع تفعيل موفر البطارية في النظام.</string>
     <string name="MZUnknownSettingsOption">لا يوجد مثل هذا الخيار في إعدادات MZGram.</string>
-    <string name="MZGeneralMZGramSettings">الإعدادات المتقدمة</string>
     <string name="MZArcDatabaseImportInfo">ستُضاف الرسائل المحذوفة والمعدّلة من هذا الملف إلى المحفوظة مسبقًا. تُدعم الملفات المصدّرة من MZGram وتطبيقات أخرى. قد لا تتوفر الوسائط من تطبيق آخر.</string>
     <string name="MZGramGhostArchive">وضع الشبح والأرشيف</string>
     <string name="MZPrefsGhostArchiveSummary">ابقَ غير مرئي واحتفظ بالرسائل المحذوفة</string>

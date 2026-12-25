@@ -2017,7 +2017,7 @@ final class InfoSceneView extends View {
             case "stats": return R.drawable.msg_stats;
             case "admins": return R.drawable.msg_admins;
             case "botmenu": return R.drawable.msg_bot;
-            case "data": return R.drawable.msg_data;
+            case "data": return R.drawable.msg2_data;
             case "policy": return R.drawable.msg_policy;
             case "help": return R.drawable.msg_help;
             case "clear": return R.drawable.msg_clear;
@@ -2067,7 +2067,7 @@ final class InfoSceneView extends View {
             case "sort": return R.drawable.menu_sort_date;
             case "quickreply": return R.drawable.menu_quickreply;
             case "birthday": return R.drawable.menu_birthday;
-            case "wallet": return R.drawable.menu_wallet;
+            case "wallet": return R.drawable.baseline_account_balance_wallet_24;
             default: return 0;
         }
     }

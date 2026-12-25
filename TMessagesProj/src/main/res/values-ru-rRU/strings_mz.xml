@@ -3,14 +3,15 @@
     <string name="MZGramInfo">Режим «Призрака», архив, внешний вид, плагины</string>
 
 
-    <string name="MZGramChats">Чаты</string>
+    <string name="MZGramChats">Чаты и медиа</string>
     <string name="AddCommaAfterMention">Запятая после упоминания</string>
 
 
     <string name="MZGramCategories">Категории</string>
-    <string name="MZGramGeneral">Основные</string>
-    <string name="MZGramAppearance">Внешний вид</string>
-    <string name="MZGramOther">Ещё</string>
+    <string name="MZGramGeneral">Общие</string>
+    <string name="MZGramAppearance">Оформление</string>
+    <string name="MZGramPrivacy">Приватность и ArcMoments</string>
+    <string name="MZGramOther">Данные и диагностика</string>
 
     <string name="MZGramLinks">Ссылки</string>
     <string name="MZGramSource">Исходный код</string>
@@ -25,12 +26,7 @@
     <string name="QrLoginHint">Этот код входит в аккаунт. Используйте Настройки → Устройства → Подключить устройство: тот экран проверяет код и защищает аккаунт.</string>
     <string name="QrLoginConfirm">Этот код входит в ваш аккаунт с нового устройства. Разрешайте, только если входите сами на своём устройстве.</string>
     <string name="AppIconMZGram" translatable="false">MZGram</string>
-    <string name="AppIconBlueprint" translatable="false">Blueprint</string>
-    <string name="AppIconRed" translatable="false">Red</string>
-    <string name="AppIconNya" translatable="false">Nya</string>
-    <string name="AppIconQuack" translatable="false">Quack</string>
     <string name="MZGramPreferences">Настройки MZGram</string>
-    <string name="MZGramDesignSection">Дизайн</string>
     <string name="MZDownloadEmojiPacks">Загружать наборы эмодзи</string>
     <string name="MZChooseSubtitles">Выбрать субтитры</string>
     <string name="MZDisableSubtitles">Выключить субтитры</string>
@@ -46,6 +42,7 @@
     <string name="MainTabsHideCallsSettings">Скрыть вкладку «Звонки»</string>
     <string name="MainTabsHideProfile">Скрыть вкладку профиля</string>
     <string name="MZBotWebViewUpdate">Обновить WebView</string>
+    <string name="MZBotWebViewInitFailed">Не удалось запустить WebView. Попробуйте перезапустить приложение.\n\n%1$s\n%2$s</string>
     <string name="MZProfilerStart">Запустить профайлер</string>
     <string name="MZProfilerStop">Остановить профайлер и отправить отчёт</string>
     <string name="MZProfilerStarted">Профайлер запущен. Пользуйтесь приложением как обычно, потом остановите его здесь же.</string>
@@ -64,4 +61,6 @@
     <string name="MZProfileJoinDateUnknown">Дата вступления недоступна</string>
     <string name="AppIconsSelect">Выбрать</string>
     <string name="AppIconsKeep">Оставить эту</string>
+    <string name="EditAndForward">Изменить и переслать</string>
+    <string name="MZGramDesignSection">Дизайн</string>
 </resources>

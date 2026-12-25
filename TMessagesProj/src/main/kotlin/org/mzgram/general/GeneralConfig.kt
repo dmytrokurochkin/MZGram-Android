@@ -38,15 +38,6 @@ object GeneralConfig {
     fun downloadSpeedBoost(): Int = downloadSpeedBoost.Int()
 
     @JvmField
-    val showMZGramSettings = addConfig("MZGeneralShowMZGramSettings", ConfigItem.configTypeBool, false)
-
-    @JvmStatic
-    fun showMZGramSettings(): Boolean {
-        loadConfig(false)
-        return showMZGramSettings.Bool()
-    }
-
-    @JvmField
     val crashReports = addConfig("MZGeneralCrashReports", ConfigItem.configTypeBool, false)
 
     @JvmField
@@ -62,6 +53,17 @@ object GeneralConfig {
     fun crashReports(): Boolean {
         loadConfig(false)
         return crashReports.Bool()
+    }
+
+    @JvmField
+    val noBlurMedia = addConfig("MZGeneralNoBlurMedia", ConfigItem.configTypeBool, false)
+
+    @JvmStatic
+    fun noBlurMedia(): Boolean {
+        if (!configLoaded) {
+            loadConfig(false)
+        }
+        return noBlurMedia.Bool()
     }
 
     private fun addConfig(key: String, type: Int, defaultValue: Any?): ConfigItem {
@@ -122,9 +124,6 @@ object GeneralConfig {
         if (ExtConfig.disableCrashlyticsCollection.Bool()) {
             crashReports.setConfigBool(false)
             ExtConfig.disableCrashlyticsCollection.setConfigBool(false)
-        }
-        if (showMZGramSettings.Bool()) {
-            showMZGramSettings.setConfigBool(false)
         }
     }
 

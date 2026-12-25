@@ -69,6 +69,7 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
     private static final int MENU_EXPORT_PLUGINS = 5;
     private static final int MENU_IMPORT_PLUGINS = 6;
     private static final int MENU_GUIDE = 7;
+    private static final int MENU_INSTALL_FROM_FILE = 8;
 
     private static final int ID_ENGINE_TOGGLE = -1;
     private static final int ID_INSTALL_FILE_ROW = -3;
@@ -82,6 +83,8 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
     private String searchQuery;
     private final Map<PluginSortMode, ActionBarMenuSubItem> sortItems = new EnumMap<>(PluginSortMode.class);
     private ActionBarMenuSubItem reverseOrderItem;
+    private ActionBarMenuItem otherMenu;
+    private final Set<String> deletingPlugins = new HashSet<>();
 
     @Override
     public View createView(Context context) {
@@ -103,6 +106,8 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
                     exportPlugins();
                 } else if (id == MENU_IMPORT_PLUGINS) {
                     openImportPicker();
+                } else if (id == MENU_INSTALL_FROM_FILE) {
+                    openPluginPicker(PluginsActivity.this);
                 } else if (id == MENU_CLEAR_LOGS) {
                     org.mzgram.plugins.PluginLog.clear();
                     BulletinFactory.of(PluginsActivity.this)
@@ -134,13 +139,14 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
         // MZGram: the guide to this screen in sight, like on the other MZGram screens
         actionBar.createMenu().addItem(MENU_GUIDE, R.drawable.msg_help)
                 .setContentDescription(getString(R.string.MZGuideScreenGuide));
-        org.telegram.ui.ActionBar.ActionBarMenuItem other =
-                actionBar.createMenu().addItem(MENU_OTHER, R.drawable.ic_ab_other);
-        addSortSubmenu(other);
-        other.addSubItem(MENU_EXPORT_PLUGINS, R.drawable.msg_shareout, getString(R.string.PluginsExportAll));
-        other.addSubItem(MENU_IMPORT_PLUGINS, R.drawable.msg_download, getString(R.string.PluginsImportAll));
-        other.addSubItem(MENU_EXPORT_LOGS, R.drawable.msg_share, getString(R.string.PluginsExportLogs));
-        other.addSubItem(MENU_CLEAR_LOGS, R.drawable.msg_delete, getString(R.string.PluginsClearLogs));
+        otherMenu = actionBar.createMenu().addItem(MENU_OTHER, R.drawable.ic_ab_other);
+        otherMenu.addSubItem(MENU_INSTALL_FROM_FILE, R.drawable.msg_add, getString(R.string.PluginsInstallFromFile));
+        addSortSubmenu(otherMenu);
+        otherMenu.addSubItem(MENU_EXPORT_PLUGINS, R.drawable.msg_shareout, getString(R.string.PluginsExportAll));
+        otherMenu.addSubItem(MENU_IMPORT_PLUGINS, R.drawable.msg_download, getString(R.string.PluginsImportAll));
+        otherMenu.addSubItem(MENU_EXPORT_LOGS, R.drawable.msg_share, getString(R.string.PluginsExportLogs));
+        otherMenu.addSubItem(MENU_CLEAR_LOGS, R.drawable.msg_delete, getString(R.string.PluginsClearLogs));
+        updateDevMenuItems();
 
         FrameLayout contentView = new FrameLayout(context);
         contentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
@@ -169,7 +175,12 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
     private void refreshPlugins(boolean rescan) {
         PluginsController controller = PluginsController.getInstance();
         if (rescan && controller.isEngineEnabled()) {
-            controller.rescanPlugins();
+            controller.rescanPlugins(() -> {
+                if (!isFinished && fragmentView != null) {
+                    refreshPlugins(false);
+                    updateRows();
+                }
+            });
         }
         plugins.clear();
         plugins.addAll(controller.getPluginsSnapshot());
@@ -585,7 +596,7 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
 
     private void togglePlugin(Plugin plugin) {
         PluginsController controller = PluginsController.getInstance();
-        if (!controller.isEngineEnabled()) {
+        if (!controller.isEngineEnabled() || deletingPlugins.contains(plugin.id)) {
             return;
         }
         controller.setPluginEnabled(plugin.id, !plugin.enabled, failedId -> {
@@ -696,14 +707,14 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
         if (controller.isDeveloperMode()) {
             labels.add(getString(R.string.PluginsMenuReload));
             actions.add(1);
+            labels.add(getString(R.string.PluginsMenuCopyId));
+            actions.add(2);
         }
         labels.add(getString(R.string.PluginPermissions));
         actions.add(4);
         labels.add(getString(R.string.PluginsMenuInfo));
         actions.add(5);
-        labels.add(getString(R.string.PluginsMenuCopyId));
-        actions.add(2);
-        labels.add(getString(R.string.PluginsMenuDelete));
+        labels.add(getString(R.string.Delete));
         actions.add(3);
 
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
@@ -732,17 +743,22 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
 
     private void showDeleteDialog(Plugin plugin) {
         Activity activity = getParentActivity();
-        if (activity == null) {
+        if (activity == null || deletingPlugins.contains(plugin.id)) {
             return;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        builder.setTitle(getString(R.string.PluginsMenuDelete));
+        builder.setTitle(getString(R.string.Delete));
         builder.setMessage(LocaleController.formatString(R.string.PluginsDeleteConfirm,
                 plugin.getDisplayName()));
         builder.setPositiveButton(getString(R.string.Delete), (dialog, which) -> {
-            PluginsController.getInstance().uninstallPlugin(plugin.id);
-            refreshPlugins(false);
-            updateRows();
+            if (!deletingPlugins.add(plugin.id)) {
+                return;
+            }
+            PluginsController.getInstance().uninstallPlugin(plugin.id, () -> {
+                deletingPlugins.remove(plugin.id);
+                refreshPlugins(false);
+                updateRows();
+            });
         });
         builder.setNegativeButton(getString(R.string.Cancel), null);
         AlertDialog dialog = builder.create();
@@ -777,15 +793,19 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
             }
             return;
         }
+        onPluginPicked(this, requestCode, resultCode, data);
+    }
+
+    static void onPluginPicked(BaseFragment fragment, int requestCode, int resultCode, Intent data) {
         if (requestCode != REQUEST_CODE_PICK_PLUGIN || resultCode != Activity.RESULT_OK
                 || data == null || data.getData() == null) {
             return;
         }
-        installFromUri(data.getData());
+        installFromUri(fragment, data.getData());
     }
 
-    private void installFromUri(Uri uri) {
-        Activity activity = getParentActivity();
+    private static void installFromUri(BaseFragment fragment, Uri uri) {
+        Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;
         }
@@ -811,14 +831,14 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
             FileLog.e("PluginsActivity: cannot read picked file", e);
         }
         if (!copied) {
-            showDialog(new AlertDialog.Builder(activity)
+            fragment.showDialog(new AlertDialog.Builder(activity)
                     .setTitle(getString(R.string.PluginsInstallError))
                     .setMessage(getString(R.string.PluginsInstallReadError))
                     .setPositiveButton(getString(R.string.OK), null)
                     .create());
             return;
         }
-        PluginsController.getInstance().showInstallDialog(this, tmp.getAbsolutePath(), false);
+        PluginsController.getInstance().showInstallDialog(fragment, tmp.getAbsolutePath(), false);
     }
 
     private static String resolveFileName(Activity activity, Uri uri) {
@@ -866,26 +886,37 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
                     .setMessage(getString(R.string.PluginsAutoSafeMode))
                     .setPositiveButton(getString(R.string.OK), null)
                     .create());
+        } else {
+            String crashed = watchdog != null ? watchdog.consumeCrashedPlugin() : null;
+            if (crashed != null && getParentActivity() != null) {
+                showDialog(new AlertDialog.Builder(getParentActivity())
+                        .setTitle(getString(R.string.PluginsCrashedTitle))
+                        .setMessage(LocaleController.formatString(R.string.PluginsCrashedMessage, crashed))
+                        .setPositiveButton(getString(R.string.OK), null)
+                        .create());
+            }
         }
-        String crashed = watchdog != null ? watchdog.consumeCrashedPlugin() : null;
-        if (crashed != null && getParentActivity() != null) {
-            showDialog(new AlertDialog.Builder(getParentActivity())
-                    .setTitle(getString(R.string.PluginsCrashedTitle))
-                    .setMessage(LocaleController.formatString(R.string.PluginsCrashedMessage, crashed))
-                    .setPositiveButton(getString(R.string.OK), null)
-                    .create());
-        }
+        updateDevMenuItems();
         refreshPlugins(false);
         updateRows();
         if (PluginsController.getInstance().isEngineEnabled()) {
             PluginsController.getInstance().rescanPlugins(() -> {
-                if (fragmentView == null) {
+                if (isFinished || fragmentView == null) {
                     return;
                 }
                 refreshPlugins(false);
                 updateRows();
             });
         }
+    }
+
+    private void updateDevMenuItems() {
+        if (otherMenu == null) {
+            return;
+        }
+        boolean devMode = PluginsController.getInstance().isDeveloperMode();
+        otherMenu.setSubItemShown(MENU_EXPORT_LOGS, devMode);
+        otherMenu.setSubItemShown(MENU_CLEAR_LOGS, devMode);
     }
 
     private void clearNewBadges() {

@@ -41,7 +41,6 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
-import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBar;
@@ -168,7 +167,7 @@ public class ArcMessageHistory extends CoreDelegateFragment {
     public View createView(Context context) {
         long dialogId = messageObject.messageOwner.dialog_id;
         var peer = getMessagesController().getUserOrChat(dialogId);
-        int currentAccount = UserConfig.selectedAccount;
+        int currentAccount = getCurrentAccount();
 
         String name = switch (peer) {
             case null -> getString(R.string.EditsHistoryMenuText);
@@ -348,8 +347,8 @@ public class ArcMessageHistory extends CoreDelegateFragment {
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
 
-        NotificationCenter.getInstance(UserConfig.selectedAccount).addObserver(this, ArcConstants.MESSAGE_EDITED_NOTIFICATION);
-        NotificationCenter.getInstance(UserConfig.selectedAccount).addObserver(this, NotificationCenter.voiceTranscriptionUpdate);
+        getNotificationCenter().addObserver(this, ArcConstants.MESSAGE_EDITED_NOTIFICATION);
+        getNotificationCenter().addObserver(this, NotificationCenter.voiceTranscriptionUpdate);
 
         return true;
     }
@@ -358,8 +357,8 @@ public class ArcMessageHistory extends CoreDelegateFragment {
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
 
-        NotificationCenter.getInstance(UserConfig.selectedAccount).removeObserver(this, ArcConstants.MESSAGE_EDITED_NOTIFICATION);
-        NotificationCenter.getInstance(UserConfig.selectedAccount).removeObserver(this, NotificationCenter.voiceTranscriptionUpdate);
+        getNotificationCenter().removeObserver(this, ArcConstants.MESSAGE_EDITED_NOTIFICATION);
+        getNotificationCenter().removeObserver(this, NotificationCenter.voiceTranscriptionUpdate);
         if (scrimPopupWindow != null) {
             scrimPopupWindow.dismiss();
             scrimPopupWindow = null;
@@ -495,9 +494,9 @@ public class ArcMessageHistory extends CoreDelegateFragment {
             final int pos = position;
             cell.setOnClickListener(v1 -> {
                 if (option == OPTION_DELETE) {
-                    EditedMessage edited = filteredMessages.get(pos);
-                    Utilities.globalQueue.postRunnable(() -> ArcMessagesController.getInstance().deleteRevision(edited.fakeId));
                     if (pos >= 0 && pos < filteredMessages.size()) {
+                        EditedMessage edited = filteredMessages.get(pos);
+                        ArcMessagesController.getInstance().deleteRevision(edited.fakeId);
                         filteredMessages.remove(pos);
                         int allIndex = messages.indexOf(edited);
                         if (allIndex >= 0) {
@@ -948,7 +947,8 @@ public class ArcMessageHistory extends CoreDelegateFragment {
                 TLRPC.TL_documentAttributeVideo videoAttr = new TLRPC.TL_documentAttributeVideo();
                 videoAttr.supports_streaming = true;
                 // extract video dimensions and duration from file
-                try (MediaMetadataRetriever retriever = new MediaMetadataRetriever()) {
+                MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+                try {
                     retriever.setDataSource(filePath);
                     String width = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH);
                     String height = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT);
@@ -964,6 +964,11 @@ public class ArcMessageHistory extends CoreDelegateFragment {
                     }
                 } catch (Exception e) {
                     FileLog.e(e);
+                } finally {
+                    try {
+                        retriever.release();
+                    } catch (Throwable ignore) {
+                    }
                 }
                 mediaDocument.document.attributes.add(videoAttr);
             }

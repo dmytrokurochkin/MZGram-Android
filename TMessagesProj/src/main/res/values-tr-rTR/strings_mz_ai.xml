@@ -57,6 +57,9 @@
     <string name="MZAiReplaceSummariesInfo">Uzun mesajları ve gönderileri özetle</string>
     <string name="MZAiTelegramInfo">Seçilen özellikler Telegram sunucuları yerine kendi yapay zekâ hizmetinizi kullanır, Premium sınırları olmadan.</string>
     <string name="MZAiRoleAssistant">Asistan</string>
+    <string name="MZAiRoleAssistantInfo">Günlük işler için yardımcı</string>
     <string name="MZAiRoleSummarizer">Özetleyici</string>
+    <string name="MZAiRoleSummarizerInfo">Mesajların kısa özeti</string>
     <string name="MZAiRoleProofreader">Düzeltmen</string>
+    <string name="MZAiRoleProofreaderInfo">Hataları düzeltir ve üslubu iyileştirir</string>
 </resources>

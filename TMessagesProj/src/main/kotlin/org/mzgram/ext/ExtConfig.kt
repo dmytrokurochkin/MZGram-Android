@@ -36,7 +36,7 @@ object ExtConfig {
             loadConfig(false)
             updatePreferredTranslateTargetLangList()
             fixConfig()
-            if (!BuildVars.LOGS_ENABLED) {
+            if (!BuildVars.LOGS_ENABLED && showRPCError.Bool()) {
                 showRPCError.setConfigBool(false)
             }
             initialized = true
@@ -149,6 +149,12 @@ object ExtConfig {
             "RepeatAsCopy",
             ConfigItem.configTypeBool,
             false
+        )
+    val showEditAndForward =
+        addConfig(
+            "EditAndForward",
+            ConfigItem.configTypeBool,
+            true
         )
     val doubleTapAction =
         addConfig(

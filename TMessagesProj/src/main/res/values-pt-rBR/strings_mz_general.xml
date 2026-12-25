@@ -52,7 +52,6 @@
     <string name="DeepLFormalityInformal">Informal</string>
     <string name="DeepLFormalityFormal">Formal</string>
     <string name="MZGeneralMZGramHeader">Extras</string>
-    <string name="MZGeneralMZGramSettings">Configurações avançadas</string>
     <string name="MZGeneralArcMoments">Arquivo de mensagens</string>
     <string name="MZGeneralArcMomentsInfo">Salvar mensagens apagadas e editadas, modo fantasma e filtros de mensagens. Os recursos funcionam enquanto estiverem ativados, abrindo ou não esta tela.</string>
     <string name="MZGeneralArcMomentsDisableAll">Desativar todos os recursos do arquivo</string>

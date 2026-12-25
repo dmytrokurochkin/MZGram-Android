@@ -45,7 +45,6 @@ import java.io.File;
 import java.io.IOException;
 
 import org.mzgram.core.helpers.AppRestartHelper;
-import org.mzgram.core.settings.CoreExperimentalSettingsActivity;
 import org.mzgram.core.utils.AndroidUtil;
 import org.mzgram.core.utils.ShareUtil;
 
@@ -53,14 +52,14 @@ public class ArcData {
     private static final String IMPORT_DATABASE = ArcConstants.ARC_DATABASE + "-import";
 
     public static long dbSize, attachmentsSize, totalSize;
-    private static ArcDatabase database;
-    private static EditedMessageDao editedMessageDao;
-    private static DeletedMessageDao deletedMessageDao;
-    private static LastSeenDao lastSeenDao;
-    private static SpyDao spyDao;
-    private static DeletedDialogDao deletedDialogDao;
-    private static KeptMediaDao keptMediaDao;
-    private static GhostReadDao ghostReadDao;
+    private static volatile ArcDatabase database;
+    private static volatile EditedMessageDao editedMessageDao;
+    private static volatile DeletedMessageDao deletedMessageDao;
+    private static volatile LastSeenDao lastSeenDao;
+    private static volatile SpyDao spyDao;
+    private static volatile DeletedDialogDao deletedDialogDao;
+    private static volatile KeptMediaDao keptMediaDao;
+    private static volatile GhostReadDao ghostReadDao;
 
     private static final Migration MIGRATION_21_22 = new Migration(21, 22) {
         @Override
@@ -196,7 +195,11 @@ public class ArcData {
         return ghostReadDao;
     }
 
-    public static synchronized void clean() {
+    public static void clean() {
+        ArcMessagesController.runOnIoQueueSync(ArcData::cleanInner);
+    }
+
+    private static synchronized void cleanInner() {
         if (database != null) {
             try {
                 database.close();
@@ -226,7 +229,7 @@ public class ArcData {
         AlertDialog progressDialog = new AlertDialog(fragment.getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER, fragment.getResourceProvider());
         progressDialog.setCanCancel(false);
         progressDialog.show();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             try {
                 File dbFile = ApplicationLoader.applicationContext.getDatabasePath(ArcConstants.ARC_DATABASE);
                 File exportFile = new File(AndroidUtilities.getCacheDir(), ArcConstants.ARC_DATABASE_EXPORT);
@@ -263,7 +266,7 @@ public class ArcData {
         AlertDialog progressDialog = new AlertDialog(fragment.getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER, fragment.getResourceProvider());
         progressDialog.setCanCancel(false);
         progressDialog.show();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             try {
                 importDatabase(importFile);
                 AndroidUtilities.runOnUIThread(() -> {
@@ -312,6 +315,7 @@ public class ArcData {
             }
 
             checkpointDatabase();
+            ArcMessagesController.invalidateDeletedIdCache();
             try {
                 database.close();
             } finally {
@@ -358,7 +362,11 @@ public class ArcData {
     }
 
     public static synchronized void checkpointDatabase() throws IOException {
-        try (Cursor cursor = database.getOpenHelper().getWritableDatabase().query("PRAGMA wal_checkpoint(FULL)")) {
+        ArcDatabase current = database;
+        if (current == null) {
+            throw new IOException("Arc database is closed");
+        }
+        try (Cursor cursor = current.getOpenHelper().getWritableDatabase().query("PRAGMA wal_checkpoint(FULL)")) {
             if (!cursor.moveToFirst() || cursor.getInt(0) != 0) {
                 throw new IOException("Arc database checkpoint is busy");
             }
@@ -396,10 +404,6 @@ public class ArcData {
             FileLog.e(e);
         }
         return size;
-    }
-
-    public static void loadSizes(CoreExperimentalSettingsActivity bf) {
-        loadSizes(bf::refreshArcDataSize);
     }
 
     public static void loadSizes(Runnable onLoaded) {

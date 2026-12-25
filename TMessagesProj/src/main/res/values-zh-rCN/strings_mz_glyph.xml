@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZGlyphTitle">Nothing Glyph</string>
+    <string name="MZGlyphEnable">启用 Glyph</string>
+    <string name="MZGlyphNewMessage">新消息</string>
+    <string name="MZGlyphCalls">来电</string>
+    <string name="MZGlyphRecording">录制消息</string>
+    <string name="MZGlyphScreenOff">仅在熄屏时触发</string>
+    <string name="MZGlyphPreview">预览</string>
+    <string name="MZGlyphUnsupported">Glyph 灯效仅适用于 Nothing 手机</string>
+    <string name="MZGlyphInfo">已静音的对话不会触发 Glyph 提醒。</string>
+</resources>

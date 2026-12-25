@@ -57,6 +57,9 @@
     <string name="MZAiReplaceSummariesInfo">Resumir mensagens e posts longos</string>
     <string name="MZAiTelegramInfo">Os recursos escolhidos usam seu serviço de IA em vez dos servidores do Telegram, sem limites do Premium.</string>
     <string name="MZAiRoleAssistant">Assistente</string>
+    <string name="MZAiRoleAssistantInfo">Assistente útil para o dia a dia</string>
     <string name="MZAiRoleSummarizer">Resumo</string>
+    <string name="MZAiRoleSummarizerInfo">Resumo breve das mensagens</string>
     <string name="MZAiRoleProofreader">Revisor</string>
+    <string name="MZAiRoleProofreaderInfo">Corrige erros e melhora o estilo</string>
 </resources>

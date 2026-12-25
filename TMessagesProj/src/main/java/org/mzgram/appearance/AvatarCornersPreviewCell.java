@@ -26,18 +26,25 @@ public class AvatarCornersPreviewCell extends FrameLayout {
 
     private boolean needDivider;
 
+    private final OnChanged onChanged;
+    private int previewCorners;
+    private boolean hasPendingCorners;
+    private final Runnable applyCornersRunnable = this::flushPendingCorners;
+
     public AvatarCornersPreviewCell(Context context, OnChanged onChanged) {
         super(context);
         setWillNotDraw(false);
         setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+        this.onChanged = onChanged;
+        previewCorners = AppearanceConfig.avatarCorners();
 
         int start = 0, end = AppearanceConfig.AVATAR_CORNERS_MAX;
         seekBar = new AvatarCornersSeekBar(context, value -> {
-            AppearanceConfig.avatarCorners.setConfigInt(value);
+            previewCorners = value;
+            hasPendingCorners = true;
             invalidate();
-            if (onChanged != null) {
-                onChanged.run();
-            }
+            AndroidUtilities.cancelRunOnUIThread(applyCornersRunnable);
+            AndroidUtilities.runOnUIThread(applyCornersRunnable, 200);
         }, start, end,
                 LocaleController.getString(R.string.MZAppearanceAvatarCorners),
                 LocaleController.getString(R.string.MZAppearanceAvatarCornersLeft),
@@ -72,7 +79,7 @@ public class AvatarCornersPreviewCell extends FrameLayout {
                         w / 2.0f, w / 2.0f, Theme.dialogs_onlineCirclePaint);
 
                 Theme.dialogs_onlineCirclePaint.setColor(PreviewColors.getMockColor(true));
-                float corners = AppearanceConfig.getAvatarCorners(AndroidUtilities.dp(56));
+                float corners = getPreviewCorners(AndroidUtilities.dp(56));
                 canvas.drawRoundRect(AndroidUtilities.dp(20), h / 2.0f - AndroidUtilities.dp(28),
                         AndroidUtilities.dp(76), h / 2.0f + AndroidUtilities.dp(28),
                         corners, corners, Theme.dialogs_onlineCirclePaint);
@@ -82,6 +89,39 @@ public class AvatarCornersPreviewCell extends FrameLayout {
         preview.setWillNotDraw(false);
         preview.setBackground(new PreviewBackgroundDrawable());
         addView(preview, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.CENTER, 21, 112, 21, 21));
+    }
+
+    private int getPreviewCorners(float size) {
+        if (previewCorners <= 0) {
+            return 0;
+        }
+        double value = size * previewCorners / (AppearanceConfig.AVATAR_CORNERS_MAX * 2.0);
+        return value <= 0 ? 0 : (int) Math.ceil(value);
+    }
+
+    private void flushPendingCorners() {
+        AndroidUtilities.cancelRunOnUIThread(applyCornersRunnable);
+        if (!hasPendingCorners) {
+            return;
+        }
+        hasPendingCorners = false;
+        AppearanceConfig.avatarCorners.setConfigInt(previewCorners);
+        if (onChanged != null) {
+            onChanged.run();
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        AndroidUtilities.cancelRunOnUIThread(applyCornersRunnable);
+        if (hasPendingCorners) {
+            hasPendingCorners = false;
+            AppearanceConfig.avatarCorners.setConfigInt(previewCorners);
+            if (onChanged != null) {
+                AndroidUtilities.runOnUIThread(onChanged::run);
+            }
+        }
     }
 
     public void setNeedDivider(boolean needDivider) {

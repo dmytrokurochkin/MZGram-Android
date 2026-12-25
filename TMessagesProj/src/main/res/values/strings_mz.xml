@@ -4,14 +4,15 @@
     <string name="MZGramInfo">Ghost mode, archive, appearance, plugins</string>
 
 
-    <string name="MZGramChats">Chats</string>
+    <string name="MZGramChats">Chats and Media</string>
     <string name="AddCommaAfterMention">Add Comma after Mention</string>
 
 
     <string name="MZGramCategories">Categories</string>
     <string name="MZGramGeneral">General</string>
     <string name="MZGramAppearance">Appearance</string>
-    <string name="MZGramOther">Other</string>
+    <string name="MZGramPrivacy">Privacy and ArcMoments</string>
+    <string name="MZGramOther">Data and Diagnostics</string>
 
     <string name="MZGramLinks">Links</string>
     <string name="MZGramSource">Source Code</string>
@@ -26,7 +27,7 @@
     <string name="QrLoginHint">This code logs into an account. Use Settings → Devices → Link Desktop Device — that screen checks the code and protects your account.</string>
     <string name="QrLoginConfirm">This code signs a new device into your account. Allow only if you are logging in on your own device.</string>
     <string name="AppIconMZGram" translatable="false">MZGram</string>
-    <string name="AppIconBlueprint" translatable="false">Blueprint</string>
+    <string name="AppIconBlueprint" translatable="false">Draft</string>
     <string name="AppIconRed" translatable="false">Red</string>
     <string name="AppIconNya" translatable="false">Nya</string>
     <string name="AppIconQuack" translatable="false">Quack</string>
@@ -55,7 +56,6 @@
     <string name="AppIconInfoTurbo"></string>
     <string name="AppIconInfoNox"></string>
     <string name="MZGramPreferences">MZGram Preferences</string>
-    <string name="MZGramDesignSection">Design</string>
     <string name="MZDownloadEmojiPacks">Download emoji packs</string>
 
     <string name="MZSubtitles">Subtitles</string>
@@ -74,6 +74,7 @@
     <string name="MainTabsHideCallsSettings">Hide Calls Tab</string>
     <string name="MainTabsHideProfile">Hide Profile Tab</string>
     <string name="MZBotWebViewUpdate">Update WebView</string>
+    <string name="MZBotWebViewInitFailed">WebView failed to start. Try restarting the app.\n\n%1$s\n%2$s</string>
     <string name="MZProfilerStart">Start jank profiler</string>
     <string name="MZProfilerStop">Stop profiler and share report</string>
     <string name="MZProfilerStarted">Profiler is running. Use the app as usual, then stop it here.</string>
@@ -90,4 +91,6 @@
     <string name="MZProfileJoinedChannel">You subscribed to **%1$s** on %2$s</string>
     <string name="MZProfileChatCreated">**%1$s** was created on %2$s</string>
     <string name="MZProfileJoinDateUnknown">Join date is unavailable</string>
+    <string name="EditAndForward">Edit and Forward</string>
+    <string name="MZGramDesignSection">Design</string>
 </resources>

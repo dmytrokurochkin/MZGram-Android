@@ -32,6 +32,8 @@ _MARKERS = (
     ("MessagesStorage", PERM_MESSAGES_READ, "MessagesStorage"),
     ("SQLiteDatabase", PERM_MESSAGES_READ, "MessagesStorage"),
     ("queryFinalized", PERM_MESSAGES_READ, "SQLite"),
+    ("cache4.db", PERM_MESSAGES_READ, "cache4.db"),
+    ("org.mzgram.arc", PERM_MESSAGES_READ, "MZGram"),
     ("on_update", PERM_MESSAGES_READ, "on_update"),
     ("add_request_hook", PERM_MESSAGES_READ, "request hooks"),
     ("add_hook(", PERM_MESSAGES_READ, "request hooks"),

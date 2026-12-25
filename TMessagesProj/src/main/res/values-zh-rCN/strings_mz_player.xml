@@ -22,7 +22,7 @@
     <string name="MZPlayerOnlineInfo">用于没有歌词或封面的曲目。曲目名称会发送到 Apple Music 搜索以及在线歌词服务。</string>
     <string name="MZPlayerLyricsSearching">正在搜索歌词…</string>
     <string name="MZPlayerLyricsNotFound">未找到歌词</string>
-    <string name="MZPlayerLyricsNotFoundText">没有任何提供方返回这首歌的歌词。</string>
+    <string name="MZPlayerLyricsNotFoundText"></string>
     <string name="MZPlayerLyricsError">无法加载歌词</string>
     <string name="MZPlayerLyricsErrorText">请检查网络连接后重试。</string>
     <string name="MZPlayerRetry">重试</string>
@@ -62,10 +62,8 @@
     <string name="MZPlayerShowSource">播放来源</string>
     <string name="MZPlayerBlockProgress">进度条</string>
     <string name="MZPlayerBlockControls">播放控制</string>
-    <string name="MZPlayerLayoutInfo">最后一个模块固定在屏幕底部。</string>
     <string name="MZPlayerShowModes">随机和循环</string>
     <string name="MZPlayerShowWave">波浪进度条</string>
-    <string name="MZPlayerStyleButtons">按钮</string>
     <string name="MZPlayerControlsCompact">紧凑</string>
     <string name="MZPlayerControlsNormal">普通</string>
     <string name="MZPlayerControlsLarge">大</string>

@@ -96,12 +96,12 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.WalletActivity;
-import org.telegram.utils.settings.SharedSettings;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.SimpleActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
@@ -123,7 +123,6 @@ import org.telegram.ui.Components.FloatingDebug.FloatingDebugController;
 import org.telegram.ui.Components.HintsController;
 import org.telegram.ui.Components.IconBackgroundColors;
 import org.telegram.ui.Components.ImageUpdater;
-import org.telegram.ui.Components.InstantCameraView;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LinkSpanDrawable;
@@ -172,7 +171,6 @@ import org.mzgram.core.helpers.MainTabsHelper;
 import org.mzgram.core.helpers.MonetHelper;
 import org.mzgram.core.helpers.PasscodeHelper;
 import org.mzgram.core.helpers.remote.UpdateHelper;
-import org.mzgram.core.settings.CoreSettingsActivity;
 import org.mzgram.core.ui.BottomBuilder;
 import org.mzgram.core.utils.AndroidUtil;
 import org.mzgram.ext.ExtConfig;
@@ -238,7 +236,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             observersGroup = null;
         }
 
-        observersGroup = NotificationCenter.getGlobalInstance()
+        observersGroup = getNotificationCenter()
             .createObserversGroup(this)
             .add(NotificationCenter.updateInterfaces)
             .add(NotificationCenter.starBalanceUpdated)
@@ -337,13 +335,12 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 if (id == -1) {
                     if (hasMainTabs) {
                         // no back on the main tab: the left button opens the QR code (with the search open, the action bar closes it instead)
-                        final Bundle args = new Bundle();
-                        args.putLong("user_id", getUserConfig().getClientUserId());
-                        args.putBoolean(QrShareActivity.ARG_IMMEDIATE, true);
-                        presentFragment(new QrShareActivity(args));
+                        openOwnQrCode();
                     } else {
                         finishFragment();
                     }
+                } else if (id == 3) {
+                    openOwnQrCode();
                 } else if (id == 2) {
                     presentSettingFragment(new LogoutActivity());
                 }
@@ -378,6 +375,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         otherItem = menu.addItem(1, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+        if (!hasMainTabs) {
+            otherItem.addSubItem(3, R.drawable.msg_qrcode, getString(R.string.QrCode));
+        }
         otherItem.addSubItem(2, R.drawable.msg_leave, getString(R.string.LogOut));
 
         search = new ProfileActivity.SearchAdapter(this, context) {
@@ -830,7 +830,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
     /** The list does not stop with the avatar half hidden: it scrolls on to the shown or the hidden avatar. */
     private void snapAvatarHide() {
-        if (avatarGooey == null || searchItem != null && searchItem.isSearchFieldVisible2() || avatarHideShown <= 0 || avatarHideShown >= 1) {
+        if (avatarGooey == null || searchItem != null && searchItem.isSearchFieldVisible2() || avatarHideShown <= 0 || avatarHideShown >= 1 || !listView.canScrollVertically(1)) {
             return;
         }
         if (avatarHideShown >= 0.5f) {
@@ -895,7 +895,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 getString(R.string.GraceSuggestionMessage),
                 null, null,
                 getString(R.string.GraceSuggestionButton), v -> {
-                    Browser.openUrl(getContext(), getMessagesController().premiumManageSubscriptionUrl);
+                    Browser.openUrl(getContext(), getMessagesController().config.premiumManageSubscriptionUrl.get());
                     getMessagesController().removeSuggestion(0, "PREMIUM_GRACE");
                 }
             ));
@@ -936,9 +936,6 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        if (org.mzgram.general.GeneralConfig.showMZGramSettings()) {
-            items.add(SettingCell.Factory.of(100, 0xFF3CCFFF, 0xFF007AFF, R.drawable.filled_profile_settings, getString(R.string.CoreSettings)));
-        }
         items.add(SettingCell.Factory.of(-1, 0xFF3B9BF2, 0xFF3B9BF2, R.drawable.mzgram_icon_tile, getString(R.string.MZGramPreferences), getString(R.string.MZGramInfo)));
         items.add(UItem.asShadow(null));
         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
@@ -979,11 +976,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             long balance = c.getBalance().amount;
             paid.add(SettingCell.Factory.of(12, 0xFFEFA612, 0xFFE77512, R.drawable.settings_stars, getString(R.string.TelegramStars), null, c.balanceAvailable() && balance > 0 ? StarsIntroActivity.formatStarsAmount(c.getBalance(), 0.85f, ' ') : ""));
         }
-        StarsController.getInstance(currentAccount, true).getBalance();
-        if (!org.mzgram.settings.HiddenSettingsRows.hidden(org.mzgram.settings.HiddenSettingsRows.EARNINGS) && (ApplicationLoader.isBetaBuild() || ApplicationLoader.isStandaloneBuild() || ApplicationLoader.isHuaweiStoreBuild() || (StarsController.getInstance(currentAccount, true).balanceAvailable() && (StarsController.getInstance(currentAccount, true).hasTransactions() || StarsController.getInstance(currentAccount, true).getBalance().positive())))) {
-            final StarsController c = StarsController.getTonInstance(currentAccount);
-            final long balance = c.getBalance().amount;
-            paid.add(SettingCell.Factory.of(13, 0xFF1BA4ED, 0xFF1488E1, R.drawable.filled_gram_earnings, getString(R.string.GramEarnings), null, c.balanceAvailable() && balance > 0 ? StarsIntroActivity.formatStarsAmount(c.getBalance(), 0.85f, ' ') : ""));
+        final StarsController tonEarnings = StarsController.getTonInstance(currentAccount);
+        final TL_stars.StarsAmount tonBalance = tonEarnings.getBalance();
+        if (tonEarnings.balanceAvailable() && tonBalance.positive() && !org.mzgram.settings.HiddenSettingsRows.hidden(org.mzgram.settings.HiddenSettingsRows.EARNINGS)) {
+            paid.add(SettingCell.Factory.of(13, 0xFF1BA4ED, 0xFF1488E1, R.drawable.filled_gram_earnings, getString(R.string.GramEarnings), null, StarsIntroActivity.formatStarsAmount(tonBalance, 0.85f, ' ')));
         }
         if (!getMessagesController().premiumFeaturesBlocked() && !org.mzgram.settings.HiddenSettingsRows.hidden(org.mzgram.settings.HiddenSettingsRows.BUSINESS)) {
             paid.add(SettingCell.Factory.of(15, 0xFFF45255, 0xFFDF3955, R.drawable.settings_business, getString(R.string.TelegramBusiness)));
@@ -1160,20 +1156,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 presentFragment(new StickersActivity(MediaDataController.TYPE_IMAGE, null));
                 break;
             }
-            case 100: {
-                presentFragment(new CoreSettingsActivity());
-                break;
-            }
             case -1: {
                 presentFragment(new MZGramSettingsActivity());
-                break;
-            }
-            case 26: {
-                presentFragment(new AudioRecorderSettingsActivity());
-                break;
-            }
-            case 27: {
-                presentFragment(new HeaderSettingsActivity());
                 break;
             }
         }
@@ -2165,6 +2149,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
     }
 
     private boolean leftButtonIsBack = true;
+
+    private void openOwnQrCode() {
+        final Bundle args = new Bundle();
+        args.putLong("user_id", getUserConfig().getClientUserId());
+        args.putBoolean(QrShareActivity.ARG_IMMEDIATE, true);
+        presentFragment(new QrShareActivity(args));
+    }
 
     private void checkUi_menuItems() {
         if (!hasMainTabs) {

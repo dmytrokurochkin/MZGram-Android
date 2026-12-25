@@ -1,0 +1,40 @@
+name: MZGram plugin tests
+
+# The static checks of the plugins runtime (tests/README.md). They need Linux paths and take about a minute.
+
+on:
+  push:
+    branches:
+      - w-ext
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Plugin tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the test tools
+        run: pip install pytest pyyaml
+      - name: Run
+        run: python -m pytest tests/ -q -rs

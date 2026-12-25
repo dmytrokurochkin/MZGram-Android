@@ -52,7 +52,6 @@
     <string name="DeepLFormalityInformal">Бейресми</string>
     <string name="DeepLFormalityFormal">Ресми</string>
     <string name="MZGeneralMZGramHeader">Қосымша</string>
-    <string name="MZGeneralMZGramSettings">Кеңейтілген параметрлер</string>
     <string name="MZGeneralArcMoments">Хабарлар мұрағаты</string>
     <string name="MZGeneralArcMomentsInfo">Жойылған және өзгертілген хабарларды сақтау, елес режимі және хабар сүзгілері. Функциялар қосулы тұрғанда, бұл экранды ашсаңыз да, ашпасаңыз да жұмыс істейді.</string>
     <string name="MZGeneralArcMomentsDisableAll">Хабарлар мұрағатының барлық мүмкіндіктерін өшіру</string>

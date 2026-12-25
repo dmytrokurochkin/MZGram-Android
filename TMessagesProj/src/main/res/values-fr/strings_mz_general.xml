@@ -52,7 +52,6 @@
     <string name="DeepLFormalityInformal">Informel</string>
     <string name="DeepLFormalityFormal">Formel</string>
     <string name="MZGeneralMZGramHeader">Extras</string>
-    <string name="MZGeneralMZGramSettings">Réglages avancés</string>
     <string name="MZGeneralArcMoments">Archive des messages</string>
     <string name="MZGeneralArcMomentsInfo">Sauvegarde des messages supprimés et modifiés, mode fantôme et filtres de messages. Les fonctions restent actives tant qu’elles sont activées, que vous ouvriez cet écran ou non.</string>
     <string name="MZGeneralArcMomentsDisableAll">Désactiver toutes les fonctions de l’archive</string>

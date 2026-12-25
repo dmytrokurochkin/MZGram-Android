@@ -19,7 +19,6 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
-import org.telegram.messenger.Utilities;
 import org.telegram.messenger.support.LongSparseIntArray;
 
 import java.util.ArrayList;
@@ -90,7 +89,7 @@ public final class ArcSpyController {
             if (reads.isEmpty() && contentsReads.isEmpty()) {
                 return;
             }
-            Utilities.globalQueue.postRunnable(() -> {
+            ArcMessagesController.getIoQueue().postRunnable(() -> {
                 final SpyDao dao = ArcData.getSpyDao();
                 if (dao == null) {
                     return;

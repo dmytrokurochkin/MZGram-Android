@@ -1887,6 +1887,9 @@ public class PushListenerController {
 
     public static void unregisterSimplePush() {
         String token = ExtConfig.getPreferences().getString(ExtConfig.INSTANCE.getPushServiceTypeUnifiedSimple().getKey(), "");
+        if (TextUtils.isEmpty(token)) {
+            return;
+        }
         ExtConfig.INSTANCE.getPushServiceTypeUnifiedSimple().setConfigString("");
         unregisterPush(PUSH_TYPE_SIMPLE, token);
     }

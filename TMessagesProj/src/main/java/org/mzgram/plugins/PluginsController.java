@@ -143,15 +143,25 @@ public class PluginsController extends org.mzgram.sdk.plugins.PluginsController 
         });
     }
 
+    /** For attachBaseContext: the hook library has to be in place before any other thread runs. */
+    public static void startHookLibrary(Context base) {
+        if (needsHooks(base)) {
+            org.mzgram.plugins.xposed.XposedHooks.startLibrary(base);
+        }
+    }
+
     public static void warmUpHooks(Context context) {
         PluginSinkGate.seedThreadOrigin();
-        final SharedPreferences prefs = context.getSharedPreferences(PluginsConstants.PREFS_NAME, Context.MODE_PRIVATE);
-        if (!prefs.getBoolean(PluginsConstants.KEY_ENGINE_ENABLED, false) || prefs.getBoolean(PluginsConstants.KEY_SAFE_MODE, false)) {
-            return;
-        }
-        if (hasEnabledPlugin(prefs)) {
+        if (needsHooks(context)) {
             org.mzgram.plugins.xposed.XposedHooks.ensureReady();
         }
+    }
+
+    private static boolean needsHooks(Context context) {
+        final SharedPreferences prefs = context.getSharedPreferences(PluginsConstants.PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getBoolean(PluginsConstants.KEY_ENGINE_ENABLED, false)
+                && !prefs.getBoolean(PluginsConstants.KEY_SAFE_MODE, false)
+                && hasEnabledPlugin(prefs);
     }
 
     private static boolean hasEnabledPlugin(SharedPreferences preferences) {

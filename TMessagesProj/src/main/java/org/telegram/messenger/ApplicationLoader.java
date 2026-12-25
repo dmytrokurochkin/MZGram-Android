@@ -134,6 +134,14 @@ public class ApplicationLoader extends Application implements CameraXConfig.Prov
         systemUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
         super.attachBaseContext(base);
         org.mzgram.utils.StorageMigration.run(base);
+        // MZGram: before the content providers, whose threads crash if they load a class while the hook library starts
+        try {
+            if (!org.telegram.utils.twidget.WidgetEngineService.isEngineProcess() && !isRestartHelperProcess()) {
+                org.mzgram.plugins.PluginsController.startHookLibrary(base);
+            }
+        } catch (Throwable t) {
+            android.util.Log.e("MZGram", "hook library", t);
+        }
         try {
             applicationContext = getApplicationContext();
         } catch (Throwable ignore) {

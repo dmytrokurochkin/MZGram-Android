@@ -144,7 +144,6 @@
     <string name="PluginOverlayText">تريد %1$s عرض نافذة فوق التطبيقات الأخرى. اسمح بذلك في إعدادات النظام ثم حاول مرة أخرى.</string>
     <string name="PluginOverlayOpen">فتح الإعدادات</string>
     <string name="PluginsSafeModeEnabledNow">تم تفعيل الوضع الآمن، وأُوقفت جميع الإضافات.</string>
-    <string name="PluginsSafeModeDisabledNow">تم إيقاف الوضع الآمن، جارٍ تحميل الإضافات.</string>
     <string name="PluginActivityExport">تصدير السجل</string>
     <string name="MZPluginLinkEngineDisabled">فعّل **محرك الإضافات** لفتح إعدادات **%1$s**.</string>
     <string name="MZPluginLinkNotFound">الإضافة **%1$s** غير مثبتة.</string>

@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s хоча паказаць акно па-над іншымі праграмамі. Дазвольце гэта ў сістэмных наладах і паспрабуйце зноў.</string>
     <string name="PluginOverlayOpen">Адкрыць налады</string>
     <string name="PluginsSafeModeEnabledNow">Бяспечны рэжым уключаны, усе плагіны выключаны.</string>
-    <string name="PluginsSafeModeDisabledNow">Бяспечны рэжым выключаны, плагіны загружаюцца.</string>
     <string name="PluginActivityExport">Экспартаваць журнал</string>
     <string name="MZPluginLinkEngineDisabled">Уключыце **рухавік плагінаў**, каб адкрыць налады **%1$s**.</string>
     <string name="MZPluginLinkNotFound">Плагін **%1$s** не ўсталяваны.</string>

@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s quer mostrar uma janela sobre outros apps. Permita nas configurações do sistema e tente de novo.</string>
     <string name="PluginOverlayOpen">Abrir configurações</string>
     <string name="PluginsSafeModeEnabledNow">Modo seguro ativado, todos os plugins estão desligados.</string>
-    <string name="PluginsSafeModeDisabledNow">Modo seguro desativado, plugins carregando.</string>
     <string name="PluginActivityExport">Exportar registro</string>
     <string name="MZPluginLinkEngineDisabled">Ative o **motor de plugins** para abrir as configurações de **%1$s**.</string>
     <string name="MZPluginLinkNotFound">O plugin **%1$s** não está instalado.</string>

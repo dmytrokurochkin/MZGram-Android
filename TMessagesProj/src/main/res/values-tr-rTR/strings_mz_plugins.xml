@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s diğer uygulamaların üzerinde pencere göstermek istiyor. Sistem ayarlarından izin verip yeniden deneyin.</string>
     <string name="PluginOverlayOpen">Ayarları aç</string>
     <string name="PluginsSafeModeEnabledNow">Güvenli mod açık, tüm eklentiler kapalı.</string>
-    <string name="PluginsSafeModeDisabledNow">Güvenli mod kapalı, eklentiler yükleniyor.</string>
     <string name="PluginActivityExport">Günlüğü dışa aktar</string>
     <string name="MZPluginLinkEngineDisabled">**%1$s** ayarlarını açmak için **eklenti motorunu** açın.</string>
     <string name="MZPluginLinkNotFound">**%1$s** eklentisi yüklü değil.</string>

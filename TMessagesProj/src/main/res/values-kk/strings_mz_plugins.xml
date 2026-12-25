@@ -175,7 +175,6 @@
     <string name="PluginOverlayText">%1$s басқа қолданбалардың үстінде терезе көрсеткісі келеді. Жүйе параметрлерінде рұқсат етіп, қайталап көріңіз.</string>
     <string name="PluginOverlayOpen">Параметрлерді ашу</string>
     <string name="PluginsSafeModeEnabledNow">Қауіпсіз режим қосулы, барлық плагиндер өшірілді.</string>
-    <string name="PluginsSafeModeDisabledNow">Қауіпсіз режим өшірулі, плагиндер жүктелуде.</string>
     <string name="PluginActivityExport">Журналды экспорттау</string>
     <string name="MZPluginLinkEngineDisabled">**%1$s** параметрлерін ашу үшін **плагин қозғалтқышын** қосыңыз.</string>
     <string name="MZPluginLinkNotFound">**%1$s** плагині орнатылмаған.</string>

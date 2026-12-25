@@ -144,7 +144,6 @@
     <string name="PluginOverlayText">%1$s quiere mostrar una ventana sobre otras apps. Permítelo en los ajustes del sistema e inténtalo de nuevo.</string>
     <string name="PluginOverlayOpen">Abrir ajustes</string>
     <string name="PluginsSafeModeEnabledNow">Modo seguro activado: todos los plugins están desactivados.</string>
-    <string name="PluginsSafeModeDisabledNow">Modo seguro desactivado: cargando los plugins.</string>
     <string name="PluginActivityExport">Exportar registro</string>
     <string name="MZPluginLinkEngineDisabled">Activa el **motor de plugins** para abrir los ajustes de **%1$s**.</string>
     <string name="MZPluginLinkNotFound">El plugin **%1$s** no está instalado.</string>

@@ -156,6 +156,7 @@ public class SpeechPrivacySheet {
         private final Drawable mic;
         private final int accent, textColor;
         private final boolean dayHero; // [HERO-DAY]
+        private final boolean material = DictationMaterial.on(); // MZGram: Material, the bars run into the circle, no sparks or halo
 
         /** [HERO-DAY] the words: Night the accent a touch lighter; Day the accent deepened (it read pale on white) */
         private int wordsColor() {
@@ -189,7 +190,7 @@ public class SpeechPrivacySheet {
             bar.setStrokeWidth(dpf2(3f));
             words.setTextSize(dp(17));
             mic = context.getResources().getDrawable(R.drawable.input_mic_pressed).mutate();
-            mic.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
+            mic.setColorFilter(new PorterDuffColorFilter(material ? Theme.getColor(Theme.key_featuredStickers_buttonText, rp) : 0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
             mask.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         }
 
@@ -220,6 +221,10 @@ public class SpeechPrivacySheet {
                 final float melt = Math.max(0f, Math.min(1f, (inEdge - x) / dp(34)));
                 final float bh = (dp(5) + dp(24) * envelope(src)) * (.5f + .5f * melt); // [HERO-FLOW] still tall when it breaks
                 bar.setAlpha((int) (255 * (.2f + .8f * melt)));
+                if (material) { // MZGram
+                    canvas.drawLine(x, cy - bh * melt / 2f, x, cy + bh * melt / 2f, bar);
+                    continue;
+                }
                 // [HERO-FLOW] user 11-25: the bars stay straight up to the rim, then break into particles that split UP and
                 // DOWN along the circle — the same arcs the orbiting particles fly (they used to bend into a ">" and
                 // gather to the centre while the particles flew around: two opposite motions)
@@ -328,7 +333,7 @@ public class SpeechPrivacySheet {
             canvas.restore();
             // the voice turning into particles: they leave the wave at the circle's left, sweep over / under it and
             // gather into the words on the right (accent → the text colour on the way)
-            for (int i = 0; i < DOTS; i++) {
+            for (int i = 0; i < (material ? 0 : DOTS); i++) { // MZGram
                 final float seed = (float) (Math.abs(Math.sin(i * 78.233) * 43758.5453) % 1.0);
                 final float seed2 = (float) (Math.abs(Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1.0);
                 final float life = 2.4f + 1.6f * seed; // each grain its own pace: no lock-step loop (slower)

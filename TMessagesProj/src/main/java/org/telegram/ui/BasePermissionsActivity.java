@@ -86,7 +86,7 @@ public class BasePermissionsActivity extends FragmentActivity {
             } else if (!cameraGranted) {
                 showPermissionErrorAlert(R.raw.permission_request_camera, LocaleController.getString(R.string.PermissionNoCameraWithHint));
             } else {
-                if (SharedConfig.inappCamera) {
+                if (SharedConfig.inappCamera && requestCode == REQUEST_CODE_VIDEO_MESSAGE) { // MZGram: a voice message needs no camera
                     CameraController.getInstance().initCamera(null);
                 }
                 return false;

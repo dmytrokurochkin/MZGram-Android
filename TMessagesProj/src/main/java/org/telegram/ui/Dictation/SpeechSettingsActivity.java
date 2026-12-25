@@ -851,9 +851,10 @@ public class SpeechSettingsActivity extends UniversalFragment {
                 final float sc = (1f - done) * pillBounce.getScale(.08f);
                 canvas.save();
                 canvas.scale(sc, sc, pill.centerX(), pill.centerY());
-                pillPaint.setColor(Theme.multAlpha(accent, a));
+                final boolean material = DictationMaterial.on(); // MZGram: a button repeated in every row is tonal, not filled
+                pillPaint.setColor(Theme.multAlpha(material ? DictationMaterial.tonal(accent, null) : accent, a));
                 canvas.drawRoundRect(pill, h / 2f, h / 2f, pillPaint);
-                final int onAccent = Theme.getColor(Theme.key_featuredStickers_buttonText);
+                final int onAccent = material ? DictationMaterial.onTonal(accent, null) : Theme.getColor(Theme.key_featuredStickers_buttonText);
                 // as ButtonWithCounterView: the text leaves upwards (flattening), the spinner rises from below, in the pill
                 canvas.save();
                 pillClip.rewind();

@@ -14,7 +14,6 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
-import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.CheckBoxCell;
@@ -372,17 +371,14 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
                 getString(R.string.FeedSourceLocal),
                 getString(R.string.FeedSourceTelegram)
         };
-        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
-        builder.setTitle(getString(R.string.FeedSource));
-        builder.setItems(labels, (dialog, which) -> {
+        showDialog(org.mzgram.settings.utils.MZChoice.create(getParentActivity(), getString(R.string.FeedSource), labels, AppearanceConfig.feedSource(), (dialog, which) -> {
             AppearanceConfig.feedSource.setConfigInt(which);
             update();
             NotificationCenter.getInstance(currentAccount)
                     .postNotificationName(NotificationCenter.feedTabVisibleToggled);
             NotificationCenter.getInstance(currentAccount)
                     .postNotificationName(NotificationCenter.dialogsNeedReload);
-        });
-        showDialog(builder.create());
+        }));
     }
 
     public boolean onLongClick(UItem item, View view, int position, float x, float y) {

@@ -54,7 +54,7 @@
     <string name="MZInfo_tabTitleStyle_on">Simgeli adlar</string>
     <string name="MZInfo_startupFolder">Uygulama açılınca hangi klasörün açılacağı: ilki veya en son açık olan. Bir klasör sekmesine basılı tutup \"Açılışta aç\" da seçebilirsiniz.</string>
     <string name="MZInfo_tabCounter">Klasör adlarının yanında okunmamış sohbet sayısı: tüm sohbetler, sessize alınanlar hariç hepsi veya gösterilmez (Kapalı).</string>
-    <string name="MZInfo_appNavigation">Yan menünün ve sağ üstteki ⋮ menüsünün ayarlarını açar: hangi öğeleri hangi sırayla gösterdikleri.</string>
+    <string name="MZInfo_appNavigation">Uygulamada gezinme ayarlarını açar: alt çubuk, öğeleriyle birlikte yan menü ve geri dönüş animasyonu.</string>
     <string name="MZInfo_iconPacks">Simge paketlerini açar: tüm uygulamada simgelerin görünümünü seçin.</string>
     <string name="MZInfo_emojiSets">Emoji setlerini açar: tüm uygulamada emoji stilini seçin veya telefonunuzun emojilerini kullanın.</string>
     <string name="MZInfo_pillStack">Arama çubuğunda hava durumu, ağ hızı, hayalet mod ve dahasını gösteren küçük düğmelerin ayarlarını açar.</string>

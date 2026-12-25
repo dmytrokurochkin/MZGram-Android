@@ -54,7 +54,7 @@
     <string name="MZInfo_tabTitleStyle_on">Nombres con iconos</string>
     <string name="MZInfo_startupFolder">Qué carpeta se abre al iniciar la app: la primera o la última que tenías abierta. También puedes mantener pulsada una pestaña y elegir «Abrir al iniciar».</string>
     <string name="MZInfo_tabCounter">El número de chats no leídos junto a los nombres de carpetas: contando todos los chats, todos menos los silenciados, o sin mostrar (Desactivado).</string>
-    <string name="MZInfo_appNavigation">Abre los ajustes del menú lateral y del menú ⋮ de arriba a la derecha: qué elementos muestran y en qué orden.</string>
+    <string name="MZInfo_appNavigation">Abre los ajustes para moverte por la app: la barra inferior, el menú lateral con sus elementos y la animación de volver atrás.</string>
     <string name="MZInfo_iconPacks">Abre los paquetes de iconos: elige cómo se ven los iconos en toda la app.</string>
     <string name="MZInfo_emojiSets">Abre los conjuntos de emoji: elige el estilo de los emoji en toda la app o usa los emoji de tu teléfono.</string>
     <string name="MZInfo_pillStack">Abre los ajustes de los botoncitos de la barra de búsqueda que muestran el tiempo, la velocidad de red, el modo fantasma y más.</string>

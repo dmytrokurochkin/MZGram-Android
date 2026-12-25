@@ -1038,7 +1038,9 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
                 if (alpha < 1f) {
                     backgroundPaint.setAlpha((int) (wasAlpha * alpha));
                 }
-                canvas.drawRect(left + backgroundPaddingLeft, getMeasuredHeight() - navBarHeight + translation - currentPanTranslationY, containerView.getRight() - backgroundPaddingLeft, getMeasuredHeight() + translation, backgroundPaint);
+                // MZGram: on densities the sheet's picture is scaled for, its last row of pixels comes out half transparent, and the page showed through as a thin line
+                final int overlap = backgroundPaint.getAlpha() == 255 ? 1 : 0;
+                canvas.drawRect(left + backgroundPaddingLeft, getMeasuredHeight() - navBarHeight + translation - currentPanTranslationY - overlap, containerView.getRight() - backgroundPaddingLeft, getMeasuredHeight() + translation, backgroundPaint);
                 backgroundPaint.setAlpha(wasAlpha);
 
                 if (overlayDrawNavBarColor != 0) {

@@ -50,6 +50,7 @@ public class GiftMarketMorphMenu extends FrameLayout {
     private final Path path = new Path();
     private final boolean dark;
     private int tintAlpha, rimColor;
+    private boolean flat; // MZGram: Material surfaces: no backdrop blur, shadow or rim
     private final int textColor;
     private boolean lightContent; // [GIFT-MARKET-NEW] tinted glass with white rows (gift sheet ⋮)
     private int anchorFillColor;
@@ -81,6 +82,12 @@ public class GiftMarketMorphMenu extends FrameLayout {
         rim.setStyle(Paint.Style.STROKE);
         rim.setStrokeWidth(dp(.66f));
         rim.setColor(rimColor = dark ? 0x24FFFFFF : 0x17000000);
+        if (org.telegram.ui.Dictation.DictationMaterial.on()) { // MZGram: Material, one opaque container, no glass rim
+            flat = true;
+            tint.setColor(org.telegram.ui.Dictation.DictationMaterial.container(rp));
+            tintAlpha = 255;
+            rim.setColor(rimColor = 0);
+        }
         column = new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(0, dp(6), 0, dp(6));
@@ -108,6 +115,7 @@ public class GiftMarketMorphMenu extends FrameLayout {
         rimColor = 0; // [GIFT-MARKET-NEW] no glass rim: just the blurred, tinted plate (as the gift sheet's buttons)
         rim.setColor(rimColor);
         lightContent = true;
+        flat = false; // MZGram: the gift sheet's own tint stays a see-through plate over its backdrop
         return this;
     }
 
@@ -575,7 +583,7 @@ public class GiftMarketMorphMenu extends FrameLayout {
         path.rewind();
         path.addRoundRect(cur, r, r, Path.Direction.CW);
         // soft shadow outside the shape only (the glass is translucent)
-        if (pc > 0) {
+        if (pc > 0 && !flat) {
             canvas.save();
             if (android.os.Build.VERSION.SDK_INT >= 26) canvas.clipOutPath(path); else canvas.clipPath(path, android.graphics.Region.Op.DIFFERENCE);
             shadow.setColor(Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhite, rp), .01f));
@@ -586,12 +594,17 @@ public class GiftMarketMorphMenu extends FrameLayout {
             canvas.drawRoundRect(cur, r, r, shadow);
             canvas.restore();
         }
-        if (morphGlass != null && pc < 1f) { // [MENU-ONE-GLASS] one shape: it starts as the pill's own glass and its style
+        if (morphGlass != null && pc < 1f && !flat) { // [MENU-ONE-GLASS] one shape: it starts as the pill's own glass and its style
             // turns into the menu's regular background as it grows (below); no second object over it
             morphGlass.setRadius(r);
             morphGlass.setBounds((int) cur.left, (int) cur.top, (int) Math.ceil(cur.right), (int) Math.ceil(cur.bottom));
             morphGlass.setAlpha((int) (255 * (1f - pc)));
             morphGlass.draw(canvas);
+        }
+        final boolean flatMorph = flat && growFromAnchor; // MZGram: the pill's own opaque container grows into the menu
+        if (flatMorph) {
+            tint.setAlpha(255);
+            canvas.drawPath(path, tint);
         }
         if (anchorContent != null && anchor.getAlpha() > 0f) {
             canvas.save();
@@ -602,7 +615,7 @@ public class GiftMarketMorphMenu extends FrameLayout {
         canvas.save();
         canvas.clipPath(path);
         // blur + glass tint grow in with the size; the anchor's fill fades out → identical to the anchor at t = 0
-        if (pc > 0f) {
+        if (pc > 0f && !flat) {
             final int layerAlpha = (int) (255 * pc);
             if (layerAlpha >= 255) {
                 drawBackdrop(canvas, (int) Math.ceil(cur.width()), (int) Math.ceil(cur.height()));
@@ -613,8 +626,8 @@ public class GiftMarketMorphMenu extends FrameLayout {
             }
         }
         tint.setAlpha((int) (tintAlpha * pc));
-        canvas.drawRect(cur, tint);
-        if (anchorBg == null && Color.alpha(anchorFillColor) > 0) {
+        if (!flatMorph) canvas.drawRect(cur, tint);
+        if (!flatMorph && anchorBg == null && Color.alpha(anchorFillColor) > 0) {
             anchorFill.setColor(anchorFillColor);
             anchorFill.setAlpha(Math.round(Color.alpha(anchorFillColor) * (1f - pc)));
             canvas.drawRect(cur, anchorFill);

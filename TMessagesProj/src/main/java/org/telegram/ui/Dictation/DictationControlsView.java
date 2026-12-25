@@ -103,6 +103,7 @@ public class DictationControlsView extends View {
 
     /** A calm liquid-glass bead: a slowly drifting three-hue body (the glow's palette), a subtle top sheen, a soft rim. */
     private void drawGem(Canvas canvas, float cx, float cy, float r, float a, long now) {
+        if (DictationMaterial.on()) return; // MZGram: the plain accent circle under it is the button
         if (!dark) {
             // [DICT-DAY-PLAIN] user 11-11: Day — the plain standard send button blue (no flowing teal gem, sheen or rim)
             gradPaint.setShader(null);
@@ -574,6 +575,7 @@ public class DictationControlsView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        drawnButtons.onFrame(); // MZGram
         final float t = shownT.set(shown);
         if (t <= 0f && !shown) {
             setVisibility(GONE);
@@ -842,6 +844,12 @@ public class DictationControlsView extends View {
     }
 
     private float lastBtnX, lastBtnY;
+    private int flatFill; // MZGram: the stop button's Material container
+    private final Paint flatPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    void setFlatFill(int color) {
+        flatFill = color;
+    }
 
     private void drawStopIsland(Canvas canvas, float t) {
         final float in = stopIsland ? stopIslandT.set(true) : stopOutFromV;
@@ -873,6 +881,12 @@ public class DictationControlsView extends View {
         final float r = lerp(circleMorph ? Math.min(cmR, dpf2(26)) : dpf2(19), dpf2(18), Math.min(1f, v)) * (pressed == 1 ? 1f - 0.08f * pressT.get() : 1f) * outS;
         final float a = Math.min(1f, v * 1.5f) * (stopIsland ? 1f : 1f - out);
         stopRect.set(cx - dp(22), cy - dp(22), cx + dp(22), cy + dp(22));
+        final boolean flat = DictationMaterial.on(); // MZGram: Material, one opaque tonal circle: no glass, shadow, rim or glints
+        if (flat) {
+            flatPaint.setColor(flatFill);
+            flatPaint.setAlpha(Math.round(255 * a));
+            canvas.drawCircle(cx, cy, r, flatPaint);
+        } else {
         // the shadow layer ignores the paint alpha → fade its colour with the island (it lingered as a dark disc)
         // [DICT-STOP-DAY] user 11-11, Day: the voice-recording pills' recipe (ChatActivityEnterView.drawFloatPill): a soft
         // shadow 8dp / dy 2 at 16 % black, the blur, ~77 % white, a hairline rim — no glints or field reflection
@@ -979,6 +993,7 @@ public class DictationControlsView extends View {
         drawGlint(canvas, cx, cy, r - dpf2(.6f), -90f, topC, a * (dark ? .85f : .95f));
         drawGlint(canvas, cx, cy, r - dpf2(.6f), 90f, botC, a * (dark ? .35f : .45f));
         } // Night: the glass drop with its glints (unchanged)
+        } // MZGram: the glass look ends here
         // ■ in the hold-state grey: scales + fades in during the second half of the flight
         // [DICT-STOP-OUT] on the way out the ■ is gone within the first ~40 % of the fold (it lingered as a dark spot)
         final float ic = Math.max(0f, Math.min(1f, (v - .15f) / .6f)) * a * (stopIsland ? 1f : Math.max(0f, 1f - out / .4f)); // fades in during the travel
@@ -1006,6 +1021,45 @@ public class DictationControlsView extends View {
         return -1;
     }
 
+    private void press(int p) {
+        if (p == 0) delegate.onCancel();
+        else if (p == 1) delegate.onStop();
+        else delegate.onRightButton();
+    }
+
+    // MZGram: the drawn buttons for TalkBack, under the same conditions as hit()
+    private final DrawnButtons drawnButtons = new DrawnButtons(this, new DrawnButtons.Source() {
+        @Override
+        public int buttons() {
+            if (!shown) return 0;
+            int b = stopIsland && !stopRect.isEmpty() && stopIslandT.get() > .7f ? 1 << 1 : 0;
+            if (shownT.get() < 0.6f) return b;
+            if (!cancelRect.isEmpty() && cancelShown) b |= 1;
+            if (!rightRect.isEmpty()) b |= 1 << 2;
+            return b;
+        }
+
+        @Override
+        public void bounds(int id, RectF out) {
+            out.set(id == 0 ? cancelRect : id == 1 ? stopRect : rightRect);
+        }
+
+        @Override
+        public CharSequence label(int id) {
+            return org.telegram.messenger.LocaleController.getString(id == 0 ? R.string.Cancel : id == 1 ? R.string.Stop : R.string.Send);
+        }
+
+        @Override
+        public void press(int id) {
+            DictationControlsView.this.press(id);
+        }
+    });
+
+    @Override
+    protected boolean dispatchHoverEvent(MotionEvent event) {
+        return drawnButtons.dispatchHoverEvent(event);
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent e) {
         if (!shown) return false;
@@ -1023,9 +1077,7 @@ public class DictationControlsView extends View {
                 try {
                     org.mzgram.core.utils.AndroidUtil.hapticTap(this, HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignore) {}
-                if (p == 0) delegate.onCancel();
-                else if (p == 1) delegate.onStop();
-                else delegate.onRightButton();
+                press(p);
             }
             return true;
         } else if (a == MotionEvent.ACTION_CANCEL) {

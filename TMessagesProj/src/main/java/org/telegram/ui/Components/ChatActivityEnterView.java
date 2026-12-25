@@ -2470,7 +2470,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             dictRimPaint.setColor(darkUi ? 0x26FFFFFF : 0x1A000000);
             dictRimPaint.setAlpha((int) (Color.alpha(dictRimPaint.getColor()) * (1f - fill)));
             AndroidUtilities.rectTmp.inset(dpf2(.33f), dpf2(.33f));
-            canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, dictRimPaint);
+            if (!org.telegram.ui.Dictation.DictationMaterial.on()) canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, dictRimPaint); // MZGram: no rim on Material
             canvas.restore();
             // axis unit vector towards the far (up-left) end
             final float ax = -(float) Math.sqrt(0.5), ay = ax;
@@ -2687,6 +2687,12 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (rotation != 0) {
                 floatMatrix.setRotate(rotation, px, py);
                 floatPath.transform(floatMatrix);
+            }
+            if (org.telegram.ui.Dictation.DictationMaterial.on()) { // MZGram: Material, one opaque tonal pill: no blur, shadow or rim
+                floatFill.setColor(org.telegram.ui.Dictation.DictationMaterial.container(resourcesProvider));
+                floatFill.setAlpha((int) (255 * alpha));
+                canvas.drawPath(floatPath, floatFill);
+                return;
             }
             // 1. shadow only (outside the shape), so the glass inside stays see-through
             canvas.save();
@@ -10357,7 +10363,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (c.voiceRimDrawer == null) {
             c.voiceRimDrawer = (canvas, island) -> {
                 final RecordCircle rc = recordCircle;
-                if (rc == null || rimWaves == null) return;
+                if (rc == null || rimWaves == null || org.telegram.ui.Dictation.DictationMaterial.on()) return; // MZGram: no rim light on Material
                 final long now = SystemClock.uptimeMillis();
                 if (rc.rimK <= .003f || now - rc.rimFrameMs > 100) return; // not recording: no shader, no invalidate
                 final float level = rc.bigWaveDrawable.amplitude; // = the record waves' smoothed level
@@ -11135,6 +11141,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     return out.width() > dp(80);
                 }
                 @Override public org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable createGlass(View owner) {
+                    if (org.telegram.ui.Dictation.DictationMaterial.on()) return null; // MZGram: Material's surfaces are opaque, no backdrop to blur
                     final org.telegram.ui.Components.chat.ChatInputViewsContainer c = findInputViewsContainer();
                     if (newVoiceGlassFactory == null || c == null || c.blurredBackgroundDrawable == null || c.blurredBackgroundDrawable.getColorProvider() == null) return null;
                     return newVoiceGlassFactory.create(owner, c.blurredBackgroundDrawable.getColorProvider());
@@ -16413,7 +16420,8 @@ public class ChatActivityEnterView extends FrameLayout implements
     private static final float ICON_GLYPH_A = .70f, ICON_HINT_A = .54f, ICON_TINT_K = .20f;
 
     private void checkIosIconVibrant() {
-        final boolean on = Build.VERSION.SDK_INT >= 29 && (resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark());
+        final boolean on = Build.VERSION.SDK_INT >= 29 && (resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark())
+            && !org.telegram.ui.Dictation.DictationMaterial.on(); // MZGram: Material icons keep the theme's on surface variant, nothing is added through glass
         if (on) {
             if (iosIconLayerPaint == null) iosIconLayerPaint = new Paint();
             if (iosHintLayerPaint == null) iosHintLayerPaint = new Paint();

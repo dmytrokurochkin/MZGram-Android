@@ -505,6 +505,16 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
         return false;
     }
 
+    private float mzBarAlpha = 1f;
+
+    /** MZGram: how much of the solid Material bar shows; a sheet that is not pinned to the top has no bar of its own. */
+    public void setMzBarAlpha(float alpha) {
+        if (mzBarAlpha != alpha) {
+            mzBarAlpha = alpha;
+            invalidate();
+        }
+    }
+
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
         animationsAllowed = attached;
@@ -514,7 +524,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
         // shows together with the title (when the list is scrolled), so nothing shows through.
         final boolean mzFlat = org.mzgram.appearance.AppearanceConfig.materialBars();
         if (mzFlat && glassColorProvider != null) {
-            final float barAlpha = Math.max(titlesAlpha, Math.max(getSearchFactor(), getActionModeFactor()));
+            final float barAlpha = mzBarAlpha * Math.max(titlesAlpha, Math.max(getSearchFactor(), getActionModeFactor()));
             if (barAlpha > 0) {
                 final int page = ActionBar.mzPageColor(this, ColorUtils.setAlphaComponent(glassColorProvider.getBackgroundColor(), 255));
                 mzBarPaint.setColor(page);
@@ -543,7 +553,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
         // the glass is under a title with a menu: the shown one while it can be tapped, and one fading out with it; when
         // both have it, one pill goes from the old title's width to the new one's
         final float clickable = titleGlassAlpha.set(titleLayout.onClick != null && titleLayout.viewArrows[0] == TITLE_ARROW_MENU);
-        if (glassTitle != null) {
+        if (glassTitle != null && !mzFlat) {
             final float layoutAlpha = titleLayout.getVisibility() == VISIBLE ? titleLayout.getAlpha() : 0;
             float weight = 0, left = 0, right = 0;
             for (int i = 0; i < 2; i++) {
@@ -585,7 +595,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             }
         }
 
-        if (glassSearchClose != null && computeSearchCloseGlass(searchCloseRect)) {
+        if (glassSearchClose != null && !mzFlat && computeSearchCloseGlass(searchCloseRect)) {
             glassSearchClose.setBounds((int) searchCloseRect.left - p, (int) searchCloseRect.top - p, (int) searchCloseRect.right + p, (int) searchCloseRect.bottom + p);
             glassSearchClose.setAlpha(255);
             glassSearchClose.draw(canvas);

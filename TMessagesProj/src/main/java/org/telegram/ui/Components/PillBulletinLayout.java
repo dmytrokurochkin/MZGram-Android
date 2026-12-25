@@ -39,16 +39,19 @@ public class PillBulletinLayout extends Bulletin.Layout {
     public PillBulletinLayout(Context context, Theme.ResourcesProvider resourcesProvider, Drawable icon, CharSequence text) {
         super(context, resourcesProvider);
         setPadding(dp(4), dp(4), dp(4), dp(4));
-        setBackground(0x80000000, 24);
+        // MZGram: with Material surfaces a solid snackbar in the theme's colours, not see-through black
+        final boolean solid = org.mzgram.appearance.AppearanceConfig.materialSurfaces();
+        final int contentColor = solid ? getThemedColor(Theme.key_undo_infoColor) : Color.WHITE;
+        setBackground(solid ? getThemedColor(Theme.key_undo_background) | 0xFF000000 : 0x80000000, 24);
         content = new LinearLayout(context);
         content.setGravity(Gravity.CENTER_VERTICAL);
         content.setPadding(dp(16), 0, dp(16), 0);
         image = new RLottieImageView(context);
         image.setImageDrawable(icon);
-        image.setColorFilter(Color.WHITE);
+        image.setColorFilter(contentColor);
         content.addView(image, LayoutHelper.createLinear(24, 24));
         textView = new TextView(context);
-        textView.setTextColor(Color.WHITE);
+        textView.setTextColor(contentColor);
         textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
         textView.setGravity(Gravity.CENTER_VERTICAL);
         textView.setMaxLines(2);

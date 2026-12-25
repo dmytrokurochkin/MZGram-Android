@@ -260,18 +260,18 @@ ar: عدد المحادثات غير المقروءة بجانب أسماء ال
 
 ## appNavigation
 scene: drawer|drawer(settings,saved,contacts,calls)
-en: Opens the settings of the side menu and the ⋮ menu at the top right: which items they show and in which order.
-uk: Відкриває налаштування бічного меню й меню ⋮ угорі праворуч: які пункти в них є і в якому порядку.
-es: Abre los ajustes del menú lateral y del menú ⋮ de arriba a la derecha: qué elementos muestran y en qué orden.
-de: Öffnet die Einstellungen des Seitenmenüs und des ⋮-Menüs oben rechts: welche Punkte sie zeigen und in welcher Reihenfolge.
-fr: Ouvre les réglages du menu latéral et du menu ⋮ en haut à droite : quels éléments ils montrent et dans quel ordre.
-pt: Abre as configurações do menu lateral e do menu ⋮ no canto superior direito: quais itens mostram e em que ordem.
-pl: Otwiera ustawienia menu bocznego i menu ⋮ w prawym górnym rogu: jakie pozycje pokazują i w jakiej kolejności.
-tr: Yan menünün ve sağ üstteki ⋮ menüsünün ayarlarını açar: hangi öğeleri hangi sırayla gösterdikleri.
-ru: Открывает настройки бокового меню и меню ⋮ справа вверху: какие пункты в них есть и в каком порядке.
-be: Адкрывае налады бакавога меню і меню ⋮ справа ўверсе: якія пункты ў іх ёсць і ў якім парадку.
-kk: Бүйір мәзір мен оң жақ жоғарыдағы ⋮ мәзірінің баптауларын ашады: қандай элементтер қай ретпен көрсетіледі.
-ar: يفتح إعدادات القائمة الجانبية وقائمة ⋮ أعلى اليمين: أي العناصر تعرضها وبأي ترتيب.
+en: Opens the settings for moving around the app: the bottom bar, the side menu with its items, and the back animation.
+uk: Відкриває налаштування переходів у застосунку: нижня панель, бічне меню з його пунктами й анімація «Назад».
+es: Abre los ajustes para moverte por la app: la barra inferior, el menú lateral con sus elementos y la animación de volver atrás.
+de: Öffnet die Einstellungen zur Navigation in der App: die untere Leiste, das Seitenmenü mit seinen Punkten und die Zurück-Animation.
+fr: Ouvre les réglages de navigation dans l’app : la barre du bas, le menu latéral avec ses éléments et l’animation de retour.
+pt: Abre as configurações de navegação no app: a barra inferior, o menu lateral com seus itens e a animação de voltar.
+pl: Otwiera ustawienia poruszania się po aplikacji: dolny pasek, menu boczne z jego pozycjami i animację cofania.
+tr: Uygulamada gezinme ayarlarını açar: alt çubuk, öğeleriyle birlikte yan menü ve geri dönüş animasyonu.
+ru: Открывает настройки переходов в приложении: нижняя панель, боковое меню с его пунктами и анимация «Назад».
+be: Адкрывае налады пераходаў у праграме: ніжняя панэль, бакавое меню з яго пунктамі і анімацыя «Назад».
+kk: Қолданбада жылжу баптауларын ашады: төменгі панель, элементтерімен бірге бүйір мәзір және артқа қайту анимациясы.
+ar: يفتح إعدادات التنقل في التطبيق: الشريط السفلي، والقائمة الجانبية بعناصرها، وحركة الرجوع.
 
 ## iconPacks
 scene: cap|cap(i=palette)

@@ -54,7 +54,7 @@
     <string name="MZInfo_tabTitleStyle_on">Nazwy z ikonami</string>
     <string name="MZInfo_startupFolder">Który folder otwiera się przy starcie aplikacji: pierwszy lub ostatnio otwarty. Możesz też przytrzymać kartę folderu i wybrać „Otwieraj przy starcie”.</string>
     <string name="MZInfo_tabCounter">Liczba nieprzeczytanych czatów obok nazw folderów: wszystkie czaty, wszystkie poza wyciszonymi lub bez liczby (Wył.).</string>
-    <string name="MZInfo_appNavigation">Otwiera ustawienia menu bocznego i menu ⋮ w prawym górnym rogu: jakie pozycje pokazują i w jakiej kolejności.</string>
+    <string name="MZInfo_appNavigation">Otwiera ustawienia poruszania się po aplikacji: dolny pasek, menu boczne z jego pozycjami i animację cofania.</string>
     <string name="MZInfo_iconPacks">Otwiera paczki ikon: wybierz wygląd ikon w całej aplikacji.</string>
     <string name="MZInfo_emojiSets">Otwiera zestawy emoji: wybierz styl emoji w całej aplikacji lub użyj emoji telefonu.</string>
     <string name="MZInfo_pillStack">Otwiera ustawienia małych przycisków w pasku wyszukiwania, które pokazują pogodę, prędkość sieci, tryb ducha i więcej.</string>

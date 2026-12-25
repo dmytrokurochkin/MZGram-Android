@@ -16,6 +16,7 @@ import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
@@ -27,6 +28,7 @@ import android.graphics.SurfaceTexture;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Layout;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.TextureView;
@@ -687,12 +689,13 @@ public class SecretVoicePlayer extends Dialog {
         closeButton = new TextView(context);
         closeButton.setTextColor(0xFFFFFFFF);
         closeButton.setTypeface(AndroidUtilities.bold());
-        if (Theme.isCurrentThemeDark()) {
-            closeButton.setBackground(Theme.createSimpleSelectorRoundRectDrawable(64, 0x20ffffff, 0x33ffffff));
-        } else {
-            closeButton.setBackground(Theme.createSimpleSelectorRoundRectDrawable(64, 0x2e000000, 0x44000000));
-        }
-        closeButton.setPadding(dp(12), dp(6), dp(12), dp(6));
+        // MZGram: the two buttons are of one height, 40dp to look at and 48dp to touch
+        final boolean darkButtons = Theme.isCurrentThemeDark();
+        closeButton.setBackground(new InsetDrawable(Theme.createSimpleSelectorRoundRectDrawable(dp(20), darkButtons ? 0x20ffffff : 0x2e000000, darkButtons ? 0x33ffffff : 0x44000000), dp(4)));
+        closeButton.setGravity(Gravity.CENTER);
+        closeButton.setSingleLine();
+        closeButton.setEllipsize(TextUtils.TruncateAt.END);
+        closeButton.setPadding(dp(4 + 20), 0, dp(4 + 20), 0);
         ScaleStateListAnimator.apply(closeButton);
         closeButton.setText(LocaleController.getString(isOut || isKept() ? R.string.VoiceOnceClose : R.string.VoiceOnceDeleteClose)); // MZGram: a kept message is not deleted
         closeButton.setOnClickListener(v -> {
@@ -703,11 +706,7 @@ public class SecretVoicePlayer extends Dialog {
         saveButton.setScaleType(ImageView.ScaleType.CENTER);
         saveButton.setImageResource(R.drawable.msg_download);
         saveButton.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
-        if (Theme.isCurrentThemeDark()) {
-            saveButton.setBackground(Theme.createSimpleSelectorCircleDrawable(dp(40), 0x20ffffff, 0x33ffffff));
-        } else {
-            saveButton.setBackground(Theme.createSimpleSelectorCircleDrawable(dp(40), 0x2e000000, 0x44000000));
-        }
+        saveButton.setBackground(new InsetDrawable(Theme.createSimpleSelectorRoundRectDrawable(dp(20), darkButtons ? 0x20ffffff : 0x2e000000, darkButtons ? 0x33ffffff : 0x44000000), dp(4)));
         ScaleStateListAnimator.apply(saveButton);
         saveButton.setContentDescription(LocaleController.getString(isRound ? R.string.SaveToGallery : R.string.SaveToDownloads));
         saveButton.setOnClickListener(v -> ArcMediaSave.save(messageObject, AndroidUtilities.findActivity(context), () -> isShown() ? BulletinFactory.of(containerView, resourcesProvider) : null));
@@ -715,9 +714,9 @@ public class SecretVoicePlayer extends Dialog {
         bottomButtons = new LinearLayout(context);
         bottomButtons.setOrientation(LinearLayout.HORIZONTAL);
         bottomButtons.setGravity(Gravity.CENTER_VERTICAL);
-        bottomButtons.addView(saveButton, LayoutHelper.createLinear(40, 40, 0, 0, 10, 0));
-        bottomButtons.addView(closeButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
-        containerView.addView(bottomButtons, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER, 0, 0, 0, 14));
+        bottomButtons.addView(saveButton, LayoutHelper.createLinear(48, 48));
+        bottomButtons.addView(closeButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 48));
+        containerView.addView(bottomButtons, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER, 8, 0, 8, 10));
         Bulletin.addDelegate(containerView, new Bulletin.Delegate() {
             @Override
             public int getBottomOffset(int tag) {

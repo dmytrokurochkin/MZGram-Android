@@ -157,12 +157,8 @@
     <string name="MZUpdaterCheckedAt">Verificado %1$s</string>
     <string name="MZUpdaterCheckAgain">Verificar de novo</string>
     <string name="MZUpdaterChannel">Verificação automática</string>
-    <string name="MZUpdaterChannelOff">Desativada</string>
-    <string name="MZUpdaterChannelStable">Versões</string>
-    <string name="MZUpdaterChannelBeta">Beta</string>
     <string name="MZUpdaterChannelOffInfo">Atualizações só são verificadas ao tocar no logo.</string>
     <string name="MZUpdaterChannelStableInfo">Novas versões no GitHub são verificadas a cada 6 horas.</string>
-    <string name="MZUpdaterChannelBetaInfo">Também oferece pré-lançamentos do GitHub antes de virarem versões.</string>
     <string name="MZUpdaterAllReleases">Todas as versões no GitHub</string>
     <string name="MZLiteFollowSystemSaver">Seguir a economia do sistema</string>
     <string name="MZLiteFollowSystemSaverInfo">A economia de energia liga junto com a do sistema.</string>

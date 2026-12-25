@@ -8,10 +8,6 @@
     <string name="ApiNotSupportedOnAndroidVersion">Бұл API провайдері Android нұсқаңызда қолдау көрсетілмейді (Android 8.0 не жаңасы керек).</string>
     <string name="AppIconTelegramOriginal">Түпнұсқа</string>
     <string name="ArticleTranslationProvider">Мақала аудармасының провайдері</string>
-    <string name="AutoCheckUpdateBeta">Бета</string>
-    <string name="AutoCheckUpdateOFF">ӨШІК</string>
-    <string name="AutoCheckUpdateRelease">Тұрақты</string>
-    <string name="AutoCheckUpdateSwitch">Жаңарту арнасы</string>
     <string name="BackAnimationClassic">Классикалық</string>
     <string name="BackAnimationPredictive">Болжамды</string>
     <string name="BackAnimationSpring">Серіппе</string>

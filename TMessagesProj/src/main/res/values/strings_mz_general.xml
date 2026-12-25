@@ -168,12 +168,8 @@
     <string name="MZUpdaterCheckedAt">Checked %1$s</string>
     <string name="MZUpdaterCheckAgain">Check again</string>
     <string name="MZUpdaterChannel">Automatic check</string>
-    <string name="MZUpdaterChannelOff">Off</string>
-    <string name="MZUpdaterChannelStable">Releases</string>
-    <string name="MZUpdaterChannelBeta">Beta</string>
     <string name="MZUpdaterChannelOffInfo">Updates are checked only when you tap the logo.</string>
     <string name="MZUpdaterChannelStableInfo">New releases on GitHub are checked every 6 hours.</string>
-    <string name="MZUpdaterChannelBetaInfo">Also offers GitHub pre-releases before they become releases.</string>
     <string name="MZUpdaterAllReleases">All releases on GitHub</string>
     <string name="MZLiteFollowSystemSaver">Follow system battery saver</string>
     <string name="MZLiteFollowSystemSaverInfo">Power saving turns on together with the system battery saver.</string>

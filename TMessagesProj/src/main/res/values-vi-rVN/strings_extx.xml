@@ -194,10 +194,6 @@
     <string name="GroupedMessageMenuNotice">Gom nhóm sẽ di chuyển các hành động chính xuống cuối menu tin nhắn.</string>
     <string name="CopySticker">Sao chép Sticker</string>
     <string name="CheckUpdate">Kiểm tra cập nhật</string>
-    <string name="AutoCheckUpdateOFF">TẮT</string>
-    <string name="AutoCheckUpdateSwitch">Kênh cập nhật</string>
-    <string name="AutoCheckUpdateRelease">Bản chính thức</string>
-    <string name="AutoCheckUpdateBeta">Bản Beta</string>
     <string name="MZUpdateLatest">Phiên bản của bạn là mới nhất.</string>
     <string name="PremiumElements">Các phần Premium</string>
     <string name="PremiumItemBoosts">Bộ đếm Tăng tốc</string>

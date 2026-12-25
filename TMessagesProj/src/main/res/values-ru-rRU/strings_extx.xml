@@ -219,10 +219,6 @@
     <string name="GroupedMessageMenuNotice">Основные действия — внизу меню.</string>
     <string name="CopySticker">Копировать стикер</string>
     <string name="CheckUpdate">Проверить обновления</string>
-    <string name="AutoCheckUpdateOFF">ВЫКЛ.</string>
-    <string name="AutoCheckUpdateSwitch">Канал обновлений</string>
-    <string name="AutoCheckUpdateRelease">Релиз</string>
-    <string name="AutoCheckUpdateBeta">Бета</string>
     <string name="MZUpdateLatest">Ваша версия актуальна.</string>
     <string name="PremiumElements">Premium-элементы</string>
     <string name="PremiumItemBoosts">Счётчик голосов</string>

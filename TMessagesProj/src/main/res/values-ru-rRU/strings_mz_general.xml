@@ -164,12 +164,8 @@
     <string name="MZUpdaterCheckedAt">Проверено %1$s</string>
     <string name="MZUpdaterCheckAgain">Проверить снова</string>
     <string name="MZUpdaterChannel">Автопроверка</string>
-    <string name="MZUpdaterChannelOff">Выкл</string>
-    <string name="MZUpdaterChannelStable">Релизы</string>
-    <string name="MZUpdaterChannelBeta">Бета</string>
     <string name="MZUpdaterChannelOffInfo">Обновления проверяются, только когда вы нажимаете на логотип.</string>
     <string name="MZUpdaterChannelStableInfo">Раз в 6 часов проверяются новые релизы на GitHub.</string>
-    <string name="MZUpdaterChannelBetaInfo">Ещё и пре-релизы с GitHub — раньше, чем они станут релизами.</string>
     <string name="MZUpdaterAllReleases">Все релизы на GitHub</string>
     <string name="MZLiteFollowSystemSaver">Как в системе</string>
     <string name="MZLiteFollowSystemSaverInfo">Энергосбережение включается вместе с системным режимом экономии заряда.</string>

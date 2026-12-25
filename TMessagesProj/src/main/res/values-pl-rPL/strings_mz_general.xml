@@ -127,12 +127,8 @@
     <string name="MZUpdaterCheckedAt">Sprawdzono %1$s</string>
     <string name="MZUpdaterCheckAgain">Sprawdź ponownie</string>
     <string name="MZUpdaterChannel">Automatyczne sprawdzanie</string>
-    <string name="MZUpdaterChannelOff">Wył.</string>
-    <string name="MZUpdaterChannelStable">Wydania</string>
-    <string name="MZUpdaterChannelBeta">Beta</string>
     <string name="MZUpdaterChannelOffInfo">Aktualizacje są sprawdzane tylko po dotknięciu logo.</string>
     <string name="MZUpdaterChannelStableInfo">Nowe wydania na GitHubie są sprawdzane co 6 godzin.</string>
-    <string name="MZUpdaterChannelBetaInfo">Oferuje też wydania wstępne z GitHuba, zanim staną się wydaniami.</string>
     <string name="MZUpdaterAllReleases">Wszystkie wydania na GitHubie</string>
     <string name="MZLiteFollowSystemSaver">Zgodnie z systemowym oszczędzaniem baterii</string>
     <string name="MZLiteFollowSystemSaverInfo">Oszczędzanie energii włącza się razem z systemowym trybem oszczędzania baterii.</string>

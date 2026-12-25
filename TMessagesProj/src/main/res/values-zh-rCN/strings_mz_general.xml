@@ -116,12 +116,8 @@
     <string name="MZUpdaterCheckedAt">检查于 %1$s</string>
     <string name="MZUpdaterCheckAgain">再次检查</string>
     <string name="MZUpdaterChannel">自动检查</string>
-    <string name="MZUpdaterChannelOff">关闭</string>
-    <string name="MZUpdaterChannelStable">正式版</string>
-    <string name="MZUpdaterChannelBeta">测试版</string>
     <string name="MZUpdaterChannelOffInfo">仅在点击图标时检查更新。</string>
     <string name="MZUpdaterChannelStableInfo">每 6 小时检查 GitHub 上的新版本。</string>
-    <string name="MZUpdaterChannelBetaInfo">还会提供 GitHub 上的预发布版本。</string>
     <string name="MZUpdaterAllReleases">GitHub 上的所有版本</string>
     <string name="MZLiteFollowSystemSaver">跟随系统省电模式</string>
     <string name="MZLiteFollowSystemSaverInfo">开启系统省电模式时，自动开启省电模式。</string>

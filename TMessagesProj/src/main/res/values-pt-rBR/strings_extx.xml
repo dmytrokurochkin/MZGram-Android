@@ -205,10 +205,6 @@
     <string name="GroupedMessageMenuNotice">Move as ações principais para a parte inferior do menu.</string>
     <string name="CopySticker">Copiar Sticker</string>
     <string name="CheckUpdate">Verificar atualizações</string>
-    <string name="AutoCheckUpdateOFF">Desativado</string>
-    <string name="AutoCheckUpdateSwitch">Canal de atualização</string>
-    <string name="AutoCheckUpdateRelease">Estável</string>
-    <string name="AutoCheckUpdateBeta">Beta</string>
     <string name="MZUpdateLatest">Sua versão está atualizada.</string>
     <string name="PremiumElements">Elementos premium</string>
     <string name="PremiumItemBoosts">Contador de impulsos</string>

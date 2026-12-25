@@ -7,6 +7,7 @@ import android.os.Process;
 import android.os.SystemClock;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
@@ -481,9 +482,14 @@ public class PluginsWatchdog {
         } catch (Throwable t) {
             FileLog.e("PluginsWatchdog: cannot read crash marker", t);
         }
+        final long markedAt = path.lastModified();
         //noinspection ResultOfMethodCallIgnored
         path.delete();
         if (crashed == null || crashed.isEmpty()) {
+            return null;
+        }
+        if (ProcessExit.wasHarmless(ApplicationLoader.applicationContext, markedAt)) {
+            FileLog.d("PluginsWatchdog: plugin " + crashed + " was active when the app was closed, not a crash");
             return null;
         }
         String strikeKey = PluginsConstants.KEY_WATCHDOG_STRIKES_PREFIX + crashed;
@@ -553,7 +559,7 @@ public class PluginsWatchdog {
         }
     }
 
-    private String displayNameOf(String pluginId) {
+    public String displayNameOf(String pluginId) {
         for (Plugin plugin : PluginsController.getInstance().getPluginsSnapshot()) {
             if (pluginId.equals(plugin.id)) {
                 return plugin.getDisplayName();

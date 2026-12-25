@@ -22,4 +22,6 @@
     <string name="SystemSttServiceDefault">Predeterminado del sistema</string>
     <string name="SystemSttServiceNone">No se encontró ningún servicio de reconocimiento</string>
     <string name="SystemSttRequiresAndroid13">El reconocimiento del sistema de archivos de audio requiere Android 13 o posterior</string>
+    <string name="VoskDownloaded">Descargados</string>
+    <string name="VoskAvailable">Disponibles</string>
 </resources>

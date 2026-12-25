@@ -137,4 +137,9 @@
     <string name="MZAppearanceIosDesign">iOS дизайны</string>
     <string name="MZAppearanceMd3QrScanner">QR-код және сканер</string>
     <string name="MonetStyleTelemone">Telemone</string>
+    <string name="MZAppearanceSavedButton">«Сақталған хабарлар» түймесі</string>
+    <string name="MZAppearanceSavedButtonInfo">Чаттар тізімінің тақырыбында іздеудің жанында</string>
+    <string name="MZAppearancePinInSelection">Таңдау жолағында бекіту</string>
+    <string name="MZAppearancePinInSelectionInfo">⋮ мәзіріндегі тармақтың орнына жоғарыда түйме</string>
+    <string name="MZNavigationDrawerHeader">Бүйірлік мәзір</string>
 </resources>

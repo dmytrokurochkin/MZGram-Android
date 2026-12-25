@@ -55,4 +55,5 @@
     <string name="MZEnergyProfilerShareLast">Compartir el último informe de energía</string>
     <string name="MZPluginToggleLogShare">Compartir el registro de activación de plugins</string>
     <string name="MZGramDesignSection">Diseño</string>
+    <string name="EditAndForward">Editar y reenviar</string>
 </resources>

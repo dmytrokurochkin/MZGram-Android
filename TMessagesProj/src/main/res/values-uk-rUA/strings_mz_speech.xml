@@ -22,4 +22,6 @@
     <string name="SystemSttServiceDefault">Системний за замовчуванням</string>
     <string name="SystemSttServiceNone">Сервіс розпізнавання не знайдено</string>
     <string name="SystemSttRequiresAndroid13">Системне розпізнавання аудіофайлу потребує Android 13 або новішого</string>
+    <string name="VoskDownloaded">Завантажені</string>
+    <string name="VoskAvailable">Доступні</string>
 </resources>

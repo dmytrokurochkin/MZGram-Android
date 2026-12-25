@@ -97,4 +97,5 @@
     <string name="VideoPlayerDecoderPreferSW">تفضيل البرمجيات (SW)</string>
     <string name="ZalgoFilter">تصفية رموز «Zalgo»</string>
     <string name="ZalgoFilterNotice">ستُزال كل رموز «Z̷͍͌ā̸̜l̸̞̂g̷̝͘o̶̩̓» من الأسماء المستعارة والرسائل.</string>
+    <string name="DontScrollOnSend">البقاء في الموضع عند الإرسال</string>
 </resources>

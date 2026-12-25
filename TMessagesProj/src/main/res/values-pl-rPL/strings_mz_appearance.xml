@@ -138,4 +138,9 @@
     <string name="MZAppearancePowerSaverSettings">Oszczędzanie energii</string>
     <string name="MZAppearanceIosDesign">Wygląd iOS</string>
     <string name="MZAppearanceMd3QrScanner">Kod QR i skaner</string>
+    <string name="MZAppearanceSavedButton">Przycisk Zapisane wiadomości</string>
+    <string name="MZAppearanceSavedButtonInfo">Obok wyszukiwania w nagłówku listy czatów</string>
+    <string name="MZAppearancePinInSelection">Przypinanie na pasku zaznaczenia</string>
+    <string name="MZAppearancePinInSelectionInfo">Przycisk u góry zamiast pozycji w menu ⋮</string>
+    <string name="MZNavigationDrawerHeader">Menu boczne</string>
 </resources>

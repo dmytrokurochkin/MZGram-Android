@@ -354,4 +354,13 @@
     <string name="GhostReadMarkGhostInfo">Saatin yanında ve sohbet listesinde küçük bir hayalet</string>
     <string name="GhostReadMarkUnreadInfo">Sayaç, sohbeti hiç açmamışsınız gibi kalır</string>
     <string name="GhostReadMarkNotice">Hayalet modunda okuduğunuz bir sohbetin size nasıl göründüğü. Bundan sonra okuduğunuz mesajlar için geçerlidir.</string>
+    <string name="RegexFiltersExclusions">İstisnalar</string>
+    <string name="RegexFiltersExclusionsAdd">Sohbet ekle</string>
+    <string name="RegexFiltersExclusionsEmpty">Henüz istisna sohbet yok</string>
+    <string name="RegexFiltersExclusionsInfo">Bu sohbetlerde filtreler ve gölge yasaklar uygulanmaz. Kaldırmak için sohbete dokunun.</string>
+    <string name="RegexFiltersExclusionsRemove">İstisnalardan kaldır</string>
+    <string name="RegexFiltersExclusionsRemoveText">Filtreler **%1$s** içinde yeniden uygulanacak.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">Bilinmeyen sohbet</string>
+    <string name="RegexFiltersExclusionsSecretChat">Gizli sohbet</string>
+    <string name="RegexFiltersExclusionsPopupInfo">İstisna sohbetlerde mesaj filtreleri ve gölge yasaklar uygulanmaz.</string>
 </resources>

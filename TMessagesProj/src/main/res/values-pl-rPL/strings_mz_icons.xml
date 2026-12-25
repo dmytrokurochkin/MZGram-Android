@@ -45,4 +45,10 @@
     <string name="IconPackNameCannotBeEmpty">Nazwa paczki nie może być pusta.</string>
     <string name="IconPackRename">Zmień nazwę</string>
     <string name="IconPackIconsCount">%1$d ikon</string>
+    <string name="IconPacksBuiltInHeader">Wbudowane paczki</string>
+    <string name="IconPacksBaseCredits">Licencje: Solar Icon Set (CC BY 4.0) i Remix Icon (Apache 2.0).</string>
+    <string name="IconPickerAllIcons">Wszystkie ikony</string>
+    <string name="IconPickerReplacedIcons">Zmienione ikony</string>
+    <string name="IconPickerNotReplacedIcons">Niezmienione ikony</string>
+    <string name="IconPickerSaveAndExit">Zapisz i wyjdź</string>
 </resources>

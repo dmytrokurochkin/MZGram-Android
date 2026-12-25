@@ -204,4 +204,5 @@
     <string name="PluginRequiredUpdate">Güncelle</string>
     <string name="PluginRequiredInstalled">Yüklü</string>
     <string name="PluginsAiReview">Yapay zekâ incelemesi</string>
+    <string name="PluginsSortByAuthor">Yazara göre</string>
 </resources>

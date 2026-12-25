@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Додати курс</string>
     <string name="PillStackRemoveRate">Прибрати цей курс із рядка пошуку?</string>
     <string name="PillStackLastSeen">Мій статус</string>
+    <string name="PillStackResetConfirm">Повернути звичайні плашки та їхній порядок?</string>
 </resources>

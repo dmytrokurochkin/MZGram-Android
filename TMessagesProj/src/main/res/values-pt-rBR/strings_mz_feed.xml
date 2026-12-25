@@ -40,4 +40,11 @@
     <string name="FeedCategoryUnsavedChanges">Você editou esta categoria. Salvar alterações?</string>
     <string name="FeedHiddenFromAll">Ocultos de Todos</string>
     <string name="FeedAllChannelsExcludedInfo">Canais ocultos ainda aparecem nas categorias deles.</string>
+    <string name="FeedSource">Origem do feed</string>
+    <string name="FeedSourceAuto">Automático</string>
+    <string name="FeedSourceLocal">Meus canais</string>
+    <string name="FeedSourceTelegram">Notícias do Telegram</string>
+    <string name="FeedSwitchToTelegramNews">Mudar para Notícias do Telegram</string>
+    <string name="FeedSwitchToLocal">Mudar para Meus canais</string>
+    <string name="FeedNewsSettings">Configurações das notícias do Telegram</string>
 </resources>

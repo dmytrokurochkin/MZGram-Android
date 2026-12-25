@@ -343,4 +343,13 @@
     <string name="GhostReadMarkGhostInfo">شبح صغير بجانب الوقت وفي قائمة المحادثات</string>
     <string name="GhostReadMarkUnreadInfo">يبقى العدّاد كأنك لم تفتح المحادثة</string>
     <string name="GhostReadMarkNotice">كيف تظهر لك المحادثة التي قرأتها في وضع الشبح. ينطبق ذلك على الرسائل التي تقرؤها من الآن فصاعدًا.</string>
+    <string name="RegexFiltersExclusions">الاستثناءات</string>
+    <string name="RegexFiltersExclusionsAdd">إضافة محادثة</string>
+    <string name="RegexFiltersExclusionsEmpty">لا توجد محادثات مستثناة بعد</string>
+    <string name="RegexFiltersExclusionsInfo">لا تُطبَّق الفلاتر والحظر الخفي في هذه المحادثات. اضغط على محادثة لإزالتها.</string>
+    <string name="RegexFiltersExclusionsRemove">إزالة من الاستثناءات</string>
+    <string name="RegexFiltersExclusionsRemoveText">ستُطبَّق الفلاتر مجددًا في **%1$s**.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">محادثة غير معروفة</string>
+    <string name="RegexFiltersExclusionsSecretChat">محادثة سرية</string>
+    <string name="RegexFiltersExclusionsPopupInfo">لا تُطبَّق فلاتر الرسائل والحظر الخفي في المحادثات المستثناة.</string>
 </resources>

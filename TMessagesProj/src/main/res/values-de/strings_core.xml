@@ -245,4 +245,5 @@
     <string name="useCustomEmoji">Eigene Emoji verwenden</string>
     <string name="useCustomEmojiInvalid">Kein gültiges Emoji-Paket.</string>
     <string name="useOSMDroidMap">OSMDroid-Karte verwenden</string>
+    <string name="SaveCameraToGallery">Kameraaufnahmen in der Galerie speichern</string>
 </resources>

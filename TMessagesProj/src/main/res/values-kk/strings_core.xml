@@ -245,4 +245,5 @@
     <string name="useCustomEmoji">Жеке эмодзи қолдану</string>
     <string name="useCustomEmojiInvalid">Жарамды эмодзи жинағы емес.</string>
     <string name="useOSMDroidMap">OSMDroid картасын қолдану</string>
+    <string name="SaveCameraToGallery">Камера түсірілімдерін галереяға сақтау</string>
 </resources>

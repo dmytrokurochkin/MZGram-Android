@@ -137,4 +137,9 @@
     <string name="MZAppearanceIosDesign">iOS tasarımı</string>
     <string name="MZAppearanceMd3QrScanner">QR kodu ve tarayıcı</string>
     <string name="MonetStyleTelemone">Telemone</string>
+    <string name="MZAppearanceSavedButton">Kayıtlı Mesajlar düğmesi</string>
+    <string name="MZAppearanceSavedButtonInfo">Sohbet listesinin başlığında aramanın yanında</string>
+    <string name="MZAppearancePinInSelection">Seçim çubuğunda sabitleme</string>
+    <string name="MZAppearancePinInSelectionInfo">⋮ menüsündeki öğe yerine üstte bir düğme</string>
+    <string name="MZNavigationDrawerHeader">Yan menü</string>
 </resources>

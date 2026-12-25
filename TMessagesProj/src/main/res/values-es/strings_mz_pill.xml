@@ -47,4 +47,5 @@
     <string name="PillStackDcPing">Ping del DC</string>
     <string name="PillStackDcPingValue">%1$d ms</string>
     <string name="PillStackGold">Oro</string>
+    <string name="PillStackResetConfirm">¿Restablecer las píldoras y su orden?</string>
 </resources>

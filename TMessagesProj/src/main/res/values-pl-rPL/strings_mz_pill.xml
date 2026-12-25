@@ -47,4 +47,5 @@
     <string name="PillStackDcPing">Ping DC</string>
     <string name="PillStackDcPingValue">%1$d ms</string>
     <string name="PillStackGold">Złoto</string>
+    <string name="PillStackResetConfirm">Przywrócić domyślne pigułki i ich kolejność?</string>
 </resources>

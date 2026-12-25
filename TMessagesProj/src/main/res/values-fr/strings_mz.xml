@@ -54,4 +54,6 @@
     <string name="MZProfileJoinedChannel">Vous vous êtes abonné à **%1$s** le %2$s</string>
     <string name="MZProfileChatCreated">**%1$s** a été créé le %2$s</string>
     <string name="MZProfileJoinDateUnknown">Date d’adhésion indisponible</string>
+    <string name="MZBotWebViewInitFailed">WebView n’a pas démarré. Redémarrez l’application.\n\n%1$s\n%2$s</string>
+    <string name="EditAndForward">Modifier et transférer</string>
 </resources>

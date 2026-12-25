@@ -343,4 +343,13 @@
     <string name="GhostReadMarkGhostInfo">Маленькі прывід каля часу і ў спісе чатаў</string>
     <string name="GhostReadMarkUnreadInfo">Лічыльнік застаецца, нібы вы не адкрывалі чат</string>
     <string name="GhostReadMarkNotice">Як для вас выглядае чат, прачытаны ў рэжыме прывіда. Дзейнічае для паведамленняў, якія вы прачытаеце з гэтага моманту.</string>
+    <string name="RegexFiltersExclusions">Выключэнні</string>
+    <string name="RegexFiltersExclusionsAdd">Дадаць чат</string>
+    <string name="RegexFiltersExclusionsEmpty">Выключэнняў пакуль няма</string>
+    <string name="RegexFiltersExclusionsInfo">У гэтых чатах фільтры і схаваныя баны не дзейнічаюць. Націсніце на чат, каб прыбраць яго.</string>
+    <string name="RegexFiltersExclusionsRemove">Прыбраць з выключэнняў</string>
+    <string name="RegexFiltersExclusionsRemoveText">У **%1$s** зноў будуць дзейнічаць фільтры.</string>
+    <string name="RegexFiltersExclusionsUnknownChat">Невядомы чат</string>
+    <string name="RegexFiltersExclusionsSecretChat">Сакрэтны чат</string>
+    <string name="RegexFiltersExclusionsPopupInfo">У чатах-выключэннях фільтры паведамленняў і схаваныя баны не дзейнічаюць.</string>
 </resources>

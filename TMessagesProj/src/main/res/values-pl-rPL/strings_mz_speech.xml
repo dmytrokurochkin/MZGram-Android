@@ -22,4 +22,6 @@
     <string name="SystemSttServiceDefault">Domyślna systemowa</string>
     <string name="SystemSttServiceNone">Nie znaleziono usługi rozpoznawania</string>
     <string name="SystemSttRequiresAndroid13">Rozpoznawanie systemowe plików audio wymaga Androida 13 lub nowszego</string>
+    <string name="VoskDownloaded">Pobrane</string>
+    <string name="VoskAvailable">Dostępne</string>
 </resources>

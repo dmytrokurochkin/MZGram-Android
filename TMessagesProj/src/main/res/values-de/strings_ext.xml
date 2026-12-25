@@ -97,4 +97,5 @@
     <string name="VideoPlayerDecoderPreferSW">SW bevorzugen</string>
     <string name="ZalgoFilter">„Zalgo“-Zeichen filtern</string>
     <string name="ZalgoFilterNotice">Alle „Z̷͍͌ā̸̜l̸̞̂g̷̝͘o̶̩̓“-Zeichen in Spitznamen oder Nachrichten werden entfernt.</string>
+    <string name="DontScrollOnSend">Beim Senden an der Stelle bleiben</string>
 </resources>

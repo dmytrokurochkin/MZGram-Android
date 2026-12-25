@@ -104,4 +104,5 @@
     <string name="NeedChangeCoreSettings">Musisz zmienić ustawienia zaawansowane</string>
     <string name="CustomTitleHint">Zostaw puste, aby użyć MZGram</string>
     <string name="PushServiceTypeUnifiedGateway">Bramka Unified Push</string>
+    <string name="DontScrollOnSend">Zostań w miejscu przy wysyłaniu</string>
 </resources>

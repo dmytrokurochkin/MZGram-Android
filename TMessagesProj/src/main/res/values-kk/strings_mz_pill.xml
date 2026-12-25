@@ -47,4 +47,5 @@
     <string name="PillStackAddRate">Бағам қосу</string>
     <string name="PillStackRemoveRate">Бұл бағамды іздеу жолынан алып тастау керек пе?</string>
     <string name="PillStackLastSeen">Менің күйім</string>
+    <string name="PillStackResetConfirm">Белгілер мен олардың ретін әдепкіге қайтару керек пе?</string>
 </resources>

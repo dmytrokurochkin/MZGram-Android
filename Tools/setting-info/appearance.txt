@@ -87,6 +87,21 @@ be: У групах у спісе чатаў перад паведамленне
 kk: Чаттар тізіміндегі топтарда хабардың алдында соңғы хабарды жазған адамның кішкентай фотосы шығады.
 ar: في المجموعات ضمن قائمة المحادثات تظهر صورة صغيرة لكاتب آخر رسالة قبل الرسالة.
 
+## pinInSelection
+scene: list|hdr(back,more,delete,+pin,mute)|tabs|row(rad=5)|row(rad=5)|row(rad=5)
+en: When you select chats and folder tabs are shown, the pin button is in the top bar and not inside the ⋮ menu, so pinning takes one tap less.
+uk: Коли ви вибираєте чати, а вкладки папок показані, кнопка закріплення стоїть на верхній панелі, а не в меню ⋮. Так закріпити можна на один дотик швидше.
+es: Al seleccionar chats con las pestañas de carpetas visibles, el botón de fijar está en la barra superior y no en el menú ⋮, así fijar cuesta un toque menos.
+de: Wenn du Chats auswählst und Ordner-Tabs zu sehen sind, liegt die Anheften-Taste in der oberen Leiste statt im Menü ⋮. Anheften braucht so einen Tipp weniger.
+fr: Quand vous sélectionnez des chats et que les onglets de dossiers sont affichés, le bouton d’épinglage est dans la barre du haut et non dans le menu ⋮ : un geste de moins.
+pt: Ao selecionar chats com as abas de pastas visíveis, o botão de fixar fica na barra de cima e não no menu ⋮, então fixar leva um toque a menos.
+pl: Gdy zaznaczasz czaty, a karty folderów są widoczne, przycisk przypinania jest na górnym pasku, a nie w menu ⋮. Przypięcie wymaga jednego dotknięcia mniej.
+tr: Sohbet seçerken klasör sekmeleri görünüyorsa sabitleme düğmesi ⋮ menüsünde değil üst çubukta durur; sabitlemek bir dokunuş daha az sürer.
+ru: Когда вы выделяете чаты, а вкладки папок показаны, кнопка закрепления стоит на верхней панели, а не в меню ⋮. Закрепить можно на одно касание быстрее.
+be: Калі вы вылучаеце чаты, а ўкладкі папак паказаны, кнопка замацавання стаіць на верхняй панэлі, а не ў меню ⋮. Замацаваць можна на адзін дотык хутчэй.
+kk: Чаттарды таңдағанда қалта қойындылары көрініп тұрса, бекіту түймесі ⋮ мәзірінде емес, жоғарғы жолақта тұрады. Бекіту бір түртуге азаяды.
+ar: عند تحديد محادثات وظهور ألسنة المجلدات، يكون زر التثبيت في الشريط العلوي وليس داخل قائمة ⋮، فيحتاج التثبيت إلى ضغطة أقل.
+
 ## titleText
 scene: list|hdr(*t=MZGram)|search|row|row|row
 en: What the title above the chat list shows: the app name, your username, your first name or your own text.
@@ -155,6 +170,21 @@ labels.ru: Строка поиска|Кнопка
 labels.be: Радок пошуку|Кнопка
 labels.kk: Іздеу жолағы|Түйме
 labels.ar: شريط البحث|زر
+
+## savedButton
+scene: list|hdr(search,+saved)|row|row|row|row
+en: Adds a button to the top bar of the chat list. A tap opens Saved Messages at once.
+uk: Додає кнопку на верхню панель списку чатів. Дотик одразу відкриває «Збережене».
+es: Añade un botón a la barra superior de la lista de chats. Un toque abre enseguida Mensajes guardados.
+de: Fügt der oberen Leiste der Chatliste eine Taste hinzu. Ein Tipp öffnet sofort das Gespeicherte.
+fr: Ajoute un bouton dans la barre du haut de la liste des chats. Un toucher ouvre aussitôt les Messages enregistrés.
+pt: Adiciona um botão à barra de cima da lista de chats. Um toque abre na hora as Mensagens salvas.
+pl: Dodaje przycisk na górnym pasku listy czatów. Dotknięcie od razu otwiera Zapisane wiadomości.
+tr: Sohbet listesinin üst çubuğuna bir düğme ekler. Dokununca Kayıtlı Mesajlar hemen açılır.
+ru: Добавляет кнопку на верхнюю панель списка чатов. Касание сразу открывает «Избранное».
+be: Дадае кнопку на верхнюю панэль спіса чатаў. Дотык адразу адкрывае «Захаванае».
+kk: Чаттар тізімінің жоғарғы жолағына түйме қосады. Түртсеңіз, «Сақталған хабарлар» бірден ашылады.
+ar: يضيف زرًا إلى الشريط العلوي لقائمة المحادثات. ضغطة واحدة تفتح الرسائل المحفوظة فورًا.
 
 ## MZShowFolderTabs
 scene: list|hdr|search|+tabs|row|row|row

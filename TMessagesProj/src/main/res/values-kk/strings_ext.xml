@@ -97,4 +97,5 @@
     <string name="VideoPlayerDecoderPreferSW">SW артық</string>
     <string name="ZalgoFilter">«Zalgo» таңбаларын сүзу</string>
     <string name="ZalgoFilterNotice">Лақап аттар мен хабарлардағы барлық «Z̷͍͌ā̸̜l̸̞̂g̷̝͘o̶̩̓» таңбалары жойылады.</string>
+    <string name="DontScrollOnSend">Жібергенде орында қалу</string>
 </resources>

@@ -180,4 +180,5 @@
     <string name="PluginRequiredUpdate">Aktualizuj</string>
     <string name="PluginRequiredInstalled">Zainstalowana</string>
     <string name="PluginsPythonSdkInfo">SDK jest dołączone do aplikacji, więc nie ma czego pobierać ani aktualizować.</string>
+    <string name="PluginsSortByAuthor">Według autora</string>
 </resources>

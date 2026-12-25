@@ -55,4 +55,5 @@
     <string name="MZEnergyProfilerShareLast">Udostępnij ostatni raport energii</string>
     <string name="MZPluginToggleLogShare">Udostępnij dziennik przełączeń wtyczek</string>
     <string name="MZGramDesignSection">Projekt graficzny</string>
+    <string name="EditAndForward">Edytuj i przekaż</string>
 </resources>

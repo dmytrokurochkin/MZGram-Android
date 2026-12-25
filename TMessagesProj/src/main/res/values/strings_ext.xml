@@ -93,7 +93,7 @@
     <string name="RegexFiltersAddDescription">Test regex at <![CDATA[<a href="https://regex101.com">regex101.com</a>]]>. Plain text works too (escape brackets).</string>
     <string name="RegexFiltersAddError">Regex syntax error</string>
     <string name="ShowTimeHint">Tap Time for Details</string>
-    <string name="DontScrollOnSend">Don\'t Scroll Down When Sending</string>
+    <string name="DontScrollOnSend">Keep Place When Sending</string>
     <string name="SearchHashtagDefaultPageChannel">Hashtags in Channels</string>
     <string name="SearchHashtagDefaultPageChat">Hashtags in Chats</string>
     <string name="Pangu" translatable="false">Pangu</string>

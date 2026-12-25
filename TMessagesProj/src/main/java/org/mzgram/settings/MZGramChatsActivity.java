@@ -171,6 +171,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private int quickTransitionTopicsRow = -1;
     private int disableGreetingRow = -1;
     private int deleteChatForBothSidesRow = -1;
+    private int dontScrollOnSendRow = -1;
     private int hideKeyboardOnScrollRow = -1;
     private int disableGlobalSearchRow = -1;
     private int searchHashtagChatRow = -1;
@@ -241,6 +242,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private int menuAddToStickersRow = -1;
     private int menuAddToFavoritesRow = -1;
     private int menuNoQuoteForwardRow = -1;
+    private int menuEditAndForwardRow = -1;
     private int menuSetReminderRow = -1;
     private int menuBookmarkRow = -1;
     private int menuRepeatAsCopyRow = -1;
@@ -324,6 +326,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private int alwaysSendHdRow = -1;
     private int hdrPhotosRow = -1;
     private int disableInstantCameraRow = -1;
+    private int saveCameraToGalleryRow = -1;
     private int hideCameraTileRow = -1;
     private int photoDividerRow = -1;
 
@@ -488,6 +491,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         deleteChatForBothSidesRow = addRow("deleteChatForBothSides", "DeleteChatForBothSides");
         sendCommentAfterForwardRow = addRow("sendCommentAfterForward", "SendCommentAfterForward");
         unreadBadgeOnBackRow = addRow("unreadBadgeOnBackButton", "unreadBadgeOnBackButton");
+        dontScrollOnSendRow = addRow("dontScrollOnSend", "DontScrollOnSend");
         hideKeyboardOnScrollRow = addRow("hideKeyboardOnScroll");
         chatsDividerRow = addRow();
 
@@ -590,6 +594,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
             menuAddToStickersRow = addRow();
             menuAddToFavoritesRow = addRow();
             menuNoQuoteForwardRow = addRow();
+            menuEditAndForwardRow = addRow();
             menuSetReminderRow = addRow();
             menuSaveRow = addRow();
             menuBookmarkRow = addRow();
@@ -608,7 +613,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         } else {
             menuReactionsRow = menuReplyInPrivateRow = menuCopyLinkRow = menuCopyFrameRow = -1;
             menuCopyPhotoRow = menuCopyAsStickerRow = menuAddToStickersRow = menuAddToFavoritesRow = -1;
-            menuNoQuoteForwardRow = menuSetReminderRow = menuSaveRow = menuBookmarkRow = -1;
+            menuNoQuoteForwardRow = menuEditAndForwardRow = menuSetReminderRow = menuSaveRow = menuBookmarkRow = -1;
             menuRepeatRow = menuRepeatAsCopyRow = menuClearRow = menuHistoryRow = -1;
             menuTranslateRow = menuTranslateLlmRow = menuShareRow = menuHideRow = -1;
             menuReportRow = menuAdminActionsRow = menuPermissionsRow = menuDetailsRow = -1;
@@ -679,6 +684,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         } else {
             rememberLastUsedCameraRow = -1;
         }
+        saveCameraToGalleryRow = addRow("saveCameraToGallery", "SaveCameraToGallery");
         zoomSliderRow = addRow("zoomSlider");
         staticZoomRow = addRow("staticZoom");
         cameraDividerRow = addRow();
@@ -1038,7 +1044,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
     private static final int UNLIMITED_TOTAL = 2;
     private static final int QUICK_TRANSITIONS_TOTAL = 2;
     private static final int CHAT_MENU_TOTAL = 13;
-    private static final int MESSAGE_MENU_TOTAL = 24;
+    private static final int MESSAGE_MENU_TOTAL = 25;
     private static final int MEDIA_VIEWER_MENU_TOTAL = 6;
     private static final int ACTION_BAR_BUTTONS_TOTAL = 5;
     private static final int PAUSE_TOTAL = 3;
@@ -1081,7 +1087,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 ExtConfig.INSTANCE.getShowCopyLink().Bool(), ExtConfig.INSTANCE.getShowCopyFrame().Bool(),
                 ExtConfig.INSTANCE.getShowCopyPhoto().Bool(), ExtConfig.INSTANCE.getShowCopyAsSticker().Bool(),
                 ExtConfig.INSTANCE.getShowAddToStickers().Bool(), ExtConfig.INSTANCE.getShowAddToFavorites().Bool(),
-                ExtConfig.INSTANCE.getShowNoQuoteForward().Bool(), ExtConfig.INSTANCE.getShowSetReminder().Bool(),
+                ExtConfig.INSTANCE.getShowNoQuoteForward().Bool(), ExtConfig.INSTANCE.getShowEditAndForward().Bool(),
+                ExtConfig.INSTANCE.getShowSetReminder().Bool(),
                 CoreConfig.showAddToSavedMessages.Bool(), ExtConfig.INSTANCE.getShowAddToBookmark().Bool(),
                 CoreConfig.showRepeat.Bool(), ExtConfig.INSTANCE.getShowRepeatAsCopy().Bool(),
                 CoreConfig.showDeleteDownloadedFile.Bool(), CoreConfig.showViewHistory.Bool(),
@@ -1203,6 +1210,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         ExtConfig.INSTANCE.getShowAddToStickers().setConfigBool(enable);
         ExtConfig.INSTANCE.getShowAddToFavorites().setConfigBool(enable);
         ExtConfig.INSTANCE.getShowNoQuoteForward().setConfigBool(enable);
+        ExtConfig.INSTANCE.getShowEditAndForward().setConfigBool(enable);
         ExtConfig.INSTANCE.getShowSetReminder().setConfigBool(enable);
         CoreConfig.showAddToSavedMessages.setConfigBool(enable);
         ExtConfig.INSTANCE.getShowAddToBookmark().setConfigBool(enable);
@@ -2121,7 +2129,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 || position == menuReplyInPrivateRow || position == menuCopyLinkRow
                 || position == menuCopyFrameRow || position == menuCopyAsStickerRow
                 || position == menuAddToStickersRow || position == menuAddToFavoritesRow
-                || position == menuNoQuoteForwardRow || position == menuSetReminderRow
+                || position == menuNoQuoteForwardRow || position == menuEditAndForwardRow
+                || position == menuSetReminderRow
                 || position == menuBookmarkRow || position == menuRepeatAsCopyRow
                 || position == menuTranslateRow || position == menuTranslateLlmRow
                 || position == menuShareRow || position == menuHideRow
@@ -2210,6 +2219,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         if (position == hideReactionsPrivateRow) return ChatsConfig.hideReactionsInPrivate;
         if (position == unlimitedGifsRow) return ExtConfig.INSTANCE.getUnlimitedSavedGifs();
         if (position == disableGreetingRow) return CoreConfig.dontSendGreetingSticker;
+        if (position == dontScrollOnSendRow) return CoreConfig.dontScrollOnSend;
         if (position == hideKeyboardOnScrollRow) return CoreConfig.hideKeyboardOnChatScroll;
         if (position == disableGlobalSearchRow) return ExtConfig.INSTANCE.getDisableGlobalSearch();
         if (position == addCommaRow) return MZGramConfig.addCommaAfterMention;
@@ -2254,6 +2264,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         if (position == menuAddToStickersRow) return ExtConfig.INSTANCE.getShowAddToStickers();
         if (position == menuAddToFavoritesRow) return ExtConfig.INSTANCE.getShowAddToFavorites();
         if (position == menuNoQuoteForwardRow) return ExtConfig.INSTANCE.getShowNoQuoteForward();
+        if (position == menuEditAndForwardRow) return ExtConfig.INSTANCE.getShowEditAndForward();
         if (position == menuSetReminderRow) return ExtConfig.INSTANCE.getShowSetReminder();
         if (position == menuBookmarkRow) return ExtConfig.INSTANCE.getShowAddToBookmark();
         if (position == menuRepeatAsCopyRow) return ExtConfig.INSTANCE.getShowRepeatAsCopy();
@@ -2324,6 +2335,7 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
         if (position == askBeforeCallRow) return CoreConfig.askBeforeCall;
         if (position == repeatConfirmRow) return CoreConfig.repeatConfirm;
         if (position == disableClickCommandToSendRow) return ExtConfig.INSTANCE.getDisableClickCommandToSend();
+        if (position == saveCameraToGalleryRow) return CoreConfig.saveCameraToGallery;
         if (position == disableInstantCameraRow) return CoreConfig.disableInstantCamera;
         if (position == showSmallGifRow) return ExtConfig.INSTANCE.getShowSmallGIF();
         if (position == dontAutoPlayNextVoiceRow) return ExtConfig.INSTANCE.getDontAutoPlayNextVoice();
@@ -2803,6 +2815,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                 cell.setText(getString(R.string.AddToFavorites), "", ExtConfig.INSTANCE.getShowAddToFavorites().Bool(), true, true);
             } else if (position == menuNoQuoteForwardRow) {
                 cell.setText(getString(R.string.NoQuoteForward), "", ExtConfig.INSTANCE.getShowNoQuoteForward().Bool(), true, true);
+            } else if (position == menuEditAndForwardRow) {
+                cell.setText(getString(R.string.EditAndForward), "", ExtConfig.INSTANCE.getShowEditAndForward().Bool(), true, true);
             } else if (position == menuSetReminderRow) {
                 cell.setText(getString(R.string.SetReminder), "", ExtConfig.INSTANCE.getShowSetReminder().Bool(), true, true);
             } else if (position == menuBookmarkRow) {
@@ -2909,6 +2923,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                         isQuickAdminShortcuts(), true, false);
             } else if (position == disableGreetingRow) {
                 cell.setTextAndCheck(getString(R.string.MZChatsDisableGreetingSticker), CoreConfig.dontSendGreetingSticker.Bool(), false);
+            } else if (position == dontScrollOnSendRow) {
+                cell.setTextAndCheck(getString(R.string.DontScrollOnSend), CoreConfig.dontScrollOnSend.Bool(), true);
             } else if (position == hideKeyboardOnScrollRow) {
                 cell.setTextAndCheck(getString(R.string.HideKeyboardOnChatScroll), CoreConfig.hideKeyboardOnChatScroll.Bool(), false);
             } else if (position == disableGlobalSearchRow) {
@@ -3034,6 +3050,8 @@ public class MZGramChatsActivity extends BaseCoreSettingsActivity {
                         ExtConfig.INSTANCE.getFixLinkPreview().Bool(), false, true);
             } else if (position == disableLinkPreviewRow) {
                 cell.setTextAndCheck(getString(R.string.DisableLinkPreviewByDefault), CoreConfig.disableLinkPreviewByDefault.Bool(), true);
+            } else if (position == saveCameraToGalleryRow) {
+                cell.setTextAndCheck(getString(R.string.SaveCameraToGallery), CoreConfig.saveCameraToGallery.Bool(), true);
             } else if (position == disableInstantCameraRow) {
                 cell.setTextAndValueAndCheck(getString(R.string.DisableInstantCamera), getString(R.string.MZChatsInstantCameraInfo),
                         CoreConfig.disableInstantCamera.Bool(), true, false);

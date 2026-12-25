@@ -104,4 +104,5 @@
     <string name="VideoPlayerDecoderPreferHW">Перевага HW</string>
     <string name="CustomTitleHint">Залиште порожнім, щоб показувати MZGram</string>
     <string name="PushServiceTypeUnifiedGateway">Шлюз Unified Push</string>
+    <string name="DontScrollOnSend">Лишатися на місці при надсиланні</string>
 </resources>

@@ -54,4 +54,6 @@
     <string name="MZProfileJoinedChannel">Ви підписалися на **%1$s** %2$s</string>
     <string name="MZProfileChatCreated">**%1$s** створено %2$s</string>
     <string name="MZProfileJoinDateUnknown">Дата вступу недоступна</string>
+    <string name="MZBotWebViewInitFailed">WebView не запустився. Перезапустіть застосунок.\n\n%1$s\n%2$s</string>
+    <string name="EditAndForward">Змінити й переслати</string>
 </resources>

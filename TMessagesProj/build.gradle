@@ -80,9 +80,10 @@ android {
     defaultConfig.applicationId = APP_PACKAGE
 
     androidResources {
+        // MZGram: keep all 12 app languages in the APK alongside the base translations.
         localeFilters += [
-                'en', 'ar', 'de', 'es', 'es-rES', 'fa-rIR', 'in-rID', 'it', 'it-rIT', 'ja-rJP',
-                'ko', 'nl', 'pl-rPL', 'pt-rBR', 'ru-rRU', 'tr-rTR', 'uk-rUA', 'vi-rVN', 'zh-rCN', 'zh-rTW'
+                'en', 'ar', 'be', 'de', 'es', 'es-rES', 'fa-rIR', 'fr', 'in-rID', 'it', 'it-rIT', 'ja-rJP',
+                'kk', 'ko', 'nl', 'pl-rPL', 'pt-rBR', 'ru-rRU', 'tr-rTR', 'uk-rUA', 'vi-rVN', 'zh-rCN', 'zh-rTW'
         ]
     }
 

@@ -1,5 +1,6 @@
 package org.mzgram.plugins.xposed;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.chaquo.python.PyObject;
@@ -30,6 +31,7 @@ public final class XposedHooks {
 
     private static volatile boolean initAttempted;
     private static volatile boolean initOk;
+    private static volatile boolean bridgeReady;
 
     private XposedHooks() {
     }
@@ -82,31 +84,48 @@ public final class XposedHooks {
     }
 
     private static boolean ensureInitialized() {
-        if (initAttempted) {
+        if (bridgeReady) {
             return initOk;
         }
         synchronized (XposedHooks.class) {
+            if (!bridgeReady) {
+                startLibrary(ApplicationLoader.applicationContext);
+                if (initOk) {
+                    HookGate.guardBridge();
+                }
+                bridgeReady = true;
+            }
+            return initOk;
+        }
+    }
+
+    /**
+     * Loads the hook library, once. It rewrites the class loading code of ART, and a thread that
+     * loads a class at that moment takes the whole process down with it, so this belongs in
+     * attachBaseContext, before the app has threads of its own. ApplicationLoader.applicationContext
+     * is still null there: nothing here may touch FileLog in that case, see {@link #log}.
+     */
+    public static void startLibrary(Context context) {
+        synchronized (XposedHooks.class) {
             if (initAttempted) {
-                return initOk;
+                return;
             }
             initAttempted = true;
-            SharedPreferences preferences = PluginsController.getInstance().getPreferences();
-            if (preferences == null && ApplicationLoader.applicationContext != null) {
-                preferences = ApplicationLoader.applicationContext.getSharedPreferences(PluginsConstants.PREFS_NAME, android.content.Context.MODE_PRIVATE);
-            }
+            final SharedPreferences preferences = context == null ? null
+                    : context.getSharedPreferences(PluginsConstants.PREFS_NAME, Context.MODE_PRIVATE);
             if (preferences != null) {
-                final long installStamp = installStamp();
+                final long installStamp = installStamp(context);
                 if (preferences.getBoolean(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN, false)) {
                     if (preferences.getLong(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN_STAMP, 0) == installStamp) {
-                        FileLog.w("XposedHooks: native hooks disabled after an earlier process death");
-                        return false;
+                        log("native hooks disabled after an earlier process death", null);
+                        return;
                     }
                     preferences.edit()
                             .remove(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN)
                             .remove(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN_STAMP)
                             .remove(PluginsConstants.KEY_NATIVE_HOOKS_STRIKES)
                             .commit();
-                    FileLog.w("XposedHooks: app was reinstalled, retrying native hooks");
+                    log("app was reinstalled, retrying native hooks", null);
                 }
                 if (preferences.getBoolean(PluginsConstants.KEY_NATIVE_HOOKS_PENDING, false)) {
                     final int strikes = preferences.getInt(PluginsConstants.KEY_NATIVE_HOOKS_STRIKES, 0) + 1;
@@ -117,11 +136,11 @@ public final class XposedHooks {
                                 .putBoolean(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN, true)
                                 .putLong(PluginsConstants.KEY_NATIVE_HOOKS_BROKEN_STAMP, installStamp)
                                 .commit();
-                        FileLog.e("XposedHooks: the hook library killed the process twice in a row, hooks are off");
-                        return false;
+                        log("the hook library killed the process twice in a row, hooks are off", null);
+                        return;
                     }
                     preferences.edit().putInt(PluginsConstants.KEY_NATIVE_HOOKS_STRIKES, strikes).commit();
-                    FileLog.w("XposedHooks: process died during hook init last time, retrying");
+                    log("process died during hook init last time, retrying", null);
                 }
                 preferences.edit()
                         .putBoolean(PluginsConstants.KEY_NATIVE_HOOKS_PENDING, true)
@@ -129,15 +148,14 @@ public final class XposedHooks {
             }
             try {
                 if (!XposedBridge.disableHiddenApiRestrictions()) {
-                    FileLog.e("XposedHooks: disableHiddenApiRestrictions() returned false");
+                    log("disableHiddenApiRestrictions() returned false", null);
                 }
                 boolean profileSaverOff = XposedBridge.disableProfileSaver();
-                FileLog.d("XposedHooks: disableProfileSaver() -> " + profileSaverOff);
+                log("disableProfileSaver() -> " + profileSaverOff, null);
                 initOk = true;
-                HookGate.guardBridge();
             } catch (Throwable t) {
                 initOk = false;
-                FileLog.e("XposedHooks: hook library init failed, method hooks disabled", t);
+                log("hook library init failed, method hooks disabled", t);
             }
             if (preferences != null) {
                 final SharedPreferences.Editor editor = preferences.edit().remove(PluginsConstants.KEY_NATIVE_HOOKS_PENDING);
@@ -146,13 +164,22 @@ public final class XposedHooks {
                 }
                 editor.commit();
             }
-            return initOk;
         }
     }
 
-    private static long installStamp() {
+    /** FileLog reads its settings through the application context and keeps what it saw first. */
+    private static void log(String message, Throwable t) {
+        if (ApplicationLoader.applicationContext == null) {
+            android.util.Log.w("XposedHooks", message, t);
+        } else if (t != null) {
+            FileLog.e("XposedHooks: " + message, t);
+        } else {
+            FileLog.w("XposedHooks: " + message);
+        }
+    }
+
+    private static long installStamp(Context context) {
         try {
-            final android.content.Context context = ApplicationLoader.applicationContext;
             return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
         } catch (Throwable t) {
             return 0;

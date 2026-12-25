@@ -520,6 +520,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                     if (currentMessageObject.getId() == mid) {
                         currentMessageObject.messageOwner.destroyTime = key;
                         secretDeleteTimer.invalidate();
+                        updateSaveButton(true); // MZGram
                         return;
                     }
                 }
@@ -880,7 +881,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         actionBar.setItemsBackgroundColor(Theme.ACTION_BAR_WHITE_SELECTOR_COLOR, false);
         actionBar.setItemsColor(Color.WHITE, false);
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        actionBar.setTitleRightMargin(dp(110));
+        actionBar.setTitleRightMargin(dp(80)); // MZGram: updateSaveButton
         containerView.addView(actionBar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
@@ -907,7 +908,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         saveButton.setBackground(Theme.createSelectorDrawable(Theme.ACTION_BAR_WHITE_SELECTOR_COLOR));
         saveButton.setContentDescription(LocaleController.getString(R.string.SaveToGallery));
         saveButton.setOnClickListener(v -> ArcMediaSave.save(currentMessageObject, parentActivity, () -> isVisible ? BulletinFactory.of(containerView, new DarkThemeResourceProvider()) : null));
-        containerView.addView(saveButton, LayoutHelper.createFrame(48, 48, Gravity.TOP | Gravity.RIGHT, 0, 0, 58, 0));
+        containerView.addView(saveButton, LayoutHelper.createFrame(48, 48, Gravity.TOP | Gravity.RIGHT, 0, 0, 4, 0));
         Bulletin.addDelegate(containerView, new Bulletin.Delegate() {
             @Override
             public int getBottomOffset(int tag) {
@@ -1385,6 +1386,37 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         }
     }
 
+    // --- MZGram hook
+    /** The download button stands in the corner, or next to the timer while there is one; the title takes the rest. */
+    private void updateSaveButton(boolean animated) {
+        if (saveButton == null || currentMessageObject == null) {
+            return;
+        }
+        final TLRPC.Message message = currentMessageObject.messageOwner;
+        final boolean timer = message.destroyTime != 0 || message.ttl == 0x7FFFFFFF;
+        final float x = timer ? -dp(48) : 0;
+        saveButton.animate().cancel();
+        if (animated) {
+            saveButton.animate().translationX(x).setDuration(200).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        } else {
+            saveButton.setTranslationX(x);
+        }
+
+        final int margin = dp(timer ? 80 : 32);
+        final boolean gif = MessageObject.isGifDocument(currentMessageObject.getDocument());
+        String title = LocaleController.getString(gif ? R.string.DisappearingGif : isVideo ? R.string.DisappearingVideo : R.string.DisappearingPhoto);
+        final TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        paint.setTypeface(AndroidUtilities.bold());
+        paint.setTextSize(dp(20));
+        if (paint.measureText(title) > AndroidUtilities.displaySize.x - dp(72 + 16) - margin) {
+            title = LocaleController.getString(gif ? R.string.AttachGif : isVideo ? R.string.AttachVideo : R.string.AttachPhoto);
+        }
+        actionBar.setTitleRightMargin(margin);
+        actionBar.setTitle(title);
+        actionBar.requestLayout();
+    }
+    // --- MZGram hook
+
     private void showSecretHint() {
         secretHint.setMultilineText(true);
         CharSequence text = LocaleController.getString(isVideo ? R.string.VideoShownOnce : R.string.PhotoShownOnce);
@@ -1644,6 +1676,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
         WindowManager wm = (WindowManager) parentActivity.getSystemService(Context.WINDOW_SERVICE);
         wm.addView(windowView, windowLayoutParams);
         secretDeleteTimer.invalidate();
+        updateSaveButton(false); // MZGram
         isVisible = true;
 
         final Window window = parentActivity.getWindow();

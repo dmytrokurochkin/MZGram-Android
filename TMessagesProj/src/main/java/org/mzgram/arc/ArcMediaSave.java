@@ -30,6 +30,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.BulletinFactory;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.function.Supplier;
 
 /**
@@ -66,23 +69,106 @@ public final class ArcMediaSave {
 
     /** screen gives the place for the confirmation, or null when that screen is closed already. */
     public static void save(MessageObject message, Activity activity, Supplier<BulletinFactory> screen) {
-        if (activity == null || !canSave(message)) {
+        save(Collections.singletonList(message), activity, screen);
+    }
+
+    /** Several messages end in one confirmation. */
+    public static void save(List<MessageObject> messages, Activity activity, Supplier<BulletinFactory> screen) {
+        final ArrayList<MessageObject> media = new ArrayList<>();
+        for (MessageObject message : messages) {
+            if (canSave(message)) {
+                media.add(message);
+            }
+        }
+        if (activity == null || media.isEmpty()) {
             return;
         }
         if ((Build.VERSION.SDK_INT <= 28 || BuildVars.NO_SCOPED_STORAGE) && activity.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             activity.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4);
             return;
         }
-        Utilities.globalQueue.postRunnable(() -> {
-            final File file = find(message);
-            AndroidUtilities.runOnUIThread(() -> {
-                if (file != null) {
-                    write(message, file, activity, screen);
-                } else {
-                    download(message, activity, screen);
-                }
+        final Report report = new Report(screen, media.size());
+        for (MessageObject message : media) {
+            Utilities.globalQueue.postRunnable(() -> {
+                final File file = find(message);
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (file != null) {
+                        write(message, file, activity, report);
+                    } else {
+                        download(message, activity, report);
+                    }
+                });
             });
-        });
+        }
+    }
+
+    /** Counts the files that are done and tells about them once, after the last one. */
+    private static final class Report {
+        private final Supplier<BulletinFactory> screen;
+        private int left;
+        private int photos, videos, files, missing;
+        private boolean downloading;
+
+        Report(Supplier<BulletinFactory> screen, int left) {
+            this.screen = screen;
+            this.left = left;
+        }
+
+        void onDownloading() {
+            if (!downloading) {
+                downloading = true;
+                factory().createSimpleBulletin(R.raw.ic_download, LocaleController.getString(R.string.ArcSaveMediaDownloading)).show();
+            }
+        }
+
+        void onMissing() {
+            missing++;
+            onDone();
+        }
+
+        void onWritten(MessageObject message, boolean written) {
+            if (written) {
+                if (isPhoto(message)) {
+                    photos++;
+                } else if (goesToGallery(message)) {
+                    videos++;
+                } else {
+                    files++;
+                }
+            }
+            onDone();
+        }
+
+        private void onDone() {
+            if (--left > 0) {
+                return;
+            }
+            final BulletinFactory factory = factory();
+            final int gallery = photos + videos;
+            if (gallery + files == 0) {
+                factory.createErrorBulletin(LocaleController.getString(missing > 0 ? R.string.ArcSaveMediaMissing : R.string.ErrorOccurred)).show();
+            } else if (gallery > 0 && files > 0) {
+                factory.createSimpleBulletin(R.raw.ic_save_to_gallery, LocaleController.formatPluralString("MediaSavedHint", gallery),
+                        LocaleController.formatPluralString("FilesSavedHintLinked", files).replace("**", "")).show();
+            } else if (files > 0) {
+                show(factory, files == 1 ? BulletinFactory.FileType.UNKNOWN : BulletinFactory.FileType.UNKNOWNS, files);
+            } else if (photos == 0) {
+                show(factory, videos == 1 ? BulletinFactory.FileType.VIDEO : BulletinFactory.FileType.VIDEOS, videos);
+            } else if (videos == 0) {
+                show(factory, photos == 1 ? BulletinFactory.FileType.PHOTO : BulletinFactory.FileType.PHOTOS, photos);
+            } else {
+                show(factory, BulletinFactory.FileType.MEDIA, gallery);
+            }
+        }
+
+        private static void show(BulletinFactory factory, BulletinFactory.FileType type, int count) {
+            factory.createDownloadBulletin(type, count, 0, 0).show();
+        }
+
+        private BulletinFactory factory() {
+            final BulletinFactory factory = screen.get();
+            return factory != null ? factory : BulletinFactory.global();
+        }
     }
 
     /** The file of the message wherever it is: kept, archived or downloaded by Telegram. */
@@ -105,11 +191,11 @@ public final class ArcMediaSave {
         return null;
     }
 
-    private static void write(MessageObject message, File file, Activity activity, Supplier<BulletinFactory> screen) {
+    private static void write(MessageObject message, File file, Activity activity, Report report) {
         if (message.isLivePhoto() && message.getDocument() != null) {
             final File video = FileLoader.getInstance(message.currentAccount).getPathToAttach(message.getDocument(), null, false);
             if (isReady(video)) {
-                MediaController.saveFile(file.getPath(), video.getPath(), activity, uri -> onWritten(message, uri != null, screen));
+                MediaController.saveFile(file.getPath(), video.getPath(), activity, uri -> report.onWritten(message, uri != null));
                 return;
             }
         }
@@ -119,34 +205,20 @@ public final class ArcMediaSave {
         if (Build.VERSION.SDK_INT >= 29) {
             new Thread(() -> {
                 final Uri uri = MediaController.saveFileInternal(type, file, name, message);
-                AndroidUtilities.runOnUIThread(() -> onWritten(message, uri != null, screen));
+                AndroidUtilities.runOnUIThread(() -> report.onWritten(message, uri != null));
             }, "arcMediaSave").start();
         } else {
             final String mime = message.getDocument() != null ? message.getDocument().mime_type : null;
-            MediaController.saveFile(message, file.getPath(), activity, type, name, TextUtils.isEmpty(mime) ? "application/octet-stream" : mime, uri -> onWritten(message, true, screen));
+            MediaController.saveFile(message, file.getPath(), activity, type, name, TextUtils.isEmpty(mime) ? "application/octet-stream" : mime, uri -> report.onWritten(message, true));
         }
     }
 
-    private static void onWritten(MessageObject message, boolean written, Supplier<BulletinFactory> screen) {
-        final BulletinFactory factory = factory(screen);
-        if (factory == null) {
-            return;
-        }
-        if (!written) {
-            factory.createErrorBulletin(LocaleController.getString(R.string.ErrorOccurred)).show();
-            return;
-        }
-        final BulletinFactory.FileType type = isPhoto(message) ? BulletinFactory.FileType.PHOTO
-                : goesToGallery(message) ? BulletinFactory.FileType.VIDEO : BulletinFactory.FileType.UNKNOWN;
-        factory.createDownloadBulletin(type).show();
-    }
-
-    private static void download(MessageObject message, Activity activity, Supplier<BulletinFactory> screen) {
+    private static void download(MessageObject message, Activity activity, Report report) {
         final TLRPC.MessageMedia media = media(message);
         final TLRPC.PhotoSize size = isPhoto(message) ? FileLoader.getClosestPhotoSizeWithSize(media.photo.sizes, AndroidUtilities.getPhotoSize(true), false, null, true) : null;
         final String fileName = isPhoto(message) ? (size != null ? FileLoader.getAttachFileName(size) : null) : FileLoader.getAttachFileName(media.document);
         if (TextUtils.isEmpty(fileName)) {
-            onMissing(screen);
+            report.onMissing();
             return;
         }
         final NotificationCenter center = NotificationCenter.getInstance(message.currentAccount);
@@ -158,7 +230,7 @@ public final class ArcMediaSave {
             center.removeObserver(observer[0], NotificationCenter.fileLoaded);
             center.removeObserver(observer[0], NotificationCenter.fileLoadFailed);
             if (id != NotificationCenter.fileLoaded) {
-                onMissing(screen);
+                report.onMissing();
                 return;
             }
             final File loaded = args.length > 1 && args[1] instanceof File ? (File) args[1] : null;
@@ -166,36 +238,21 @@ public final class ArcMediaSave {
                 final File file = isReady(loaded) ? loaded : find(message);
                 AndroidUtilities.runOnUIThread(() -> {
                     if (file != null) {
-                        write(message, file, activity, screen);
+                        write(message, file, activity, report);
                     } else {
-                        onMissing(screen);
+                        report.onMissing();
                     }
                 });
             });
         };
         center.addObserver(observer[0], NotificationCenter.fileLoaded);
         center.addObserver(observer[0], NotificationCenter.fileLoadFailed);
-        final BulletinFactory factory = factory(screen);
-        if (factory != null) {
-            factory.createSimpleBulletin(R.raw.ic_download, LocaleController.getString(R.string.ArcSaveMediaDownloading)).show();
-        }
+        report.onDownloading();
         if (size != null) {
             FileLoader.getInstance(message.currentAccount).loadFile(ImageLocation.getForPhoto(size, media.photo), message, "jpg", FileLoader.PRIORITY_HIGH, 0);
         } else {
             FileLoader.getInstance(message.currentAccount).loadFile(media.document, message, FileLoader.PRIORITY_HIGH, 0);
         }
-    }
-
-    private static void onMissing(Supplier<BulletinFactory> screen) {
-        final BulletinFactory factory = factory(screen);
-        if (factory != null) {
-            factory.createErrorBulletin(LocaleController.getString(R.string.ArcSaveMediaMissing)).show();
-        }
-    }
-
-    private static BulletinFactory factory(Supplier<BulletinFactory> screen) {
-        final BulletinFactory factory = screen.get();
-        return factory != null ? factory : BulletinFactory.global();
     }
 
     private static TLRPC.MessageMedia media(MessageObject message) {

@@ -504,6 +504,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int nkbtn_savemessage = 2010;
     private final static int nkbtn_forward_noquote = 2011;
     private final static int nkbtn_sharemessage = 2030;
+    private final static int mzgram_save_media = 1101; // view-once, timed and deleted media of the selection
 
     // chat click menu buttons
     private final static int nkbtn_detail = 2012;
@@ -12045,6 +12046,7 @@ public class ChatActivity extends BaseFragment implements
         if (currentEncryptedChat == null && !noforward) {
             actionModeOtherItem.addSubItem(nkbtn_forward_noquote, R.drawable.msg_forward_noquote, LocaleController.getString(R.string.NoQuoteForward));
         }
+        actionModeOtherItem.addSubItem(mzgram_save_media, R.drawable.msg_gallery, LocaleController.getString(R.string.SaveToGallery));
         actionModeOtherItem.addSubItem(nkbtn_translate, LlmConfig.llmIsDefaultProvider() ? R.drawable.magic_stick_solar : R.drawable.ic_translate, LocaleController.getString(R.string.Translate));
         actionModeOtherItem.addSubItem(nkbtn_sharemessage, R.drawable.msg_shareout, LocaleController.getString(R.string.ShareMessages));
         actionModeOtherItem.addSubItem(nkbtn_unpin, R.drawable.msg_unpin, LocaleController.getString(R.string.UnpinMessage));
@@ -12087,6 +12089,7 @@ public class ChatActivity extends BaseFragment implements
                 || ExtConfig.INSTANCE.getShowTranslateMessageLLM().Bool() && LlmConfig.llmIsDefaultProvider();
         actionModeOtherItem.setSubItemVisibility(nkbtn_forward_noquote,
                 chatMode != MODE_SCHEDULED && ExtConfig.INSTANCE.getShowNoQuoteForward().Bool());
+        updateSaveMediaItem();
         actionModeOtherItem.setSubItemVisibility(nkbtn_translate, translate);
         actionModeOtherItem.setSubItemVisibility(nkbtn_savemessage, CoreConfig.showAddToSavedMessages.Bool());
         actionModeOtherItem.setSubItemVisibility(nkbtn_repeat, CoreConfig.showRepeat.Bool());
@@ -12094,6 +12097,23 @@ public class ChatActivity extends BaseFragment implements
         actionModeOtherItem.setSubItemVisibility(nkbtn_hide, CoreConfig.showMessageHide.Bool());
         actionModeOtherItem.setSubItemVisibility(nkbtn_report, CoreConfig.showReport.Bool());
         actionModeOtherItem.setSubItemVisibility(nkbtn_detail, CoreConfig.showMessageDetails.Bool());
+    }
+
+    /** "Save to Gallery" of the selection bar: for media that Telegram's own menu leaves without saving. */
+    private void updateSaveMediaItem() {
+        final ActionBarMenuSubItem item = actionModeOtherItem == null ? null : actionModeOtherItem.getSubItem(mzgram_save_media);
+        if (item == null) {
+            return;
+        }
+        boolean needed = false, toGallery = false;
+        for (MessageObject message : getSelectedMessages1()) {
+            needed |= ArcMediaSave.isNeeded(message);
+            toGallery |= ArcMediaSave.canSave(message) && ArcMediaSave.goesToGallery(message);
+        }
+        if (needed) {
+            item.setTextAndIcon(LocaleController.getString(toGallery ? R.string.SaveToGallery : R.string.SaveToDownloads), toGallery ? R.drawable.msg_gallery : R.drawable.msg_download);
+        }
+        actionModeOtherItem.setSubItemVisibility(mzgram_save_media, needed);
     }
 
     private void hideTagSelector() {
@@ -21988,6 +22008,7 @@ public class ChatActivity extends BaseFragment implements
                     reportItem = actionModeOtherItem.getSubItem(nkbtn_report);
                 }
 
+                updateSaveMediaItem();
                 boolean hasSelectedArcDeletedMessage = hasSelectedArcDeletedMessage();
                 boolean noforwards = isPeerNoForwards() || hasSelectedNoforwardsMessage() || hasSelectedArcDeletedMessage;
                 boolean canForward = chatMode != MODE_SCHEDULED && cantForwardMessagesCount == 0 && !noforwards;
@@ -49606,6 +49627,8 @@ public class ChatActivity extends BaseFragment implements
                     unpinMessage(selectedMessage);
                 }
             }
+        } else if (id == mzgram_save_media) {
+            ArcMediaSave.save(getSelectedMessages(), getParentActivity(), () -> getParentActivity() != null && !isFinishing() ? BulletinFactory.of(ChatActivity.this) : null);
         } else if (id == nkbtn_savemessage) {
             ArrayList<MessageObject> messages = getSelectedMessages();
             forwardMessages(messages, false, false, true, 0, UserConfig.getInstance(currentAccount).getClientUserId(), 0);

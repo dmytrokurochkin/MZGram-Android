@@ -26,6 +26,7 @@ public final class PluginsConstants {
     public static final String KEY_WATCHDOG_CRASHED = "watchdog_crashed_plugin";
 
     public static final String KEY_NATIVE_HOOKS_PENDING = "native_hooks_init_pending";
+    public static final String KEY_NATIVE_HOOKS_PENDING_SINCE = "native_hooks_init_pending_since";
 
     public static final String KEY_NATIVE_HOOKS_BROKEN = "native_hooks_unsupported";
     public static final String KEY_NATIVE_HOOKS_BROKEN_STAMP = "native_hooks_unsupported_stamp";

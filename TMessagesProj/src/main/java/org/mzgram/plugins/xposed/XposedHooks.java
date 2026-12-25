@@ -19,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.mzgram.plugins.PluginsConstants;
 import org.mzgram.plugins.PluginsController;
 import org.mzgram.plugins.PluginsWatchdog;
+import org.mzgram.plugins.ProcessExit;
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedBridge;
 
@@ -127,7 +128,8 @@ public final class XposedHooks {
                             .commit();
                     log("app was reinstalled, retrying native hooks", null);
                 }
-                if (preferences.getBoolean(PluginsConstants.KEY_NATIVE_HOOKS_PENDING, false)) {
+                if (preferences.getBoolean(PluginsConstants.KEY_NATIVE_HOOKS_PENDING, false)
+                        && !ProcessExit.wasHarmless(context, preferences.getLong(PluginsConstants.KEY_NATIVE_HOOKS_PENDING_SINCE, 0))) {
                     final int strikes = preferences.getInt(PluginsConstants.KEY_NATIVE_HOOKS_STRIKES, 0) + 1;
                     if (strikes >= 2) {
                         preferences.edit()
@@ -144,6 +146,7 @@ public final class XposedHooks {
                 }
                 preferences.edit()
                         .putBoolean(PluginsConstants.KEY_NATIVE_HOOKS_PENDING, true)
+                        .putLong(PluginsConstants.KEY_NATIVE_HOOKS_PENDING_SINCE, System.currentTimeMillis())
                         .commit();
             }
             try {

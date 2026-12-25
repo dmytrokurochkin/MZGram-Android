@@ -891,7 +891,7 @@ public class PluginsActivity extends BaseFragment implements NotificationCenter.
             if (crashed != null && getParentActivity() != null) {
                 showDialog(new AlertDialog.Builder(getParentActivity())
                         .setTitle(getString(R.string.PluginsCrashedTitle))
-                        .setMessage(LocaleController.formatString(R.string.PluginsCrashedMessage, crashed))
+                        .setMessage(LocaleController.formatString(R.string.PluginsCrashedMessage, watchdog.displayNameOf(crashed)))
                         .setPositiveButton(getString(R.string.OK), null)
                         .create());
             }

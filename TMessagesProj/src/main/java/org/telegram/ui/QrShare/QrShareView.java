@@ -430,7 +430,7 @@ public class QrShareView extends View {
     private final Paint scanText = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final String scanLabel = org.telegram.messenger.LocaleController.getString(R.string.QrScanQr);
     private final BackDrawable icClose;     // the app's own close glyph (ActionBar back button in close state)
-    private final RLottieDrawable logo;     // the flying plane of the stock QR screen
+    private final RLottieDrawable logo;     // MZGram: the swimming mosasaur instead of the stock QR screen's plane
     private final Paint cutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     public QrShareView(Context context, int account, String baseLink, String caption, boolean captionIsUsername, Delegate delegate) {
@@ -454,7 +454,7 @@ public class QrShareView extends View {
         icCopy = d(R.drawable.msg_copy);
         icPremiumMain = d(R.drawable.menu_premium_main);
         tabIcons = new Drawable[]{icPalette, icSmile, icGift};
-        logo = new RLottieDrawable(R.raw.plane_logo_plain, dp(60), dp(60), false, null);
+        logo = new RLottieDrawable(R.raw.mzgram_logo_plain, dp(60), dp(60), false, null);
         logo.setMasterParent(this);
         logo.setAutoRepeat(1);
         logo.setCallback(this);
@@ -2067,7 +2067,7 @@ public class QrShareView extends View {
     /** The longest share image, height to width (as the QR screen used to share). */
     private static final float SHARE_MAX_ASPECT = 1.92f;
     /** The frame of the plane logo for a shared image, as the stock QR screen takes it. */
-    private static final int LOGO_OPTIMAL_FRAME = 33;
+    private static final int LOGO_OPTIMAL_FRAME = 0; // MZGram: ours is level at the start
     private @Nullable Bitmap logoOptimal;
     private final Paint logoOptimalPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private boolean sharing;
@@ -2077,7 +2077,7 @@ public class QrShareView extends View {
         if (logoOptimal != null || logo.getIntrinsicWidth() <= 0) return;
         org.telegram.ui.Components.RLottieNative frames = null;
         try {
-            frames = org.telegram.ui.Components.RLottieNative.createFromRawJson(AndroidUtilities.readRes(R.raw.plane_logo_plain));
+            frames = org.telegram.ui.Components.RLottieNative.createFromRawJson(AndroidUtilities.readRes(R.raw.mzgram_logo_plain));
             if (frames == null) return;
             final Bitmap b = Bitmap.createBitmap(logo.getIntrinsicWidth(), logo.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
             frames.getFrame(Math.min(LOGO_OPTIMAL_FRAME, frames.getFrameCount() - 1), b, true);
@@ -3849,7 +3849,7 @@ public class QrShareView extends View {
         final float qs = cw * 0.70f, ql = left + (cw - qs) / 2f, qt = top + lerp(cw * 0.12f, (cw - qs) / 2f, tempK); // centred in the square
         qr.setColor(color);
         qr.draw(c, ql, qt, qs);
-        // logo: a qr-coloured circle with the white flying plane on top, as on the stock QR screen
+        // logo: a qr-coloured circle with the white MZGram logo on top, as on the stock QR screen
         final float lr = qr.logoSize(qs) / 2f, lcx = ql + qs / 2f, lcy = qt + qs / 2f;
         final float bp = qr.buildProgress();
         final float lp = 1f; // logo: part of the card (scales with it)
@@ -3860,7 +3860,7 @@ public class QrShareView extends View {
             if (lp < 1f) c.saveLayerAlpha(lcx - lr - 2, lcy - lr - 2, lcx + lr + 2, lcy + lr + 2, (int) (255 * lp));
             fill.setColor(color);
             c.drawCircle(lcx, lcy, lr, fill);
-            // the plane flies in from the circle's bottom-left (0.55 r), 0.5 → 1, clipped to the circle; lands by ~400 ms
+            // the logo looks to the left, so it swims in from the circle's right (0.55 r), 0.5 → 1, clipped to the circle; lands by ~400 ms
             final long be = qr.buildElapsedMs();
             final float pu = sharing || be == Long.MAX_VALUE ? 1f : be < 0 ? 0f : Utilities.clamp01(be / 500f);
             final float pe = pu >= 1f ? 1f : 1f - (float) Math.pow(1f - pu, 3) + 0.015f * (float) Math.sin(Math.PI * pu) * pu; // ≤ 2% settle
@@ -3870,7 +3870,7 @@ public class QrShareView extends View {
                 logoClip.addCircle(lcx, lcy, lr, Path.Direction.CW);
                 c.clipPath(logoClip);
                 final float off = (1f - Math.min(1f, pe)) * lr * 0.55f, psc = 0.5f + 0.5f * pe;
-                c.translate(-off, off);
+                c.translate(off, off / 4f);
                 c.scale(psc, psc, lcx, lcy);
                 if (sharing && logoOptimal != null) {
                     // a shared image takes the plane's best frame, not the one the animation is at

@@ -21,7 +21,7 @@ def gate(monkeypatch, tmp_path):
     file_utils = types.ModuleType("file_utils")
     file_utils.get_files_dir = lambda: str(files)
 
-    def is_own_path(plugin_id, path):
+    def is_own_path(plugin_id, path, canonical=False):
         own = os.path.realpath(plugins / ".data" / plugin_id)
         target = os.path.realpath(path)
         return target == own or target.startswith(own + os.sep)

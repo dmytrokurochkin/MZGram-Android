@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
 
 PY_ALIASES = os.path.join(corpus.PYTHON_ROOT, "mz_utils", "class_aliases.py")
-JAVA_ALIASES = os.path.join(corpus.JAVA_ROOT, "app", "mzgram", "plugins", "ClassAliases.java")
-GATE = os.path.join(corpus.JAVA_ROOT, "app", "mzgram", "plugins", "PluginSinkGate.java")
+JAVA_ALIASES = os.path.join(corpus.JAVA_ROOT, "org", "mzgram", "plugins", "ClassAliases.java")
+GATE = os.path.join(corpus.JAVA_ROOT, "org", "mzgram", "plugins", "PluginSinkGate.java")
 
 _PAIR = re.compile(r'\{"([^"]+)",\s*"([^"]+)"\}')
 

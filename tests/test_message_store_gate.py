@@ -5,7 +5,7 @@ import pytest
 
 import corpus
 
-GATE = os.path.join(corpus.JAVA_ROOT, "app", "mzgram", "plugins", "PluginSinkGate.java")
+GATE = os.path.join(corpus.JAVA_ROOT, "org", "mzgram", "plugins", "PluginSinkGate.java")
 STORAGE = os.path.join(corpus.JAVA_ROOT, "org", "telegram", "messenger", "MessagesStorage.java")
 CONTROLLER = os.path.join(corpus.JAVA_ROOT, "org", "telegram", "messenger", "MessagesController.java")
 DATABASE = os.path.join(corpus.JAVA_ROOT, "org", "telegram", "SQLite", "SQLiteDatabase.java")

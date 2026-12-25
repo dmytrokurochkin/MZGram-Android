@@ -105,11 +105,13 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
         var isActive = CoreConfig.isGhostModeActive();
 
         listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
-        listAdapter.notifyItemChanged(sendReadMessagePacketsRow, !isActive);
-        listAdapter.notifyItemChanged(sendOnlinePacketsRow, !isActive);
-        listAdapter.notifyItemChanged(sendUploadProgressRow, !isActive);
-        listAdapter.notifyItemChanged(sendReadStoriesPacketsRow, !isActive);
-        listAdapter.notifyItemChanged(sendOfflinePacketAfterOnlineRow, isActive);
+        if (sendReadMessagePacketsRow >= 0) { // the five rows are there only while the group is open
+            listAdapter.notifyItemChanged(sendReadMessagePacketsRow, !isActive);
+            listAdapter.notifyItemChanged(sendOnlinePacketsRow, !isActive);
+            listAdapter.notifyItemChanged(sendUploadProgressRow, !isActive);
+            listAdapter.notifyItemChanged(sendReadStoriesPacketsRow, !isActive);
+            listAdapter.notifyItemChanged(sendOfflinePacketAfterOnlineRow, isActive);
+        }
 
         NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
     }
@@ -399,7 +401,7 @@ public class GhostModeActivity extends BaseCoreSettingsActivity {
                 return TYPE_SETTINGS;
             } else if (position == ghostModeToggleRow) {
                 return TYPE_CHECK2;
-            } else if (position >= sendReadMessagePacketsRow && position <= sendOfflinePacketAfterOnlineRow) {
+            } else if (sendReadMessagePacketsRow >= 0 && position >= sendReadMessagePacketsRow && position <= sendOfflinePacketAfterOnlineRow) {
                 return TYPE_CHECKBOX2;
             }
             return TYPE_CHECK;

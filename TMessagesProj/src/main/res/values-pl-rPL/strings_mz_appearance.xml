@@ -65,7 +65,6 @@
     <string name="MZAppearanceGlassMessageMenuInfo">Menu wiadomości i pasek reakcji stają się matowym szkłem.</string>
     <string name="MZAppearanceGlassMessageMenuBlurOff">Szklane menu wymaga rozmycia, które jest obecnie wyłączone.</string>
     <string name="MZAppearanceIconPacks">Paczki ikon</string>
-    <string name="MZAppearanceIconPacksInfo">Dostosuj ikony w całej aplikacji</string>
     <string name="MZAppearancePillStack">Szybkie informacje w pasku wyszukiwania</string>
     <string name="MZAppearancePillStackInfo">Małe przyciski w pasku wyszukiwania pokazują pogodę, szybkość sieci, tryb ducha i więcej</string>
     <string name="MZAppearanceNavigationSub">Menu w prawym górnym rogu i ustawienia szuflady</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Wszystkie czaty</string>
     <string name="MZAppearanceTabCounterUnmuted">Bez wyciszonych</string>
     <string name="MZAppearanceTabCounterOff">Wyłączony</string>
-    <string name="MZAppearanceEmojiSetsInfo">Zmień emoji w całej aplikacji</string>
     <string name="MZAppearanceHideSettingsSections">Ukryj sekcje ustawień</string>
     <string name="MZAppearanceHideSections">Ukryj sekcje</string>
     <string name="MZBottomNavigationBar">Dolny pasek</string>

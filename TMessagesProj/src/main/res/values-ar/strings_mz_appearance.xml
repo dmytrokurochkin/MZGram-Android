@@ -64,7 +64,6 @@
     <string name="MZAppearanceGlassMessageMenuInfo">تصبح قائمة الرسالة وشريط التفاعلات من زجاج مصنفر.</string>
     <string name="MZAppearanceGlassMessageMenuBlurOff">تحتاج القوائم الزجاجية إلى التمويه، وهو معطّل حاليًا.</string>
     <string name="MZAppearanceIconPacks">حزم الأيقونات</string>
-    <string name="MZAppearanceIconPacksInfo">تخصيص الأيقونات في جميع أنحاء التطبيق</string>
     <string name="MZAppearancePillStack">معلومات سريعة في شريط البحث</string>
     <string name="MZAppearancePillStackInfo">تعرض أزرار صغيرة في شريط البحث الطقس وسرعة الشبكة ووضع الشبح والمزيد</string>
     <string name="MZAppearanceNavigationSub">إعدادات القائمة العلوية اليمنى والدرج</string>
@@ -112,7 +111,6 @@
     <string name="MZAppearanceTabCounterAll">جميع المحادثات</string>
     <string name="MZAppearanceTabCounterUnmuted">عدا المكتومة</string>
     <string name="MZAppearanceTabCounterOff">إيقاف</string>
-    <string name="MZAppearanceEmojiSetsInfo">تغيير الإيموجي في جميع أنحاء التطبيق</string>
     <string name="MZAppearanceHideSettingsSections">إخفاء أقسام الإعدادات</string>
     <string name="MZAppearanceHideSections">إخفاء الأقسام</string>
     <string name="MZBottomNavigationBar">الشريط السفلي</string>

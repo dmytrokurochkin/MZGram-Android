@@ -38,23 +38,6 @@
     <string name="AppIconPlus" translatable="false">Plus</string>
     <string name="AppIconsSelect">Select</string>
     <string name="AppIconsKeep">Keep this one</string>
-    <string name="AppIconInfoMZGram"></string>
-    <string name="AppIconInfoBlueprint"></string>
-    <string name="AppIconInfoRed"></string>
-    <string name="AppIconInfoNya"></string>
-    <string name="AppIconInfoArc"></string>
-    <string name="AppIconInfoQuack"></string>
-    <string name="AppIconInfoGo"></string>
-    <string name="AppIconInfoHand"></string>
-    <string name="AppIconInfoMono"></string>
-    <string name="AppIconInfoNothing"></string>
-    <string name="AppIconInfoPlus"></string>
-    <string name="AppIconInfoTelegram"></string>
-    <string name="AppIconInfoVintage"></string>
-    <string name="AppIconInfoAqua"></string>
-    <string name="AppIconInfoPremium"></string>
-    <string name="AppIconInfoTurbo"></string>
-    <string name="AppIconInfoNox"></string>
     <string name="MZGramPreferences">MZGram Preferences</string>
     <string name="MZDownloadEmojiPacks">Download emoji packs</string>
 

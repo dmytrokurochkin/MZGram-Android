@@ -66,7 +66,6 @@
     <string name="MZAppearancePowerSaverActive">Energiesparen ist unter %1$d%% Akku aktiv, daher sind Unschärfe und Animationen pausiert. Die Einstellung bleibt gespeichert und kehrt beim Laden zurück.</string>
     <string name="MZAppearancePowerSaverSettings">Energiesparen</string>
     <string name="MZAppearanceIconPacks">Symbolpakete</string>
-    <string name="MZAppearanceIconPacksInfo">Symbole in der ganzen App</string>
     <string name="MZAppearancePillStack">Schnellinfos in der Suchleiste</string>
     <string name="MZAppearancePillStackInfo">Kleine Tasten in der Suchleiste zeigen Wetter, Netzgeschwindigkeit, Geistermodus und mehr</string>
     <string name="MZAppearanceNavigationSub">Menü oben rechts und Seitenleiste</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Alle Chats</string>
     <string name="MZAppearanceTabCounterUnmuted">Außer stummgeschaltete</string>
     <string name="MZAppearanceTabCounterOff">Aus</string>
-    <string name="MZAppearanceEmojiSetsInfo">Emoji in der ganzen App</string>
     <string name="MZAppearanceHideSettingsSections">Einstellungsbereiche ausblenden</string>
     <string name="MZAppearanceHideSections">Bereiche ausblenden</string>
     <string name="MZBottomNavigationBar">Untere Leiste</string>

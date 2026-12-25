@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="IconPacks">Paquetes de iconos</string>
-    <string name="IconPacksInfo">Cambia los iconos de la app por los de un paquete que instalaste o creaste tú.</string>
     <string name="IconPacksHint">Toca un paquete para activarlo o desactivarlo. Mantenlo pulsado para más acciones. Si dos paquetes cambian el mismo icono, gana el de arriba.</string>
     <string name="IconPackEnable">Activar paquetes de iconos</string>
     <string name="IconPackInstalledHeader">Paquetes instalados</string>

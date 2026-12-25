@@ -151,6 +151,4 @@
     <string name="MZAppearanceFoldersInfo">Иконки папок синхронизируются с вашим аккаунтом.</string>
     <string name="MZAppearanceBlurInfo">Размытие будет применяться ко всем темам, независимо от их настроек.</string>
     <string name="MZAppearanceCustomThemesInfo">Каждый чат будет показывать выбранную для него тему.</string>
-    <string name="MZAppearanceIconPacksInfo">Заменить иконки приложения на свой набор.</string>
-    <string name="MZAppearanceEmojiSetsInfo">Заменить эмодзи приложения на другой набор.</string>
 </resources>

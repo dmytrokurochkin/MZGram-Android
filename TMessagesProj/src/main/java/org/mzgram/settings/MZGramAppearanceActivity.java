@@ -43,12 +43,17 @@ import org.mzgram.appearance.AvatarCornersSeekBar;
 import org.mzgram.appearance.ChatListPreviewCell;
 import org.mzgram.appearance.FabShapeCell;
 import org.mzgram.appearance.FoldersPreviewCell;
+import org.mzgram.icons.BaseIconPacks;
+import org.mzgram.icons.IconPack;
+import org.mzgram.icons.IconPackStorage;
 import org.mzgram.icons.IconPacksActivity;
+import org.mzgram.icons.IconPacksConfig;
 import org.mzgram.pillstack.PillStackSettingsActivity;
 import org.mzgram.core.CoreConfig;
 import org.mzgram.core.config.ConfigItem;
 import org.mzgram.core.helpers.AppRestartHelper;
 import org.mzgram.core.settings.BaseCoreSettingsActivity;
+import org.mzgram.core.helpers.remote.EmojiHelper;
 import org.mzgram.core.settings.CoreEmojiSettingsActivity;
 import org.mzgram.core.ui.cells.HeaderCell;
 import org.mzgram.ext.ExtConfig;
@@ -779,8 +784,13 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
             rebuildAllAndSelf(view, isMd3Switch(ExtConfig.INSTANCE.getSwitchStyle().Int()));
             return;
         } else if (position == md3ChatHeaderRow) {
-            AppearanceConfig.newChatHeaderStyle.setConfigBool(!AppearanceConfig.newChatHeaderStyle.Bool());
-            rebuildAllAndSelf(view, AppearanceConfig.newChatHeaderStyle.Bool());
+            boolean enable = !AppearanceConfig.newChatHeaderStyle.Bool();
+            AppearanceConfig.newChatHeaderStyle.setConfigBool(enable);
+            if (enable) { // one header, one style
+                AppearanceConfig.iosChatHeader.setConfigBool(false);
+                notifyRow(iosChatHeaderRow);
+            }
+            rebuildAllAndSelf(view, enable);
             return;
         } else if (position == md3NavBarRow) {
             boolean enable = !md3NavBarShown();
@@ -823,8 +833,13 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
             rebuildAllAndSelf(view, enable);
             return;
         } else if (position == iosChatHeaderRow) {
-            AppearanceConfig.iosChatHeader.setConfigBool(!AppearanceConfig.iosChatHeader.Bool());
-            rebuildAllAndSelf(view, AppearanceConfig.iosChatHeader.Bool());
+            boolean enable = !AppearanceConfig.iosChatHeader.Bool();
+            AppearanceConfig.iosChatHeader.setConfigBool(enable);
+            if (enable) {
+                AppearanceConfig.newChatHeaderStyle.setConfigBool(false);
+                notifyRow(md3ChatHeaderRow);
+            }
+            rebuildAllAndSelf(view, enable);
             return;
         } else if (position == dividerStyleRow) {
             showSelector(position, getString(R.string.MZAppearanceDividerStyle), new CharSequence[]{
@@ -1255,11 +1270,10 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
                         cell.setSubtitle(getString(R.string.MZAppearanceNavigationSub));
                     } else if (position == iconPacksRow) {
                         cell.setTextAndIcon(getString(R.string.MZAppearanceIconPacks), R.drawable.msg_sticker, true);
-                        cell.setSubtitle(getString(R.string.MZAppearanceIconPacksInfo));
+                        cell.setSubtitle(activeIconPackName());
                     } else if (position == emojiSetsRow) {
                         cell.setTextAndIcon(getString(R.string.EmojiSets), R.drawable.msg_emoji_smiles, true);
-                        cell.setSubtitle(getString(CoreConfig.useSystemEmoji.Bool()
-                                ? R.string.MZAppearanceUseSystemEmoji : R.string.MZAppearanceEmojiSetsInfo));
+                        cell.setSubtitle(activeEmojiSetName());
                     } else if (position == pillStackRow) {
                         cell.setTextAndIcon(getString(R.string.MZAppearancePillStack), R.drawable.outline_header_search, true);
                         cell.setSubtitle(getString(R.string.MZAppearancePillStackInfo));
@@ -1437,6 +1451,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         AppearanceConfig.iosChatHeader.setConfigBool(enable);
         if (enable) {
             AppearanceConfig.newNavigationBarStyle.setConfigBool(false);
+            AppearanceConfig.newChatHeaderStyle.setConfigBool(false);
         }
         rebuildAll();
         rebuildRowsAndNotify();
@@ -1458,6 +1473,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         onM3ListItemsChanged();
         if (enable) {
             AppearanceConfig.iosNavigationBarStyle.setConfigBool(false);
+            AppearanceConfig.iosChatHeader.setConfigBool(false);
             leaveFloatingBottomNavigation();
         }
         ExtConfig.INSTANCE.getSliderStyle().setConfigInt(enable ? STYLE_MD3 : 0);
@@ -1469,6 +1485,35 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         rebuildAll();
         rebuildRowsAndNotify();
         showRestartHint();
+    }
+
+    /** The row's current value: the packs in use, else the base set. */
+    private String activeIconPackName() {
+        IconPacksConfig.init();
+        if (IconPacksConfig.enabled()) {
+            ArrayList<String> names = new ArrayList<>();
+            for (String id : IconPacksConfig.getActivePackIds()) {
+                IconPack pack = IconPackStorage.findPackById(id);
+                if (pack != null && !TextUtils.isEmpty(pack.getName())) {
+                    names.add(pack.getName());
+                }
+            }
+            if (!names.isEmpty()) {
+                return TextUtils.join(", ", names);
+            }
+        }
+        return BaseIconPacks.getName(BaseIconPacks.getSelected());
+    }
+
+    private String activeEmojiSetName() {
+        if (CoreConfig.useSystemEmoji.Bool()) {
+            return getString(R.string.MZAppearanceUseSystemEmoji);
+        }
+        EmojiHelper helper = EmojiHelper.getInstance();
+        if (helper.getEmojiPacks().isEmpty()) {
+            helper.loadEmojiPackInfo();
+        }
+        return helper.getSelectedPackName();
     }
 
     private static int clamp(int value, int size) {
@@ -1486,6 +1531,7 @@ public class MZGramAppearanceActivity extends BaseCoreSettingsActivity {
         }
         if (listAdapter != null && emojiSetsRow >= 0) {
             listAdapter.notifyItemChanged(emojiSetsRow);
+            listAdapter.notifyItemChanged(iconPacksRow);
         }
     }
 

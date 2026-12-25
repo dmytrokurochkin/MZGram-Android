@@ -141,6 +141,4 @@
     <string name="MZAppearanceFoldersInfo">图标会与你的账号同步。</string>
     <string name="MZAppearanceBlurInfo">模糊效果将应用于所有主题，并覆盖它们的默认设置。</string>
     <string name="MZAppearanceCustomThemesInfo">每个对话都会显示为它单独选择的主题。</string>
-    <string name="MZAppearanceIconPacksInfo">自定义应用中的图标</string>
-    <string name="MZAppearanceEmojiSetsInfo">更换应用中的表情</string>
 </resources>

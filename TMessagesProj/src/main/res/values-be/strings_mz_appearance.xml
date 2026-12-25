@@ -66,7 +66,6 @@
     <string name="MZAppearancePowerSaverActive">Эканомія энергіі ўключаецца, калі зарад ніжэй за %1$d%%, таму размыццё і анімацыі прыпынены. Налада захавана і вернецца пасля зарадкі.</string>
     <string name="MZAppearancePowerSaverSettings">Эканомія энергіі</string>
     <string name="MZAppearanceIconPacks">Наборы значкоў</string>
-    <string name="MZAppearanceIconPacksInfo">Значкі ва ўсёй праграме</string>
     <string name="MZAppearancePillStack">Хуткая інфармацыя ў радку пошуку</string>
     <string name="MZAppearancePillStackInfo">Маленькія кнопкі ў радку пошуку паказваюць надвор’е, хуткасць сеткі, рэжым прывіда і іншае</string>
     <string name="MZAppearanceNavigationSub">Меню ўверсе справа і бакавая панэль</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Усе чаты</string>
     <string name="MZAppearanceTabCounterUnmuted">Акрамя выключаных</string>
     <string name="MZAppearanceTabCounterOff">Выкл.</string>
-    <string name="MZAppearanceEmojiSetsInfo">Эмодзі ва ўсёй праграме</string>
     <string name="MZAppearanceHideSettingsSections">Схаваць раздзелы налад</string>
     <string name="MZAppearanceHideSections">Схаваць раздзелы</string>
     <string name="MZBottomNavigationBar">Ніжняя панэль</string>

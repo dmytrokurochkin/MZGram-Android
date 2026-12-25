@@ -65,7 +65,6 @@
     <string name="MZAppearanceGlassMessageMenuInfo">El menú del mensaje y la barra de reacciones pasan a ser cristal esmerilado.</string>
     <string name="MZAppearanceGlassMessageMenuBlurOff">Los menús de cristal necesitan el desenfoque, que ahora está desactivado.</string>
     <string name="MZAppearanceIconPacks">Paquetes de iconos</string>
-    <string name="MZAppearanceIconPacksInfo">Personaliza los iconos de toda la app</string>
     <string name="MZAppearancePillStack">Información rápida en la búsqueda</string>
     <string name="MZAppearancePillStackInfo">Botones pequeños en la búsqueda muestran el tiempo, la velocidad de red, el modo fantasma y más</string>
     <string name="MZAppearanceNavigationSub">Menú superior derecho y ajustes del panel lateral</string>
@@ -113,7 +112,6 @@
     <string name="MZAppearanceTabCounterAll">Todos los chats</string>
     <string name="MZAppearanceTabCounterUnmuted">Excepto silenciados</string>
     <string name="MZAppearanceTabCounterOff">Desactivado</string>
-    <string name="MZAppearanceEmojiSetsInfo">Cambia los emojis de toda la app</string>
     <string name="MZAppearanceHideSettingsSections">Ocultar secciones de Ajustes</string>
     <string name="MZAppearanceHideSections">Ocultar secciones</string>
     <string name="MZBottomNavigationBar">Barra inferior</string>

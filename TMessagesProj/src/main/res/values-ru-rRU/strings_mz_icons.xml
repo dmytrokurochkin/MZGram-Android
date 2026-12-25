@@ -2,7 +2,6 @@
 <resources>
     <!-- mzgram: паки иконок -->
     <string name="IconPacks">Наборы иконок</string>
-    <string name="IconPacksInfo">Заменяет иконки приложения иконками из пака, который вы установили или создали сами.</string>
     <string name="IconPacksHint">Нажмите на пак, чтобы включить или выключить его. Удерживайте для других действий. Если два пака меняют одну иконку, побеждает верхний.</string>
     <string name="IconPackEnable">Использовать свои наборы</string>
     <string name="IconPackInstalledHeader">Пользовательские наборы</string>

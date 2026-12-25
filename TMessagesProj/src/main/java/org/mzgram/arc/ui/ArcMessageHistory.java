@@ -793,7 +793,7 @@ public class ArcMessageHistory extends CoreDelegateFragment {
 
     private File findSavedMedia(EditedMessage editedMessage, String[] fileNames) {
         File attachmentsDir = ArcMessagesController.attachmentsPath;
-        if (!attachmentsDir.exists() && !attachmentsDir.mkdirs()) {
+        if (!ArcMessagesController.initializeAttachmentsFolder()) {
             return null;
         }
         if (fileNames == null) {

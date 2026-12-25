@@ -1749,21 +1749,9 @@ public class SharedConfig {
                 File videoPath = new File(telegramPath, "Telegram Video");
                 videoPath.mkdir();
 
-                if (!BuildVars.NO_SCOPED_STORAGE) {
-                    if (imagePath.isDirectory()) {
-                        new File(imagePath, ".nomedia").delete();
-                    }
-                    if (videoPath.isDirectory()) {
-                        new File(videoPath, ".nomedia").delete();
-                    }
-                } else {
-                    if (imagePath.isDirectory()) {
-                        AndroidUtilities.createEmptyFile(new File(imagePath, ".nomedia"));
-                    }
-                    if (videoPath.isDirectory()) {
-                        AndroidUtilities.createEmptyFile(new File(videoPath, ".nomedia"));
-                    }
-                }
+                // MZGram: these two stay hidden from other apps on every Android, "Save to Gallery" has its own folders
+                org.mzgram.core.helpers.HiddenMedia.hide(imagePath);
+                org.mzgram.core.helpers.HiddenMedia.hide(videoPath);
             } catch (Throwable e) {
                 FileLog.e(e);
             }

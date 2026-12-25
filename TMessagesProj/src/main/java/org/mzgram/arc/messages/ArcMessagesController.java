@@ -44,6 +44,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 
+import org.mzgram.core.helpers.HiddenMedia;
 import org.mzgram.core.utils.FileUtil;
 
 public class ArcMessagesController {
@@ -87,29 +88,9 @@ public class ArcMessagesController {
         return null;
     }
 
-    private static void initializeAttachmentsFolder() {
-        try {
-            File nomediaFile = new File(attachmentsPath, ".nomedia");
-            if (attachmentsPath.exists() || attachmentsPath.mkdirs()) {
-                AndroidUtilities.createEmptyFile(nomediaFile);
-            }
-            if (!nomediaFile.exists()) {
-                File randomFile = new File(attachmentsPath, ArcUtils.generateRandomString(4));
-                AndroidUtilities.createEmptyFile(randomFile);
-                if (!randomFile.renameTo(nomediaFile)) {
-                    if (!randomFile.delete()) {
-                        randomFile.deleteOnExit();
-                    }
-                    FileLog.e("Failed to rename random .nomedia file to the correct name");
-                } else {
-                    FileLog.d("Created .nomedia file in attachments folder by renaming a random file");
-                }
-            } else {
-                FileLog.d(".nomedia file already exists in attachments folder");
-            }
-        } catch (Exception e) {
-            FileLog.e("initializeAttachmentsFolder", e);
-        }
+    /** The folder of the kept files, hidden from the galleries and players of other apps. */
+    public static boolean initializeAttachmentsFolder() {
+        return HiddenMedia.hide(attachmentsPath);
     }
 
     public static ArcMessagesController getInstance() {

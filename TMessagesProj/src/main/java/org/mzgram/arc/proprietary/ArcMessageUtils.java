@@ -598,6 +598,7 @@ public abstract class ArcMessageUtils {
     }
 
     private static File processAttachment(File source, File target) {
+        ArcMessagesController.initializeAttachmentsFolder();
         if (source.exists()) {
             if (ArcMessagesController.attachmentsPath.equals(source.getParentFile())) {
                 return source; // already kept, see ArcViewOnce
@@ -730,8 +731,7 @@ public abstract class ArcMessageUtils {
 
     /** The same also while Save Deleted Messages is off, for a file the user saves. */
     public static File decryptMedia(String fileName, File encryptedFile, MessageObject messageObject) {
-        File AttachmentsDir = ArcMessagesController.attachmentsPath;
-        if (!AttachmentsDir.exists() && !AttachmentsDir.mkdirs()) {
+        if (!ArcMessagesController.initializeAttachmentsFolder()) {
             return null;
         }
         if (TextUtils.isEmpty(fileName)) {
@@ -788,7 +788,7 @@ public abstract class ArcMessageUtils {
 
     public static File findExistingFileByBaseNameFast(String baseName) {
         File attachmentsDir = ArcMessagesController.attachmentsPath;
-        if (!attachmentsDir.exists() && !attachmentsDir.mkdirs()) {
+        if (!ArcMessagesController.initializeAttachmentsFolder()) {
             return null;
         }
         File exactMatch = new File(attachmentsDir, baseName);

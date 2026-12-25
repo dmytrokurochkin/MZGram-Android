@@ -151,4 +151,19 @@
     <string name="MZAppearanceFoldersInfo">Иконки папок синхронизируются с вашим аккаунтом.</string>
     <string name="MZAppearanceBlurInfo">Размытие будет применяться ко всем темам, независимо от их настроек.</string>
     <string name="MZAppearanceCustomThemesInfo">Каждый чат будет показывать выбранную для него тему.</string>
+    <!-- The look window -->
+    <string name="MZLookRow">Общий вид</string>
+    <string name="MZLookRowInfo">Полный Material Design или стандартный Telegram</string>
+    <string name="MZLookTitle">Выберите вид</string>
+    <string name="MZLookTextOffered">Изменить его можно в любой момент: Настройки MZGram &gt; Оформление.</string>
+    <string name="MZLookText">Меняет все настройки вида сразу. Цвета, значки и шрифты остаются как есть.</string>
+    <string name="MZLookFull">Полный Material Design</string>
+    <string name="MZLookFullInfo">Сплошные панели, компактный список чатов, боковое меню и плеер Material</string>
+    <string name="MZLookStandard">Стандартный дизайн Telegram</string>
+    <string name="MZLookStandardInfo">Плавающие стеклянные панели, поле поиска и папки над чатами</string>
+    <string name="MZLookNever">Больше не показывать после обновлений</string>
+    <string name="MZLookApply">Применить</string>
+    <string name="MZLookApplyRestart">Применить и перезапустить</string>
+    <string name="MZLookKeep">Оставить как есть</string>
+    <string name="MZLookWait">доступно через %1$d с</string>
 </resources>

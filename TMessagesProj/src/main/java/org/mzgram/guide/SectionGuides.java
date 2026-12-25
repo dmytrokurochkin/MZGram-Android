@@ -221,7 +221,7 @@ public final class SectionGuides {
         rows(out, s, R.string.MZGuideLookListTitle, R.string.MZGuideLookListText,
                 "chatListHeader", "MZHeaderSection", "foldersHeader");
         rows(out, s, R.string.MZGuideLookPartsTitle, R.string.MZGuideLookPartsText,
-                "linksHeader", "appNavigation", "iconPacks", "emojiSets", "pillStack", "playerStyle", "hiding");
+                "linksHeader", "lookChoice", "appNavigation", "iconPacks", "emojiSets", "pillStack", "playerStyle", "hiding");
         rows(out, s, R.string.MZGuideLookStyleTitle, R.string.MZGuideLookStyleText,
                 "appearanceHeader", "iosChatHeader");
         rows(out, s, R.string.MZGuideLookListsTitle, R.string.MZGuideLookListsText,

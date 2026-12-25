@@ -140,4 +140,19 @@
     <string name="MZAppearancePinInSelection">Таңдау жолағында бекіту</string>
     <string name="MZAppearancePinInSelectionInfo">⋮ мәзіріндегі тармақтың орнына жоғарыда түйме</string>
     <string name="MZNavigationDrawerHeader">Бүйірлік мәзір</string>
+    <!-- The look window -->
+    <string name="MZLookRow">Жалпы көрініс</string>
+    <string name="MZLookRowInfo">Толық Material Design немесе стандартты Telegram</string>
+    <string name="MZLookTitle">Көріністі таңдаңыз</string>
+    <string name="MZLookTextOffered">Оны кез келген уақытта өзгертуге болады: MZGram параметрлері &gt; Көрініс.</string>
+    <string name="MZLookText">Көріністің барлық параметрін бірден өзгертеді. Түстер, белгішелер мен қаріптер сол күйі қалады.</string>
+    <string name="MZLookFull">Толық Material Design</string>
+    <string name="MZLookFullInfo">Тұтас панельдер, ықшам чаттар тізімі, бүйір панелі және Material ойнатқышы</string>
+    <string name="MZLookStandard">Стандартты Telegram дизайны</string>
+    <string name="MZLookStandardInfo">Қалқымалы шыны панельдер, іздеу өрісі және чаттар үстіндегі қалталар</string>
+    <string name="MZLookNever">Жаңартудан кейін көрсетпеу</string>
+    <string name="MZLookApply">Қолдану</string>
+    <string name="MZLookApplyRestart">Қолдану және қайта қосу</string>
+    <string name="MZLookKeep">Сол күйінде қалдыру</string>
+    <string name="MZLookWait">%1$d с кейін қолжетімді</string>
 </resources>

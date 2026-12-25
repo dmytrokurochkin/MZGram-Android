@@ -55,6 +55,7 @@
     <string name="MZInfo_startupFolder">Qual pasta abre ao iniciar o app: a primeira ou a última que estava aberta. Você também pode segurar uma aba de pasta e escolher \"Abrir ao iniciar\".</string>
     <string name="MZInfo_tabCounter">O número de chats não lidos ao lado dos nomes das pastas: contando todos os chats, todos menos os silenciados, ou sem mostrar (Desativado).</string>
     <string name="MZInfo_appNavigation">Abre as configurações de navegação no app: a barra inferior, o menu lateral com seus itens e a animação de voltar.</string>
+    <string name="MZInfo_lookChoice">Abre uma janela com uma imagem animada de dois visuais prontos: Material Design completo e o design padrão do Telegram. Um toque ajusta todas as chaves de visual, o cabeçalho da lista de chats e o menu lateral.</string>
     <string name="MZInfo_iconPacks">Abre os pacotes de ícones: escolha a aparência dos ícones no app todo.</string>
     <string name="MZInfo_emojiSets">Abre os conjuntos de emoji: escolha o estilo dos emoji no app todo ou use os emoji do seu celular.</string>
     <string name="MZInfo_pillStack">Abre as configurações dos botõezinhos da barra de busca que mostram o clima, a velocidade da rede, o modo fantasma e mais.</string>

@@ -55,6 +55,7 @@
     <string name="MZInfo_startupFolder">Quel dossier s’ouvre au lancement de l’app : le premier ou le dernier ouvert. Vous pouvez aussi maintenir un onglet de dossier et choisir « Ouvrir au démarrage ».</string>
     <string name="MZInfo_tabCounter">Le nombre de chats non lus à côté des noms de dossiers : tous les chats, tous sauf les muets, ou rien (Désactivé).</string>
     <string name="MZInfo_appNavigation">Ouvre les réglages de navigation dans l’app : la barre du bas, le menu latéral avec ses éléments et l’animation de retour.</string>
+    <string name="MZInfo_lookChoice">Ouvre une fenêtre avec une image animée de deux styles prêts : Material Design complet et le style standard de Telegram. Un appui règle tous les interrupteurs d’apparence, l’en-tête de la liste des chats et le menu latéral.</string>
     <string name="MZInfo_iconPacks">Ouvre les packs d’icônes : choisissez l’aspect des icônes dans toute l’app.</string>
     <string name="MZInfo_emojiSets">Ouvre les jeux d’emoji : choisissez le style des emoji dans toute l’app ou utilisez ceux de votre téléphone.</string>
     <string name="MZInfo_pillStack">Ouvre les réglages des petits boutons de la barre de recherche qui affichent la météo, la vitesse réseau, le mode fantôme et plus.</string>

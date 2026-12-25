@@ -55,6 +55,7 @@
     <string name="MZInfo_startupFolder">Which folder opens when you start the app: the first one or the one you had open last. You can also hold a folder tab and pick “Open at Startup”.</string>
     <string name="MZInfo_tabCounter">The number of unread chats next to the folder names: counting all chats, all except muted ones, or not shown (Off).</string>
     <string name="MZInfo_appNavigation">Opens the settings for moving around the app: the bottom bar, the side menu with its items, and the back animation.</string>
+    <string name="MZInfo_lookChoice">Opens a window with a live picture of two ready looks: full Material Design and the standard Telegram design. One tap sets all look switches, the chat list header and the side menu.</string>
     <string name="MZInfo_iconPacks">Opens icon packs: choose how icons look in the whole app.</string>
     <string name="MZInfo_emojiSets">Opens emoji sets: choose the style of emoji in the whole app, or use the emoji of your phone.</string>
     <string name="MZInfo_pillStack">Opens the settings of the small buttons in the search bar that show the weather, network speed, ghost mode and more.</string>

@@ -6,6 +6,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
+import org.mzgram.appearance.MaterialChoice;
+import org.mzgram.appearance.MaterialChoiceActivity;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -68,18 +70,24 @@ public final class GuideController {
 
     // ---- entry points ----
 
-    /** Called when the main chat list shows up; offers the tour once. */
+    /** Called when the main chat list shows up; opens the look window when it is due and offers the tour once. */
     public static void maybeOffer(DialogsActivity fragment) {
         if (fragment == null || overlay != null || offerPending || AndroidUtilities.isTablet()) {
             return;
         }
-        if (!fragment.isMainDialogList() || wasOffered()) {
+        // The look window comes first: the tour then shows the app the way it will stay.
+        if (!fragment.isMainDialogList() || wasOffered() && !MaterialChoice.isDue()) {
             return;
         }
         offerPending = true;
         AndroidUtilities.runOnUIThread(() -> {
             offerPending = false;
-            if (canOfferNow(fragment)) {
+            if (!canOfferNow(fragment)) {
+                return;
+            }
+            if (MaterialChoice.isDue()) {
+                fragment.presentFragment(new MaterialChoiceActivity(true));
+            } else if (!wasOffered()) {
                 start(GuideTour.build(), 0, null);
             }
         }, OFFER_DELAY_MS);
@@ -244,7 +252,7 @@ public final class GuideController {
 
     private static boolean canOfferNow(DialogsActivity fragment) {
         LaunchActivity activity = LaunchActivity.instance;
-        if (overlay != null || wasOffered() || activity == null || activity.isFinishing()) {
+        if (overlay != null || activity == null || activity.isFinishing()) {
             return false;
         }
         if (fragment.getParentActivity() != activity || fragment.isPaused() || !activity.hasWindowFocus()) {

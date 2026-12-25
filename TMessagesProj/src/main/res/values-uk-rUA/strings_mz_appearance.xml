@@ -140,4 +140,19 @@
     <string name="MZAppearancePinInSelection">Закріплення на панелі вибору</string>
     <string name="MZAppearancePinInSelectionInfo">Кнопка зверху замість пункту в меню ⋮</string>
     <string name="MZNavigationDrawerHeader">Бічне меню</string>
+    <!-- The look window -->
+    <string name="MZLookRow">Загальний вигляд</string>
+    <string name="MZLookRowInfo">Повний Material Design або стандартний Telegram</string>
+    <string name="MZLookTitle">Виберіть вигляд</string>
+    <string name="MZLookTextOffered">Змінити його можна будь-коли: Налаштування MZGram &gt; Вигляд.</string>
+    <string name="MZLookText">Змінює всі налаштування вигляду разом. Кольори, іконки та шрифти лишаються як є.</string>
+    <string name="MZLookFull">Повний Material Design</string>
+    <string name="MZLookFullInfo">Суцільні панелі, компактний список чатів, бічна панель і плеєр Material</string>
+    <string name="MZLookStandard">Стандартний дизайн Telegram</string>
+    <string name="MZLookStandardInfo">Плаваючі скляні панелі, поле пошуку й папки над чатами</string>
+    <string name="MZLookNever">Більше не показувати після оновлень</string>
+    <string name="MZLookApply">Застосувати</string>
+    <string name="MZLookApplyRestart">Застосувати й перезапустити</string>
+    <string name="MZLookKeep">Залишити як є</string>
+    <string name="MZLookWait">доступно через %1$d с</string>
 </resources>

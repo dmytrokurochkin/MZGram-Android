@@ -312,7 +312,6 @@ _FIELD_SHAPED = {
         "iconPacksHidden": "getIconPacksHidden",
         "doNotMarkAsNew": "getDoNotMarkAsNew",
         "newFeaturesShowedAt": "getNewFeaturesShowedAt",
-        "yandexSearchEngine": "getYandexSearchEngine",
         "currentLangName": "getCurrentLangName",
         "apiBotInfo": "getApiBotInfo",
         "backupKeys": "getBackupKeys",

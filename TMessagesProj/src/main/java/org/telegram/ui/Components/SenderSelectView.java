@@ -57,7 +57,7 @@ public class SenderSelectView extends View implements Theme.Colorable {
 
     @Override
     public void updateColors() {
-        backgroundPaint.setColor(Theme.getColor(Theme.key_chat_messagePanelVoiceBackground));
+        backgroundPaint.setColor(Theme.getColor(Theme.key_chat_messagePanelSend)); // MZGram: the colour the cross is made for, as on the record circle
         menuPaint.setColor(Theme.getColor(Theme.key_chat_messagePanelVoicePressed));
         if (selectorDrawable != null) {
             // theme update: recolor in place (keeps the pressed state), only when the color changed

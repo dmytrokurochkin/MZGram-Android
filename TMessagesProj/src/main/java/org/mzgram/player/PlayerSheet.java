@@ -1776,6 +1776,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
     @Override
     public void onBackPressed() {
         if (queueView != null && queueExpansion > 0f && !editing && !closing) {
+            backQueue = false; // the gesture is done: the sheet calls onCustomBackCancelled next, which would open the queue again
             animateQueue(0f);
             return;
         }

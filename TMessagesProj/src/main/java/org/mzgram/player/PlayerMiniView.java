@@ -28,6 +28,7 @@ import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewOutlineProvider;
+import android.view.ViewParent;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -46,7 +47,9 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.ChatActivityTopPanelLayout;
 import org.telegram.ui.Components.CubicBezierInterpolator;
+import org.telegram.ui.Components.DialogsActivityTopPanelLayout;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.TypefaceSpan;
 
@@ -58,14 +61,18 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
 
     public static final int HEIGHT_DP = 64;
     private static final int COMPACT_HEIGHT_DP = 52;
-    public static final int EMBEDDED_HEIGHT_DP = 60;
-    private static final int EMBEDDED_CARD_DP = 52;
+    public static final int EMBEDDED_HEIGHT_DP = 64;
+    private static final int EMBEDDED_CARD_DP = 56;
+    private static final int BUTTON_DP = 44;
+    private static final int PLAY_BUTTON_DP = 48;
+    private static final int MIN_TEXT_DP = 120;
     private static final ArrayList<PlayerMiniView> attachedViews = new ArrayList<>();
 
     private final BaseFragment fragment;
     private final Theme.ResourcesProvider resourcesProvider;
     private final boolean preview;
     private final boolean embedded;
+    private boolean inPanel; // embedded in a floating rounded panel, not in a full-width bar
     private final Runnable embeddedClose;
     private boolean dark;
     private int seed;
@@ -174,7 +181,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             }
         });
         card.setClipToOutline(true);
-        card.setElevation(dp(embedded ? 2 : 6));
+        card.setElevation(embedded ? 0 : dp(6));
         if (embedded) {
             card.setOnClickListener(v -> embeddedOpen.run());
             card.setContentDescription(getString(R.string.MZPlayerOpen));
@@ -202,7 +209,16 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
         titleView.setTypeface(AndroidUtilities.bold());
         titleView.setSingleLine(true);
-        titleView.setEllipsize(TextUtils.TruncateAt.END);
+        if (preview) {
+            titleView.setEllipsize(TextUtils.TruncateAt.END);
+        } else {
+            // a long title runs past once, so that all of it can be read
+            titleView.setEllipsize(TextUtils.TruncateAt.MARQUEE);
+            titleView.setMarqueeRepeatLimit(1);
+            titleView.setHorizontalFadingEdgeEnabled(true);
+            titleView.setFadingEdgeLength(dp(16));
+            titleView.setSelected(true);
+        }
         texts.addView(titleView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         artistView = new TextView(context);
         artistView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
@@ -214,7 +230,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
 
         prevButton = addButton(context, prevIcon, R.string.AccDescrPrevious, () -> MediaController.getInstance().playPreviousMessage());
 
-        playButton = new RingPlayButton(context, 20, 3, 22, 1.3f, 12);
+        playButton = embedded ? new RingPlayButton(context, 18, 2.5f, 20, 1f, 12) : new RingPlayButton(context, 20, 3, 22, 1.3f, 12);
         if (!preview) {
             playButton.setOnClickListener(v -> {
                 MediaController mc = MediaController.getInstance();
@@ -229,7 +245,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
                 }
             });
         }
-        card.addView(playButton, LayoutHelper.createLinear(48, 48));
+        card.addView(playButton, LayoutHelper.createLinear(PLAY_BUTTON_DP, 48));
 
         nextButton = addButton(context, nextIcon, R.string.Next, () -> MediaController.getInstance().playNextMessage());
         closeButton = addButton(context, closeIcon, R.string.AccDescrClosePlayer, () -> {
@@ -259,8 +275,56 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
         if (!preview) {
             button.setOnClickListener(v -> action.run());
         }
-        card.addView(button, LayoutHelper.createLinear(44, 48));
+        card.addView(button, LayoutHelper.createLinear(BUTTON_DP, 48));
         return button;
+    }
+
+    private boolean computeInPanel() {
+        for (ViewParent parent = embedded ? getParent() : null; parent instanceof View; parent = parent.getParent()) {
+            if (parent instanceof ChatActivityTopPanelLayout) {
+                return !((ChatActivityTopPanelLayout) parent).isMzFlatBar();
+            }
+            if (parent instanceof DialogsActivityTopPanelLayout) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (embedded) {
+            fitButtons(MeasureSpec.getSize(widthMeasureSpec));
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    // A chat's bar can be narrow (a small screen, the topics of a group on the side): the title
+    // keeps its room, and the buttons that the full player has too leave first.
+    private void fitButtons(int width) {
+        FrameLayout.LayoutParams cardParams = (FrameLayout.LayoutParams) card.getLayoutParams();
+        LinearLayout.LayoutParams textParams = (LinearLayout.LayoutParams) texts.getLayoutParams();
+        int free = width - cardParams.leftMargin - cardParams.rightMargin - card.getPaddingLeft() - card.getPaddingRight()
+                - textParams.leftMargin - textParams.rightMargin - dp(PLAY_BUTTON_DP + MIN_TEXT_DP);
+        if (cover.getVisibility() == VISIBLE) {
+            free -= cover.getLayoutParams().width;
+        }
+        if (PlayerStyle.miniClose()) {
+            free -= dp(BUTTON_DP);
+        }
+        boolean next = PlayerStyle.miniNext() && free >= dp(BUTTON_DP);
+        if (next) {
+            free -= dp(BUTTON_DP);
+        }
+        boolean previous = PlayerStyle.miniPrevious() && free >= dp(BUTTON_DP);
+        setButtonVisible(nextButton, next);
+        setButtonVisible(prevButton, previous);
+    }
+
+    private static void setButtonVisible(View button, boolean visible) {
+        if ((button.getVisibility() == VISIBLE) != visible) {
+            button.setVisibility(visible ? VISIBLE : GONE);
+        }
     }
 
     public static void styleChanged() {
@@ -325,8 +389,15 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             cardParams.height = dp(height);
             card.setLayoutParams(cardParams);
         }
+        if (embedded) {
+            int side = dp(inPanel ? 4 : 8);
+            if (cardParams.leftMargin != side) {
+                cardParams.leftMargin = cardParams.rightMargin = side;
+                card.setLayoutParams(cardParams);
+            }
+        }
         card.setPadding(dp((height - coverSize) / 2f), 0, dp(6), 0);
-        cardRadius = shape == PlayerStyle.MINI_SHAPE_PILL ? dp(height) / 2f : dp(shape == PlayerStyle.MINI_SHAPE_SQUARE ? 10 : 20);
+        cardRadius = shape == PlayerStyle.MINI_SHAPE_PILL ? dp(height) / 2f : dp(shape == PlayerStyle.MINI_SHAPE_SQUARE ? 10 : inPanel ? 14 : 20);
         cardBg.setCornerRadius(cardRadius);
         card.invalidateOutline();
 
@@ -349,8 +420,12 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
 
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, compact ? 14 : 15);
         bindTexts();
-        prevButton.setVisibility(PlayerStyle.miniPrevious() ? VISIBLE : GONE);
-        nextButton.setVisibility(PlayerStyle.miniNext() ? VISIBLE : GONE);
+        if (embedded) {
+            requestLayout(); // see fitButtons
+        } else {
+            prevButton.setVisibility(PlayerStyle.miniPrevious() ? VISIBLE : GONE);
+            nextButton.setVisibility(PlayerStyle.miniNext() ? VISIBLE : GONE);
+        }
         closeButton.setVisibility(PlayerStyle.miniClose() ? VISIBLE : GONE);
         progressStyle = PlayerStyle.miniProgress();
         playButton.setRingVisible(progressStyle == PlayerStyle.MINI_PROGRESS_RING);
@@ -417,13 +492,20 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
                 text.setSpan(artistSpan, start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             titleView.setTypeface(null);
-            titleView.setText(text);
+            setTitle(text);
             artistView.setVisibility(GONE);
         } else {
             titleView.setTypeface(AndroidUtilities.bold());
-            titleView.setText(title);
+            setTitle(title);
             artistView.setText(artistText);
             artistView.setVisibility(showArtist ? VISIBLE : GONE);
+        }
+    }
+
+    // setText starts the running title again, so not for the same text (pause, play)
+    private void setTitle(CharSequence text) {
+        if (!TextUtils.equals(titleView.getText(), text)) {
+            titleView.setText(text);
         }
     }
 
@@ -776,6 +858,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        inPanel = computeInPanel();
         applyStyle(false);
         if (preview) {
             bindPreview();
@@ -945,7 +1028,8 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             card.setOutlineSpotShadowColor(c.shadow());
             card.setOutlineAmbientShadowColor(c.shadow());
         }
-        cover.setColors(c.secondaryContainer, c.onSecondaryContainer);
+        // the note's tile is a tone deeper than the card: secondaryContainer is lost on primaryContainer
+        cover.setColors(ColorUtils.compositeColors(ColorUtils.setAlphaComponent(c.onPrimaryContainer, 0x24), c.primaryContainer), c.onPrimaryContainer);
         titleView.setTextColor(c.onPrimaryContainer);
         artistView.setTextColor(c.onPrimaryContainer);
         prevIcon.setColor(c.onPrimaryContainer);

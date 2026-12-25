@@ -19,7 +19,7 @@ def settings():
         pytest.skip(f"missing {PLUGIN_SETTINGS}")
     bridge = types.ModuleType("org.mzgram.plugins")
     bridge.PythonBridge = None
-    stubs = {"app": types.ModuleType("app"), "org.mzgram": types.ModuleType("org.mzgram"),
+    stubs = {"org": types.ModuleType("org"), "org.mzgram": types.ModuleType("org.mzgram"),
              "org.mzgram.plugins": bridge}
     saved = {name: sys.modules.get(name) for name in stubs}
     sys.modules.update(stubs)

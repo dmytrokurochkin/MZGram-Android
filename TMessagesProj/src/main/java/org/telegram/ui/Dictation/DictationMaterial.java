@@ -56,14 +56,24 @@ public final class DictationMaterial {
 
     /** Secondary container in the send button's hue: the one pill that acts at once ("Send" as text). */
     public static int tonal(Theme.ResourcesProvider rp) {
+        return tonal(Theme.getColor(Theme.key_chat_messagePanelSend, rp), rp);
+    }
+
+    /** Secondary container in {@code accent}'s hue. */
+    public static int tonal(int accent, Theme.ResourcesProvider rp) {
         final boolean dark = isDark(Theme.getColor(Theme.key_windowBackgroundWhite, rp));
-        return tone(Theme.getColor(Theme.key_chat_messagePanelSend, rp), dark ? 30 : 90, dark ? 24 : 18);
+        return tone(accent, dark ? 30 : 90, dark ? 24 : 18);
     }
 
     /** Text and icon on {@link #tonal}. */
     public static int onTonal(Theme.ResourcesProvider rp) {
+        return onTonal(Theme.getColor(Theme.key_chat_messagePanelSend, rp), rp);
+    }
+
+    /** Text and icon on {@link #tonal(int, Theme.ResourcesProvider)}. */
+    public static int onTonal(int accent, Theme.ResourcesProvider rp) {
         final boolean dark = isDark(Theme.getColor(Theme.key_windowBackgroundWhite, rp));
-        return tone(Theme.getColor(Theme.key_chat_messagePanelSend, rp), dark ? 90 : 14, dark ? 12 : 22);
+        return tone(accent, dark ? 90 : 14, dark ? 12 : 22);
     }
 
     /** {@code color}'s hue at the given lightness, its colourfulness held under {@code maxChroma}. */

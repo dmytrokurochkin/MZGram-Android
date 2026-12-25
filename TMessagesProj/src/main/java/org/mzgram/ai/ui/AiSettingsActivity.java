@@ -671,15 +671,12 @@ public class AiSettingsActivity extends BaseCoreSettingsActivity {
                 getString(R.string.MZAiReasoningLow),
                 getString(R.string.MZAiReasoningMedium),
                 getString(R.string.MZAiReasoningHigh)};
-        AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
-        builder.setTitle(getString(R.string.MZAiReasoning));
-        builder.setItems(items, (dialog, which) -> {
-            Service service = service();
-            service.setReasoningEffort(which);
-            store(service);
-        });
-        builder.setNegativeButton(getString(R.string.Cancel), null);
-        showDialog(builder.create());
+        showDialog(org.mzgram.settings.utils.MZChoice.create(getParentActivity(), getString(R.string.MZAiReasoning), items,
+                service().getReasoningEffort(), (dialog, which) -> {
+                    Service service = service();
+                    service.setReasoningEffort(which);
+                    store(service);
+                }));
     }
 
     private String reasoningTitle() {

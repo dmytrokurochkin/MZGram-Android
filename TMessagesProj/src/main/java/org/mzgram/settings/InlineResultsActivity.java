@@ -232,17 +232,14 @@ public class InlineResultsActivity extends BaseFragment {
                 .create());
     }
 
-    private void pick(CharSequence title, CharSequence[] options, IntConsumer onPick) {
+    private void pick(CharSequence title, CharSequence[] options, int selected, IntConsumer onPick) {
         if (getParentActivity() == null) {
             return;
         }
-        showDialog(new AlertDialog.Builder(getParentActivity())
-                .setTitle(title)
-                .setItems(options, (dialog, which) -> {
-                    onPick.accept(which);
-                    update();
-                })
-                .create());
+        showDialog(org.mzgram.settings.utils.MZChoice.create(getParentActivity(), title, options, selected, (dialog, which) -> {
+            onPick.accept(which);
+            update();
+        }));
     }
 
     private void onClick(UItem item, View view, int position, float x, float y) {
@@ -270,10 +267,12 @@ public class InlineResultsActivity extends BaseFragment {
                 return;
             case ID_ANGLE:
                 pick(getString(R.string.MZInlineAngle), new CharSequence[]{getString(R.string.MZInlineAngleDegrees), getString(R.string.MZInlineAngleRadians)},
+                        ChatsConfig.inlineMathDegrees.Bool() ? 0 : 1,
                         which -> ChatsConfig.inlineMathDegrees.setConfigBool(which == 0));
                 return;
             case ID_MEASURE:
                 pick(getString(R.string.MZInlineMeasure), new CharSequence[]{getString(R.string.MZInlineAuto), getString(R.string.MZInlineMeasureMetric), getString(R.string.MZInlineMeasureImperial)},
+                        ChatsConfig.inlineMathMeasureSystem.Int(),
                         which -> ChatsConfig.inlineMathMeasureSystem.setConfigInt(which));
                 return;
             case ID_TARGET_CURRENCY:
@@ -297,7 +296,7 @@ public class InlineResultsActivity extends BaseFragment {
         for (int i = 0; i < codes.size(); i++) {
             options[i + 1] = codes.get(i);
         }
-        pick(getString(R.string.MZInlineTargetCurrency), options,
+        pick(getString(R.string.MZInlineTargetCurrency), options, codes.indexOf(ChatsConfig.inlineMathTargetCurrency.String()) + 1,
                 which -> ChatsConfig.inlineMathTargetCurrency.setConfigString(which == 0 ? "" : codes.get(which - 1)));
     }
 }

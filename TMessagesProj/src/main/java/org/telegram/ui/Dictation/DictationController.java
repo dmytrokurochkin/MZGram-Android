@@ -192,6 +192,11 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         return state != IDLE;
     }
 
+    /** MZGram: {@code true} when Back belongs to a menu of the dictation; {@code invoked} = close it now. */
+    public boolean onBackPressed(boolean invoked) {
+        return overlay != null && overlay.onBackPressed(invoked);
+    }
+
     public boolean isListening() {
         return state == LISTENING || state == FINISHING;
     }
@@ -1309,7 +1314,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
 
     /** [VOICE-LIVE-AI] the styles as the dictation's own glass menu (blurred backdrop, style emoji / icons), grown from
      *  {@code anchor} inside {@code container}; {@code onPick} gets the chosen style. */
-    public void showStylesMenu(ViewGroup container, View anchor, org.telegram.ui.Gifts.GiftMarketMorphMenu.Backdrop backdrop,
+    public GiftMarketMorphMenu showStylesMenu(ViewGroup container, View anchor, org.telegram.ui.Gifts.GiftMarketMorphMenu.Backdrop backdrop,
                                org.telegram.messenger.Utilities.Callback<DictationAi.Style> onPick, Runnable onClosed) {
         ensureViews();
         final GiftMarketMorphMenu menu = new GiftMarketMorphMenu(context, anchor, rp, backdrop);
@@ -1332,6 +1337,7 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         container.addView(menu, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         menu.requestFocus();
         menu.open();
+        return menu; // MZGram: the chat's Back closes it, as the language menu
     }
 
     /** [VOICE-LIVE-REVIEW] a style on a free text (the live transcript's review), result on the UI thread (null = failed) */

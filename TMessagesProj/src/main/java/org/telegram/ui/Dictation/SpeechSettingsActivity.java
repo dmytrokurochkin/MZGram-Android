@@ -193,6 +193,18 @@ public class SpeechSettingsActivity extends UniversalFragment {
         }
     }
 
+    private org.telegram.ui.Gifts.GiftMarketMorphMenu variantsMenu;
+
+    /** MZGram: Back closes the open variants menu first, not the page. */
+    @Override
+    public boolean onBackPressed(boolean invoked) {
+        if (variantsMenu != null && variantsMenu.isAttachedToWindow()) {
+            if (invoked) variantsMenu.close(null);
+            return false;
+        }
+        return super.onBackPressed(invoked);
+    }
+
     /** The glass menu of {@code row}'s language variants (Uzbek: Latin / Latin, Russian / Cyrillic), grown from its
      *  name; the one picked is used from now on. */
     private void showVariants(Row row) {
@@ -220,6 +232,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
             if (event.getAction() == android.view.KeyEvent.ACTION_UP) menu.close(null);
             return true;
         });
+        variantsMenu = menu;
         container.addView(menu, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         menu.requestFocus();
         menu.open();

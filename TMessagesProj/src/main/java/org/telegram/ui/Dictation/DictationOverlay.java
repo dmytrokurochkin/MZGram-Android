@@ -756,6 +756,13 @@ public class DictationOverlay extends FrameLayout {
         }
     }
 
+    /** MZGram: Back with the styles or language menu open closes its page, then the menu; the chat stays. */
+    public boolean onBackPressed(boolean invoked) {
+        if (currentMenu == null) return false;
+        if (invoked && !currentMenu.closePage()) closeMenu();
+        return true;
+    }
+
     /** Closes the styles menu if open (Back, a new dictation, sending). */
     public boolean closeMenu() {
         if (currentMenu == null || currentMenu.isClosing()) return false;

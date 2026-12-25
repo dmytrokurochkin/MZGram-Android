@@ -10006,10 +10006,12 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     /** [LANG-MENU-BACK] Back closes the voice field's language menu (a page first) before anything else in the chat. */
     public boolean hasVoiceLangMenu() {
+        if (dictation != null && dictation.onBackPressed(false)) return true; // MZGram: the dictation's own menus too
         return voiceLangMenu != null && voiceLangMenu.isAttachedToWindow();
     }
 
     public boolean closeVoiceLangMenu() {
+        if (dictation != null && dictation.onBackPressed(true)) return true;
         if (voiceLangMenu == null || !voiceLangMenu.isAttachedToWindow()) return false;
         if (!voiceLangMenu.closePage()) voiceLangMenu.close(null);
         return true;
@@ -11191,7 +11193,8 @@ public class ChatActivityEnterView extends FrameLayout implements
                         lp.leftMargin = Math.round(r.left + fo[0] - bo[0]);
                         lp.topMargin = Math.round(r.top + fo[1] - bo[1]);
                         anchor.setLayoutParams(lp);
-                        anchor.post(() -> ensureDictation().showStylesMenu(box, anchor, c -> {
+                        // MZGram: kept as the language menu is, so Back closes the menu and not the whole chat
+                        anchor.post(() -> voiceLangMenu = ensureDictation().showStylesMenu(box, anchor, c -> {
                             final int[] b2 = new int[2], s2 = new int[2];
                             box.getLocationInWindow(b2);
                             sizeNotifierLayout.getLocationInWindow(s2);
@@ -11205,7 +11208,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                 list.draw(c);
                             }
                             c.restore();
-                        }, st -> onPick.run(st), () -> { f.setPillAlpha(1f); AndroidUtilities.removeFromParent(box); }));
+                        }, st -> onPick.run(st), () -> { voiceLangMenu = null; f.setPillAlpha(1f); AndroidUtilities.removeFromParent(box); }));
                     });
                 }
                 @Override public boolean enhanceAllowed() {

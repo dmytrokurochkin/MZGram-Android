@@ -44,6 +44,9 @@ import org.telegram.ui.DialogsActivity;
 
 import org.mzgram.core.CoreConfig;
 
+/**
+ *
+ */
 public class DrawerHeaderView extends FrameLayout {
 
     private static final int COLOR_KEY_TEXT = Theme.key_windowBackgroundWhiteBlackText;

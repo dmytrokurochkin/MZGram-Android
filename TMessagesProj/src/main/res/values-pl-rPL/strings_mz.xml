@@ -20,7 +20,6 @@
     <string name="QrLoginHint">Ten kod loguje do konta. Skorzystaj z Ustawienia → Urządzenia → Podłącz komputer — tamten ekran weryfikuje kod i chroni Twoje konto.</string>
     <string name="QrLoginConfirm">Ten kod loguje nowe urządzenie do Twojego konta. Zezwól tylko wtedy, gdy sam logujesz się na własnym urządzeniu.</string>
     <string name="MZGramPreferences">Ustawienia MZGram</string>
-    <string name="MZGramDesignSection">Projekt graficzny</string>
     <string name="MZDownloadEmojiPacks">Pobierz paczki emoji</string>
     <string name="MZSubtitles">Napisy</string>
     <string name="MZChooseSubtitles">Wybierz napisy</string>
@@ -36,6 +35,7 @@
     <string name="MainTabsHideCallsSettings">Ukryj kartę Połączenia</string>
     <string name="MainTabsHideProfile">Ukryj kartę profilu</string>
     <string name="MZBotWebViewUpdate">Zaktualizuj WebView</string>
+    <string name="MZBotWebViewInitFailed">Nie udało się uruchomić WebView. Spróbuj ponownie uruchomić aplikację.\n\n%1$s\n%2$s</string>
     <string name="MZProfilerStart">Uruchom profiler przycięć</string>
     <string name="MZProfilerStop">Zatrzymaj profiler i udostępnij raport</string>
     <string name="MZProfilerStarted">Profiler działa. Korzystaj z aplikacji jak zwykle, a potem zatrzymaj go tutaj.</string>
@@ -54,4 +54,5 @@
     <string name="MZEnergyProfilerShareCurrent">Udostępnij dotychczasowy raport energii</string>
     <string name="MZEnergyProfilerShareLast">Udostępnij ostatni raport energii</string>
     <string name="MZPluginToggleLogShare">Udostępnij dziennik przełączeń wtyczek</string>
+    <string name="MZGramDesignSection">Projekt graficzny</string>
 </resources>

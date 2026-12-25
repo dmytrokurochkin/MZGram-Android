@@ -13,12 +13,10 @@
     <string name="MZChatsStickerShapeRounded">Скруглённая</string>
     <string name="MZChatsStickerShapeMessage">Как сообщение</string>
 
-    <string name="MZChatsDoubleTapInfo">Некоторые действия требуют прав администратора в чате или канале.</string>
-
     <string name="MZChatsBottomButton">Нижняя кнопка</string>
     <string name="MZChatsBottomButtonDiscuss">Обсудить</string>
 
-    <string name="MZChatsGlassMessageMenuInfo">Группировка переносит основные действия вниз меню сообщения.</string>
+    <string name="MZChatsGlassMessageMenuInfo">Основные действия — внизу меню.</string>
 
     <string name="MZChatsCameraType">Тип камеры</string>
     <string name="MZChatsCameraTypeCamera2">Camera2</string>
@@ -29,9 +27,8 @@
     <string name="MZChatsStartWithWideAngle">Начинать с широкоугольной</string>
     <string name="MZChatsExtendedFps">Расширенный диапазон FPS</string>
     <string name="MZChatsZoomSlider">Плашка зума</string>
-    <string name="MZChatsZoomSliderInfo">Показывать управление зумом под камерой видеосообщений.</string>
     <string name="MZChatsStaticZoom">Статичный зум</string>
-    <string name="MZChatsStaticZoomInfo">При записи видеосообщений уровень зума не сбрасывается, когда вы убираете пальцы.</string>
+    <string name="MZChatsStaticZoomInfo">Не сбрасывать зум в видеосообщениях при отпускании.</string>
 
     <string name="MZChatsPhoto">Фото</string>
     <string name="MZChatsAlwaysSendInHD">Всегда отправлять в HD</string>
@@ -39,7 +36,7 @@
 
     <string name="MZChatsDoubleTapSeekDuration">Перемотка двойным тапом</string>
     <string name="MZChatsPauseOnMinimize">Автопауза</string>
-    <string name="MZChatsPauseOnMinimizeInfo">Ставит воспроизведение на паузу при блокировке экрана или сворачивании приложения.</string>
+    <string name="MZChatsPauseOnMinimizeInfo">Пауза при сворачивании или блокировке экрана.</string>
     <string name="MZChatsSwipeToPip">Свайп в «картинку в картинке»</string>
     <string name="MZChatsUnmuteWithVolumeButtons">Включать звук видео кнопками громкости</string>
     <string name="MZChatsStickersAndEmoji">Стикеры и эмодзи</string>
@@ -49,10 +46,9 @@
     <string name="MZChatsUnlimited">Бесконечные</string>
     <string name="MZChatsUnlimitedStickers">Стикеры</string>
     <string name="MZChatsUnlimitedGifs">GIF</string>
-    <string name="MZChatsAdminShortcuts">Быстрые действия администратора</string>
     <string name="MZChatsDisableGreetingSticker">Скрыть приветственный стикер</string>
     <string name="MZChatsHideSendAsPeer">Скрыть кнопку «Отправить как…»</string>
-    <string name="MZChatsHideSendAsPeerInfo">Меню «Отправить как…» остаётся доступным по долгому нажатию на кнопку эмодзи/стикеров/GIF.</string>
+    <string name="MZChatsHideSendAsPeerInfo">Открывается долгим нажатием на кнопку эмодзи.</string>
     <string name="MZChatsDisableGlobalSearch">Искать только в моих чатах</string>
     <string name="MZChatsTapToSwitchRecord">Нажатие переключает голос и видео</string>
     <string name="MZChatsKeepAttachButton">Сохранять кнопку вложения при наборе</string>
@@ -88,9 +84,7 @@
     <string name="MZChatsPauseVoice">Голос</string>
     <string name="MZChatsPauseRound">Кружки</string>
     <string name="MZChatsAiChat">ИИ-чат</string>
-    <string name="MZChatsAiChatInfo">Настройка сервисов, ролей и истории</string>
-    <string name="MZChatsChatSettings">Настройки чатов</string>
-    <string name="MZChatsChatSettingsInfo">Настройки медиа, значок приложения и другое</string>
+    <string name="MZChatsAiChatInfo">Сервисы, роли и история</string>
     <string name="MZStickerSizeSmall">Маленький</string>
     <string name="MZStickerSizeLarge">Большой</string>
     <string name="MZChatsChannelPosts">Посты в каналах</string>
@@ -98,10 +92,7 @@
     <string name="MZChatsWideFeedPosts">Широкие посты в ленте</string>
     <string name="MZChatsWideChannelPostsPreviewText">Новости, фото и видео</string>
     <string name="MZChatsWideChannelPostsPreviewReply">Пересланный пост канала</string>
-    <string name="MZChatsWideChannelPostsFooter">Посты и пересылки в каналах займут доступную ширину.</string>
-    <string name="MZChatsUnmuteWithVolumeButtonsInfo">Кнопки громкости включат звук у беззвучного видео вместо изменения громкости.</string>
-    <string name="MZChatsShowResultsBeforeVotingInfo">Результаты публичных опросов видны, не отдавая голос.</string>
-    <string name="MZChatsRememberLastUsedCameraInfo">Следующее видеосообщение начнётся с той камеры, которой вы снимали в прошлый раз.</string>
+    <string name="MZChatsShowResultsBeforeVotingInfo">Только для публичных опросов.</string>
     <string name="MZDetailsBitrate">Битрейт</string>
     <string name="MZDetailsBitrateValue">%1$d Кбит/с</string>
     <string name="MZDetailsDatacenter">Дата-центр</string>
@@ -116,13 +107,12 @@
     <string name="MZDetailsPlatform">Платформа</string>
     <string name="MZDetailsResolution">Разрешение</string>
     <string name="ReplyToDeletedAsQuote">Ответ на удалённое цитатой</string>
-    <string name="ReplyToDeletedAsQuoteInfo">Если сообщение уже удалено, его текст уйдёт в ваше сообщение цитатой — обычный ответ сервер потеряет.</string>
+    <string name="ReplyToDeletedAsQuoteInfo">Вставляет текст удалённого сообщения цитатой вместо ответа.</string>
     <string name="SaveDeletedInPrivateChats">Сохранять удалённые в личных чатах</string>
     <string name="SaveDeletedInGroups">Сохранять удалённые в группах</string>
     <string name="SaveDeletedInChannels">Сохранять удалённые в каналах</string>
     <string name="ForwardProtectedAsCopy">Пересылка из защищённых чатов</string>
-    <string name="ForwardProtectedAsCopyInfo">Отправляет копию вместо пересылки. Медиа должно быть уже загружено, автор в копии не указывается.</string>
-    <string name="MZChatsLeftButtonActionHint">Это же действие можно сменить, зажав саму кнопку в чате.</string>
+    <string name="ForwardProtectedAsCopyInfo">Отправляет копию без автора (медиа должно быть загружено).</string>
     <string name="MZChatsLinksAndConfirmations">Ссылки и подтверждения</string>
     <string name="MZChatsOpenLinkConfirmation">Подтверждение ссылок</string>
     <string name="MZChatsOpenLinkConfirmationHidden">Скрытые</string>
@@ -136,7 +126,7 @@
     <string name="MZChatsStripTracking">Убирать трекинг из ссылок</string>
     <string name="MZChatsStripTrackingOnOpen">При открытии ссылок</string>
     <string name="MZChatsStripTrackingOnPaste">При вставке ссылок</string>
-    <string name="MZChatsStripTrackingInfo">Убирает из ссылок метки слежки вроде utm_source и fbclid по фильтру AdGuard URL Tracking.</string>
+    <string name="MZChatsStripTrackingInfo">Удаляет метки вроде utm_source и fbclid.</string>
     <string name="MZChatsTrackingFilter">Фильтр трекинга</string>
     <string name="MZChatsTrackingFilterValue">AdGuard, %1$s</string>
     <string name="MZChatsTrackingFilterUpdate">Обновить фильтр</string>
@@ -145,20 +135,19 @@
     <string name="MZChatsTrackingFilterLatest">Фильтр уже свежий</string>
     <string name="MZChatsTrackingFilterFailed">Не удалось обновить фильтр</string>
     <string name="MZChatsHdrPhotos">HDR-фото</string>
-    <string name="MZChatsHdrPhotosInfo">Показывать HDR-фото в полной яркости. Выключите, если фото темнеют.</string>
+    <string name="MZChatsHdrPhotosInfo">Полная яркость HDR. Отключите, если фото тёмные.</string>
     <string name="SendLockedCustomEmojiAsSticker">Премиум-эмодзи как стикеры</string>
-    <string name="SendLockedCustomEmojiAsStickerInfo">Без Premium премиум-эмодзи отправляются обычными стикерами. Поддерживаются только эмодзи WebP и WebM.</string>
+    <string name="SendLockedCustomEmojiAsStickerInfo">Только WebP и WebM, если нет Premium.</string>
     <string name="MZChatsTranslateInSheet">Перевод в окне Telegram</string>
-    <string name="MZChatsTranslateInSheetInfo">Кнопка «Перевести» открывает окно из официального клиента с выбором переводчика</string>
+    <string name="MZChatsTranslateInSheetInfo">Открывает шторку перевода с выбором сервиса.</string>
     <string name="MZChatsInlineMath">Калькулятор в поле ввода</string>
-    <string name="MZChatsInlineMathInfo">Наберите выражение и «=», чтобы увидеть результат, пробел вставит его.</string>
+    <string name="MZChatsInlineMathInfo">Введите выражение и «=» — пробел вставит результат.</string>
     <string name="MZChatsInlineMathCurrency">Другие валюты через @calcmulabot</string>
     <string name="MZChatsInlineMathCurrencyInfo">Популярные валюты считаются на устройстве по курсам Coinbase. Выражения с остальными, например «10 sek to isk =», отправляются боту @calcmulabot.</string>
     <string name="MZInlineRatesTitle">Курсы валют</string>
     <string name="MZInlineRatesText">Чтобы пересчитывать валюты, MZGram загружает курсы с Coinbase (api.coinbase.com), не чаще раза в 5 минут. Coinbase видит ваш IP-адрес; то, что вы пишете, туда не отправляется.</string>
     <string name="MZInlineRatesAllow">Разрешить</string>
     <string name="MZInlineTitle">Результаты вычислений</string>
-    <string name="MZInlineTitleInfo">Калькулятор, валюты, единицы и часовые пояса</string>
     <string name="MZInlineShow">Показывать результат</string>
     <string name="MZInlineFeatures">Функции</string>
     <string name="MZInlineCalculator">Калькулятор</string>
@@ -180,9 +169,7 @@
     <string name="MZChatsInlineMathAnnouncement">Результат: %1$s</string>
     <string name="MZChatsSections">Разделы</string>
     <string name="MZChatsMenus">Меню и кнопки</string>
-    <string name="MZChatsMenusInfo">Меню чата, сообщений и просмотра медиа</string>
     <string name="MZChatsMedia">Медиа и камера</string>
-    <string name="MZChatsMediaInfo">Камера, фото, видео и голосовые</string>
     <string name="MZChatsInputHeader">Поле ввода</string>
     <string name="MZChatsButtonsHeader">Кнопки</string>
     <string name="MZChatsMenusHeader">Меню</string>
@@ -190,8 +177,7 @@
     <string name="MZChatsVoiceHeader">Голосовые сообщения</string>
     <string name="MZDoubleTapSaveToDevice">Сохранить на устройство</string>
     <string name="MZSendAfterSlowMode">Отправить после слоумода</string>
-    <string name="MZChatsDontAutoplayWidgets">Не запускать виджеты сами</string>
-    <string name="MZChatsDontAutoplayWidgetsInfo">Интерактивные виджеты в сообщениях запускаются только после нажатия</string>
+    <string name="MZChatsDontAutoplayWidgets">Запускать виджеты по нажатию</string>
     <string name="MZChatsWidgetPlaceholderTitle">Интерактивный виджет</string>
     <string name="MZChatsWidgetPlaceholderTap">Нажмите, чтобы загрузить</string>
     <string name="MZChatsWidgetPlaceholderLoading">Загрузка…</string>
@@ -200,4 +186,16 @@
     <string name="MZCrossAccountForwardDone">Переслано через %1$s</string>
     <string name="MZCrossAccountForwardFailed">Не удалось переслать через %1$s: %2$s</string>
     <string name="MZCrossAccountForwardNotDelivered">сообщения не дошли до другого аккаунта</string>
+    <string name="MZChatsDoubleTapInfo">Некоторые действия требуют прав администратора в чате или канале.</string>
+    <string name="MZChatsZoomSliderInfo">Показывать управление зумом под камерой видеосообщений.</string>
+    <string name="MZChatsAdminShortcuts">Быстрые действия администратора</string>
+    <string name="MZChatsChatSettings">Настройки чатов</string>
+    <string name="MZChatsChatSettingsInfo">Настройки медиа, значок приложения и другое</string>
+    <string name="MZChatsWideChannelPostsFooter">Посты и пересылки в каналах займут доступную ширину.</string>
+    <string name="MZChatsUnmuteWithVolumeButtonsInfo">Кнопки громкости включат звук у беззвучного видео вместо изменения громкости.</string>
+    <string name="MZChatsRememberLastUsedCameraInfo">Следующее видеосообщение начнётся с той камеры, которой вы снимали в прошлый раз.</string>
+    <string name="MZInlineTitleInfo">Калькулятор, валюты, единицы и часовые пояса</string>
+    <string name="MZChatsMenusInfo">Меню чата, сообщений и просмотра медиа</string>
+    <string name="MZChatsMediaInfo">Камера, фото, видео и голосовые</string>
+    <string name="MZChatsDontAutoplayWidgetsInfo">Интерактивные виджеты в сообщениях запускаются только после нажатия</string>
 </resources>

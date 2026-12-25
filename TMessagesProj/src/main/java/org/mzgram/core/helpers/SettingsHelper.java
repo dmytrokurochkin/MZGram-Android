@@ -20,10 +20,14 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 import org.mzgram.ai.ui.AiSettingsActivity;
+import org.mzgram.feed.ui.FeedChannelsActivity;
 import org.mzgram.icons.IconPacksActivity;
 import org.mzgram.pillstack.pills.weather.WeatherSettingsActivity;
+import org.mzgram.settings.InlineResultsActivity;
 import org.mzgram.settings.MZGramCloudActivity;
 import org.mzgram.settings.MZGramGlyphActivity;
 import org.mzgram.pillstack.PillStackSettingsActivity;
@@ -35,12 +39,12 @@ import org.mzgram.settings.MZGramChatsActivity;
 import org.mzgram.settings.MZGramGeneralActivity;
 import org.mzgram.settings.MZGramOtherActivity;
 import org.mzgram.settings.MZGramSettingsActivity;
+import org.mzgram.speech.VoskSettingsActivity;
 import org.mzgram.core.settings.BaseCoreSettingsActivity;
 import org.mzgram.core.settings.BaseCoreXSettingsActivity;
-import org.mzgram.core.settings.CoreAboutActivity;
+import org.mzgram.core.settings.GhostModeActivity;
 import org.mzgram.core.settings.CoreEmojiSettingsActivity;
 import org.mzgram.core.settings.CorePasscodeSettingsActivity;
-import org.mzgram.core.settings.CoreSettingsActivity;
 import org.mzgram.core.settings.CoreTranslatorSettingsActivity;
 
 public class SettingsHelper {
@@ -106,7 +110,40 @@ public class SettingsHelper {
         SEARCH_TITLE_ALIASES.put("MZChats:replaceEdited", "MZChatsReplaceEditedWithIcon");
         SEARCH_TITLE_ALIASES.put("MZChats:videoMessagesCamera", "CameraInVideoMessages");
         SEARCH_TITLE_ALIASES.put("MZChats:voskModels", "VoskModelsShort");
+        SEARCH_TITLE_ALIASES.put("MZGeneral:cloud", "MZCloudTitle");
+        SEARCH_TITLE_ALIASES.put("MZGeneral:feedChannels", "FeedSettings");
+        SEARCH_TITLE_ALIASES.put("MZGram:privacy", "MZGramPrivacy");
+        SEARCH_TITLE_ALIASES.put("MZGlyph:enable", "MZGlyphEnable");
+        SEARCH_TITLE_ALIASES.put("MZGlyph:MZGlyphEnabled", "MZGlyphEnable");
+        SEARCH_TITLE_ALIASES.put("MZAppearance:startupFolder", "MZStartupFolder");
+        SEARCH_TITLE_ALIASES.put("MZAppearance:playerStyle", "MZPlayerStyleTitle");
+        SEARCH_TITLE_ALIASES.put("MZAppearance:md3ChatHeader", "MZAppearanceNewChatHeaderStyle");
+        SEARCH_TITLE_ALIASES.put("MZChats:inlineMathSettings", "MZInlineTitle");
+        SEARCH_TITLE_ALIASES.put("MZChats:hideAccountsSection", "SettingsAccounts");
+        SEARCH_TITLE_ALIASES.put("MZChats:hidePremiumSection", "HidePremiumSection");
+        SEARCH_TITLE_ALIASES.put("MZChats:hideHelpSection", "HideHelpSection");
+        SEARCH_TITLE_ALIASES.put("MZChats:mediaMenuNoQuoteForward", "NoQuoteForward");
+        SEARCH_TITLE_ALIASES.put("MZChats:mediaMenuCopyFrame", "CopyVideoFrame");
+        SEARCH_TITLE_ALIASES.put("MZChats:actionBarForward", "Forward");
+        SEARCH_TITLE_ALIASES.put("MZCloud:cloudUpload", "MZCloudUpload");
+        SEARCH_TITLE_ALIASES.put("MZCloud:cloudRestore", "MZCloudRestore");
+        SEARCH_TITLE_ALIASES.put("MZCloud:cloudClear", "MZCloudClear");
+        SEARCH_TITLE_ALIASES.put("MZCloud:cloudAutoSync", "MZCloudAutoSync");
+        SEARCH_TITLE_ALIASES.put("MZCloud:cloudApiKeys", "CloudConfigIncludeApiKeys");
+        SEARCH_TITLE_ALIASES.put("IconPacks:iconPacksEnabled", "IconPackEnable");
+        SEARCH_TITLE_ALIASES.put("IconPacks:iconPacksInstall", "IconPackInstall");
+        SEARCH_TITLE_ALIASES.put("IconPacks:iconPacksCreate", "IconPackCreate");
+        SEARCH_TITLE_ALIASES.put("IconPacks:iconPacksEditing", "IconPackEditIcons");
+        SEARCH_TITLE_ALIASES.put("MZPillWeather:weatherCurrentLocation", "PillStackWeatherCurrentLocation");
+        SEARCH_TITLE_ALIASES.put("MZPillWeather:weatherCustomLocation", "PillStackWeatherSelectLocation");
+        SEARCH_TITLE_ALIASES.put("MZPillWeather:weatherPermission", "PillStackWeatherPermissionGrant");
+        SEARCH_TITLE_ALIASES.put("MZPillWeather:weatherLocationServices", "PillStackWeatherServicesEnable");
+        SEARCH_TITLE_ALIASES.put("Emoji:useSystemEmoji", "MZAppearanceUseSystemEmoji");
+        SEARCH_TITLE_ALIASES.put("Emoji:downloadEmojiPacks", "MZDownloadEmojiPacks");
+        SEARCH_TITLE_ALIASES.put("Emoji:customEmojiAdd", "AddEmojiSet");
+        // MZGram: rows stay on the screens where MZGram shows them
         MOVED_ROWS.put("chats:translateInSheet", "general");
+        MOVED_ROWS.put("other:arcMoments", "arcmoments");
         MOVED_ROWS.put("other:unlimitedPinnedDialogs", "general");
         MOVED_ROWS.put("other:glyph", "general");
         moveRows("chats", "menus", "bottomButton", "adminShortcuts", "chatMenu", "messageMenu",
@@ -157,8 +194,19 @@ public class SettingsHelper {
     }
 
     private static final Set<String> MZGRAM_SCREENS = new HashSet<>(Arrays.asList(
-            "settings", "general", "appearance", "chats", "plugins", "pillstack", "other",
-            "arcmoments", "navigation", "menus", "media", "hiding"));
+            "settings", "general", "appearance", "chats", "stickers", "plugins", "pillstack", "other",
+            "arcmoments", "navigation", "menus", "media", "hiding", "ai", "ai_hub", "cloud", "glyph",
+            "feed", "iconpacks", "weather", "ghost", "vosk", "inline"));
+
+    private static final Set<String> SKIPPED_SEARCH_KEYS = new HashSet<>(Arrays.asList(
+            "about", "preview", "activePills", "hiddenPills",
+            // MZGram: by name, "mapPreview", "mediaPreview" and "fixLinkPreview" are settings
+            "chatListPreview", "foldersPreview", "doubleTapPreview", "wideChannelPostsPreview",
+            "iconPacksBase", "iconPacksList", "weatherLocation",
+            "cloudStatus", "cloudActions", "cloudOptions"));
+
+    private static final Pattern PLACEHOLDER_PATTERN = Pattern.compile(
+            "[\"'«“]?%(?:\\d+\\$)?[sd][\"'»”]?");
 
     public static boolean isDeepLink(String path) {
         if (path == null) {
@@ -186,6 +234,8 @@ public class SettingsHelper {
                 return HOST_MZGRAM + "/appearance";
             case "mzgram_chats":
                 return HOST_MZGRAM + "/chats";
+            case "mzgram_stickers":
+                return HOST_MZGRAM + "/stickers";
             case "mzgram_menus":
                 return HOST_MZGRAM + "/menus";
             case "mzgram_media":
@@ -196,8 +246,32 @@ public class SettingsHelper {
                 return HOST_MZGRAM + "/other";
             case "mzgram_arcmoments":
                 return HOST_MZGRAM + "/arcmoments";
+            case "mzgram_ai":
+                return HOST_MZGRAM + "/ai";
+            case "mzgram_ai_hub":
+                return HOST_MZGRAM + "/ai_hub";
+            case "mzgram_cloud":
+                return HOST_MZGRAM + "/cloud";
+            case "mzgram_glyph":
+                return HOST_MZGRAM + "/glyph";
+            case "mzgram_feed":
+                return HOST_MZGRAM + "/feed";
+            case "iconpacks":
+                return HOST_MZGRAM + "/iconpacks";
             case "pillstack":
                 return HOST_MZGRAM + "/pillstack";
+            case "pillstackweather":
+                return HOST_MZGRAM + "/weather";
+            case "ghost":
+            case "ghost_mode":
+            case "mzgram_ghost":
+                return HOST_MZGRAM + "/ghost";
+            case "vosk":
+            case "mzgram_vosk":
+                return HOST_MZGRAM + "/vosk";
+            case "mzgram_inline":
+            case "mzgram_inline_results":
+                return HOST_MZGRAM + "/inline";
             case "mzgram_navigation":
                 return HOST_MZGRAM + "/navigation";
             default:
@@ -263,6 +337,7 @@ public class SettingsHelper {
                             ? new CoreEmojiSettingsActivity() : new MZGramAppearanceActivity();
                     break;
                 case "chats":
+                case "stickers":
                     fragment = core_fragment = new MZGramChatsActivity();
                     break;
                 case "menus":
@@ -279,6 +354,34 @@ public class SettingsHelper {
                     break;
                 case "arcmoments":
                     fragment = core_fragment = new MZGramArcMomentsActivity();
+                    break;
+                case "ai":
+                case "ai_hub":
+                    fragment = core_fragment = new AiSettingsActivity();
+                    break;
+                case "cloud":
+                    fragment = core_fragment = new MZGramCloudActivity();
+                    break;
+                case "glyph":
+                    fragment = core_fragment = new MZGramGlyphActivity();
+                    break;
+                case "feed":
+                    fragment = new FeedChannelsActivity();
+                    break;
+                case "iconpacks":
+                    fragment = core_fragment = new IconPacksActivity();
+                    break;
+                case "weather":
+                    fragment = core_fragment = new WeatherSettingsActivity();
+                    break;
+                case "ghost":
+                    fragment = core_fragment = new GhostModeActivity();
+                    break;
+                case "vosk":
+                    fragment = core_fragment = new VoskSettingsActivity();
+                    break;
+                case "inline":
+                    fragment = new InlineResultsActivity();
                     break;
                 case "pillstack":
                     fragment = core_fragment = new PillStackSettingsActivity();
@@ -304,8 +407,7 @@ public class SettingsHelper {
         } else {
             switch (segments.get(1)) {
                 case "about":
-                    // MZGram: the About screen of another app is not shown.
-                    fragment = new CoreSettingsActivity();
+                    fragment = core_fragment = new MZGramSettingsActivity();
                     break;
                 case "emoji":
                     fragment = core_fragment = new CoreEmojiSettingsActivity();
@@ -331,6 +433,7 @@ public class SettingsHelper {
                             ? new CoreEmojiSettingsActivity() : new MZGramAppearanceActivity();
                     break;
                 case "mzgram_chats":
+                case "mzgram_stickers":
                     fragment = core_fragment = new MZGramChatsActivity();
                     break;
                 case "mzgram_other":
@@ -349,6 +452,7 @@ public class SettingsHelper {
                     fragment = core_fragment = new IconPacksActivity();
                     break;
                 case "mzgram_ai":
+                case "mzgram_ai_hub":
                     fragment = core_fragment = new AiSettingsActivity();
                     break;
                 case "mzgram_cloud":
@@ -356,6 +460,15 @@ public class SettingsHelper {
                     break;
                 case "mzgram_glyph":
                     fragment = core_fragment = new MZGramGlyphActivity();
+                    break;
+                case "mzgram_vosk":
+                    fragment = core_fragment = new VoskSettingsActivity();
+                    break;
+                case "mzgram_inline_results":
+                    fragment = new InlineResultsActivity();
+                    break;
+                case "ghost_mode":
+                    fragment = core_fragment = new GhostModeActivity();
                     break;
                 case "send_logs":
                     sendLogs(activity, false);
@@ -417,29 +530,101 @@ public class SettingsHelper {
     }
 
     public static String rowTitle(BaseCoreSettingsActivity fragment, String key) {
+        return rowTitle(fragment.getSearchPrefix(), key);
+    }
+
+    private static final class SearchScreen {
+        final Supplier<BaseCoreSettingsActivity> factory;
+        final int fallbackGuid;
+        final int fallbackIcon;
+        final String fallbackPrefix;
+
+        SearchScreen(Supplier<BaseCoreSettingsActivity> factory) {
+            this(factory, 0, 0, null);
+        }
+
+        SearchScreen(Supplier<BaseCoreSettingsActivity> factory, int fallbackGuid, int fallbackIcon, String fallbackPrefix) {
+            this.factory = factory;
+            this.fallbackGuid = fallbackGuid;
+            this.fallbackIcon = fallbackIcon;
+            this.fallbackPrefix = fallbackPrefix;
+        }
+    }
+
+    private static boolean isSkippableSearchKey(String key, int rowIndex) {
+        if (key == null || key.isEmpty() || key.equals(String.valueOf(rowIndex))) {
+            return true;
+        }
+        if (SKIPPED_SEARCH_KEYS.contains(key)) {
+            return true;
+        }
+        if (key.endsWith("Header") || key.endsWith("Divider") || key.endsWith("Info")
+                || key.endsWith("Shadow")) {
+            return true;
+        }
+        return key.endsWith("Section") && !key.startsWith("hide");
+    }
+
+    private static String formattedRowTitle(String prefix, String key) {
+        if ("MZChats".equals(prefix)) {
+            if ("replaceEdited".equals(key)) {
+                return LocaleController.formatString(R.string.MZChatsReplaceEditedWithIcon,
+                        getString(R.string.EditedMessage));
+            }
+            if ("hideMoneyButton".equals(key)) {
+                return LocaleController.formatString(R.string.MZChatsHideMoneyButton,
+                        getString(R.string.WalletAttachMoney));
+            }
+            if ("hideShareButton".equals(key)) {
+                return LocaleController.formatString(R.string.MZChatsHideShareButton,
+                        getString(R.string.ShareFile));
+            }
+            if ("hideAllChats".equals(key)) {
+                return LocaleController.formatString(R.string.MZAppearanceHideAllChats,
+                        getString(R.string.FilterAllChats));
+            }
+        }
+        return null;
+    }
+
+    private static String sanitizeSearchTitle(String title) {
+        if (title == null || title.isEmpty()) {
+            return null;
+        }
+        if (title.indexOf('%') < 0) {
+            return title;
+        }
+        String cleaned = PLACEHOLDER_PATTERN.matcher(title).replaceAll("").replaceAll("\\s{2,}", " ").trim();
+        return cleaned.isEmpty() ? null : cleaned;
+    }
+
+    private static String rowTitle(String prefix, String key) {
+        String formatted = formattedRowTitle(prefix, key);
+        if (formatted != null && !formatted.isEmpty()) {
+            return sanitizeSearchTitle(formatted);
+        }
         String title = getString(key);
         if (title != null && !title.isEmpty() && !title.equals(key)) {
-            return title;
+            return sanitizeSearchTitle(title);
         }
         if (key.isEmpty()) {
             return null;
         }
         String capitalized = Character.toUpperCase(key.charAt(0)) + key.substring(1);
-        String prefix = fragment.getSearchPrefix();
         if (prefix != null) {
             String alias = SEARCH_TITLE_ALIASES.get(prefix + ":" + key);
             if (alias != null) {
                 title = resolved(alias);
                 if (title != null) {
-                    return title;
+                    return sanitizeSearchTitle(title);
                 }
             }
             title = resolved(prefix + capitalized);
             if (title != null) {
-                return title;
+                return sanitizeSearchTitle(title);
             }
         }
-        return resolved(capitalized);
+        return sanitizeSearchTitle(resolved(capitalized));
     }
 
     /** Titles that are templates, with the word their screen puts in, so summaries and search read like the row. */
@@ -467,83 +652,153 @@ public class SettingsHelper {
         return value;
     }
 
+    private static void addNavSearchItem(ArrayList<SettingsSearchResult> items, Callback callback,
+                                         int guid, int titleRes, String path1, String path2, String key) {
+        items.add(new SettingsSearchResult(guid, getString(titleRes), path1, path2, R.drawable.msg_list, () -> {
+            MZGramAppNavigationActivity nav = new MZGramAppNavigationActivity();
+            callback.presentFragment(nav);
+            if (key != null) {
+                AndroidUtilities.runOnUIThread(() -> nav.scrollToRow(key, null));
+            }
+        }));
+    }
+
     public interface Callback {
         void presentFragment(BaseFragment fragment);
     }
 
     public static ArrayList<SettingsSearchResult> onCreateSearchArray(Callback callback) {
         ArrayList<SettingsSearchResult> items = new ArrayList<>();
-        ArrayList<BaseCoreXSettingsActivity> fragments = new ArrayList<>();
-        fragments.add(new CoreTranslatorSettingsActivity());
+        ArrayList<Supplier<BaseCoreXSettingsActivity>> extraFactories = new ArrayList<>();
+        extraFactories.add(CoreTranslatorSettingsActivity::new);
 
-        ArrayList<BaseCoreSettingsActivity> mzgramFragments = new ArrayList<>();
-        mzgramFragments.add(new MZGramSettingsActivity());
-        mzgramFragments.add(new MZGramGeneralActivity());
-        mzgramFragments.add(new MZGramAppearanceActivity());
-        mzgramFragments.add(new MZGramChatsActivity());
-        mzgramFragments.add(new MZGramChatsActivity(MZGramChatsActivity.SCREEN_MENUS));
-        mzgramFragments.add(new MZGramChatsActivity(MZGramChatsActivity.SCREEN_MEDIA));
-        mzgramFragments.add(new MZGramChatsActivity(MZGramChatsActivity.SCREEN_HIDING));
-        mzgramFragments.add(new MZGramOtherActivity());
-        mzgramFragments.add(new MZGramArcMomentsActivity());
-        mzgramFragments.add(new PillStackSettingsActivity());
-        mzgramFragments.add(new AiSettingsActivity());
+        ArrayList<SearchScreen> mzgramScreens = new ArrayList<>();
+        mzgramScreens.add(new SearchScreen(MZGramSettingsActivity::new));
+        mzgramScreens.add(new SearchScreen(MZGramGeneralActivity::new));
+        mzgramScreens.add(new SearchScreen(MZGramAppearanceActivity::new));
+        mzgramScreens.add(new SearchScreen(MZGramChatsActivity::new));
+        mzgramScreens.add(new SearchScreen(() -> new MZGramChatsActivity(MZGramChatsActivity.SCREEN_MENUS)));
+        mzgramScreens.add(new SearchScreen(() -> new MZGramChatsActivity(MZGramChatsActivity.SCREEN_MEDIA)));
+        mzgramScreens.add(new SearchScreen(() -> new MZGramChatsActivity(MZGramChatsActivity.SCREEN_HIDING)));
+        mzgramScreens.add(new SearchScreen(MZGramOtherActivity::new));
+        mzgramScreens.add(new SearchScreen(MZGramArcMomentsActivity::new));
+        mzgramScreens.add(new SearchScreen(MZGramCloudActivity::new));
+        mzgramScreens.add(new SearchScreen(MZGramGlyphActivity::new));
+        mzgramScreens.add(new SearchScreen(PillStackSettingsActivity::new));
+        mzgramScreens.add(new SearchScreen(WeatherSettingsActivity::new, 34000, R.drawable.msg_location, "MZPillWeather"));
+        mzgramScreens.add(new SearchScreen(AiSettingsActivity::new));
+        mzgramScreens.add(new SearchScreen(IconPacksActivity::new, 33000, R.drawable.msg_sticker, "IconPacks"));
+        mzgramScreens.add(new SearchScreen(CoreEmojiSettingsActivity::new, 29000, R.drawable.msg_emoji_smiles, "Emoji"));
+        mzgramScreens.add(new SearchScreen(VoskSettingsActivity::new, 37000, R.drawable.msg_voice_unmuted, "Vosk"));
+        mzgramScreens.add(new SearchScreen(GhostModeActivity::new, 35000, R.drawable.arc_ghost, null));
 
         String e_title = getString(R.string.MZGram);
-        for (BaseCoreSettingsActivity fragment : mzgramFragments) {
+        for (SearchScreen screen : mzgramScreens) {
+            BaseCoreSettingsActivity probe;
             try {
-                fragment.buildRowsForSearch();
+                probe = screen.factory.get();
+                probe.buildRowsForSearch();
             } catch (Exception e) {
                 continue;
             }
-            int uid = fragment.getSearchGuid();
-            int drawable = fragment.getSearchIcon();
+            int uid = probe.getSearchGuid();
+            if (uid == 0) {
+                uid = screen.fallbackGuid;
+            }
+            int drawable = probe.getSearchIcon();
+            if (drawable == 0) {
+                drawable = screen.fallbackIcon;
+            }
+            String prefix = probe.getSearchPrefix();
+            if (prefix == null) {
+                prefix = screen.fallbackPrefix;
+            }
             // MZGram: rows of the root screen show "MZGram" once, not "MZGram > MZGram"
-            String f_title = e_title.equals(fragment.getSearchTitle()) ? null : fragment.getSearchTitle();
-            for (Map.Entry<Integer, String> entry : fragment.getSearchRows().entrySet()) {
+            String f_title = e_title.equals(probe.getSearchTitle()) ? null : probe.getSearchTitle();
+            for (Map.Entry<Integer, String> entry : probe.getSearchRows().entrySet()) {
                 String key = entry.getValue();
-                if (key == null || key.endsWith("Header") || key.equals(String.valueOf(entry.getKey()))) {
+                if (isSkippableSearchKey(key, entry.getKey())) {
                     continue;
                 }
-                String title = rowTitle(fragment, key);
+                String title = rowTitle(prefix, key);
                 if (title == null || title.isEmpty()) {
                     continue;
                 }
                 Runnable open = () -> {
-                    callback.presentFragment(fragment);
-                    AndroidUtilities.runOnUIThread(() -> fragment.scrollToRow(key, null));
+                    BaseCoreSettingsActivity target = screen.factory.get();
+                    callback.presentFragment(target);
+                    AndroidUtilities.runOnUIThread(() -> target.scrollToRow(key, null));
                 };
                 items.add(new SettingsSearchResult(
                         uid + entry.getKey(), title, e_title, f_title, drawable, open));
             }
         }
 
-        items.add(new SettingsSearchResult(29000, getString(R.string.MZAppearanceUseSystemEmoji), e_title,
-                getString(R.string.EmojiSets), R.drawable.msg_emoji_smiles, () -> {
-                    CoreEmojiSettingsActivity emoji = new CoreEmojiSettingsActivity();
-                    callback.presentFragment(emoji);
-                    AndroidUtilities.runOnUIThread(() -> emoji.scrollToRow("useSystemEmoji", null));
-                }));
+        String voskTitle = getString(R.string.VoskTitle);
+        items.add(new SettingsSearchResult(37900, voskTitle, e_title, voskTitle,
+                R.drawable.msg_voice_unmuted, () -> callback.presentFragment(new VoskSettingsActivity())));
+
+        String navTitle = getString(R.string.MZAppNavigation);
+        addNavSearchItem(items, callback, 39000, R.string.MZAppNavigation, e_title, navTitle, null);
+        addNavSearchItem(items, callback, 39001, R.string.MZTabletMode, e_title, navTitle, "tabletMode");
+        addNavSearchItem(items, callback, 39002, R.string.MZBackAnimation, e_title, navTitle, "backAnimation");
+        addNavSearchItem(items, callback, 39003, R.string.MZBottomNavigationBarMode, e_title, navTitle, "bottomNavigationBar");
+        addNavSearchItem(items, callback, 39004, R.string.MainTabsHideTitles, e_title, navTitle, "MainTabsHideTitles");
+        addNavSearchItem(items, callback, 39005, R.string.MainTabsHideContacts, e_title, navTitle, "MainTabsHideContacts");
+        addNavSearchItem(items, callback, 39006, R.string.MainTabsHideCallsSettings, e_title, navTitle, "MainTabsHideCallsSettings");
+        addNavSearchItem(items, callback, 39007, R.string.MainTabsHideProfile, e_title, navTitle, "MainTabsHideProfile");
+        addNavSearchItem(items, callback, 39008, R.string.MZNavigationDrawer, e_title, navTitle, "navigationDrawer");
+        addNavSearchItem(items, callback, 39009, R.string.MZNavigationDrawerImmersive, e_title, navTitle, "immersiveDrawerAnimation");
+        addNavSearchItem(items, callback, 39010, R.string.AlwaysShowDownloadIcon, e_title, navTitle, "AlwaysShowDownloadIcon");
+
+        String pluginsTitle = getString(R.string.MZGramPlugins);
+        items.add(new SettingsSearchResult(39100, pluginsTitle, e_title, pluginsTitle,
+                R.drawable.msg_plugins, () -> callback.presentFragment(new PluginsActivity())));
+
+        String feedTitle = getString(R.string.FeedSettings);
+        int[] feedStrings = {
+                R.string.FeedSettings,
+                R.string.FeedBottomTab,
+                R.string.FeedUnreadCounter,
+                R.string.FeedIncludeArchived,
+                R.string.FeedAddNewChannels,
+                R.string.FeedCategories
+        };
+        for (int i = 0; i < feedStrings.length; i++) {
+            items.add(new SettingsSearchResult(39200 + i, getString(feedStrings[i]), e_title,
+                    feedTitle, R.drawable.msg_channel, () -> callback.presentFragment(new FeedChannelsActivity())));
+        }
+
+        String inlineTitle = getString(R.string.MZInlineTitle);
+        items.add(new SettingsSearchResult(39300, inlineTitle, e_title, inlineTitle,
+                R.drawable.msg_settings, () -> callback.presentFragment(new InlineResultsActivity())));
 
         String n_title = getString(R.string.Language);
-        for (BaseCoreXSettingsActivity fragment: fragments) {
-            int uid = fragment.getBaseGuid();
-            int drawable = fragment.getDrawable();
-            String f_title = fragment.getTitle();
-            for (Map.Entry<Integer, String> entry : fragment.getRowMapReverse().entrySet()) {
+        for (Supplier<BaseCoreXSettingsActivity> factory : extraFactories) {
+            BaseCoreXSettingsActivity probe;
+            try {
+                probe = factory.get();
+            } catch (Exception e) {
+                continue;
+            }
+            int uid = probe.getBaseGuid();
+            int drawable = probe.getDrawable();
+            String f_title = probe.getTitle();
+            for (Map.Entry<Integer, String> entry : probe.getRowMapReverse().entrySet()) {
                 Integer i = entry.getKey();
                 String key = entry.getValue();
-                if (key.equals(String.valueOf(i))) {
+                if (isSkippableSearchKey(key, i)) {
                     continue;
                 }
                 int guid = uid + i;
-                String title = getString(key);
+                String title = sanitizeSearchTitle(getString(key));
                 if (title == null || title.isEmpty()) {
                     continue;
                 }
                 Runnable open = () -> {
-                    callback.presentFragment(fragment);
-                    AndroidUtilities.runOnUIThread(() -> fragment.scrollToRow(key, null));
+                    BaseCoreXSettingsActivity target = factory.get();
+                    callback.presentFragment(target);
+                    AndroidUtilities.runOnUIThread(() -> target.scrollToRow(key, null));
                 };
                 SettingsSearchResult result = new SettingsSearchResult(
                         guid, title, n_title, f_title, drawable, open

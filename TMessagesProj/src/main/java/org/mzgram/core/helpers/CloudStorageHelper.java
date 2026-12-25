@@ -1,6 +1,7 @@
 package org.mzgram.core.helpers;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
@@ -79,7 +80,7 @@ public class CloudStorageHelper extends AccountInstance {
     public void getItem(String key, Utilities.Callback2<String, String> callback) {
         getItems(new String[]{key}, (res, error) -> {
             if (error == null) {
-                callback.run(res.get(key), null);
+                callback.run(res != null ? res.get(key) : null, null);
             } else {
                 callback.run(null, error);
             }
@@ -92,11 +93,26 @@ public class CloudStorageHelper extends AccountInstance {
         invokeWebViewCustomMethod("getStorageValues", gson.toJson(map), (res, error) -> {
             if (error == null) {
                 //noinspection unchecked
-                callback.run(gson.fromJson(res, HashMap.class), null);
+                HashMap<String, String> parsed = parseMap(res);
+                if (parsed == null) {
+                    callback.run(null, "PARSE_ERROR");
+                } else {
+                    callback.run(parsed, null);
+                }
             } else {
                 callback.run(null, error);
             }
         });
+    }
+
+    @SuppressWarnings("unchecked")
+    private HashMap<String, String> parseMap(String res) {
+        try {
+            HashMap<String, String> map = gson.fromJson(res, HashMap.class);
+            return map != null ? map : new HashMap<>();
+        } catch (JsonParseException e) {
+            return null;
+        }
     }
 
     public void removeItem(String key, Utilities.Callback2<String, String> callback) {
@@ -112,8 +128,14 @@ public class CloudStorageHelper extends AccountInstance {
     public void getKeys(Utilities.Callback2<String[], String> callback) {
         invokeWebViewCustomMethod("getStorageKeys", "{}", (res, error) -> {
             if (error == null) {
-                String[] keys = gson.fromJson(res, String[].class);
-                callback.run(keys, null);
+                String[] keys;
+                try {
+                    keys = gson.fromJson(res, String[].class);
+                } catch (JsonParseException e) {
+                    callback.run(null, "PARSE_ERROR");
+                    return;
+                }
+                callback.run(keys != null ? keys : new String[0], null);
             } else {
                 callback.run(null, error);
             }

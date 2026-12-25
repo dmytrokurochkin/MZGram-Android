@@ -52,7 +52,6 @@
     <string name="DeepLFormalityInformal">Locker</string>
     <string name="DeepLFormalityFormal">Förmlich</string>
     <string name="MZGeneralMZGramHeader">Extras</string>
-    <string name="MZGeneralMZGramSettings">Erweiterte Einstellungen</string>
     <string name="MZGeneralArcMoments">Nachrichtenarchiv</string>
     <string name="MZGeneralArcMomentsInfo">Gelöschte und bearbeitete Nachrichten speichern, Geistermodus und Nachrichtenfilter. Die Funktionen laufen, solange sie an sind, egal ob du diesen Bildschirm öffnest.</string>
     <string name="MZGeneralArcMomentsDisableAll">Alle Funktionen des Nachrichtenarchivs aus</string>

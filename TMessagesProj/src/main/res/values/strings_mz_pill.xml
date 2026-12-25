@@ -4,27 +4,26 @@
     <string name="PillStackPillsSettingsInfo">Choose what appears in the search bar. Tap an item to show or hide it, hold and drag to change the order.</string>
     <string name="PillStackActivePills">Shown</string>
     <string name="PillStackHiddenPills">Hidden</string>
+    <string name="MZPillStackTitle">Pill Stack</string>
     <string name="PillStackInfiniteScrolling">Infinite Scrolling</string>
     <string name="PillStackListEmpty">Empty</string>
     <string name="PillStackReset">Reset to Default</string>
     <string name="PillStackResetDone">Search bar layout has been reset</string>
+    <string name="PillStackResetConfirm">Reset pills and their order to default?</string>
 
     <string name="PillStackWeather">Weather</string>
     <string name="PillStackWeatherCurrentLocation">Use Current Location</string>
-    <string name="PillStackWeatherLocationNotSet">Not selected</string>
+    <string name="PillStackWeatherLocationNotSet">Not set</string>
 
-    <string name="PillStackCache">Cache</string>
     <string name="PillStackProxy">Proxy</string>
     <string name="PillStackProxyPing">%1$d ms</string>
 
     <string name="PillStackRam">RAM</string>
-    <string name="PillStackCpu">CPU</string>
     <string name="PillStackNetSpeed">Internet Speed</string>
     <string name="PillStackDcPing">DC Ping</string>
     <string name="PillStackDcPingValue">%1$d ms</string>
     <string name="PillStackGold">Gold</string>
 
-    <string name="CryptoPillTargetCurrency">Target currency</string>
     <string name="CryptoCurrencyAuto">Auto</string>
     <string name="CryptoCurrencyAed">UAE Dirham</string>
     <string name="CryptoCurrencyByn">Belarusian Ruble</string>
@@ -40,7 +39,7 @@
     <string name="CryptoCurrencyTry">Turkish Lira</string>
     <string name="CryptoCurrencyUah">Ukrainian Hryvnia</string>
     <string name="CryptoCurrencyUsd">US Dollar</string>
-    <string name="PillStackWeatherLocationHeader">Weather Location</string>
+    <string name="PillStackWeatherLocationHeader">Location</string>
     <string name="PillStackWeatherSelectLocation">Select on Map</string>
     <string name="PillStackWeatherSettingsInfo">The search bar shows the weather at this place. It is updated at most once every 15 minutes.</string>
     <string name="PillStackWeatherPermissionGrant">Grant Location Permission</string>
@@ -48,7 +47,7 @@
     <string name="PillStackWeatherServicesEnable">Enable Location Services</string>
     <string name="PillStackRateFrom">From</string>
     <string name="PillStackRateTo">To</string>
-    <string name="PillStackAddRate">Add a rate</string>
+    <string name="PillStackAddRate">Add Rate</string>
     <string name="PillStackRemoveRate">Remove this rate from the search bar?</string>
     <string name="PillStackLastSeen">My Status</string>
 </resources>

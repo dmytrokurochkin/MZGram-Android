@@ -23,6 +23,12 @@ import org.telegram.ui.Components.Switch;
 
 import java.util.List;
 
+import org.mzgram.plugins.PluginsController;
+
+/**
+ *
+ *
+ */
 public class PluginPermissionCell extends FrameLayout {
 
     public static final int TYPE_CHECKBOX = 0;
@@ -74,7 +80,7 @@ public class PluginPermissionCell extends FrameLayout {
         LinearLayout texts = new LinearLayout(context);
         texts.setOrientation(LinearLayout.VERTICAL);
         row.addView(texts, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f,
-                Gravity.CENTER_VERTICAL, type == TYPE_CHECKBOX ? 0 : 21, 10, 0, 10));
+                Gravity.CENTER_VERTICAL, type == TYPE_CHECKBOX ? 0 : 21, 10, 12, 10));
 
         titleView = new TextView(context);
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
@@ -180,7 +186,8 @@ public class PluginPermissionCell extends FrameLayout {
             subtitleView.setVisibility(VISIBLE);
             subtitleView.setText(subtitle);
         }
-        hasEvidence = evidence != null && !evidence.isEmpty();
+        hasEvidence = PluginsController.getInstance().isDeveloperMode()
+                && evidence != null && !evidence.isEmpty();
         expandView.setVisibility(hasEvidence ? VISIBLE : GONE);
         if (hasEvidence) {
             evidenceView.setText(LocaleController.formatString(R.string.PluginsPermissionFound,

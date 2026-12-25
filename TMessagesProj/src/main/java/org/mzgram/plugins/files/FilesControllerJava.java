@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.mzgram.plugins.PluginRuntime;
 import org.mzgram.plugins.PluginsController;
 import org.mzgram.plugins.PluginsWatchdog;
 
@@ -156,6 +157,7 @@ public final class FilesControllerJava {
         }
         PluginsWatchdog watchdog = PluginsController.getInstance().getWatchdog();
         watchdog.notePluginEnter(handler.pluginId);
+        String previous = PluginRuntime.enter(handler.pluginId);
         try {
             PyObject result = handler.onClick.callAttr("__call__", args);
             return isConsumed(result);
@@ -164,6 +166,7 @@ public final class FilesControllerJava {
             watchdog.handlePluginError(handler.pluginId, t);
             return false;
         } finally {
+            PluginRuntime.exit(previous);
             watchdog.notePluginExit(handler.pluginId);
         }
     }

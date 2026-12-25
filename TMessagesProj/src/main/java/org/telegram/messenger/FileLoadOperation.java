@@ -301,11 +301,11 @@ public class FileLoadOperation {
     }
 
     private void updateParams() {
-        if (org.mzgram.general.GeneralConfig.INSTANCE.downloadSpeedBoost() == 2) {
+        if (org.mzgram.general.GeneralConfig.INSTANCE.downloadSpeedBoost() == 2 && !forceSmallChunk) {
             downloadChunkSizeBig = 1024 * 1024;
             maxDownloadRequests = 12;
             maxDownloadRequestsBig = 12;
-        } else if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).getfileExperimentalParams
+        } else if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()
                 || org.mzgram.general.GeneralConfig.INSTANCE.downloadSpeedBoost() == 1) && !forceSmallChunk) {
             downloadChunkSizeBig = 1024 * 512;
             maxDownloadRequests = 8;
@@ -629,7 +629,13 @@ public class FileLoadOperation {
         }
         if (save) {
             if (modified) {
-                ArrayList<FileLoadOperation.Range> rangesFinal = new ArrayList<>(ranges);
+                final int rangesCount = ranges.size();
+                final long[] rangesFinal = new long[rangesCount * 2];
+                for (int a = 0; a < rangesCount; a++) {
+                    Range rangeSnapshot = ranges.get(a);
+                    rangesFinal[a * 2] = rangeSnapshot.start;
+                    rangesFinal[a * 2 + 1] = rangeSnapshot.end;
+                }
                 if (fileWriteRunnable != null) {
                     filesQueue.cancelRunnable(fileWriteRunnable);
                 }
@@ -638,11 +644,12 @@ public class FileLoadOperation {
                 }
                 filesQueue.postRunnable(fileWriteRunnable = () -> {
                     long time = System.currentTimeMillis();
+                    boolean writeReleased = false;
                     try {
                         if (filePartsStream == null) {
                             return;
                         }
-                        int countFinal = rangesFinal.size();
+                        int countFinal = rangesFinal.length / 2;
                         int bufferSize = 4 + 8 * 2 * countFinal;
                         if (filesQueueByteBuffer == null) {
                             filesQueueByteBuffer = new ImmutableByteArrayOutputStream(bufferSize);
@@ -651,9 +658,8 @@ public class FileLoadOperation {
                         }
                         filesQueueByteBuffer.writeInt(countFinal);
                         for (int a = 0; a < countFinal; a++) {
-                            Range rangeFinal = rangesFinal.get(a);
-                            filesQueueByteBuffer.writeLong(rangeFinal.start);
-                            filesQueueByteBuffer.writeLong(rangeFinal.end);
+                            filesQueueByteBuffer.writeLong(rangesFinal[a * 2]);
+                            filesQueueByteBuffer.writeLong(rangesFinal[a * 2 + 1]);
                         }
                         synchronized (FileLoadOperation.this) {
                             if (filePartsStream == null) {
@@ -662,6 +668,7 @@ public class FileLoadOperation {
                             filePartsStream.seek(0);
                             filePartsStream.write(filesQueueByteBuffer.buf, 0, bufferSize);
                             writingToFilePartsStream = false;
+                            writeReleased = true;
                             if (closeFilePartsStreamOnWriteEnd) {
                                 try {
                                     filePartsStream.getFD().sync();
@@ -673,8 +680,11 @@ public class FileLoadOperation {
                                 } catch (Exception e) {
                                     FileLog.e(e);
                                 }
-                                filePartsStream.close();
-                                filePartsStream = null;
+                                try {
+                                    filePartsStream.close();
+                                } finally {
+                                    filePartsStream = null;
+                                }
                             }
                         }
                     } catch (Exception e) {
@@ -683,6 +693,25 @@ public class FileLoadOperation {
                             LaunchActivity.checkFreeDiscSpaceStatic(1);
                         } else if (AndroidUtilities.isEROFS(e)) {
                             SharedConfig.checkSdCard(cacheFileFinal);
+                        }
+                    } finally {
+                        if (!writeReleased) {
+                            synchronized (FileLoadOperation.this) {
+                                writingToFilePartsStream = false;
+                                if (closeFilePartsStreamOnWriteEnd && filePartsStream != null) {
+                                    try {
+                                        filePartsStream.getChannel().close();
+                                    } catch (Exception e) {
+                                        FileLog.e(e);
+                                    }
+                                    try {
+                                        filePartsStream.close();
+                                    } catch (Exception e) {
+                                        FileLog.e(e);
+                                    }
+                                    filePartsStream = null;
+                                }
+                            }
                         }
                     }
                     totalTime += System.currentTimeMillis() - time;
@@ -865,7 +894,7 @@ public class FileLoadOperation {
     // Snapshot the policy for this operation, including its connection pool.
     // Streams use it too, like TDLib, which shares one downloader between streaming and downloads.
     private void updateDownloadByteBudget() {
-        useDownloadByteBudget = !MessagesController.getInstance(currentAccount).downloadImprovementKillswitch &&
+        useDownloadByteBudget = !MessagesController.getInstance(currentAccount).config.downloadImprovementKillswitch.get() &&
                 totalBytesCount > 0 && key == null && !encryptFile && !isPreloadVideoOperation && preloadPrefixSize == 0;
         if (useDownloadByteBudget) {
             boolean premium = UserConfig.getInstance(currentAccount).isPremium();
@@ -1121,7 +1150,7 @@ public class FileLoadOperation {
                 cacheFilePreload = new File(tempPath, fileNamePreload);
                 boolean closeStream = false;
                 try {
-                    preloadStream = new RandomAccessFile(cacheFilePreload, "rws");
+                    preloadStream = new RandomAccessFile(cacheFilePreload, "rw");
                     long len = preloadStream.length();
                     long readOffset = 0;
                     preloadStreamFileOffset = 1;
@@ -1361,6 +1390,10 @@ public class FileLoadOperation {
 
     public boolean isPaused() {
         return paused;
+    }
+
+    public boolean isCanceled() {
+        return state == stateCanceled || state == stateCancelling;
     }
 
     public void setIsPreloadVideoOperation(boolean value) {
@@ -1656,9 +1689,10 @@ public class FileLoadOperation {
                 if (cacheFileTempLocal != null) {
                     if (ungzip) {
                         try {
-                            GZIPInputStream gzipInputStream = new GZIPInputStream(new FileInputStream(cacheFileTempLocal));
-                            FileLoader.copyFile(gzipInputStream, cacheFileGzipTemp, 1024 * 1024 * 2);
-                            gzipInputStream.close();
+                            try (FileInputStream gzipFileStream = new FileInputStream(cacheFileTempLocal);
+                                 GZIPInputStream gzipInputStream = new GZIPInputStream(gzipFileStream)) {
+                                FileLoader.copyFile(gzipInputStream, cacheFileGzipTemp, 1024 * 1024 * 2);
+                            }
                             cacheFileTempLocal.delete();
                             cacheFileTempLocal = cacheFileGzipTemp;
                             ungzip = false;
@@ -1705,11 +1739,11 @@ public class FileLoadOperation {
                                 FileLog.e(e);
                             }
                         }
-                        if (!renameResult && renameRetryCount == 3) {
+                        if (!renameResult && renameRetryCount == 2) {
                             try {
                                 renameResult = AndroidUtilities.copyFile(cacheFileTempLocal, cacheFileFinal);
                                 if (renameResult) {
-                                    cacheFileFinal.delete();
+                                    cacheFileTempLocal.delete();
                                 }
                             } catch (Throwable e) {
                                 FileLog.e(e);
@@ -2133,7 +2167,12 @@ public class FileLoadOperation {
                     requestInfo.whenCancelled.run();
                 }
                 removePart(notRequestedBytesRanges, requestInfo.offset, requestInfo.offset + requestInfo.chunkSize);
-                if (!forceSmallChunk) {
+                if (requestInfo.chunkSize > 1024 * 128) {
+                    if (!forceSmallChunk && currentDownloadChunkSize > 1024 * 128) {
+                        currentDownloadChunkSize = 1024 * 128;
+                        currentMaxDownloadRequests = 4;
+                    }
+                } else if (!forceSmallChunk) {
                     forceSmallChunk = true;
                     currentDownloadChunkSize =  1024 * 32;
                     currentMaxDownloadRequests = 4;

@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- mzgram: Icon Packs -->
     <string name="IconPacks">Icon Packs</string>
     <string name="IconPacksInfo">Swap the app’s icons for icons from a pack you installed or made yourself.</string>
     <string name="IconPacksHint">Tap a pack to turn it on or off. Hold it for more actions. When two packs change the same icon, the higher one wins.</string>
-    <string name="IconPackEnable">Enable Icon Packs</string>
-    <string name="IconPackInstalledHeader">Installed Packs</string>
+    <string name="IconPackEnable">Enable Custom Packs</string>
+    <string name="IconPackInstalledHeader">Custom Packs</string>
+    <string name="IconPacksBuiltInHeader">Built-in Packs</string>
+    <string name="IconPacksBaseCredits">Licenses: Solar Icon Set (CC BY 4.0) and Remix Icon (Apache 2.0).</string>
     <string name="IconPackInstall">Install Pack</string>
     <string name="IconPackInstalledToast">Icon pack installed</string>
     <string name="IconPackDelete">Delete Pack</string>
@@ -33,6 +36,10 @@
     <string name="IconPackEditIcons">Replace Icons</string>
     <string name="IconPackEditIconsHint">Open any screen and tap the floating button to replace the icons you see.</string>
     <string name="IconPickerFinish">Finish</string>
+    <string name="IconPickerAllIcons">All icons</string>
+    <string name="IconPickerReplacedIcons">Replaced icons</string>
+    <string name="IconPickerNotReplacedIcons">Not replaced icons</string>
+    <string name="IconPickerSaveAndExit">Save and exit</string>
     <string name="IconPickerReplaceIcon">Replace Icon</string>
     <string name="IconPickerOriginal">Original</string>
     <string name="IconPickerCurrent">Current</string>

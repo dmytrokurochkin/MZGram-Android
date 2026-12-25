@@ -709,14 +709,18 @@ public class Emoji {
         if (cs == null || cs.length() == 0) {
             return cs;
         }
+        boolean hasAppleLogo = EmojiHelper.containsAppleLogo(cs);
+        ArrayList<EmojiSpanRange> emojis = parseEmojis(cs, emojiOnly);
+        if (!hasAppleLogo && emojis.isEmpty()) {
+            return MessageHelper.zalgoFilter(cs);
+        }
         Spannable s;
         if (!createNew && cs instanceof Spannable) {
             s = (Spannable) cs;
         } else {
             s = Spannable.Factory.getInstance().newSpannable(cs);
         }
-        boolean replacedAppleLogo = EmojiHelper.replaceAppleLogo(s, fontMetrics);
-        ArrayList<EmojiSpanRange> emojis = parseEmojis(s, emojiOnly);
+        boolean replacedAppleLogo = hasAppleLogo && EmojiHelper.replaceAppleLogo(s, fontMetrics);
         if (emojis.isEmpty()) {
             return MessageHelper.zalgoFilter(replacedAppleLogo ? s : cs);
         }

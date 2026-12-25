@@ -29,7 +29,7 @@ public abstract class FeedMessageUtils {
     private static final int DOUBLE_TAP_ACTION_SAVE = DoubleTap.DOUBLE_TAP_ACTION_SAVE;
     private static final int DOUBLE_TAP_ACTION_TRANSLATE_LLM = DoubleTap.DOUBLE_TAP_ACTION_TRANSLATE_LLM;
 
-    private static final int[] EXTRA_ALLOWED_FEED_OPTIONS = {36, 200, 203, 206};
+    private static final int[] EXTRA_ALLOWED_FEED_OPTIONS = {36, 200, 203, 206, 2040};
 
     public static void copyFeedPostLink(final ChatActivity chatActivity, MessageObject message) {
         if (chatActivity == null || message == null) {

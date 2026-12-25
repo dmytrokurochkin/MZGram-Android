@@ -54,7 +54,6 @@
     <string name="DeepLFormalityInformal">Неформальний</string>
     <string name="DeepLFormalityFormal">Формальний</string>
     <string name="MZGeneralMZGramHeader">Додатково</string>
-    <string name="MZGeneralMZGramSettings">Розширені налаштування</string>
     <string name="MZGeneralArcMomentsInfo">Збереження видалених і змінених повідомлень, режим привида та фільтри повідомлень. Функції працюють, поки увімкнені, незалежно від того, чи відкриваєте ви цей екран.</string>
     <string name="MZLastActivityFormatted">остання активність %1$s</string>
     <string name="MZLastActivityDateFormatted">остання активність %1$s</string>

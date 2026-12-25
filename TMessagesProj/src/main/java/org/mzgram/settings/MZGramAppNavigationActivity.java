@@ -128,16 +128,13 @@ public class MZGramAppNavigationActivity extends BaseFragment {
         items.add(UItem.asHeader(getString(R.string.MZGeneral)));
         items.add(UItem.asButton(ID_TABLET_MODE, getString(R.string.MZTabletMode),
                 tabletModes()[clamp(CoreConfig.tabletMode.Int(), 3)]));
-        items.add(UItem.asCheck(ID_ALWAYS_DOWNLOADS, getString(R.string.AlwaysShowDownloadIcon))
-                .setChecked(ExtConfig.INSTANCE.getAlwaysShowDownloadIcon().Bool()));
+        int backAnimation = clamp(ExtConfig.INSTANCE.getBackAnimationStyle().Int(), backAnimations().length);
         items.add(UItem.asButton(ID_BACK_ANIMATION, getString(R.string.MZBackAnimation),
-                backAnimations()[clamp(ExtConfig.INSTANCE.getBackAnimationStyle().Int(), backAnimations().length)]));
-        items.add(UItem.asShadow(getString(R.string.MZBackAnimationInfo)));
-
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
+                backAnimations()[backAnimation]));
+        if (android.os.Build.VERSION.SDK_INT >= 34 && backAnimation == BACK_ANIMATION_PREDICTIVE) {
             items.add(UItem.asCustom(ID_PREDICTIVE_INTENSITY, createIntensitySlider()));
-            items.add(UItem.asShadow(getString(R.string.MZPredictiveBackInfo)));
         }
+        items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.MZBottomNavigationBar)));
         items.add(UItem.asButton(ID_BOTTOM_NAVIGATION_BAR, getString(R.string.MZBottomNavigationBarMode),
@@ -152,9 +149,11 @@ public class MZGramAppNavigationActivity extends BaseFragment {
             items.add(UItem.asCheck(ID_HIDE_PROFILE_TAB, getString(R.string.MainTabsHideProfile))
                     .setChecked(ExtConfig.INSTANCE.getMainTabsHideProfile().Bool()));
         }
+        items.add(UItem.asCheck(ID_ALWAYS_DOWNLOADS, getString(R.string.AlwaysShowDownloadIcon))
+                .setChecked(ExtConfig.INSTANCE.getAlwaysShowDownloadIcon().Bool()));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader(getString(R.string.MZAppNavigation)));
+        items.add(UItem.asHeader(getString(R.string.MZNavigationDrawerHeader)));
         items.add(UItem.asCheck(ID_DRAWER, getString(R.string.MZNavigationDrawer))
                 .setChecked(AppearanceConfig.navigationDrawer()));
         if (AppearanceConfig.navigationDrawer()) {
@@ -497,6 +496,7 @@ public class MZGramAppNavigationActivity extends BaseFragment {
     }
 
     private static final int BACK_ANIMATION_SPRING = 1;
+    private static final int BACK_ANIMATION_PREDICTIVE = 2;
 
     private CharSequence[] backAnimations() {
         if (android.os.Build.VERSION.SDK_INT < 34) {

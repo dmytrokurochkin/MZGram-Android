@@ -189,15 +189,14 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     private CameraGLThread cameraThread;
     private Size[] previewSize = new Size[2];
     private Size pictureSize;
-    private Size aspectRatio = SharedConfig.roundCamera16to9 ? new Size(16, 9) : new Size(4, 3);
+    private Size aspectRatio = new Size(16, 9);
     private TextureView textureView;
     private BackupImageView textureOverlayView;
     private final int cameraType = org.mzgram.chats.ChatsConfig.cameraType();
     private final boolean useCameraX = cameraType == org.mzgram.chats.ChatsConfig.CAMERA_TYPE_CAMERA_X;
     private final boolean useCamera2 = !useCameraX
             && (cameraType == org.mzgram.chats.ChatsConfig.CAMERA_TYPE_CAMERA_2
-                || cameraType == org.mzgram.chats.ChatsConfig.CAMERA_TYPE_TELEGRAM
-                || SharedConfig.isUsingCamera2(currentAccount));
+                || cameraType == org.mzgram.chats.ChatsConfig.CAMERA_TYPE_TELEGRAM);
     private final boolean useRatioZoom = useCamera2 || useCameraX;
     private CameraSession cameraSession;
     private boolean bothCameras;
@@ -1009,10 +1008,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             animatorSet.removeAllListeners();
             animatorSet.cancel();
         }
-        PipRoundVideoView pipRoundVideoView = PipRoundVideoView.getInstance();
-        if (pipRoundVideoView != null) {
-            pipRoundVideoView.showTemporary(!open);
-        }
+        MediaController.getInstance().setRoundPipHidden(open);
         if (open && !opened) {
             cameraContainer.setTranslationX(0);
             textureOverlayView.setTranslationX(0);
@@ -1535,9 +1531,6 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     @Deprecated // used for old Camera1 API only
     private boolean allowBigSizeCamera() {
-        if (SharedConfig.bigCameraForRound) {
-            return true;
-        }
         if (SharedConfig.deviceIsAboveAverage()) {
             return true;
         }
@@ -3235,18 +3228,31 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             if (videoEncoder != null) {
                 try {
                     videoEncoder.stop();
-                    videoEncoder.release();
-                    videoEncoder = null;
                 } catch (Exception e) {
                     FileLog.e(e);
+                } finally {
+                    try {
+                        videoEncoder.release();
+                    } catch (Exception e) {
+                        FileLog.e(e);
+                    }
+                    videoEncoder = null;
                 }
             }
             if (audioEncoder != null) {
                 try {
                     audioEncoder.stop();
-                    audioEncoder.release();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                } finally {
+                    try {
+                        audioEncoder.release();
+                    } catch (Exception e) {
+                        FileLog.e(e);
+                    }
                     audioEncoder = null;
-
+                }
+                try {
                     setBluetoothScoOn(false);
                 } catch (Exception e) {
                     FileLog.e(e);
@@ -4391,23 +4397,6 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             finishZoomTransition.setDuration(350);
             finishZoomTransition.setInterpolator(CubicBezierInterpolator.DEFAULT);
             finishZoomTransition.start();
-        }
-    }
-
-    public interface Delegate {
-
-        View getFragmentView();
-        void sendMedia(MediaController.PhotoEntry entry, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean b1, long stars);
-        Activity getParentActivity();
-        int getClassGuid();
-        long getDialogId();
-
-        default boolean isSecretChat() {
-            return false;
-        }
-
-        default boolean isInScheduleMode() {
-            return false;
         }
     }
 

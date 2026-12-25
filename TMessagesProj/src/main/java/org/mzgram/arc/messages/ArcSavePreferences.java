@@ -10,6 +10,8 @@
 package org.mzgram.arc.messages;
 
 
+import android.os.Looper;
+
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -23,6 +25,7 @@ import org.mzgram.core.CoreConfig;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import org.mzgram.ext.ExtConfig;
 
@@ -133,15 +136,17 @@ public class ArcSavePreferences {
         final TLRPC.User[] user = {null};
         if (Thread.currentThread() == messagesStorage.getStorageQueue()) {
             user[0] = messagesStorage.getUser(userId);
-        } else {
+        } else if (Looper.myLooper() != Looper.getMainLooper()) {
+            // MZGram: the main thread never waits for the storage queue, and no other one waits without an end
             final CountDownLatch countDownLatch = new CountDownLatch(1);
             messagesStorage.getStorageQueue().postRunnable(() -> {
                 user[0] = messagesStorage.getUser(userId);
                 countDownLatch.countDown();
             });
             try {
-                countDownLatch.await();
-            } catch (Exception ignored) {
+                countDownLatch.await(2, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
         }
         return user[0] != null && user[0].bot;

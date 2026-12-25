@@ -137,7 +137,6 @@
     <string name="MZLiteFollowSystemSaver">Seguir el ahorro de batería del sistema</string>
     <string name="MZLiteFollowSystemSaverInfo">El ahorro de energía se activa junto con el ahorro de batería del sistema.</string>
     <string name="MZUnknownSettingsOption">No existe esa opción en los ajustes de MZGram.</string>
-    <string name="MZGeneralMZGramSettings">Ajustes avanzados</string>
     <string name="AskBeforeOpeningStory">Preguntar antes de abrir una historia</string>
     <string name="AskBeforeOpeningStoryInfo">Ofrece verla en modo fantasma, de forma normal o no verla.</string>
     <string name="AskBeforeOpeningStoryTitle">¿Abrir la historia?</string>

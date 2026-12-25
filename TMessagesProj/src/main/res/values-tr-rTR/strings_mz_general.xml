@@ -52,7 +52,6 @@
     <string name="DeepLFormalityInformal">Samimi</string>
     <string name="DeepLFormalityFormal">Resmi</string>
     <string name="MZGeneralMZGramHeader">Ekstralar</string>
-    <string name="MZGeneralMZGramSettings">Gelişmiş ayarlar</string>
     <string name="MZGeneralArcMoments">Mesaj arşivi</string>
     <string name="MZGeneralArcMomentsInfo">Silinen ve düzenlenen mesajları kaydetme, hayalet modu ve mesaj filtreleri. Özellikler açık oldukça, bu ekranı açsanız da açmasanız da çalışır.</string>
     <string name="MZGeneralArcMomentsDisableAll">Tüm mesaj arşivi özelliklerini kapat</string>

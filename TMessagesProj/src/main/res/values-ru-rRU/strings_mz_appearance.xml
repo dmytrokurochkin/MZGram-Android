@@ -6,7 +6,7 @@
     <string name="MZAppearanceAvatarCornersLeft">Квадрат</string>
     <string name="MZAppearanceAvatarCornersRight">Круг</string>
     <string name="MZAppearanceSingleCornerRadius">Единое закругление</string>
-    <string name="MZAppearanceSingleCornerRadiusInfo">Форумы будут иметь ту же форму аватарок, что и чаты.</string>
+    <string name="MZAppearanceSingleCornerRadiusInfo">Аватарки форумов повторят форму обычных чатов.</string>
 
     <string name="MZAppearanceChatList">Список чатов</string>
     <string name="MZAppearanceForceSnow">Всегда показывать снежинки</string>
@@ -18,6 +18,8 @@
     <string name="MZAppearanceHideFloatingButton">Скрыть плавающую кнопку</string>
     <string name="MZAppearanceHideSearchBar">Скрыть строку поиска</string>
     <string name="MZAppearanceSenderMiniAvatars">Мини-аватарки отправителей</string>
+    <string name="MZAppearanceSavedButton">Кнопка «Избранное»</string>
+    <string name="MZAppearanceSavedButtonInfo">Рядом с поиском в шапке чатов</string>
     <string name="MZAppearanceChatListInfo">Если у папок выбрано «Только иконки», в заголовке будет название папки.</string>
 
     <string name="MZAppearanceFolders">Папки</string>
@@ -30,8 +32,7 @@
     <string name="MZAppearanceHideAllChats">Скрыть вкладку «%1$s»</string>
     <string name="MZAppearanceLocalPremiumFolderIcons">Разрешить премиум-эмодзи для папок</string>
     <string name="MZLocalFolderIconChoose">Выбрать свой эмодзи</string>
-    <string name="MZLocalFolderIconDeviceOnly">Значки папок с выбранными эмодзи видны только на этом устройстве.</string>
-    <string name="MZAppearanceFoldersInfo">Иконки папок синхронизируются с вашим аккаунтом.</string>
+    <string name="MZLocalFolderIconDeviceOnly">Премиум-эмодзи на папках видны только на этом устройстве.</string>
 
     <string name="MZAppearanceNavigation">Навигация</string>
 
@@ -42,9 +43,8 @@
     <string name="MZAppearanceSliderStyle">Слайдеры</string>
 
     <string name="MZAppearanceBlur">Размытие</string>
-    <string name="MZAppearanceForceBlur">Принудительное размытие</string>
+    <string name="MZAppearanceForceBlur">Размытие в чатах</string>
     <string name="MZAppearanceDisableAvatarBlur">Отключить размытие аватарок</string>
-    <string name="MZAppearanceBlurInfo">Размытие будет применяться ко всем темам, независимо от их настроек.</string>
 
     <string name="MZAppearanceRestartNow">Перезапустить</string>
     <string name="MZAppearanceNeedRestart">Перезапустите приложение, чтобы применить настройку.</string>
@@ -52,7 +52,6 @@
     <string name="MZAppearanceMaterialDesign3" translatable="false">Material Design 3</string>
     <string name="MZAppearanceGooeyAvatar">«Желейная» анимация аватарок</string>
     <string name="MZAppearanceCustomThemes">Индивидуальные темы в чатах</string>
-    <string name="MZAppearanceCustomThemesInfo">Каждый чат будет показывать выбранную для него тему.</string>
     <string name="MZAppearanceSections">Секции</string>
     <string name="MZAppearanceSectionRadius">Радиус секций</string>
     <string name="MZAppearanceSectionRadiusOff">Выкл.</string>
@@ -68,10 +67,9 @@
     <string name="MZAppearanceGlassOutlineHidden">Скрыт</string>
     <string name="MZAppearanceGlassMessageMenu">Стеклянное меню сообщения</string>
     <string name="MZAppearanceIconPacks">Наборы иконок</string>
-    <string name="MZAppearanceIconPacksInfo">Заменить иконки приложения на свой набор.</string>
     <string name="MZAppearancePillStack">Быстрая информация в строке поиска</string>
     <string name="MZAppearancePillStackInfo">Маленькие кнопки в строке поиска показывают погоду, скорость сети, режим «Призрака» и другое</string>
-    <string name="MZAppearanceNavigationSub">Меню в правом верхнем углу и боковое меню</string>
+    <string name="MZAppearanceNavigationSub">Нижняя панель, боковое меню и жесты</string>
     <string name="MZAppNavigation">Навигация в приложении</string>
     <string name="MZGeneral">Основные</string>
     <string name="MZTabletMode">Планшетный режим</string>
@@ -86,30 +84,29 @@
     <string name="MZPredictiveBackIntensity">Интенсивность жеста</string>
     <string name="MZPredictiveBackOff">Выкл</string>
     <string name="MZPredictiveBackMax">Макс</string>
-    <string name="MZPredictiveBackInfo">Настраивает, насколько далеко сдвигается экран при жесте назад.</string>
+    <string name="MZNavigationDrawerHeader">Настройки меню</string>
     <string name="MZNavigationDrawer">Боковое меню</string>
     <string name="MZNavigationDrawerImmersive">Иммерсивная анимация</string>
-    <string name="MZNavigationDrawerInfo">Заменяет меню в правом верхнем углу на боковую панель, открывающуюся свайпом.</string>
+    <string name="MZNavigationDrawerInfo">Заменяет верхнее меню на боковую панель по свайпу.</string>
     <string name="MZMainMenuItems">Элементы меню</string>
-    <string name="MZMainMenuItemsInfo">Нажмите, чтобы скрыть или показать пункты, удерживайте для изменения порядка. Изменения применяются к верхнему меню и боковой панели.</string>
+    <string name="MZMainMenuItemsInfo">Нажмите, чтобы скрыть или показать. Удерживайте, чтобы изменить порядок.</string>
     <string name="MZMainMenuHiddenItems">Скрытые элементы</string>
     <string name="MZMainMenuAddDivider">Добавить разделитель</string>
     <string name="MZMainMenuDivider">Разделитель</string>
     <string name="MZMainMenuRemoveSettingsInfo">Настройки нельзя скрыть, если отключена нижняя панель навигации.</string>
-    <string name="MZAppearanceForceSnowInfo">Снежинки будут падать в шапке, боковом меню и на фоне чатов.</string>
+    <string name="MZAppearanceForceSnowInfo">В шапке, боковом меню и фонах чатов</string>
     <string name="MZAppearanceTitleText">Текст заголовка</string>
     <string name="MZAppearanceTitleTextApp">@string/AppName</string>
     <string name="MZAppearanceTitleTextUsername">Имя пользователя</string>
     <string name="MZAppearanceTitleTextName">Имя</string>
     <string name="MZAppearanceTitleTextCustom">Свой текст</string>
-    <string name="MZAppearanceGlassMessageMenuInfo">Меню сообщения и панель реакций становятся матовым стеклом.</string>
+    <string name="MZAppearanceGlassMessageMenuInfo">Для меню и панели реакций</string>
     <string name="MZAppearanceGlassMessageMenuBlurOff">Стеклянным меню нужно размытие, а оно сейчас выключено.</string>
-    <string name="MZAppearancePowerSaverActive">При заряде ниже %1$d%% работает энергосбережение, и размытие с анимациями на паузе. Настройка сохранена и вернётся, когда зарядишь телефон.</string>
+    <string name="MZAppearancePowerSaverActive">Энергосбережение активно ниже %1$d%% — эффекты включены, но временно на паузе.</string>
     <string name="MZAppearancePowerSaverSettings">Энергосбережение</string>
     <string name="MZBottomNavigationBarMode">Нижняя панель навигации</string>
     <string name="MZBottomNavigationModeShow">Показывать</string>
     <string name="MZBottomNavigationModeHide">Скрывать</string>
-    <string name="MZBackAnimationInfo">Плавнее переключает экраны и открывает боковое меню.</string>
     <string name="MZAppearanceNewLoadingStyle">Индикаторы загрузки</string>
     <string name="MZAppearanceNewChatHeaderStyle">Шапка чата</string>
     <string name="MZAppearanceNewNavigationBarStyle">Панель навигации</string>
@@ -117,7 +114,7 @@
     <string name="MZAppearanceMd3QrScanner">QR-код и сканер</string>
     <string name="MZAppearanceIosDesign" translatable="false">iOS Design</string>
     <string name="MZAppearanceIosNavigationBarStyle">Панель навигации</string>
-    <string name="MZAppearanceIosChatHeader">Шапка чата в стиле iOS</string>
+    <string name="MZAppearanceIosChatHeader">Шапка чата</string>
     <string name="MZAppearanceHideActionBarStatus">Скрыть статус</string>
     <string name="MZAppearanceHideAi">Скрыть AI</string>
     <string name="MZAppearanceHideAiEditor">AI-редактор</string>
@@ -129,7 +126,6 @@
     <string name="MonetStyleHeader">Палитра Monet</string>
     <string name="MonetStyleTelemone">Telemone</string>
     <string name="MonetStyleClassic">Классическая</string>
-    <string name="MZAppearanceEmojiSetsInfo">Заменить эмодзи приложения на другой набор.</string>
     <string name="MZAppearanceHideSettingsSections">Скрыть разделы настроек</string>
     <string name="MZAppearanceHideSections">Скрыть разделы</string>
     <string name="MZBottomNavigationBar">Нижняя панель</string>
@@ -139,15 +135,22 @@
     <string name="MZProfileMusicUseCard">Карточкой</string>
     <string name="MZProfileMusicUseCardInfo">Показывать трек карточкой под шапкой профиля?</string>
     <string name="MZAppearanceHiding">Скрытие элементов</string>
-    <string name="MZAppearanceHidingInfo">Истории, кнопки, вкладки и AI-функции</string>
+    <string name="MZAppearanceHidingInfo">Истории, кнопки, вкладки и ИИ-функции</string>
     <string name="MZAppearanceHidingInChats">В чатах</string>
     <string name="MZAppearanceHidingAiPremium">AI и Premium</string>
     <string name="MZKillApp">Закрыть приложение</string>
-    <string name="MZStartupFolder">Папка при запуске</string>
+    <string name="MZStartupFolder">Папка по умолчанию</string>
     <string name="MZStartupFolderFirst">Первая папка</string>
     <string name="MZStartupFolderLast">Последняя открытая</string>
-    <string name="MZStartupFolderOpen">Открывать при запуске</string>
-    <string name="MZStartupFolderDontOpen">Не открывать при запуске</string>
-    <string name="MZStartupFolderSet">**%1$s** будет открываться при запуске</string>
-    <string name="MZStartupFolderReset">При запуске откроется первая папка</string>
+    <string name="MZStartupFolderOpen">Открывать по умолчанию</string>
+    <string name="MZStartupFolderDontOpen">Не открывать по умолчанию</string>
+    <string name="MZStartupFolderSet">**%1$s** будет открываться при запуске и смене аккаунта</string>
+    <string name="MZStartupFolderReset">При запуске и смене аккаунта откроется первая папка</string>
+    <string name="MZAppearancePinInSelection">Закреп при выделении</string>
+    <string name="MZAppearancePinInSelectionInfo">В верхней панели вместо меню ⋮</string>
+    <string name="MZAppearanceFoldersInfo">Иконки папок синхронизируются с вашим аккаунтом.</string>
+    <string name="MZAppearanceBlurInfo">Размытие будет применяться ко всем темам, независимо от их настроек.</string>
+    <string name="MZAppearanceCustomThemesInfo">Каждый чат будет показывать выбранную для него тему.</string>
+    <string name="MZAppearanceIconPacksInfo">Заменить иконки приложения на свой набор.</string>
+    <string name="MZAppearanceEmojiSetsInfo">Заменить эмодзи приложения на другой набор.</string>
 </resources>

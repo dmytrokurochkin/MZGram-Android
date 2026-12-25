@@ -57,6 +57,9 @@
     <string name="MZAiReplaceSummariesInfo">تلخيص الرسائل والمنشورات الطويلة</string>
     <string name="MZAiTelegramInfo">تستخدم الميزات المحددة خدمة الذكاء الاصطناعي الخاصة بك بدلاً من خوادم Telegram، ومن دون قيود Premium.</string>
     <string name="MZAiRoleAssistant">مساعد</string>
+    <string name="MZAiRoleAssistantInfo">مساعد مفيد للاستخدام اليومي</string>
     <string name="MZAiRoleSummarizer">ملخِّص</string>
+    <string name="MZAiRoleSummarizerInfo">ملخص موجز للرسائل</string>
     <string name="MZAiRoleProofreader">مدقّق لغوي</string>
+    <string name="MZAiRoleProofreaderInfo">يصحح الأخطاء ويحسّن الأسلوب</string>
 </resources>

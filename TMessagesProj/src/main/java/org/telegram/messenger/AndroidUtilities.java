@@ -176,8 +176,7 @@ import org.telegram.ui.Components.ForegroundColorSpanThemable;
 import org.telegram.ui.Components.ForegroundDetector;
 import org.telegram.ui.Components.HideViewAfterAnimation;
 import org.telegram.ui.Components.LayoutHelper;
-import org.telegram.ui.Components.MotionBackgroundDrawable;
-import org.telegram.ui.Components.PipRoundVideoView;
+import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.ShareAlert;
 import org.telegram.ui.Components.TableView;
@@ -193,6 +192,7 @@ import org.telegram.ui.Stories.StoryMediaAreasView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.ThemePreviewActivity;
 import org.telegram.ui.WallpapersListActivity;
+import org.telegram.utils.pip.PipCoordinator;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -1157,6 +1157,23 @@ public class AndroidUtilities {
         return AndroidUtilities.computePerceivedBrightness(color) < 0.721f;
     }
 
+    private static volatile android.os.Handler pixelCopyHandler;
+
+    private static android.os.Handler getPixelCopyHandler() {
+        android.os.Handler handler = pixelCopyHandler;
+        if (handler == null) {
+            synchronized (AndroidUtilities.class) {
+                handler = pixelCopyHandler;
+                if (handler == null) {
+                    android.os.HandlerThread thread = new android.os.HandlerThread("pixelCopyThread");
+                    thread.start();
+                    handler = pixelCopyHandler = new android.os.Handler(thread.getLooper());
+                }
+            }
+        }
+        return handler;
+    }
+
     @RequiresApi(api = Build.VERSION_CODES.N)
     public static void getBitmapFromSurface(SurfaceView surfaceView, Bitmap surfaceBitmap) {
         if (surfaceView == null || !surfaceView.getHolder().getSurface().isValid()) {
@@ -1165,9 +1182,9 @@ public class AndroidUtilities {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         PixelCopy.request(surfaceView, surfaceBitmap, copyResult -> {
             countDownLatch.countDown();
-        }, Utilities.searchQueue.getHandlerSync());
+        }, getPixelCopyHandler());
         try {
-            countDownLatch.await();
+            countDownLatch.await(1, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -1191,9 +1208,9 @@ public class AndroidUtilities {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         PixelCopy.request(surface, surfaceBitmap, copyResult -> {
             countDownLatch.countDown();
-        }, Utilities.searchQueue.getHandlerSync());
+        }, getPixelCopyHandler());
         try {
-            countDownLatch.await();
+            countDownLatch.await(1, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -1212,17 +1229,20 @@ public class AndroidUtilities {
         PixelCopy.request(window, bitmap, copyResult -> {
             success[0] = copyResult == PixelCopy.SUCCESS;
             countDownLatch.countDown();
-        }, Utilities.searchQueue.getHandlerSync());
+        }, getPixelCopyHandler());
+        boolean finished = false;
         try {
-            countDownLatch.await();
+            finished = countDownLatch.await(1, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
 
-        if (success[0]) {
+        if (finished && success[0]) {
             return bitmap;
         } else {
-            bitmap.recycle();
+            if (finished) {
+                bitmap.recycle();
+            }
             return null;
         }
     }
@@ -2029,7 +2049,35 @@ public class AndroidUtilities {
         if (pathString.endsWith(".attheme")) {
             return false;
         }
-        return pathString != null && pathString.toLowerCase().contains("/data/data/" + ApplicationLoader.applicationContext.getPackageName());
+        return InternalPathGuard.isPrivatePath(pathString, getAppDataRoots());
+    }
+
+    private static volatile List<String> appDataRoots;
+
+    private static List<String> getAppDataRoots() {
+        List<String> roots = appDataRoots;
+        if (roots != null) {
+            return roots;
+        }
+        ArrayList<String> result = new ArrayList<>();
+        String packageName = ApplicationLoader.applicationContext.getPackageName();
+        int userId = android.os.Process.myUid() / 100000;
+        result.add("/data/data/" + packageName);
+        result.add("/data/user/" + userId + "/" + packageName);
+        result.add("/data/user_de/" + userId + "/" + packageName);
+        try {
+            android.content.pm.ApplicationInfo info = ApplicationLoader.applicationContext.getApplicationInfo();
+            if (info.dataDir != null) {
+                result.add(info.dataDir);
+            }
+            if (Build.VERSION.SDK_INT >= 24 && info.deviceProtectedDataDir != null) {
+                result.add(info.deviceProtectedDataDir);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        appDataRoots = result;
+        return result;
     }
 
     @SuppressLint("WrongConstant")
@@ -3745,7 +3793,37 @@ public class AndroidUtilities {
             android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
 
             if (str instanceof Spanned) {
-                android.content.ClipData clip = android.content.ClipData.newHtmlText("label", str, CustomHtml.toHtml((Spanned) str));
+                Spanned spanned = (Spanned) str;
+                org.telegram.ui.Components.URLSpanMono[] monoSpans = spanned.getSpans(0, spanned.length(), org.telegram.ui.Components.URLSpanMono.class);
+                if (monoSpans != null && monoSpans.length > 0) {
+                    SpannableStringBuilder copy = new SpannableStringBuilder(spanned);
+                    for (int i = 0; i < monoSpans.length; i++) {
+                        int s = copy.getSpanStart(monoSpans[i]);
+                        int e = copy.getSpanEnd(monoSpans[i]);
+                        int f = copy.getSpanFlags(monoSpans[i]);
+                        copy.removeSpan(monoSpans[i]);
+                        if (s >= 0 && e > s) {
+                            boolean hasMonoStyle = false;
+                            org.telegram.ui.Components.TextStyleSpan[] styleSpans = copy.getSpans(s, e, org.telegram.ui.Components.TextStyleSpan.class);
+                            if (styleSpans != null) {
+                                for (int j = 0; j < styleSpans.length; j++) {
+                                    if ((styleSpans[j].getStyleFlags() & org.telegram.ui.Components.TextStyleSpan.FLAG_STYLE_MONO) != 0
+                                            && copy.getSpanStart(styleSpans[j]) <= s && copy.getSpanEnd(styleSpans[j]) >= e) {
+                                        hasMonoStyle = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (!hasMonoStyle) {
+                                org.telegram.ui.Components.TextStyleSpan.TextStyleRun run = new org.telegram.ui.Components.TextStyleSpan.TextStyleRun();
+                                run.flags = org.telegram.ui.Components.TextStyleSpan.FLAG_STYLE_MONO;
+                                copy.setSpan(new org.telegram.ui.Components.TextStyleSpan(run), s, e, f);
+                            }
+                        }
+                    }
+                    spanned = copy;
+                }
+                android.content.ClipData clip = android.content.ClipData.newHtmlText("label", str, CustomHtml.toHtml(spanned));
                 clipboard.setPrimaryClip(clip);
                 return true;
             } else {
@@ -5381,7 +5459,13 @@ public class AndroidUtilities {
         return new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), "sharing/");
     }
 
+    private static volatile String cachedCertificateSHA256Fingerprint;
+
     public static String getCertificateSHA256Fingerprint() {
+        String cached = cachedCertificateSHA256Fingerprint;
+        if (cached != null) {
+            return cached;
+        }
         PackageManager pm = ApplicationLoader.applicationContext.getPackageManager();
         String packageName = ApplicationLoader.applicationContext.getPackageName();
         try {
@@ -5391,7 +5475,9 @@ public class AndroidUtilities {
             InputStream input = new ByteArrayInputStream(cert);
             CertificateFactory cf = CertificateFactory.getInstance("X509");
             X509Certificate c = (X509Certificate) cf.generateCertificate(input);
-            return Utilities.bytesToHex(Utilities.computeSHA256(c.getEncoded()));
+            cached = Utilities.bytesToHex(Utilities.computeSHA256(c.getEncoded()));
+            cachedCertificateSHA256Fingerprint = cached;
+            return cached;
         } catch (Throwable ignore) {
 
         }
@@ -6125,7 +6211,7 @@ public class AndroidUtilities {
             }
             if (!(
                 lastGlobalView instanceof AlertDialog.AlertDialogView ||
-                lastGlobalView instanceof PipRoundVideoView.PipFrameLayout
+                PipCoordinator.isFloatingWindow(lastGlobalView)
             )) break;
         }
         return lastGlobalView != getRootView(fragment.getParentLayout().getView());
@@ -6180,7 +6266,7 @@ public class AndroidUtilities {
             canvas.drawColor(Theme.getColor(Theme.key_windowBackgroundWhite));
             for (int i = 0; i < finalViews.size(); ++i) {
                 View view = finalViews.get(i);
-                if (view instanceof PipRoundVideoView.PipFrameLayout || (exclude != null && exclude.contains(view))) {
+                if (PipCoordinator.isFloatingWindow(view) || (exclude != null && exclude.contains(view))) {
                     continue;
                 }
 

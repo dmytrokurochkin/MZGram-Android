@@ -44,12 +44,13 @@ public class RatePill extends BasePill implements PillStackEvents.Listener {
 
     private static final Map<String, RateCache> CACHES = new HashMap<>();
 
-    private static RateCache cacheFor(String from) {
+    private static RateCache cacheFor(String from, String to) {
+        String key = from + ">" + to;
         synchronized (CACHES) {
-            RateCache cache = CACHES.get(from);
+            RateCache cache = CACHES.get(key);
             if (cache == null) {
                 cache = new RateCache();
-                CACHES.put(from, cache);
+                CACHES.put(key, cache);
             }
             return cache;
         }
@@ -111,7 +112,11 @@ public class RatePill extends BasePill implements PillStackEvents.Listener {
     }
 
     private RateCache cache() {
-        return cacheFor(baseCurrency());
+        return cacheFor(ExchangeRates.resolveTargetCurrency(getTargetSelection()));
+    }
+
+    private RateCache cacheFor(String target) {
+        return cacheFor(baseCurrency(), target);
     }
 
     public String getTargetSelection() {
@@ -173,8 +178,11 @@ public class RatePill extends BasePill implements PillStackEvents.Listener {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (PillStackEvents.checkAndClearPendingUpdate(getPillId()) || cache().cachedPrice.get() == null || isRefreshDue()) {
-            onUpdateData(true);
+        if (getVisibility() == VISIBLE) {
+            boolean pending = PillStackEvents.checkAndClearPendingUpdate(getPillId());
+            if (pending || cache().cachedPrice.get() == null || isRefreshDue()) {
+                onUpdateData(pending);
+            }
         }
         PillStackEvents.addListener(this);
     }
@@ -196,8 +204,8 @@ public class RatePill extends BasePill implements PillStackEvents.Listener {
 
     @Override
     public void onUpdateData(boolean force) {
-        final RateCache cache = cache();
         final String target = ExchangeRates.resolveTargetCurrency(getTargetSelection());
+        final RateCache cache = cacheFor(target);
         String cached = cache.cachedPrice.get();
         if (!TextUtils.equals(target, cache.cachedCurrency.get())) {
             cached = null;

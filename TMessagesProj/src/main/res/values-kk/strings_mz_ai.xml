@@ -57,6 +57,9 @@
     <string name="MZAiReplaceSummariesInfo">Ұзын хабарлар мен жазбалардың қысқаша мазмұны</string>
     <string name="MZAiTelegramInfo">Таңдалған мүмкіндіктер Telegram серверлерінің орнына сіздің AI қызметіңізді Premium шектеулерінсіз пайдаланады.</string>
     <string name="MZAiRoleAssistant">Көмекші</string>
+    <string name="MZAiRoleAssistantInfo">Күнделікті істерге арналған көмекші</string>
     <string name="MZAiRoleSummarizer">Түйіндеме</string>
+    <string name="MZAiRoleSummarizerInfo">Хабарламалардың қысқаша мазмұны</string>
     <string name="MZAiRoleProofreader">Түзетуші</string>
+    <string name="MZAiRoleProofreaderInfo">Қателерді түзетіп, стильді жақсартады</string>
 </resources>

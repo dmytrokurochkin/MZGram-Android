@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGramInfo">打造专属于你的客户端</string>
-    <string name="MZGramChats">聊天</string>
+    <string name="MZGramChats">聊天与媒体</string>
     <string name="AddCommaAfterMention">提及后添加逗号</string>
     <string name="MZGramCategories">分类</string>
     <string name="MZGramGeneral">通用</string>
     <string name="MZGramAppearance">外观</string>
-    <string name="MZGramOther">其他</string>
+    <string name="MZGramPrivacy">隐私与 ArcMoments</string>
+    <string name="MZGramOther">数据与诊断</string>
     <string name="MZGramLinks">链接</string>
     <string name="MZGramSource">源代码</string>
     <string name="QrTitleLink">链接</string>
@@ -20,7 +21,6 @@
     <string name="QrLoginHint">此二维码用于登录账号。请改用「设置 → 设备 → 关联桌面设备」，该界面会校验二维码并保护你的账号。</string>
     <string name="QrLoginConfirm">此二维码会在新设备上登录你的账号。仅当你本人在自己的设备上登录时才允许。</string>
     <string name="MZGramPreferences">MZGram 设置</string>
-    <string name="MZGramDesignSection">设计</string>
     <string name="MZDownloadEmojiPacks">下载表情包</string>
     <string name="MZSubtitles">字幕</string>
     <string name="MZChooseSubtitles">选择字幕</string>
@@ -36,10 +36,17 @@
     <string name="MainTabsHideCallsSettings">隐藏“通话”标签页</string>
     <string name="MainTabsHideProfile">隐藏个人资料标签页</string>
     <string name="MZBotWebViewUpdate">更新 WebView</string>
+    <string name="MZBotWebViewInitFailed">WebView 启动失败。请尝试重启应用。\n\n%1$s\n%2$s</string>
     <string name="MZProfilerStart">启动卡顿分析器</string>
     <string name="MZProfilerStop">停止分析器并分享报告</string>
     <string name="MZProfilerStarted">分析器正在运行。照常使用应用，然后在这里停止。</string>
     <string name="MZProfilerShareLast">分享上一次分析报告</string>
+    <string name="MZEnergyProfilerStart">启动耗电分析器</string>
+    <string name="MZEnergyProfilerStop">停止耗电分析器并分享报告</string>
+    <string name="MZEnergyProfilerStarted">耗电分析器正在运行，后台运行和重启后也会继续记录。请照常使用手机几个小时，然后在这里停止。</string>
+    <string name="MZEnergyProfilerShareCurrent">分享当前耗电报告</string>
+    <string name="MZEnergyProfilerShareLast">分享上一次耗电报告</string>
+    <string name="MZPluginToggleLogShare">分享插件开关日志</string>
     <string name="MZProfileIdDate">注册与加入日期</string>
     <string name="MZProfileAccountCreated">**%1$s** 加入 Telegram 的时间 %2$s</string>
     <string name="MZProfileJoinedChat">你于 %2$s 加入 **%1$s**</string>
@@ -48,4 +55,6 @@
     <string name="MZProfileJoinDateUnknown">无法获取加入日期</string>
     <string name="AppIconsSelect">选择</string>
     <string name="AppIconsKeep">就用这个</string>
+    <string name="EditAndForward">编辑并转发</string>
+    <string name="MZGramDesignSection">设计</string>
 </resources>

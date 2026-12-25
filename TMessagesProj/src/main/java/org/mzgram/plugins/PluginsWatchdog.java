@@ -97,16 +97,19 @@ public class PluginsWatchdog {
     private final Thread mainThread = android.os.Looper.getMainLooper().getThread();
 
     private volatile RandomAccessFile markerFile;
+    private final Object markerLock = new Object();
     private volatile String persistedMarker;
     private volatile ScheduledFuture<?> pendingMarkerClear;
     private volatile boolean dying;
+    private volatile boolean stopped;
 
     PluginsWatchdog(SharedPreferences preferences) {
         this.preferences = preferences;
     }
 
 
-    public void start() {
+    public synchronized void start() {
+        stopped = false;
         ScheduledExecutorService existing = scheduler;
         if (existing == null || existing.isShutdown()) {
             ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(1, r -> {
@@ -122,6 +125,9 @@ public class PluginsWatchdog {
     }
 
     private synchronized void ensureSweeping() {
+        if (stopped) {
+            return;
+        }
         ScheduledExecutorService active = scheduler;
         if (active != null && budgetSweep == null) {
             try {
@@ -150,7 +156,13 @@ public class PluginsWatchdog {
         executionSweep = null;
     }
 
-    public void stop() {
+    public synchronized void stop() {
+        stopped = true;
+        ScheduledFuture<?> pending = pendingMarkerClear;
+        if (pending != null) {
+            pending.cancel(false);
+        }
+        pendingMarkerClear = null;
         ScheduledFuture<?> sweep = budgetSweep;
         if (sweep != null) {
             sweep.cancel(false);
@@ -173,6 +185,7 @@ public class PluginsWatchdog {
         frozenExecutions.clear();
         executingPlugins.clear();
         clearMarkerNow();
+        closeMarkerFile();
     }
 
 
@@ -359,24 +372,46 @@ public class PluginsWatchdog {
         if (pluginId.equals(persistedMarker)) {
             return;
         }
-        try {
-            RandomAccessFile file = markerFile;
-            if (file == null) {
-                File path = markerPath();
-                if (path == null) {
-                    return;
-                }
-                file = new RandomAccessFile(path, "rw");
-                markerFile = file;
+        synchronized (markerLock) {
+            if (pluginId.equals(persistedMarker)) {
+                return;
             }
-            byte[] bytes = pluginId.getBytes(StandardCharsets.UTF_8);
-            file.seek(0);
-            file.write(bytes);
-            file.setLength(bytes.length);
-            persistedMarker = pluginId;
-        } catch (Throwable t) {
-            FileLog.e("PluginsWatchdog: cannot write crash marker", t);
-            markerFile = null;
+            try {
+                RandomAccessFile file = markerFile;
+                if (file == null) {
+                    File path = markerPath();
+                    if (path == null) {
+                        return;
+                    }
+                    file = new RandomAccessFile(path, "rw");
+                    markerFile = file;
+                }
+                byte[] bytes = pluginId.getBytes(StandardCharsets.UTF_8);
+                file.seek(0);
+                file.write(bytes);
+                file.setLength(bytes.length);
+                persistedMarker = pluginId;
+            } catch (Throwable t) {
+                FileLog.e("PluginsWatchdog: cannot write crash marker", t);
+                closeMarkerFileLocked();
+            }
+        }
+    }
+
+    private void closeMarkerFile() {
+        synchronized (markerLock) {
+            closeMarkerFileLocked();
+        }
+    }
+
+    private void closeMarkerFileLocked() {
+        RandomAccessFile file = markerFile;
+        markerFile = null;
+        if (file != null) {
+            try {
+                file.close();
+            } catch (Throwable ignored) {
+            }
         }
     }
 
@@ -385,7 +420,7 @@ public class PluginsWatchdog {
             return;
         }
         ScheduledExecutorService executor = scheduler;
-        if (executor == null) {
+        if (executor == null || stopped) {
             clearMarkerNow();
             return;
         }
@@ -408,14 +443,19 @@ public class PluginsWatchdog {
         if (persistedMarker == null || dying) {
             return;
         }
-        try {
-            RandomAccessFile file = markerFile;
-            if (file != null) {
-                file.setLength(0);
+        synchronized (markerLock) {
+            if (persistedMarker == null || dying) {
+                return;
             }
-            persistedMarker = null;
-        } catch (Throwable t) {
-            FileLog.e("PluginsWatchdog: cannot clear crash marker", t);
+            try {
+                RandomAccessFile file = markerFile;
+                if (file != null) {
+                    file.setLength(0);
+                }
+                persistedMarker = null;
+            } catch (Throwable t) {
+                FileLog.e("PluginsWatchdog: cannot clear crash marker", t);
+            }
         }
     }
 
@@ -467,7 +507,6 @@ public class PluginsWatchdog {
 
     public void handlePluginError(String pluginId, Throwable t) {
         FileLog.e("PluginsWatchdog: plugin " + pluginId + " threw", t);
-        notePluginExit(pluginId);
     }
 
     private void disablePluginPref(String pluginId) {
@@ -553,10 +592,14 @@ public class PluginsWatchdog {
         final String displayName = displayNameOf(pluginId);
         AndroidUtilities.runOnUIThread(() -> {
             try {
+                String message = LocaleController.formatString(
+                        R.string.PluginSlowingDownMessage, displayName);
+                if (PluginsController.getInstance().isDeveloperMode()) {
+                    message += "\n\n" + millisPerSecond + " ms/s";
+                }
                 new AlertDialog.Builder(activity)
                         .setTitle(LocaleController.getString(R.string.PluginSlowingDownTitle))
-                        .setMessage(LocaleController.formatString(
-                                R.string.PluginSlowingDownMessage, displayName, millisPerSecond))
+                        .setMessage(message)
                         .setPositiveButton(LocaleController.getString(R.string.PluginDisable),
                                 (dialog, which) -> PluginsController.getInstance().setPluginEnabled(pluginId, false, null))
                         .setNeutralButton(LocaleController.getString(R.string.PluginWatchdogMute),
@@ -598,9 +641,11 @@ public class PluginsWatchdog {
     private void recordUncaught(Throwable error, PluginsController controller) {
         String culprit = findPluginInTrace(error, controller.plugins.keySet());
         if (culprit != null) {
-            dying = true;
-            persistedMarker = null;
-            noteMarker(culprit);
+            synchronized (markerLock) {
+                dying = true;
+                persistedMarker = null;
+                noteMarker(culprit);
+            }
             FileLog.e("PluginsWatchdog: uncaught exception thrown through plugin " + culprit);
             return;
         }

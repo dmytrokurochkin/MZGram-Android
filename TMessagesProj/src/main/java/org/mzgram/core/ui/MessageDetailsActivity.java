@@ -13,8 +13,6 @@ import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.CountDownTimer;
-import android.text.SpannableString;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.view.Gravity;
@@ -150,6 +148,12 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
     private int exportRow;
     private int endRow;
     private int fullRichMessageRequestId;
+    private int jsonGeneration;
+    private boolean jsonLoading;
+    private String jsonText;
+    private CharSequence jsonHighlighted;
+    private boolean languageDetecting;
+    private String detectedLanguage;
 
     public MessageDetailsActivity(MessageObject messageObject, MessageObject.GroupedMessages messageGroup) {
         this.messageObject = messageObject;
@@ -159,7 +163,7 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
         } else if (messageObject.messageOwner.peer_id != null && messageObject.messageOwner.peer_id.chat_id != 0) {
             fromChat = getMessagesController().getChat(messageObject.messageOwner.peer_id.chat_id);
         }
-        if (messageObject.messageOwner.from_id.user_id != 0) {
+        if (messageObject.messageOwner.from_id != null && messageObject.messageOwner.from_id.user_id != 0) {
             fromUser = getMessagesController().getUser(messageObject.messageOwner.from_id.user_id);
         }
         var media = MessageObject.getMedia(messageObject.messageOwner);
@@ -263,7 +267,8 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
                 float extractorFrameRate = frameRate;
                 frameRate = 0;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    try (MediaMetadataRetriever retriever = new MediaMetadataRetriever()) {
+                    MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+                    try {
                         retriever.setDataSource(filePath);
                         String frameCountStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT);
                         String durationStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
@@ -275,6 +280,11 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
                             }
                         }
                     } catch (Exception ignored) {
+                    } finally {
+                        try {
+                            retriever.release();
+                        } catch (Throwable ignore) {
+                        }
                     }
                 }
                 if (frameRate == 0) {
@@ -287,7 +297,8 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
             extractor.release();
         }
         if (bitRate == 0 || audioBitRate == 0 || sampleRate == 0) {
-            try (MediaMetadataRetriever retriever = new MediaMetadataRetriever()) {
+            MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+            try {
                 retriever.setDataSource(filePath);
                 if (bitRate == 0 || audioBitRate == 0) {
                     String bitrateStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_BITRATE);
@@ -328,10 +339,16 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
                 }
             } catch (Exception e) {
                 FileLog.e(e);
+            } finally {
+                try {
+                    retriever.release();
+                } catch (Throwable ignore) {
+                }
             }
         }
         if (bitRate == 0 || (audioBitRate == 0 && sampleRate > 0)) {
-            try (MediaMetadataRetriever r = new MediaMetadataRetriever()) {
+            MediaMetadataRetriever r = new MediaMetadataRetriever();
+            try {
                 r.setDataSource(filePath);
                 String durationStr = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
                 String hasVideo = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO);
@@ -359,6 +376,11 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
                     }
                 }
             } catch (Exception ignored) {
+            } finally {
+                try {
+                    r.release();
+                } catch (Throwable ignore) {
+                }
             }
         }
     }
@@ -551,6 +573,10 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
         richMessageRow = TextUtils.isEmpty(richMessageText) ? -1 : rowCount++;
         emptyRow = rowCount++;
         jsonTextRow = rowCount++;
+        jsonGeneration++;
+        jsonLoading = false;
+        jsonText = null;
+        jsonHighlighted = null;
         exportRow = rowCount++;
         endRow = rowCount++;
         if (listAdapter != null) {
@@ -617,6 +643,64 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
             fullRichMessageRequestId = 0;
         }
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.emojiLoaded);
+    }
+
+    private void loadJson() {
+        if (jsonLoading || fragmentDestroyed) {
+            return;
+        }
+        jsonLoading = true;
+        final int generation = jsonGeneration;
+        final TLRPC.Message message = messageObject.messageOwner;
+        Utilities.searchQueue.postRunnable(() -> {
+            String json;
+            try {
+                json = toPrettyJson(message);
+            } catch (Exception e) {
+                FileLog.e(e);
+                json = e.toString();
+            }
+            final String result = json;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (fragmentDestroyed || isFinishing() || generation != jsonGeneration) {
+                    return;
+                }
+                jsonText = result;
+                notifyRowChanged(jsonTextRow);
+                CodeHighlighting.highlightEditable(result, "json", highlighted -> {
+                    if (fragmentDestroyed || isFinishing() || generation != jsonGeneration || TextUtils.isEmpty(highlighted)) {
+                        return;
+                    }
+                    jsonHighlighted = highlighted;
+                    notifyRowChanged(jsonTextRow);
+                });
+            });
+        });
+    }
+
+    private void detectLanguage() {
+        if (languageDetecting || fragmentDestroyed) {
+            return;
+        }
+        languageDetecting = true;
+        LanguageDetector.detectLanguage(String.valueOf(MessageHelper.getMessagePlainText(messageObject, messageGroup)),
+                lang -> AndroidUtilities.runOnUIThread(() -> onLanguageDetected(lang)),
+                e -> AndroidUtilities.runOnUIThread(() -> onLanguageDetected(TranslateController.UNKNOWN_LANGUAGE))
+        );
+    }
+
+    private void onLanguageDetected(String language) {
+        if (fragmentDestroyed || isFinishing()) {
+            return;
+        }
+        detectedLanguage = language != null ? language : TranslateController.UNKNOWN_LANGUAGE;
+        notifyRowChanged(languageRow);
+    }
+
+    private void notifyRowChanged(int row) {
+        if (listAdapter != null && row >= 0 && row < rowCount) {
+            listAdapter.notifyItemChanged(row);
+        }
     }
 
     private static String toPrettyJson(Object object) {
@@ -687,8 +771,9 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
             StringBuilder builder = new StringBuilder();
             TL_iv.RichMessage richMessage = messageObject.messageOwner.rich_message;
             if (richMessage != null) {
-                for (int i = 0; i < richMessage.blocks.size(); i++) {
-                    appendRichMessageBlockText(richMessage.blocks.get(i), builder);
+                ArrayList<TL_iv.PageBlock> blocks = TL_iv.pageBlockGroup.unwrap(richMessage.blocks);
+                for (int i = 0; i < blocks.size(); i++) {
+                    appendRichMessageBlockText(blocks.get(i), builder);
                 }
             }
             if (builder.length() > 0) {
@@ -699,8 +784,9 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
         StringBuilder builder = new StringBuilder();
         TL_iv.RichMessage richMessage = messageObject.messageOwner.rich_message;
         if (richMessage != null) {
-            for (int i = 0; i < richMessage.blocks.size(); i++) {
-                appendRichMessageBlockText(richMessage.blocks.get(i), builder);
+            ArrayList<TL_iv.PageBlock> blocks = TL_iv.pageBlockGroup.unwrap(richMessage.blocks);
+            for (int i = 0; i < blocks.size(); i++) {
+                appendRichMessageBlockText(blocks.get(i), builder);
             }
         }
         return builder.toString();
@@ -1179,16 +1265,20 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
                         } else {
                             if (messageObject.messageOwner.fwd_from.from_id.channel_id != 0) {
                                 TLRPC.Chat chat = getMessagesController().getChat(messageObject.messageOwner.fwd_from.from_id.channel_id);
-                                builder.append(chat.title);
-                                builder.append("\n");
-                                if (!TextUtils.isEmpty(chat.username)) {
-                                    builder.append("@");
-                                    builder.append(chat.username);
+                                if (chat != null) {
+                                    builder.append(chat.title);
                                     builder.append("\n");
+                                    if (!TextUtils.isEmpty(chat.username)) {
+                                        builder.append("@");
+                                        builder.append(chat.username);
+                                        builder.append("\n");
+                                    }
+                                    builder.append(chat.id);
+                                } else {
+                                    builder.append(messageObject.messageOwner.fwd_from.from_id.channel_id);
                                 }
-                                builder.append(chat.id);
                             } else if (messageObject.messageOwner.fwd_from.from_id.user_id != 0) {
-                                TLRPC.User user = getMessagesController().getUser(messageObject.messageOwner.fwd_from.from_id.channel_id);
+                                TLRPC.User user = getMessagesController().getUser(messageObject.messageOwner.fwd_from.from_id.user_id);
                                 if (user != null) {
                                     builder.append(ContactsController.formatName(user.first_name, user.last_name));
                                     builder.append("\n");
@@ -1267,36 +1357,24 @@ public class MessageDetailsActivity extends BaseFragment implements Notification
                         String originalLanguage = messageObject.messageOwner.originalLanguage;
                         if (originalLanguage != null) {
                             textCell.setTextAndValue("Language", originalLanguage, divider);
+                        } else if (detectedLanguage != null) {
+                            textCell.setTextAndValue("Language", detectedLanguage, divider);
                         } else {
-                            LanguageDetector.detectLanguage(String.valueOf(MessageHelper.getMessagePlainText(messageObject, messageGroup)),
-                                    lang -> textCell.setTextAndValue("Language", lang, divider),
-                                    e -> textCell.setTextAndValue("Language", TranslateController.UNKNOWN_LANGUAGE, divider)
-                            );
+                            textCell.setTextAndValue("Language", getString(R.string.Loading), divider);
+                            detectLanguage();
                         }
                     } else if (position == buttonsRow) {
                         textCell.setTextAndValue("Buttons", gson.toJson(messageObject.messageOwner.reply_markup), divider);
                     } else if (position == richMessageRow) {
                         textCell.setTextAndValue("Rich Message", richMessageText, divider);
                     } else if (position == jsonTextRow) {
-                        try {
-                            String jsonString = toPrettyJson(messageObject.messageOwner);
-                            final SpannableString[] sb = new SpannableString[1];
-                            new CountDownTimer(300, 100) {
-                                @Override
-                                public void onTick(long millisUntilFinished) {
-                                    sb[0] = CodeHighlighting.getHighlighted(jsonString, "json");
-                                }
-
-                                @Override
-                                public void onFinish() {
-                                    if (!TextUtils.isEmpty(sb[0])) {
-                                        textCell.setTextAndValue("JSON", sb[0], divider);
-                                    }
-                                }
-                            }.start();
-                        } catch (Exception e) {
-                            FileLog.e(e);
-                            textCell.setTextAndValue("JSON", e.toString(), divider);
+                        if (jsonHighlighted != null) {
+                            textCell.setTextAndValue("JSON", jsonHighlighted, divider);
+                        } else if (jsonText != null) {
+                            textCell.setTextAndValue("JSON", jsonText, divider);
+                        } else {
+                            textCell.setTextAndValue("JSON", getString(R.string.Loading), divider);
+                            loadJson();
                         }
                     }
                     break;

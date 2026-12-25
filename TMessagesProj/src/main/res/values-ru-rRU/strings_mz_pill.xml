@@ -1,30 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="PillStackTitle">Pill Stack</string>
+    <string name="PillStackTitle">Плашки</string>
     <string name="PillStackPillsSettingsInfo">Выберите, что показывать в строке поиска. Нажмите на пункт, чтобы показать или скрыть его; удерживайте и перетаскивайте, чтобы изменить порядок.</string>
     <string name="PillStackActivePills">Показываются</string>
     <string name="PillStackHiddenPills">Скрытые</string>
+    <string name="MZPillStackTitle">Плашки</string>
     <string name="PillStackInfiniteScrolling">Бесконечная прокрутка</string>
     <string name="PillStackListEmpty">Пусто</string>
-    <string name="PillStackReset">Сбросить настройки</string>
+    <string name="PillStackReset">Сбросить по умолчанию</string>
     <string name="PillStackResetDone">Вид строки поиска сброшен</string>
+    <string name="PillStackResetConfirm">Сбросить набор и порядок плашек по умолчанию?</string>
 
     <string name="PillStackWeather">Погода</string>
     <string name="PillStackWeatherCurrentLocation">Текущее местоположение</string>
-    <string name="PillStackWeatherLocationNotSet">Не выбрана</string>
+    <string name="PillStackWeatherLocationNotSet">Не выбрано</string>
 
-    <string name="PillStackCache">Кэш</string>
     <string name="PillStackProxy">Прокси</string>
     <string name="PillStackProxyPing">%1$d мс</string>
 
     <string name="PillStackRam">ОЗУ</string>
-    <string name="PillStackCpu">Процессор</string>
     <string name="PillStackNetSpeed">Скорость сети</string>
     <string name="PillStackDcPing">Пинг DC</string>
     <string name="PillStackDcPingValue">%1$d мс</string>
     <string name="PillStackGold">Золото</string>
 
-    <string name="CryptoPillTargetCurrency">Целевая валюта</string>
     <string name="CryptoCurrencyAuto">Авто</string>
     <string name="CryptoCurrencyAed">Дирхам ОАЭ</string>
     <string name="CryptoCurrencyByn">Белорусский рубль</string>
@@ -40,7 +39,7 @@
     <string name="CryptoCurrencyTry">Турецкая лира</string>
     <string name="CryptoCurrencyUah">Украинская гривна</string>
     <string name="CryptoCurrencyUsd">Доллар США</string>
-    <string name="PillStackWeatherLocationHeader">Местоположение для погоды</string>
+    <string name="PillStackWeatherLocationHeader">Геопозиция</string>
     <string name="PillStackWeatherSelectLocation">Выбрать на карте</string>
     <string name="PillStackWeatherSettingsInfo">Строка поиска показывает погоду в этом месте. Она обновляется не чаще раза в 15 минут.</string>
     <string name="PillStackWeatherPermissionGrant">Разрешить доступ к геопозиции</string>

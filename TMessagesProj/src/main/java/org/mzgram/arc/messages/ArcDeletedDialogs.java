@@ -14,10 +14,10 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserConfig;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.mzgram.ext.ExtConfig;
@@ -52,7 +52,7 @@ public final class ArcDeletedDialogs {
         final TLRPC.Dialog dialog = MessagesController.getInstance(account).dialogs_dict.get(dialogId);
         final int folderId = dialog != null ? dialog.folder_id : 0;
         final long userId = UserConfig.getInstance(account).getClientUserId();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             final TLRPC.Message message = loadLastMessage(account, userId, dialogId);
             final DeletedDialogDao dao = ArcData.getDeletedDialogDao();
             if (message == null || dao == null) {
@@ -85,7 +85,7 @@ public final class ArcDeletedDialogs {
             return;
         }
         final long userId = UserConfig.getInstance(account).getClientUserId();
-        Utilities.globalQueue.postRunnable(() -> {
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             final DeletedDialogDao dao = ArcData.getDeletedDialogDao();
             if (dao == null) {
                 return;
@@ -98,11 +98,16 @@ public final class ArcDeletedDialogs {
         });
     }
 
+    public static void resetRestored() {
+        synchronized (restored) {
+            Arrays.fill(restored, false);
+        }
+    }
+
     public static void restore(int account) {
-        if (account < 0 || account >= restored.length || restored[account]) {
+        if (account < 0 || account >= restored.length) {
             return;
         }
-        restored[account] = true;
         if (!ExtConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()
                 || !ExtConfig.INSTANCE.getSaveDeletedInPrivateChats().Bool() && !ExtConfig.INSTANCE.getSaveDeletedInBots().Bool()) {
             return;
@@ -111,7 +116,13 @@ public final class ArcDeletedDialogs {
         if (userId == 0) {
             return;
         }
-        Utilities.globalQueue.postRunnable(() -> {
+        synchronized (restored) {
+            if (restored[account]) {
+                return;
+            }
+            restored[account] = true;
+        }
+        ArcMessagesController.getIoQueue().postRunnable(() -> {
             final DeletedDialogDao dao = ArcData.getDeletedDialogDao();
             if (dao == null) {
                 return;

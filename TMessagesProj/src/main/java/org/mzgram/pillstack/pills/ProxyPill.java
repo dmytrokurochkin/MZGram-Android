@@ -133,7 +133,7 @@ public class ProxyPill extends BasePill implements NotificationCenter.Notificati
             startLoading();
         }
 
-        if (animated || !TextUtils.equals(previous, text)) {
+        if (!TextUtils.equals(previous, text)) {
             if (animated) {
                 animateSizeChange();
             }

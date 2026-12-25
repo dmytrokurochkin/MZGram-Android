@@ -105,6 +105,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
         viewportFullyVisible = !hasMainTabs;
         NotificationCenter.getInstance(currentAccount).addObserver(this, NotificationCenter.didReceiveNewMessages);
         NotificationCenter.getInstance(currentAccount).addObserver(this, NotificationCenter.feedNeedReload);
+        NotificationCenter.getInstance(currentAccount).addObserver(this, NotificationCenter.messagesDidLoad);
         lastConfigGeneration = FeedConfig.getInstance(currentAccount).getGeneration();
         lastSelectedCategoryId = FeedConfig.getInstance(currentAccount).getSelectedCategoryId();
         return super.onFragmentCreate();
@@ -125,6 +126,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
         Bulletin.removeDelegate(this);
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.didReceiveNewMessages);
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.feedNeedReload);
+        NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagesDidLoad);
         super.onFragmentDestroy();
     }
 
@@ -549,6 +551,12 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
                 chatContainer.chatActivity.onFeedChannelsChanged(truncated);
             }
             updateFeedSubtitle();
+        } else if (id == NotificationCenter.messagesDidLoad) {
+            if (args.length > 15 && Boolean.TRUE.equals(args[15]) && chatContainer != null && chatContainer.chatActivity != null
+                    && (Integer) args[10] == chatContainer.chatActivity.getClassGuid()) {
+                AndroidUtilities.cancelRunOnUIThread(loadNewPosts);
+                AndroidUtilities.runOnUIThread(loadNewPosts);
+            }
         }
     }
 
@@ -563,6 +571,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
             uiResumedHeld = true;
             FeedController.getInstance(currentAccount).setUiResumed(true);
         }
+        reconcileAfterHiddenTrim();
         if (fragmentView != null) {
             if (lastWindowInsets != null) {
                 ViewCompat.dispatchApplyWindowInsets(fragmentView, lastWindowInsets);
@@ -613,6 +622,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
     public void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
         viewportFullyVisible = true;
+        reconcileAfterHiddenTrim();
         updateFeedViewportActive(true);
         reattachCurrentFeedVideoTexture();
         invalidateEmbeddedActionBar();
@@ -622,7 +632,17 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
     public void onBecomeFullyHidden() {
         viewportFullyVisible = false;
         updateFeedViewportActive(false);
+        FeedController.getInstance(currentAccount).trimForHiddenUi();
         super.onBecomeFullyHidden();
+    }
+
+    private void reconcileAfterHiddenTrim() {
+        if (!FeedController.getInstance(currentAccount).consumeHiddenTrim()) {
+            return;
+        }
+        if (chatContainer != null && chatContainer.chatActivity != null) {
+            chatContainer.chatActivity.reconcileFeedList();
+        }
     }
 
     @Override
@@ -633,12 +653,6 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
             updateFeedViewportActive(false);
         }
         super.onTransitionAnimationStart(isOpen, backward);
-    }
-
-    @Override
-    public void onTransitionAnimationProgress(boolean isOpen, float progress) {
-        super.onTransitionAnimationProgress(isOpen, progress);
-        invalidateEmbeddedActionBar();
     }
 
     @Override

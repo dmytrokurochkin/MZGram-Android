@@ -137,7 +137,6 @@
     <string name="MZLiteFollowSystemSaver">Zgodnie z systemowym oszczędzaniem baterii</string>
     <string name="MZLiteFollowSystemSaverInfo">Oszczędzanie energii włącza się razem z systemowym trybem oszczędzania baterii.</string>
     <string name="MZUnknownSettingsOption">W ustawieniach MZGram nie ma takiej opcji.</string>
-    <string name="MZGeneralMZGramSettings">Ustawienia zaawansowane</string>
     <string name="AskBeforeOpeningStory">Pytaj przed otwarciem relacji</string>
     <string name="AskBeforeOpeningStoryInfo">Proponuje obejrzenie w trybie ducha, normalnie albo wcale.</string>
     <string name="AskBeforeOpeningStoryTitle">Otworzyć relację?</string>

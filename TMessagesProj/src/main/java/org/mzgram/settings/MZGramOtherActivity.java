@@ -64,7 +64,6 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
     private int contentCaptureRow;
     private int googleDividerRow;
     private int mzgramHeaderRow;
-    private int mzgramSettingsRow;
     private int arcMomentsRow;
     private int mzgramDividerRow;
 
@@ -123,7 +122,6 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
 
         // MZGram: the message archive moved to its own category on the MZGram root screen
         mzgramHeaderRow = -1;
-        mzgramSettingsRow = -1;
         arcMomentsRow = -1;
         mzgramDividerRow = -1;
 
@@ -189,14 +187,6 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
         } else if (position == contentCaptureRow) {
             toggleCheck(view, GeneralConfig.contentCapture);
             GeneralHelper.applyContentCapture(getParentActivity());
-        } else if (position == mzgramSettingsRow) {
-            boolean enabled = GeneralConfig.showMZGramSettings.toggleConfigBool();
-            if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(enabled);
-            }
-            if (getParentLayout() != null) {
-                getParentLayout().rebuildAllFragmentViews(false, false);
-            }
         } else if (position == arcMomentsRow) {
             presentFragment(new MZGramArcMomentsActivity());
         } else if (position == unlimitedPinnedDialogsRow) {
@@ -473,10 +463,6 @@ public class MZGramOtherActivity extends BaseCoreSettingsActivity {
                         cell.setTextAndValueAndCheck(getString(R.string.MZGeneralContentCapture),
                                 getString(R.string.MZGeneralContentCaptureInfo), GeneralConfig.contentCapture(), true, false);
                         cell.setIcon(R.drawable.msg_photo_text_framed3);
-                    } else if (position == mzgramSettingsRow) {
-                        cell.setTextAndCheck(getString(R.string.MZGeneralMZGramSettings),
-                                GeneralConfig.showMZGramSettings(), true);
-                        cell.setIcon(R.drawable.msg_settings);
                     } else {
                         cell.setIcon(0);
                         if (position == unlimitedPinnedDialogsRow) {

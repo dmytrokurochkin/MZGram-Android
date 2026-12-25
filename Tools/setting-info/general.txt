@@ -489,6 +489,21 @@ be: Адрас шлюза UnifiedPush, які перадае апавяшчэн�
 kk: Хабарландыруларды тарататын қолданбаңызға жеткізетін UnifiedPush шлюзінің мекенжайы. Ол арқылы қанша хабарландыру келгенін көру үшін осы жолды басып тұрыңыз.
 ar: عنوان بوابة UnifiedPush التي تمرر الإشعارات إلى تطبيق التوزيع لديك. اضغط مطولًا على هذا الصف لترى كم إشعارًا وصل عبرها.
 
+## reliableDelivery ReliableDelivery
+scene: notif|ntf|+ntf(n=1)|ntf
+en: A permanent notification keeps the connection, so that messages and calls come on time. For phones where messages come late. Uses more battery.
+uk: Постійне сповіщення тримає з'єднання, щоб повідомлення й дзвінки приходили вчасно. Для телефонів, де повідомлення запізнюються. Більше витрачає батарею.
+es: Una notificación permanente mantiene la conexión para que los mensajes y las llamadas lleguen a tiempo. Para teléfonos donde los mensajes llegan tarde. Gasta más batería.
+de: Eine dauerhafte Benachrichtigung hält die Verbindung, damit Nachrichten und Anrufe rechtzeitig ankommen. Für Telefone, auf denen Nachrichten zu spät kommen. Braucht mehr Akku.
+fr: Une notification permanente garde la connexion pour que les messages et les appels arrivent à temps. Pour les téléphones où les messages arrivent en retard. Consomme plus de batterie.
+pt: Uma notificação permanente mantém a conexão para que mensagens e chamadas cheguem na hora. Para celulares em que as mensagens chegam atrasadas. Gasta mais bateria.
+pl: Stałe powiadomienie utrzymuje połączenie, aby wiadomości i połączenia przychodziły na czas. Dla telefonów, na których wiadomości się spóźniają. Zużywa więcej baterii.
+tr: Kalıcı bir bildirim bağlantıyı açık tutar, böylece mesajlar ve aramalar zamanında gelir. Mesajların geç geldiği telefonlar için. Daha fazla pil kullanır.
+ru: Постоянное уведомление держит соединение, чтобы сообщения и звонки приходили вовремя. Для телефонов, где сообщения опаздывают. Больше расходует батарею.
+be: Сталае апавяшчэнне трымае злучэнне, каб паведамленні і званкі прыходзілі своечасова. Для тэлефонаў, дзе паведамленні спазняюцца. Больш расходуе батарэю.
+kk: Тұрақты хабарландыру байланысты ұстап тұрады, сонда хабарлар мен қоңыраулар уақытында келеді. Хабарлар кешігетін телефондар үшін. Батареяны көбірек жұмсайды.
+ar: يُبقي إشعار دائم الاتصال قائمًا كي تصل الرسائل والمكالمات في وقتها. للهواتف التي تتأخر فيها الرسائل. يستهلك بطارية أكثر.
+
 ## pushServiceTypeInAppDialog PushServiceTypeInAppDialog
 scene: notif|+ntf(n=1)|ntf
 en: When notifications come In-App, the app keeps a permanent “Push Service” notification. With this on, it is shown like a usual notification; when off, it is made as quiet and small as Android allows. The app restarts to apply it.

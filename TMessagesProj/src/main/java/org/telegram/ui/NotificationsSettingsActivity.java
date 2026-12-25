@@ -767,12 +767,9 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
                     }
                 }
             } else if (position == notificationsServiceRow) {
-                SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
-                enabled = preferences.getBoolean("pushService", getMessagesController().config.keepAliveService.get());
-                SharedPreferences.Editor editor = preferences.edit();
-                editor.putBoolean("pushService", !enabled);
-                editor.commit();
-                ApplicationLoader.startPushService();
+                // MZGram: Reliable Delivery in place of Keep-Alive Service, which did nothing next to a remote push
+                enabled = org.mzgram.notifications.ReliableDelivery.isOn();
+                org.mzgram.notifications.ReliableDelivery.set(!enabled);
             } else if (position == callsVibrateRow) {
                 if (getParentActivity() == null) {
                     return;
@@ -1035,7 +1032,7 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
                     } else if (position == androidAutoAlertRow) {
                         checkCell.setTextAndCheck("Android Auto", preferences.getBoolean("EnableAutoNotifications", false), true);
                     } else if (position == notificationsServiceRow) {
-                        checkCell.setTextAndValueAndCheck(getString("NotificationsService", R.string.NotificationsService), getString("NotificationsServiceInfo", R.string.NotificationsServiceInfo), preferences.getBoolean("pushService", getMessagesController().config.keepAliveService.get()), true, true);
+                        checkCell.setTextAndValueAndCheck(getString(R.string.MZReliable), getString(R.string.MZReliableInfo), org.mzgram.notifications.ReliableDelivery.isOn(), true, true);
                     } else if (position == notificationsServiceConnectionRow) {
                         checkCell.setTextAndValueAndCheck(getString("NotificationsServiceConnection", R.string.NotificationsServiceConnection), getString("NotificationsServiceConnectionInfo", R.string.NotificationsServiceConnectionInfo), preferences.getBoolean("pushConnection", getMessagesController().config.backgroundConnection.get()), true, true);
                     } else if (position == badgeNumberShowRow) {

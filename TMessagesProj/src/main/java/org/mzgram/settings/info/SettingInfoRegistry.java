@@ -326,6 +326,7 @@ final class SettingInfoRegistry {
         put(m, new SettingInfo(R.string.MZInfo_mapPreview, "chat|hdr|in(l=1,t)|out(-img,t,k)", R.string.MZInfo_mapPreview_off, R.string.MZInfo_mapPreview_on), "mapPreview", "MapPreviewProvider");
         put(m, new SettingInfo(R.string.MZInfo_pushServiceType, "notif|ntf|ntf"), "pushServiceType", "PushServiceType");
         put(m, new SettingInfo(R.string.MZInfo_pushServiceTypeUnifiedGateway, "cap|cap(i=link)"), "pushServiceTypeUnifiedGateway", "PushServiceTypeUnifiedGateway");
+        put(m, new SettingInfo(R.string.MZInfo_reliableDelivery, "notif|ntf|+ntf(n=1)|ntf"), "reliableDelivery", "ReliableDelivery");
         put(m, new SettingInfo(R.string.MZInfo_pushServiceTypeInAppDialog, "notif|+ntf(n=1)|ntf"), "pushServiceTypeInAppDialog", "PushServiceTypeInAppDialog");
         m.put("disableNotificationBubbles", new SettingInfo(R.string.MZInfo_disableNotificationBubbles, "cap|cap(i=bubble,+x)"));
         m.put("pushStatus", new SettingInfo(R.string.MZInfo_pushStatus, "cap|cap(i=bell)"));

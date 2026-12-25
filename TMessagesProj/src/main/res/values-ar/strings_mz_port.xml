@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">إظهار «اسأل الذكاء الاصطناعي» في قائمة الرسالة</string>
     <string name="MZAiAskSite">اسأل الذكاء الاصطناعي على موقعه</string>
     <string name="MZAiSitesHeader">مواقع الذكاء الاصطناعي</string>
+    <string name="MZReliable">التسليم الموثوق</string>
+    <string name="MZReliableInfo">يُبقي إشعار دائم الاتصال قائمًا كي تصل الرسائل والمكالمات في وقتها. للهواتف التي تتأخر فيها الرسائل. يستهلك بطارية أكثر.</string>
+    <string name="MZReliableNotification">MZGram متصل</string>
+    <string name="MZReliableSuggest">يقيّد هذا الهاتف MZGram في الخلفية، لذا قد تتأخر الرسائل. يُبقي التسليم الموثوق الاتصال قائمًا.</string>
 </resources>

@@ -347,6 +347,7 @@
     <string name="MZInfo_mapPreview_on">Bez podglądu</string>
     <string name="MZInfo_pushServiceType">Jak powiadomienia o nowych wiadomościach docierają do telefonu: przez Usługi Google Play (zwykły sposób), przez UnifiedPush lub microG, albo aplikacja trzyma własne połączenie w tle (W aplikacji), co zużywa więcej baterii.</string>
     <string name="MZInfo_pushServiceTypeUnifiedGateway">Adres bramy UnifiedPush, która przekazuje powiadomienia do twojej aplikacji dystrybutora. Przytrzymaj ten wiersz, by zobaczyć, ile powiadomień przez nią przyszło.</string>
+    <string name="MZInfo_reliableDelivery">Stałe powiadomienie utrzymuje połączenie, aby wiadomości i połączenia przychodziły na czas. Dla telefonów, na których wiadomości się spóźniają. Zużywa więcej baterii.</string>
     <string name="MZInfo_pushServiceTypeInAppDialog">Gdy powiadomienia przychodzą W aplikacji, aplikacja trzyma stałe powiadomienie „Usługa powiadomień push”. Gdy to włączone, jest pokazywane jak zwykłe powiadomienie; gdy wyłączone, staje się tak ciche i małe, jak pozwala Android. Aplikacja uruchamia się ponownie, by to zastosować.</string>
     <string name="MZInfo_disableNotificationBubbles">Czatów nie da się otwierać z powiadomień jako pływających dymków nad innymi aplikacjami.</string>
     <string name="MZInfo_pushStatus">Pokazuje, czy powiadomienia działają i co przyszło ostatnio. Skopiuj raport i dołącz go, gdy zgłaszasz nam problem z powiadomieniami.</string>

@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Show \"Ask AI\" in the message menu</string>
     <string name="MZAiAskSite">Ask AI on a site</string>
     <string name="MZAiSitesHeader">AI sites</string>
+    <string name="MZReliable">Reliable Delivery</string>
+    <string name="MZReliableInfo">A permanent notification keeps the connection, so that messages and calls come on time. For phones where messages come late. Uses more battery.</string>
+    <string name="MZReliableNotification">MZGram is connected</string>
+    <string name="MZReliableSuggest">This phone limits MZGram in the background, so messages can come late. Reliable delivery keeps the connection.</string>
 </resources>

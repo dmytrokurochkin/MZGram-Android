@@ -313,6 +313,10 @@ public class ConnectionsManager extends BaseController {
     }
 
     public boolean isPushConnectionEnabled() {
+        // MZGram: Reliable Delivery keeps every account's connection
+        if (org.mzgram.ext.ExtConfig.INSTANCE.getReliableDelivery().Bool()) {
+            return true;
+        }
         SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
         if (preferences.contains("pushConnection")) {
             return preferences.getBoolean("pushConnection", true);

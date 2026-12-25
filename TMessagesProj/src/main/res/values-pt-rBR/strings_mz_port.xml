@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Mostrar “Perguntar à IA” no menu da mensagem</string>
     <string name="MZAiAskSite">Perguntar à IA no site</string>
     <string name="MZAiSitesHeader">Sites de IA</string>
+    <string name="MZReliable">Entrega confiável</string>
+    <string name="MZReliableInfo">Uma notificação permanente mantém a conexão para que mensagens e chamadas cheguem na hora. Para celulares em que as mensagens chegam atrasadas. Gasta mais bateria.</string>
+    <string name="MZReliableNotification">MZGram está conectado</string>
+    <string name="MZReliableSuggest">Este celular limita o MZGram em segundo plano, então as mensagens podem chegar atrasadas. A entrega confiável mantém a conexão.</string>
 </resources>

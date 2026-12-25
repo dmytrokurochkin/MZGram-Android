@@ -60,6 +60,7 @@ import org.mzgram.core.ui.cells.HeaderCell;
 import org.mzgram.core.utils.AndroidUtil;
 import org.mzgram.ext.ExtConfig;
 import org.mzgram.notifications.DeviceCheckActivity;
+import org.mzgram.notifications.ReliableDelivery;
 import org.mzgram.notifications.PushDiagnostics;
 import org.mzgram.notifications.PushTest;
 
@@ -138,6 +139,7 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
     private int pushServiceTypeRow;
     private int pushGatewayRow;
     private int residentNotificationRow;
+    private int reliableDeliveryRow;
     private int notificationBubblesRow;
     private int pushStatusRow;
     private int batteryOptimizationRow;
@@ -227,6 +229,7 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
         mapsDividerRow = addRow();
 
         notificationsHeaderRow = addRow("notificationsHeader");
+        reliableDeliveryRow = addRow("reliableDelivery", "ReliableDelivery");
         pushServiceTypeRow = addRow("pushServiceType", "PushServiceType");
         int pushServiceType = ExtConfig.INSTANCE.getPushServiceType().Int();
         pushGatewayRow = pushServiceType == PUSH_SERVICE_UNIFIED
@@ -492,6 +495,15 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
 
         if (position == customDoHRow) {
             showCustomDoHDialog();
+            return;
+        }
+
+        if (position == reliableDeliveryRow) {
+            final boolean on = !ReliableDelivery.isOn();
+            ReliableDelivery.set(on);
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(on);
+            }
             return;
         }
 
@@ -1116,6 +1128,8 @@ public class MZGramGeneralActivity extends BaseCoreSettingsActivity {
                     } else if (position == mediaPreviewRow) {
                         cell.setTextAndValueAndCheck(getString(R.string.MediaPreview),
                                 getString(R.string.MZGeneralMediaPreviewInfo), CoreConfig.mediaPreview.Bool(), true, true);
+                    } else if (position == reliableDeliveryRow) {
+                        cell.setTextAndCheck(getString(R.string.MZReliable), ReliableDelivery.isOn(), true);
                     } else if (position == residentNotificationRow) {
                         cell.setTextAndCheck(getString(R.string.PushServiceTypeInAppDialog),
                                 ExtConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(), true);

@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Pokazuj „Zapytaj AI” w menu wiadomości</string>
     <string name="MZAiAskSite">Zapytaj AI na stronie</string>
     <string name="MZAiSitesHeader">Strony AI</string>
+    <string name="MZReliable">Niezawodne dostarczanie</string>
+    <string name="MZReliableInfo">Stałe powiadomienie utrzymuje połączenie, aby wiadomości i połączenia przychodziły na czas. Dla telefonów, na których wiadomości się spóźniają. Zużywa więcej baterii.</string>
+    <string name="MZReliableNotification">MZGram jest połączony</string>
+    <string name="MZReliableSuggest">Ten telefon ogranicza MZGram w tle, więc wiadomości mogą się spóźniać. Niezawodne dostarczanie utrzymuje połączenie.</string>
 </resources>

@@ -175,12 +175,7 @@ public class AndroidUtil {
 
     public static void clearInAppPush() {
         MessagesController.getGlobalNotificationsSettings().edit().remove("pushService").remove("pushConnection").apply();
-        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            if (UserConfig.getInstance(a).isClientActivated()) {
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(a);
-                connectionsManager.setPushConnectionEnabled(connectionsManager.isPushConnectionEnabled());
-            }
-        }
+        org.mzgram.notifications.ReliableDelivery.updateConnections();
         ApplicationLoader.startPushService();
     }
 

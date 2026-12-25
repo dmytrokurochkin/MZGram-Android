@@ -105,6 +105,7 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs artifact/MZGram.apk
           BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging artifact/MZGram.apk | head -1)
           echo "$BADGING"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump resources artifact/MZGram.apk | python3 .github/scripts/check_apk_languages.py
           grep -q "name='org.mzgram.messenger'" <<<"$BADGING" || { echo "::error::package name is not org.mzgram.messenger"; exit 1; }
           # MZGram is for arm64 phones only
           ABIS=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging artifact/MZGram.apk | sed -n 's/^native-code: //p')

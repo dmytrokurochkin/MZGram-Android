@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">Ta kategoria została zmieniona. Zapisać zmiany?</string>
     <string name="FeedHiddenFromAll">Ukryte we Wszystkich</string>
     <string name="FeedAllChannelsExcludedInfo">Ukryte kanały nadal są widoczne w swoich kategoriach.</string>
-    <string name="FeedSource">Źródło strumienia</string>
+    <string name="FeedSource">Który strumień</string>
     <string name="FeedSourceAuto">Automatycznie</string>
-    <string name="FeedSourceLocal">Moje kanały</string>
+    <string name="FeedSourceLocal">Strumień MZGram</string>
     <string name="FeedSourceTelegram">Wiadomości Telegrama</string>
     <string name="FeedSwitchToTelegramNews">Przełącz na wiadomości Telegrama</string>
-    <string name="FeedSwitchToLocal">Przełącz na moje kanały</string>
+    <string name="FeedSwitchToLocal">Przełącz na strumień MZGram</string>
     <string name="FeedNewsSettings">Ustawienia wiadomości Telegrama</string>
+    <string name="FeedAndNews">Strumień</string>
+    <string name="FeedTabShow">Pokaż zakładkę strumienia</string>
+    <string name="NewsHideAds">Ukryj reklamy w wiadomościach</string>
+    <string name="FeedSourceInfo">Opcja automatyczna otwiera Wiadomości Telegrama tam, gdzie Telegram je oferuje, a w pozostałych przypadkach strumień MZGram. Zakładka zastępuje Kontakty.</string>
 </resources>

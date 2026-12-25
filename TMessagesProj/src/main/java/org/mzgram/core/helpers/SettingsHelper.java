@@ -182,6 +182,9 @@ public class SettingsHelper {
         MZGRAM_ROWS.put("MainTabsHideProfile", "navigation");
         MZGRAM_ROWS.put("AlwaysShowDownloadIcon", "navigation");
         MZGRAM_ROWS.put("AccountsInMenu", "navigation");
+        MZGRAM_ROWS.put("showFeedTab", "navigation");
+        MZGRAM_ROWS.put("feedSource", "navigation");
+        MZGRAM_ROWS.put("hideNewsAds", "navigation");
         MZGRAM_ROWS.put("DisableSystemAccount", "privacy");
         MZGRAM_ROWS.put("PerformanceClass", "powersaving");
         MZGRAM_ROWS.put("VideoPlayerDecoder", "chats");
@@ -750,6 +753,9 @@ public class SettingsHelper {
         addNavSearchItem(items, callback, 39008, R.string.MZNavigationDrawer, e_title, navTitle, "navigationDrawer");
         addNavSearchItem(items, callback, 39009, R.string.MZNavigationDrawerImmersive, e_title, navTitle, "immersiveDrawerAnimation");
         addNavSearchItem(items, callback, 39010, R.string.AlwaysShowDownloadIcon, e_title, navTitle, "AlwaysShowDownloadIcon");
+        addNavSearchItem(items, callback, 39011, R.string.FeedTabShow, e_title, navTitle, "showFeedTab");
+        addNavSearchItem(items, callback, 39012, R.string.FeedSource, e_title, navTitle, "feedSource");
+        addNavSearchItem(items, callback, 39013, R.string.NewsHideAds, e_title, navTitle, "hideNewsAds");
 
         String pluginsTitle = getString(R.string.MZGramPlugins);
         items.add(new SettingsSearchResult(39100, pluginsTitle, e_title, pluginsTitle,

@@ -147,14 +147,14 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
 
         public Tab(int i, CharSequence title, String emoticon, boolean noanimate) {
             this.id = i;
-            this.title = CoreConfig.tabsTitleType.Int() == CoreXConfig.TITLE_TYPE_ICON ? "" : title;
+            this.title = mzTitleType() == CoreXConfig.TITLE_TYPE_ICON ? "" : title;
             this.realTitle = title;
             this.noanimate = noanimate;
             this.emoticon = (i != Integer.MAX_VALUE) ? (emoticon != null ? emoticon : "") : "\uD83D\uDCAC";
         }
 
         private int titleType() {
-            int type = CoreConfig.tabsTitleType.Int();
+            int type = mzTitleType();
             return localIconId != 0 && type == CoreXConfig.TITLE_TYPE_TEXT ? CoreXConfig.TITLE_TYPE_MIX : type;
         }
 
@@ -180,9 +180,9 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
                 String counterText = String.format("%d", c);
                 int counterWidth = (int) Math.ceil(textCounterPaint.measureText(counterText));
                 int countWidth = Math.max(dp(TAB_COUNTER_HEIGHT - 10), counterWidth) + dp(10);
-                counterResultWidth = countWidth + (CoreConfig.tabsTitleType.Int() != CoreXConfig.TITLE_TYPE_ICON ? dp(6) : 0);
+                counterResultWidth = countWidth + (mzTitleType() != CoreXConfig.TITLE_TYPE_ICON ? dp(6) : 0);
             } else {
-                counterResultWidth = !isDefault && isEditing ? dp(TAB_COUNTER_HEIGHT - 5) + (CoreConfig.tabsTitleType.Int() != CoreXConfig.TITLE_TYPE_ICON ? dp(6) : 0) : 0;
+                counterResultWidth = !isDefault && isEditing ? dp(TAB_COUNTER_HEIGHT - 5) + (mzTitleType() != CoreXConfig.TITLE_TYPE_ICON ? dp(6) : 0) : 0;
             }
             width += counterResultWidth;
 
@@ -190,7 +190,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
         }
 
         public boolean setTitle(String newTitle, ArrayList<TLRPC.MessageEntity> newEntities, boolean noanimate) {
-            newTitle = CoreConfig.tabsTitleType.Int() != CoreXConfig.TITLE_TYPE_ICON ? newTitle : "";
+            newTitle = mzTitleType() != CoreXConfig.TITLE_TYPE_ICON ? newTitle : "";
             if (TextUtils.equals(title, newTitle)) {
                 return false;
             }
@@ -341,7 +341,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            int w = currentTab.getWidth(false) + dp(FolderIconHelper.getTabPadding()) + additionalTabWidth;
+            int w = currentTab.getWidth(false) + dp(mzTabPadding()) + additionalTabWidth;
             setMeasuredDimension(w, MeasureSpec.getSize(heightMeasureSpec));
         }
 
@@ -1456,6 +1456,24 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
         setBackground(blurredBackgroundDrawable = drawable);
     }
 
+    private boolean mzTitlesOnly;
+
+    /**
+     * MZGram: tabs that are not chat folders (News) have no icons of their own, so they show their titles whatever
+     * the folder tabs are set to show. Call before the tabs are added.
+     */
+    public void setMzTitlesOnly() {
+        mzTitlesOnly = true;
+    }
+
+    private int mzTitleType() {
+        return mzTitlesOnly ? CoreXConfig.TITLE_TYPE_TEXT : CoreConfig.tabsTitleType.Int();
+    }
+
+    private float mzTabPadding() {
+        return mzTitlesOnly ? TAB_PADDING_WIDTH : FolderIconHelper.getTabPadding();
+    }
+
     private boolean compactHeader;
 
     /**
@@ -1680,7 +1698,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
 
         tab.isDefault = isDefault;
         tab.isLocked = isLocked;
-        allTabsWidth += tab.getWidth(true) + dp(FolderIconHelper.getTabPadding());
+        allTabsWidth += tab.getWidth(true) + dp(mzTabPadding());
         tabs.add(tab);
     }
 
@@ -1814,7 +1832,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
             positionToWidth.put(a, tabWidth);
             positionToCount.put(a, tabs.get(a).counter);
             positionToX.put(a, xOffset + additionalTabWidth / 2);
-            xOffset += tabWidth + dp(FolderIconHelper.getTabPadding()) + additionalTabWidth;
+            xOffset += tabWidth + dp(mzTabPadding()) + additionalTabWidth;
         }
     }
 
@@ -1903,7 +1921,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
                     int newW = positionToWidth.get(idx2);
                     float prevH = positionToCount.get(idx1) != 0 ? 1 : 0;
                     float newH = positionToCount.get(idx2) != 0 ? 1 : 0;
-                    float padding = FolderIconHelper.getTabPadding();
+                    float padding = mzTabPadding();
                     if (additionalTabWidth != 0) {
                         indicatorX = lerp(prevX, newX, animatingIndicatorProgress) + dp(padding / 2f);
                     } else {
@@ -1957,7 +1975,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
             }
 
             final int y = listView.getTop() + listView.getMeasuredHeight() / 2 - dp(14);
-            float internalPadding = FolderIconHelper.getTabInternalPadding();
+            float internalPadding = mzTitlesOnly ? TAB_INTERNAL_PADDING : FolderIconHelper.getTabInternalPadding();
             float rad = AndroidUtilities.dpf2(org.mzgram.sdk.MZConfig.getPillRadius(14));
             selectorDrawable.setCornerRadius(rad);
             selectorDrawable.setBounds((int) (indicatorX - dp(internalPadding) - add), y, (int) (indicatorX + indicatorWidth + dp(internalPadding) + add), y + dp(28));
@@ -2227,7 +2245,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
                     defaultTab.setTitle(LocaleController.getString(R.string.FilterAllChats), null, false);
                 }
                 for (int b = 0; b < N; b++) {
-                    allTabsWidth += tabs.get(b).getWidth(true) + dp(FolderIconHelper.getTabPadding());
+                    allTabsWidth += tabs.get(b).getWidth(true) + dp(mzTabPadding());
                 }
                 break;
             }
@@ -2263,7 +2281,7 @@ public class FilterTabsView extends FrameLayout implements NotificationCenter.No
                 defaultTab.setTitle(LocaleController.getString(R.string.FilterAllChats), null, false);
             }
             for (int b = 0, N = tabs.size(); b < N; b++) {
-                allTabsWidth += tabs.get(b).getWidth(true) + dp(FolderIconHelper.getTabPadding());
+                allTabsWidth += tabs.get(b).getWidth(true) + dp(mzTabPadding());
             }
         }
     }

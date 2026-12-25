@@ -32,6 +32,9 @@ public class FeedRefreshLayout extends FrameLayout implements Theme.Colorable {
                     progress.setColorSchemeColors(themedProgressColor = color);
                 }
             }
+            if (mzFlatIndicator) {
+                setMzFlatIndicator();
+            }
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -87,6 +90,15 @@ public class FeedRefreshLayout extends FrameLayout implements Theme.Colorable {
         indicator.setClipToOutline(false);
         setClipChildren(false);
         setClipToPadding(false);
+    }
+
+    private boolean mzFlatIndicator;
+
+    /** MZGram: Material surfaces. The drop is an opaque disc a tone above the feed, with no shadow. */
+    public void setMzFlatIndicator() {
+        mzFlatIndicator = true;
+        indicator.setElevation(0);
+        ThemeBind.fillBackground(indicator, Theme.createRoundRectDrawable(dp(20), org.mzgram.feed.NewsMaterial.container(themeResourcesProvider)), null, themeResourcesProvider);
     }
 
     @Override

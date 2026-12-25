@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">Ви змінили цю категорію. Зберегти зміни?</string>
     <string name="FeedHiddenFromAll">Приховані з «Усіх»</string>
     <string name="FeedAllChannelsExcludedInfo">Приховані канали все одно з\'являються у своїх категоріях.</string>
-    <string name="FeedSource">Джерело стрічки</string>
+    <string name="FeedSource">Яка стрічка</string>
     <string name="FeedSourceAuto">Автоматично</string>
-    <string name="FeedSourceLocal">Мої канали</string>
+    <string name="FeedSourceLocal">Стрічка MZGram</string>
     <string name="FeedSourceTelegram">Новини Telegram</string>
     <string name="FeedSwitchToTelegramNews">Перейти на новини Telegram</string>
-    <string name="FeedSwitchToLocal">Перейти на мої канали</string>
+    <string name="FeedSwitchToLocal">Перейти на стрічку MZGram</string>
     <string name="FeedNewsSettings">Налаштування новин Telegram</string>
+    <string name="FeedAndNews">Стрічка</string>
+    <string name="FeedTabShow">Показувати вкладку стрічки</string>
+    <string name="NewsHideAds">Приховати рекламу в новинах</string>
+    <string name="FeedSourceInfo">«Автоматично» відкриває Новини Telegram там, де Telegram їх пропонує, а в інших випадках стрічку MZGram. Вкладка стає на місце «Контактів».</string>
 </resources>

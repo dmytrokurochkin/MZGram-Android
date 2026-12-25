@@ -292,6 +292,9 @@ final class SettingInfoRegistry {
         m.put("useSystemEmoji", new SettingInfo(R.string.MZInfo_useSystemEmoji, "chat|hdr|in(l=2,t,e)|out(l=1,t,e,k)"));
         m.put("customEmojiAdd", new SettingInfo(R.string.MZInfo_customEmojiAdd, "cap|cap(i=emo)"));
         m.put("downloadEmojiPacks", new SettingInfo(R.string.MZInfo_downloadEmojiPacks, "cap|cap(i=download,-x)"));
+        m.put("showFeedTab", new SettingInfo(R.string.MZInfo_showFeedTab, "cap|cap(i=channel)"));
+        m.put("feedSource", new SettingInfo(R.string.MZInfo_feedSource, "cap|cap(i=list)"));
+        m.put("hideNewsAds", new SettingInfo(R.string.MZInfo_hideNewsAds, "cap|cap(i=message,+x)"));
         m.put("translator", new SettingInfo(R.string.MZInfo_translator, "cap|cap(i=translate)"));
         m.put("translateInSheet", new SettingInfo(R.string.MZInfo_translateInSheet, "chat|hdr|in(l=2,t,-tr)|out(l=1,t,k)"));
         put(m, new SettingInfo(R.string.MZInfo_disableNumberRounding, "cap|cap(i=views,*t=1.2K,+t=1 234)"), "disableNumberRounding", "DisableNumberRounding");

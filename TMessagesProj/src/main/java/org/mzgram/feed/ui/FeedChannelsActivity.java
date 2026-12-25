@@ -32,6 +32,7 @@ import java.util.Locale;
 
 import org.mzgram.appearance.AppearanceConfig;
 import org.mzgram.feed.FeedChannelAvatarMenu;
+import org.mzgram.feed.FeedChoice;
 import org.mzgram.feed.FeedConfig;
 import org.mzgram.feed.FeedController;
 
@@ -250,8 +251,8 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
                     getString(R.string.FeedBottomTabInfo), true)
                     .setChecked(AppearanceConfig.showFeedTab()));
             items.add(UItem.asButton(ID_FEED_SOURCE, getString(R.string.FeedSource),
-                    feedSourceTitle(AppearanceConfig.feedSource())));
-            if (getMessagesController().newsFeedAllowed()) {
+                    FeedChoice.title(AppearanceConfig.feedSource())));
+            if (FeedChoice.isTelegramNews(currentAccount)) {
                 items.add(UItem.asButton(ID_NEWS_SETTINGS, getString(R.string.FeedNewsSettings)));
             }
             items.add(UItem.asCheck(ID_UNREAD_COUNTER, getString(R.string.FeedUnreadCounter))
@@ -321,14 +322,10 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
         } else if (item.id == ID_CREATE_CATEGORY) {
             presentFragment(new FeedCategoryEditActivity(0, false));
         } else if (item.id == ID_BOTTOM_TAB) {
-            AppearanceConfig.showFeedTab.toggleConfigBool();
+            FeedChoice.setTabShown(currentAccount, !AppearanceConfig.showFeedTab());
             update();
-            NotificationCenter.getInstance(currentAccount)
-                    .postNotificationName(NotificationCenter.feedTabVisibleToggled);
-            NotificationCenter.getInstance(currentAccount)
-                    .postNotificationName(NotificationCenter.dialogsNeedReload);
         } else if (item.id == ID_FEED_SOURCE) {
-            showFeedSourcePicker();
+            FeedChoice.showPicker(this, this::update);
         } else if (item.id == ID_NEWS_SETTINGS) {
             presentFragment(new NewsSettingsActivity(null));
         } else if (item.id == ID_UNREAD_COUNTER) {
@@ -350,35 +347,6 @@ public class FeedChannelsActivity extends BaseFragment implements NotificationCe
             FeedConfig.getInstance(currentAccount).setExcluded(-chat.id, !checked);
             setCheckedAndRefresh(item, checked);
         }
-    }
-
-    private String feedSourceTitle(int source) {
-        if (source == AppearanceConfig.FEED_SOURCE_LOCAL) {
-            return getString(R.string.FeedSourceLocal);
-        }
-        if (source == AppearanceConfig.FEED_SOURCE_TELEGRAM) {
-            return getString(R.string.FeedSourceTelegram);
-        }
-        return getString(R.string.FeedSourceAuto);
-    }
-
-    private void showFeedSourcePicker() {
-        if (getParentActivity() == null) {
-            return;
-        }
-        CharSequence[] labels = new CharSequence[]{
-                getString(R.string.FeedSourceAuto),
-                getString(R.string.FeedSourceLocal),
-                getString(R.string.FeedSourceTelegram)
-        };
-        showDialog(org.mzgram.settings.utils.MZChoice.create(getParentActivity(), getString(R.string.FeedSource), labels, AppearanceConfig.feedSource(), (dialog, which) -> {
-            AppearanceConfig.feedSource.setConfigInt(which);
-            update();
-            NotificationCenter.getInstance(currentAccount)
-                    .postNotificationName(NotificationCenter.feedTabVisibleToggled);
-            NotificationCenter.getInstance(currentAccount)
-                    .postNotificationName(NotificationCenter.dialogsNeedReload);
-        }));
     }
 
     public boolean onLongClick(UItem item, View view, int position, float x, float y) {

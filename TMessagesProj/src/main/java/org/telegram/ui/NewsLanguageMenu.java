@@ -123,7 +123,7 @@ public class NewsLanguageMenu {
         // no max height: the popup would size its inner layout to exactly that, padding included, and cut the list's
         // last rows (the column below has its own height)
         o.setBlur(false, true);
-        o.setMenuGlassRadius(dp(16));
+        o.setMenuGlassRadius(dp(org.mzgram.feed.NewsMaterial.surfaces() ? 12 : 16));
         // the More menu opens under its chip when ~4 rows fit there, else over it
         int belowRoom = 0;
         if (multi) {

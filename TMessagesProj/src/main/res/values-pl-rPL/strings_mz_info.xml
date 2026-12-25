@@ -309,6 +309,9 @@
     <string name="MZInfo_useSystemEmoji">Emoji w całej aplikacji są rysowane własnymi emoji telefonu zamiast zestawu MZGram. Zestawów emoji poniżej nie można wtedy wybrać.</string>
     <string name="MZInfo_customEmojiAdd">Dodaj własny zestaw emoji z pliku czcionki (.ttf) na telefonie. Pojawi się na liście i można go wybrać jak inne.</string>
     <string name="MZInfo_downloadEmojiPacks">Pokazuje dodatkowe zestawy emoji do pobrania. Ich lista pochodzi z kanału MZGram w Telegramie, a zestaw jest pobierany przez Telegram, gdy go wybierzesz. Gdy wyłączone, lista jest ukryta i nic się nie ładuje.</string>
+    <string name="MZInfo_showFeedTab">Dodaje do dolnego paska kartę z wpisami Twoich kanałów, w miejsce Kontaktów. Gdy wyłączone, strumień pozostaje w menu bocznym.</string>
+    <string name="MZInfo_feedSource">Określa, co otwiera strumień. Strumień MZGram pokazuje wybrane przez Ciebie kanały w Twoich kategoriach i działa bez doboru Telegrama. Wiadomości Telegrama to jego własny strumień z zainteresowaniami i poleceniami.</string>
+    <string name="MZInfo_hideNewsAds">Usuwa sponsorowane wpisy z Wiadomości Telegrama. Pozostałe wpisy zostają na swoich miejscach.</string>
     <string name="MZInfo_translator">Otwiera ustawienia tłumacza: która usługa tłumaczy, na jaki język i gdzie pojawia się przycisk Przetłumacz.</string>
     <string name="MZInfo_translateInSheet">Przetłumacz otwiera osobne okno, jak w oficjalnej aplikacji, w którym możesz zmienić usługę tłumaczenia. Gdy wyłączone, tłumaczenie pojawia się wewnątrz wiadomości.</string>
     <string name="MZInfo_disableNumberRounding">Liczby wyświetleń, członków i subskrybentów są pokazywane w całości, na przykład 1 234 zamiast 1,2 tys.</string>

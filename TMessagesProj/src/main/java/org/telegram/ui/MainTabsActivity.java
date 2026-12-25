@@ -42,6 +42,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import org.mzgram.appearance.AppearanceConfig;
 import org.mzgram.appearance.MainTabsUiHelper;
+import org.mzgram.feed.FeedChoice;
 import org.mzgram.feed.FeedController;
 import org.mzgram.feed.ui.FeedActivity;
 import org.mzgram.feed.ui.FeedChannelsActivity;
@@ -462,7 +463,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                     return;
                 }
                 if (tabIndex == INDEX_NEWS && isOfficialNewsTabEnabled() && AndroidUtilities.isTablet()) {
-                    presentFragment(new NewsActivity());
+                    presentFragment(NewsActivity.standalone()); // MZGram: with a back button
                     return;
                 }
                 final int position = indexToPosition(tabIndex);
@@ -601,16 +602,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     public boolean openFeedSelector(View anchor) {
         if (getContext() == null || getParentActivity() == null) return false;
         final ItemOptions o = ItemOptions.makeOptions(this, anchor);
-        o.add(R.drawable.msg_archive_hide, getString(R.string.HideFeedTab), () -> {
-            AppearanceConfig.showFeedTab.setConfigBool(false);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.feedTabVisibleToggled);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
-        });
-        o.add(R.drawable.tabs_news_24, getString(R.string.FeedSwitchToTelegramNews), () -> {
-            AppearanceConfig.feedSource.setConfigInt(AppearanceConfig.FEED_SOURCE_TELEGRAM);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.feedTabVisibleToggled);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
-        });
+        o.add(R.drawable.msg_archive_hide, getString(R.string.HideFeedTab), () -> FeedChoice.setTabShown(currentAccount, false));
+        o.add(R.drawable.tabs_news_24, getString(R.string.FeedSwitchToTelegramNews), () -> FeedChoice.setSource(currentAccount, AppearanceConfig.FEED_SOURCE_TELEGRAM));
         o.add(R.drawable.msg_markread, getString(R.string.FeedMarkAllRead), this::markFeedAsRead);
         o.add(R.drawable.msg_settings, getString(R.string.FeedSettings), () -> presentFragment(new FeedChannelsActivity()));
         o.setBlur(true);
@@ -626,17 +619,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         if (getContext() == null || getParentActivity() == null) return false;
         final ItemOptions o = ItemOptions.makeOptions(this, anchor);
         o.add(R.drawable.news_customize, getString(R.string.FeedNewsSettings), () -> openNewsSettings(anchor));
-        o.add(R.drawable.ic_feed, getString(R.string.FeedSwitchToLocal), () -> {
-            AppearanceConfig.feedSource.setConfigInt(AppearanceConfig.FEED_SOURCE_LOCAL);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.feedTabVisibleToggled);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
-        });
+        o.add(R.drawable.ic_feed, getString(R.string.FeedSwitchToLocal), () -> FeedChoice.setSource(currentAccount, AppearanceConfig.FEED_SOURCE_LOCAL));
         o.add(R.drawable.msg_settings, getString(R.string.FeedSettings), () -> presentFragment(new FeedChannelsActivity()));
-        o.add(R.drawable.msg_archive_hide, getString(R.string.HideFeedTab), () -> {
-            AppearanceConfig.showFeedTab.setConfigBool(false);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.feedTabVisibleToggled);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
-        });
+        o.add(R.drawable.msg_archive_hide, getString(R.string.HideFeedTab), () -> FeedChoice.setTabShown(currentAccount, false));
         o.setBlur(true);
         o.translate(0, -dp(4));
         o.setGravity(Gravity.LEFT);

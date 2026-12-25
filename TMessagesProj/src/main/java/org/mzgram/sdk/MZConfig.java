@@ -610,6 +610,26 @@ public final class MZConfig {
         AppearanceConfig.showFeedTab.setConfigBool(value);
     }
 
+    public static int getFeedSource() {
+        ensureLoaded();
+        return AppearanceConfig.feedSource.Int();
+    }
+
+    public static void setFeedSource(int value) {
+        ensureLoaded();
+        AppearanceConfig.feedSource.setConfigInt(value);
+    }
+
+    public static boolean getHideNewsAds() {
+        ensureLoaded();
+        return AppearanceConfig.hideNewsAds.Bool();
+    }
+
+    public static void setHideNewsAds(boolean value) {
+        ensureLoaded();
+        AppearanceConfig.hideNewsAds.setConfigBool(value);
+    }
+
     public static boolean getShowFeedUnreadCounter() {
         ensureLoaded();
         return AppearanceConfig.showFeedUnreadCounter.Bool();
@@ -1439,6 +1459,9 @@ public final class MZConfig {
             case "showFeedTab":
                 setShowFeedTab(value);
                 return true;
+            case "hideNewsAds":
+                setHideNewsAds(value);
+                return true;
             case "showFeedUnreadCounter":
                 setShowFeedUnreadCounter(value);
                 return true;
@@ -1599,6 +1622,9 @@ public final class MZConfig {
 
     private static boolean applyInt(String key, int value) {
         switch (key) {
+            case "feedSource":
+                setFeedSource(value);
+                return true;
             case "translationProvider":
                 setTranslationProvider(value);
                 return true;
@@ -2054,6 +2080,8 @@ public final class MZConfig {
             new PreferencesUtils.BackupItem("navigationDrawer", Boolean.class),
             new PreferencesUtils.BackupItem("immersiveDrawerAnimation", Boolean.class),
             new PreferencesUtils.BackupItem("showFeedTab", Boolean.class),
+            new PreferencesUtils.BackupItem("feedSource", Integer.class),
+            new PreferencesUtils.BackupItem("hideNewsAds", Boolean.class),
             new PreferencesUtils.BackupItem("showFeedUnreadCounter", Boolean.class),
             new PreferencesUtils.BackupItem("stickerSize", Float.class),
             new PreferencesUtils.BackupItem("hideStickerTime", Boolean.class),

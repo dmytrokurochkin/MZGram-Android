@@ -40,11 +40,15 @@
     <string name="FeedCategoryUnsavedChanges">Вы змянілі гэту катэгорыю. Захаваць змены?</string>
     <string name="FeedHiddenFromAll">Схаваныя з «Усіх»</string>
     <string name="FeedAllChannelsExcludedInfo">Схаваныя каналы ўсё адно з\'яўляюцца ў сваіх катэгорыях.</string>
-    <string name="FeedSource">Крыніца стужкі</string>
+    <string name="FeedSource">Якая стужка</string>
     <string name="FeedSourceAuto">Аўтаматычна</string>
-    <string name="FeedSourceLocal">Мае каналы</string>
+    <string name="FeedSourceLocal">Стужка MZGram</string>
     <string name="FeedSourceTelegram">Навіны Telegram</string>
     <string name="FeedSwitchToTelegramNews">Перайсці на навіны Telegram</string>
-    <string name="FeedSwitchToLocal">Перайсці на мае каналы</string>
+    <string name="FeedSwitchToLocal">Перайсці на стужку MZGram</string>
     <string name="FeedNewsSettings">Налады навін Telegram</string>
+    <string name="FeedAndNews">Стужка</string>
+    <string name="FeedTabShow">Паказваць укладку стужкі</string>
+    <string name="NewsHideAds">Схаваць рэкламу ў навінах</string>
+    <string name="FeedSourceInfo">«Аўтаматычна» адкрывае Навіны Telegram там, дзе Telegram іх прапануе, а ў іншых выпадках стужку MZGram. Укладка займае месца «Кантактаў».</string>
 </resources>

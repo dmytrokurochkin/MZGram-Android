@@ -24,6 +24,7 @@ import android.widget.TextView;
 
 import androidx.core.graphics.ColorUtils;
 
+import org.mzgram.feed.NewsMaterial;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLog;
@@ -48,7 +49,10 @@ import java.util.HashSet;
  * [NEWS-PROMPT] The feed's service card: optional art, title, subtitle, chips, buttons and a close ×. A new state fades
  * over while the height glides; a dismissed card folds away. The interests block (FeedCategoriesCell) is one of these.
  */
-public class FeedPromptCell extends ViewGroup implements NotificationCenter.NotificationCenterDelegate {
+public class FeedPromptCell extends ViewGroup implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
+    /** MZGram: Material surfaces. A tonal card with start-aligned text, filter chips and full-size buttons. */
+    protected final boolean material = NewsMaterial.surfaces();
+    private Paint cardPaint;
     protected final Theme.ResourcesProvider resourcesProvider;
     protected final int currentAccount;
     protected final TextView title;
@@ -71,6 +75,10 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
         title.setIncludeFontPadding(false);
         title.setGravity(Gravity.CENTER_HORIZONTAL);
         ThemeBind.textColor(title, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
+        if (material) {
+            title.setTextSize(16);
+            title.setGravity(NewsMaterial.startGravity());
+        }
         addView(title);
     }
 
@@ -87,6 +95,12 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             subtitle.setGravity(Gravity.CENTER_HORIZONTAL);
             subtitle.setLineSpacing(dp(1.5f), 1f);
             subtitle.setIncludeFontPadding(false);
+            if (material) {
+                subtitle.setTextSize(14);
+                subtitle.setGravity(title.getGravity());
+                subtitle.setLineSpacing(dp(3), 1f);
+                ThemeBind.textColor(subtitle, NewsMaterial.VARIANT, resourcesProvider);
+            } else
             ThemeBind.textColor(subtitle, Theme.key_windowBackgroundWhiteGrayText, resourcesProvider);
             addView(subtitle);
         }
@@ -99,6 +113,12 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
         if (art != null) removeView(art);
         art = view;
         if (art != null) addView(art);
+        if (material) {
+            // under a picture the text is centred with it
+            final int gravity = art != null ? Gravity.CENTER : NewsMaterial.startGravity();
+            title.setGravity(gravity);
+            if (subtitle != null) subtitle.setGravity(gravity);
+        }
     }
 
     protected void setClose(Runnable onClose) {
@@ -111,8 +131,13 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             close = new ImageView(getContext());
             close.setScaleType(ImageView.ScaleType.FIT_CENTER);
             close.setImageResource(R.drawable.msg_close);
-            close.setPadding(dp(6), dp(6), dp(6), dp(6));
-            ThemeBind.colorFilter(close, Theme.key_windowBackgroundWhiteGrayText, resourcesProvider, PorterDuff.Mode.SRC_IN);
+            if (material) {
+                close.setPadding(dp(12), dp(12), dp(12), dp(12));
+                ThemeBind.colorFilter(close, NewsMaterial.VARIANT, resourcesProvider, PorterDuff.Mode.SRC_IN);
+            } else {
+                close.setPadding(dp(6), dp(6), dp(6), dp(6));
+                ThemeBind.colorFilter(close, Theme.key_windowBackgroundWhiteGrayText, resourcesProvider, PorterDuff.Mode.SRC_IN);
+            }
             close.setBackground(Theme.AdaptiveRipple.filledCircle());
             close.setContentDescription(LocaleController.getString(R.string.Close));
             addView(close);
@@ -134,11 +159,27 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             chip.setCompoundDrawablesRelative(icon, null, null, null);
             chip.setCompoundDrawablePadding(dp(5));
         }
+        if (material) setMaterialMetrics(chip, icon);
         ScaleStateListAnimator.apply(chip);
         chip.setContentDescription(text);
         chips.add(chip);
         addView(chip);
         return chip;
+    }
+
+    /** MZGram: a Material filter chip. Its emoji gives way to the check mark; without one the padding leaves the mark room, so the width stays. */
+    protected void setMaterialMetrics(Chip chip, Drawable icon) {
+        final boolean rtl = LocaleController.isRTL;
+        final int start = dp(icon != null ? 8 : 20), end = dp(icon != null ? 16 : 20);
+        chip.setTextSize(14);
+        chip.setPadding(rtl ? end : start, 0, rtl ? start : end, 0);
+        if (icon != null) {
+            chip.checkIcon = new NewsMaterial.ChipIcon(icon);
+            chip.checkIcon.setBounds(0, 0, dp(NewsMaterial.CHIP_ICON), dp(NewsMaterial.CHIP_ICON));
+            chip.setCompoundDrawablesRelative(null, null, null, null);
+            chip.setCompoundDrawables(rtl ? null : chip.checkIcon, null, rtl ? chip.checkIcon : null, null);
+            chip.setCompoundDrawablePadding(dp(8));
+        }
     }
 
     protected PromptButton addButton(CharSequence text, boolean primary) {
@@ -159,8 +200,134 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
 
     // MARK: layout
 
+    /** MZGram: the space around the card and the inset of its content; chips alone lie on their island as they are. */
+    private int cardGap() {
+        return bare ? 0 : dp(NewsMaterial.CARD_GAP);
+    }
+
+    private int contentStart() {
+        return bare ? BARE_START : dp(NewsMaterial.CARD_SIDE + NewsMaterial.CARD_PADDING);
+    }
+
+    private int contentWidth(int width) {
+        return width - contentStart() - (bare ? dp(14) : contentStart());
+    }
+
+    private boolean buttonsStacked;
+
+    /** MZGram: the Material card, on a 4dp grid. */
+    private void measureMaterial(int width) {
+        final int available = contentWidth(width), chipHeight = dp(NewsMaterial.CHIP_HEIGHT), buttonHeight = dp(NewsMaterial.BUTTON_HEIGHT);
+        final boolean hasClose = close != null && close.getVisibility() == VISIBLE, hasSubtitle = subtitle != null && subtitle.getVisibility() == VISIBLE;
+        // the close button takes the card's corner; text beside it ends before it
+        final int textWidth = available - (hasClose && art == null ? dp(NewsMaterial.CLOSE_SIZE - 8) : 0);
+        int y = bare ? dp(10) : cardGap() + dp(NewsMaterial.CARD_PADDING);
+        if (hasClose) close.measure(MeasureSpec.makeMeasureSpec(dp(NewsMaterial.CLOSE_SIZE), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(dp(NewsMaterial.CLOSE_SIZE), MeasureSpec.EXACTLY));
+        if (art != null) {
+            LayoutParams lp = art.getLayoutParams();
+            art.measure(MeasureSpec.makeMeasureSpec(lp != null && lp.width > 0 ? Math.min(lp.width, available) : available, MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(lp != null && lp.height > 0 ? lp.height : dp(64), MeasureSpec.EXACTLY));
+            artTop = y;
+            y += art.getMeasuredHeight() + dp(16);
+        }
+        titleTop = y;
+        titleHeight = 0;
+        if (!bare) {
+            title.measure(MeasureSpec.makeMeasureSpec(textWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+            if (title.getLineCount() <= 1) {
+                title.measure(MeasureSpec.makeMeasureSpec(textWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(dp(24), MeasureSpec.EXACTLY));
+            }
+            titleHeight = title.getMeasuredHeight();
+            y += titleHeight;
+        }
+        if (hasSubtitle) {
+            subtitle.measure(MeasureSpec.makeMeasureSpec(textWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+            if (!bare) y += dp(4);
+            subtitleTop = y;
+            y += subtitle.getMeasuredHeight();
+        }
+        if (!chips.isEmpty()) {
+            if (!bare || hasSubtitle) y += dp(12);
+            chipsTop = y;
+            int x = 0;
+            for (Chip chip : chips) {
+                chip.measure(MeasureSpec.makeMeasureSpec(available, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(chipHeight, MeasureSpec.EXACTLY));
+                if (x > 0 && x + chip.getMeasuredWidth() > available) { x = 0; y += chipHeight + dp(NewsMaterial.CHIP_GAP); }
+                x += chip.getMeasuredWidth() + dp(NewsMaterial.CHIP_GAP);
+            }
+            y += chipHeight;
+        }
+        if (!buttons.isEmpty()) {
+            y += dp(16);
+            buttonsTop = y;
+            // side by side while every label fits its share, else one under another
+            final int n = buttons.size(), shared = (available - dp(8) * (n - 1)) / n;
+            buttonsStacked = false;
+            for (PromptButton button : buttons) {
+                button.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(buttonHeight, MeasureSpec.EXACTLY));
+                if (button.getMeasuredWidth() > shared) buttonsStacked = true;
+            }
+            for (PromptButton button : buttons) {
+                button.measure(MeasureSpec.makeMeasureSpec(buttonsStacked ? available : shared, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(buttonHeight, MeasureSpec.EXACTLY));
+            }
+            y += buttonsStacked ? buttonHeight * n + dp(8) * (n - 1) : buttonHeight;
+        }
+        naturalHeight = y + (bare ? dp(14) : dp(NewsMaterial.CARD_PADDING) + cardGap());
+    }
+
+    private void layoutMaterial(int width) {
+        final boolean rtl = LocaleController.isRTL;
+        final int start = contentStart(), available = contentWidth(width);
+        if (art != null) {
+            final int left = (width - art.getMeasuredWidth()) / 2;
+            art.layout(left, artTop, left + art.getMeasuredWidth(), artTop + art.getMeasuredHeight());
+        }
+        if (close != null && close.getVisibility() == VISIBLE) {
+            // its icon is as far from the card's edges as the text
+            final int size = dp(NewsMaterial.CLOSE_SIZE), side = dp(NewsMaterial.CARD_SIDE + 4), top = cardGap() + dp(4);
+            final int left = rtl ? side : width - side - size;
+            close.layout(left, top, left + size, top + size);
+        }
+        layoutAtStart(title, titleTop, titleHeight, width);
+        if (subtitle != null && subtitle.getVisibility() == VISIBLE) layoutAtStart(subtitle, subtitleTop, subtitle.getMeasuredHeight(), width);
+        int x = 0, y = chipsTop;
+        for (Chip chip : chips) {
+            final int w = chip.getMeasuredWidth();
+            if (x > 0 && x + w > available) { x = 0; y += dp(NewsMaterial.CHIP_HEIGHT + NewsMaterial.CHIP_GAP); }
+            final int left = rtl ? width - start - x - w : start + x;
+            chip.layout(left, y, left + w, y + chip.getMeasuredHeight());
+            x += w + dp(NewsMaterial.CHIP_GAP);
+        }
+        x = 0;
+        y = buttonsTop;
+        for (PromptButton button : buttons) {
+            final int w = button.getMeasuredWidth();
+            final int left = rtl ? width - start - x - w : start + x;
+            button.layout(left, y, left + w, y + button.getMeasuredHeight());
+            if (buttonsStacked) y += button.getMeasuredHeight() + dp(8);
+            else x += w + dp(8);
+        }
+    }
+
+    private void layoutAtStart(View view, int top, int height, int width) {
+        final int w = view.getMeasuredWidth(), left = LocaleController.isRTL ? width - contentStart() - w : contentStart();
+        view.layout(left, top, left + w, top + height);
+    }
+
+    @Override
+    public void updateColors() {
+        invalidate();
+    }
+
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (material) {
+            final int cardWidth = MeasureSpec.getSize(widthMeasureSpec);
+            measureMaterial(cardWidth);
+            final float full = heightFrom >= 0 ? AndroidUtilities.lerp(heightFrom, naturalHeight, heightProgress) : naturalHeight;
+            setMeasuredDimension(cardWidth, Math.round(Math.round(full) * fold));
+            return;
+        }
         int width = MeasureSpec.getSize(widthMeasureSpec), available = width - (bare ? BARE_START + dp(14) : dp(28));
         boolean hasClose = close != null && close.getVisibility() == VISIBLE;
         int textWidth = width - 2 * dp(hasClose ? 40 : 14);
@@ -231,6 +398,10 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
     @Override
     protected void onLayout(boolean changed, int l, int t, int r, int b) {
         final int width = getWidth();
+        if (material) {
+            layoutMaterial(width);
+            return;
+        }
         if (art != null) {
             int left = (width - art.getMeasuredWidth()) / 2;
             art.layout(left, artTop, left + art.getMeasuredWidth(), artTop + art.getMeasuredHeight());
@@ -279,6 +450,16 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
     @Override
     protected void onDraw(Canvas canvas) {
         if (bare) return;
+        if (material) {
+            final int side = dp(NewsMaterial.CARD_SIDE), gap = cardGap();
+            if (getHeight() <= 2 * gap) return;
+            if (cardPaint == null) cardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            cardPaint.setColor(NewsMaterial.container(resourcesProvider));
+            cardPaint.setAlpha(Math.round(255 * Math.min(1f, fold * 2f)));
+            final float radius = Math.min(dp(NewsMaterial.CARD_RADIUS), getHeight() / 2f - gap);
+            canvas.drawRoundRect(side, gap, getWidth() - side, getHeight() - gap, radius, radius, cardPaint);
+            return;
+        }
         canvas.drawLine(dp(14), getHeight() - 1, getWidth() - dp(14), getHeight() - 1, Theme.dividerPaint);
     }
 
@@ -288,7 +469,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
         boolean clip = fold < 1f || heightFrom >= 0;
         if (clip) {
             canvas.save();
-            canvas.clipRect(0, 0, getWidth(), getHeight() - 1);
+            canvas.clipRect(0, 0, getWidth(), getHeight() - (material ? cardGap() : 1));
         }
         super.dispatchDraw(canvas);
         if (clip) canvas.restore();
@@ -422,6 +603,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
     /** The interests' chip: a 10% accent pill, filled with the Save button's accent from the touch point once selected. */
     public class Chip extends TextView implements Theme.Colorable {
         AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable animatedEmoji;
+        NewsMaterial.ChipIcon checkIcon; // MZGram
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path clip = new Path();
         private final RectF bounds = new RectF();
@@ -430,8 +612,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
 
         public Chip(Context context) {
             super(context);
-            setForeground(Theme.createSimpleSelectorRoundRectDrawable(dp(14), 0, Theme.multAlpha(
-                    Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider), .25f)));
+            setForeground(Theme.createSimpleSelectorRoundRectDrawable(dp(material ? NewsMaterial.CHIP_RADIUS : 14), 0, rippleColor()));
         }
 
         public void setChecked(boolean checked, boolean animated) {
@@ -463,7 +644,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
                 if (textColorApplied) {
                     updateTextColor();
                 }
-                final int rippleColor = Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider), .25f);
+                final int rippleColor = rippleColor();
                 if (rippleColor != lastRippleColor) {
                     lastRippleColor = rippleColor;
                     Theme.setSelectorDrawableColor(getForeground(), rippleColor, true);
@@ -476,9 +657,15 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
 
         private int lastRippleColor;
 
+        private int rippleColor() {
+            if (material) return Theme.multAlpha(NewsMaterial.onChip(resourcesProvider), .12f);
+            return Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider), .25f);
+        }
+
         private void updateTextColor() {
             textColorApplied = true;
-            final int color = ColorUtils.blendARGB(
+            if (checkIcon != null) checkIcon.setSelected(fill, NewsMaterial.onTonal(resourcesProvider));
+            final int color = material ? ColorUtils.blendARGB(NewsMaterial.onChip(resourcesProvider), NewsMaterial.onTonal(resourcesProvider), fill) : ColorUtils.blendARGB(
                     Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider),
                     Theme.getColor(Theme.key_featuredStickers_buttonText, resourcesProvider), fill);
             if (getCurrentTextColor() != color) {
@@ -498,10 +685,12 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             int blue = Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider);
             bounds.set(0, 0, getWidth(), getHeight());
             clip.rewind();
-            clip.addRoundRect(bounds, dp(14), dp(14), Path.Direction.CW);
+            final int radiusPx = dp(material ? NewsMaterial.CHIP_RADIUS : 14);
+            clip.addRoundRect(bounds, radiusPx, radiusPx, Path.Direction.CW);
             canvas.save();
             canvas.clipPath(clip);
-            paint.setColor(Theme.multAlpha(blue, .10f));
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(material ? NewsMaterial.chip(resourcesProvider, !bare) : Theme.multAlpha(blue, .10f));
             canvas.drawRect(bounds, paint);
             if (fill > 0) {
                 float x = touchX < 0 ? getWidth() / 2f : touchX;
@@ -511,10 +700,20 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
                 clip.addCircle(x, y, radius * fill, Path.Direction.CW);
                 canvas.clipPath(clip);
                 // selected: the Save button's accent
-                paint.setColor(Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider));
+                paint.setColor(material ? NewsMaterial.tonal(resourcesProvider) : Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider));
                 canvas.drawRect(bounds, paint);
             }
             canvas.restore();
+            if (material && checkIcon == null && fill > 0) {
+                // no emoji to replace: the text makes room for the check mark
+                final boolean rtl = LocaleController.isRTL;
+                NewsMaterial.drawCheck(canvas, rtl ? getWidth() - dp(9 + NewsMaterial.CHIP_ICON) : dp(9), (getHeight() - dp(NewsMaterial.CHIP_ICON)) / 2f, fill, NewsMaterial.onTonal(resourcesProvider), paint, clip);
+                canvas.save();
+                canvas.translate((rtl ? -1 : 1) * dp(11) * fill, 0);
+                super.onDraw(canvas);
+                canvas.restore();
+                return;
+            }
             super.onDraw(canvas);
         }
         @Override protected void onAttachedToWindow() {
@@ -557,6 +756,7 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             setEllipsize(TextUtils.TruncateAt.END);
             setPadding(dp(14), 0, dp(14), 0);
             setMinWidth(dp(72));
+            if (material) setPadding(dp(16), 0, dp(16), 0);
             ScaleStateListAnimator.apply(this, .04f, 1.2f);
             updateColors();
         }
@@ -567,6 +767,16 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
         }
 
         @Override public void updateColors() {
+            if (material) {
+                final int container = !isEnabled() ? NewsMaterial.disabledContainer(resourcesProvider) : primary ? Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider) : NewsMaterial.tonal(resourcesProvider);
+                final int label = !isEnabled() ? NewsMaterial.onDisabledContainer(resourcesProvider) : primary ? Theme.getColor(Theme.key_featuredStickers_buttonText, resourcesProvider) : NewsMaterial.onTonal(resourcesProvider);
+                final int radius = dp(NewsMaterial.BUTTON_HEIGHT / 2f);
+                setTextColor(label);
+                setBackground(Theme.createRoundRectDrawable(radius, container));
+                setForeground(Theme.createSimpleSelectorRoundRectDrawable(radius, 0, Theme.multAlpha(label, .12f)));
+                invalidate();
+                return;
+            }
             int accent = Theme.getColor(primary ? Theme.key_featuredStickers_addButton : Theme.key_windowBackgroundWhiteBlueText, resourcesProvider);
             int text = Theme.getColor(primary ? Theme.key_featuredStickers_buttonText : Theme.key_windowBackgroundWhiteBlueText, resourcesProvider);
             setTextColor(isEnabled() ? text : Theme.multAlpha(text, .6f));

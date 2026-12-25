@@ -309,6 +309,9 @@
     <string name="MZInfo_useSystemEmoji">Les emoji de toute l’app sont dessinés avec les emoji de votre téléphone au lieu du jeu de MZGram. Les jeux d’emoji ci-dessous ne peuvent alors pas être choisis.</string>
     <string name="MZInfo_customEmojiAdd">Ajoutez votre propre jeu d’emoji depuis un fichier de police (.ttf) du téléphone. Il apparaît ensuite dans la liste et se choisit comme les autres.</string>
     <string name="MZInfo_downloadEmojiPacks">Affiche des jeux d’emoji en plus à télécharger. Leur liste vient de la chaîne Telegram de MZGram, et un jeu est téléchargé via Telegram quand vous le choisissez. Tant que c’est désactivé, la liste est masquée et rien n’est chargé.</string>
+    <string name="MZInfo_showFeedTab">Ajoute à la barre du bas un onglet avec les publications de vos canaux, à la place des Contacts. Si c’est désactivé, le fil reste dans le menu latéral.</string>
+    <string name="MZInfo_feedSource">Choisit ce qu’ouvre le fil. Le fil MZGram montre les canaux que vous choisissez, rangés dans vos catégories, sans la sélection de Telegram. Actualités Telegram est le fil de Telegram, avec centres d’intérêt et recommandations.</string>
+    <string name="MZInfo_hideNewsAds">Retire les publications sponsorisées d’Actualités Telegram. Les autres publications restent à leur place.</string>
     <string name="MZInfo_translator">Ouvre les réglages du traducteur : quel service traduit, vers quelle langue et où apparaît le bouton Traduire.</string>
     <string name="MZInfo_translateInSheet">Traduire ouvre une fenêtre séparée, comme dans l’app officielle, où vous pouvez changer de service de traduction. Si c’est désactivé, la traduction s’affiche dans le message même.</string>
     <string name="MZInfo_disableNumberRounding">Les nombres de vues, de membres et d’abonnés s’affichent en entier, par exemple 1 234 au lieu de 1,2 k.</string>

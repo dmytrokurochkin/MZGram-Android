@@ -16,6 +16,7 @@ import org.mzgram.appearance.AvatarCornersSeekBar;
 import org.mzgram.drawer.MainMenuHelper;
 import org.mzgram.drawer.MainMenuItem;
 import org.mzgram.drawer.MainMenuLayout;
+import org.mzgram.feed.FeedChoice;
 import org.mzgram.settings.utils.SettingsRowMenu;
 import org.mzgram.utils.UtilsConfig;
 
@@ -58,6 +59,10 @@ public class MZGramAppNavigationActivity extends BaseFragment {
     private static final int ID_HIDE_PROFILE_TAB = -110;
     private static final int ID_ALWAYS_DOWNLOADS = -111;
     private static final int ID_ACCOUNTS_MENU = -112;
+    private static final int ID_FEED_TAB = -113;
+    private static final int ID_FEED_SOURCE = -114;
+    private static final int ID_NEWS_HIDE_ADS = -115;
+    private static final int ID_FEED_SETTINGS = -116;
 
     private static final int ID_ADD_DIVIDER = -200;
 
@@ -153,6 +158,21 @@ public class MZGramAppNavigationActivity extends BaseFragment {
                 .setChecked(ExtConfig.INSTANCE.getAlwaysShowDownloadIcon().Bool()));
         items.add(UItem.asShadow(null));
 
+        final boolean news = FeedChoice.isTelegramNews(currentAccount);
+        items.add(UItem.asHeader(getString(R.string.FeedAndNews)));
+        if (hasBottomTabs()) {
+            items.add(UItem.asCheck(ID_FEED_TAB, getString(R.string.FeedTabShow))
+                    .setChecked(AppearanceConfig.showFeedTab()));
+        }
+        items.add(UItem.asButton(ID_FEED_SOURCE, getString(R.string.FeedSource),
+                FeedChoice.title(AppearanceConfig.feedSource())));
+        if (news) {
+            items.add(UItem.asCheck(ID_NEWS_HIDE_ADS, getString(R.string.NewsHideAds))
+                    .setChecked(AppearanceConfig.hideNewsAds()));
+        }
+        items.add(UItem.asButton(ID_FEED_SETTINGS, getString(news ? R.string.FeedNewsSettings : R.string.FeedSettings)));
+        items.add(UItem.asShadow(getString(R.string.FeedSourceInfo)));
+
         items.add(UItem.asHeader(getString(R.string.MZNavigationDrawerHeader)));
         items.add(UItem.asCheck(ID_DRAWER, getString(R.string.MZNavigationDrawer))
                 .setChecked(AppearanceConfig.navigationDrawer()));
@@ -233,12 +253,14 @@ public class MZGramAppNavigationActivity extends BaseFragment {
     private static final int[] LINK_IDS = {
             ID_TABLET_MODE, ID_BACK_ANIMATION, ID_PREDICTIVE_INTENSITY, ID_BOTTOM_NAVIGATION_BAR,
             ID_HIDE_TAB_TITLES, ID_HIDE_CONTACTS_TAB, ID_HIDE_CALLS_TAB, ID_HIDE_PROFILE_TAB,
-            ID_DRAWER, ID_IMMERSIVE, ID_ALWAYS_DOWNLOADS, ID_ACCOUNTS_MENU
+            ID_DRAWER, ID_IMMERSIVE, ID_ALWAYS_DOWNLOADS, ID_ACCOUNTS_MENU,
+            ID_FEED_TAB, ID_FEED_SOURCE, ID_NEWS_HIDE_ADS
     };
     private static final String[] LINK_KEYS = {
             "tabletMode", "backAnimation", "predictiveBackIntensity", "bottomNavigationBar",
             "MainTabsHideTitles", "MainTabsHideContacts", "MainTabsHideCallsSettings", "MainTabsHideProfile",
-            "navigationDrawer", "immersiveDrawerAnimation", "AlwaysShowDownloadIcon", "AccountsInMenu"
+            "navigationDrawer", "immersiveDrawerAnimation", "AlwaysShowDownloadIcon", "AccountsInMenu",
+            "showFeedTab", "feedSource", "hideNewsAds"
     };
 
     private static String linkKey(int id) {
@@ -341,6 +363,25 @@ public class MZGramAppNavigationActivity extends BaseFragment {
             toggleMainTab(mainTabConfig(id));
             return;
         }
+        if (id == ID_FEED_TAB) {
+            FeedChoice.setTabShown(currentAccount, !AppearanceConfig.showFeedTab());
+            update();
+            return;
+        }
+        if (id == ID_FEED_SOURCE) {
+            FeedChoice.showPicker(this, this::update);
+            return;
+        }
+        if (id == ID_NEWS_HIDE_ADS) {
+            AppearanceConfig.hideNewsAds.toggleConfigBool();
+            FeedChoice.notifyTabs(currentAccount);
+            update();
+            return;
+        }
+        if (id == ID_FEED_SETTINGS) {
+            FeedChoice.presentSettings(this);
+            return;
+        }
         if (id == ID_ACCOUNTS_MENU) {
             ExtConfig.INSTANCE.getAccountsInMenu().toggleConfigBool();
             update();
@@ -416,6 +457,15 @@ public class MZGramAppNavigationActivity extends BaseFragment {
         }
         MainMenuLayout.save(layout, hidden);
         update();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // back from the feed's own settings, where the same choices are
+        if (listView != null && listView.adapter != null) {
+            listView.adapter.update(false);
+        }
     }
 
     private void onReordered(int section, ArrayList<UItem> reordered) {

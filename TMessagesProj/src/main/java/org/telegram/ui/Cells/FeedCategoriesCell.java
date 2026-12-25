@@ -85,6 +85,7 @@ public class FeedCategoriesCell extends FeedPromptCell {
                 chip.setCompoundDrawablesRelative(icon, null, null, null);
                 chip.setCompoundDrawablePadding(dp(5));
             }
+            if (material) setMaterialMetrics(chip, icon); // MZGram
             chip.setChecked(model.selected.contains(category.id), false);
             ScaleStateListAnimator.apply(chip);
             chip.setContentDescription(category.title);

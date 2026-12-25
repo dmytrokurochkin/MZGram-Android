@@ -541,7 +541,13 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
         if (view instanceof CheckBoxCell) {
             ((CheckBoxCell) view).setChecked(enabled, true);
         }
-        if (listAdapter != null && saveMediaRow >= 0) {
+        // the switch follows its list: no kinds left turns it off, the first one turns it on
+        ConfigItem master = ExtConfig.INSTANCE.getMessageSavingSaveMedia();
+        boolean save = saveMediaSelectedCount() > 0;
+        if (master.Bool() != save && (enabled || !save)) {
+            master.setConfigBool(save);
+            rebuildRowsAndNotify();
+        } else if (listAdapter != null && saveMediaRow >= 0) {
             listAdapter.notifyItemChanged(saveMediaRow);
         }
     }
@@ -568,7 +574,7 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
 
     private void toggleSaveMedia() {
         ConfigItem master = ExtConfig.INSTANCE.getMessageSavingSaveMedia();
-        boolean enable = !master.Bool();
+        boolean enable = !(master.Bool() && saveMediaSelectedCount() > 0);
         master.setConfigBool(enable);
         if (enable && saveMediaSelectedCount() == 0) {
             for (ConfigItem config : saveMediaKinds()) {
@@ -790,7 +796,7 @@ public class MZGramArcMomentsActivity extends BaseCoreSettingsActivity {
             cell.useStandardSwitchColors();
             int selected = saveMediaSelectedCount();
             cell.setTextAndCheck(getString(ExtConfig.INSTANCE.getMessageSavingSaveMedia().getKey()),
-                    ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool(), saveMediaExpanded);
+                    ExtConfig.INSTANCE.getMessageSavingSaveMedia().Bool() && selected > 0, saveMediaExpanded);
             cell.setCollapseArrow(ratio(selected, SAVE_MEDIA_TOTAL), !saveMediaExpanded,
                     MZGramArcMomentsActivity.this::toggleSaveMedia);
         }

@@ -133,7 +133,7 @@ public class WelcomeActivity extends IntroActivity {
             }
         };
         if (phoneLanguage != null) {
-            showLanguageButton("Continue in English");
+            showLanguageButton(context.getString(R.string.ContinueOnThisLanguage));
         }
         languageButton.setOnClickListener(v -> {
             if (phoneLanguage != null) {
@@ -317,7 +317,7 @@ public class WelcomeActivity extends IntroActivity {
         }
         final LocaleController.LocaleInfo info = phoneLanguage == null ? null : findPhoneLanguage();
         if (info == null) {
-            openLogin();
+            openLogin(phoneLanguage == null ? null : texts.getResources());
         } else if (suggestedLanguagePack != null && info == localeInfo && info.isUnofficial()) {
             // A language made by volunteers: Telegram asks first.
             continueInSuggestedLanguage(getParentActivity());
@@ -327,15 +327,19 @@ public class WelcomeActivity extends IntroActivity {
     }
 
     private LocaleController.LocaleInfo findPhoneLanguage() {
-        if (localeInfo != null && !"en".equals(localeInfo.shortName)) {
+        if (localeInfo != null && matchesPhoneLanguage(localeInfo)) {
             return localeInfo;
         }
         for (LocaleController.LocaleInfo info : LocaleController.getInstance().languages) {
-            if (phoneLanguage.equals(info.shortName) || "pt".equals(phoneLanguage) && "pt_br".equals(info.shortName)) {
+            if (matchesPhoneLanguage(info)) {
                 return info;
             }
         }
         return null;
+    }
+
+    private boolean matchesPhoneLanguage(LocaleController.LocaleInfo info) {
+        return phoneLanguage.equals(info.shortName) || "pt".equals(phoneLanguage) && "pt_br".equals(info.shortName);
     }
 
     private void openLoginIn(LocaleController.LocaleInfo info) {
@@ -357,17 +361,21 @@ public class WelcomeActivity extends IntroActivity {
         };
         observer[0] = (id, account, args) -> AndroidUtilities.runOnUIThread(open, 100);
         NotificationCenter.getGlobalInstance().addObserver(observer[0], NotificationCenter.reloadInterface);
-        // Without the network the login opens in English.
+        // Do not block phone entry if the language pack is slow.
         AndroidUtilities.runOnUIThread(open, LANGUAGE_WAIT_MS);
         LocaleController.getInstance().applyLanguage(info, true, false, currentAccount);
     }
 
     private void openLogin() {
+        openLogin(null);
+    }
+
+    private void openLogin(android.content.res.Resources phoneTexts) {
         if (startPressed || destroyed) {
             return;
         }
         startPressed = true;
-        presentFragment(new LoginActivity(), true);
+        presentFragment(new LoginActivity().setWelcomeTexts(phoneTexts), true);
         destroyed = true;
     }
 
@@ -384,7 +392,7 @@ public class WelcomeActivity extends IntroActivity {
         sun.setCurrentFrame(dark ? sun.getFramesCount() - 1 : 0, false);
         button.setScaleType(RLottieImageView.ScaleType.CENTER);
         button.setAnimation(sun);
-        button.setContentDescription(LocaleController.getString(dark ? R.string.AccDescrSwitchToDayTheme : R.string.AccDescrSwitchToNightTheme));
+        button.setContentDescription(texts.getString(dark ? R.string.AccDescrSwitchToDayTheme : R.string.AccDescrSwitchToNightTheme));
         button.setOnClickListener(v -> {
             if (DialogsActivity.switchingTheme) {
                 return;
@@ -402,7 +410,7 @@ public class WelcomeActivity extends IntroActivity {
             place[0] += button.getMeasuredWidth() / 2;
             place[1] += button.getMeasuredHeight() / 2;
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.needSetDayNightTheme, theme, false, place, -1, toDark, button);
-            button.setContentDescription(LocaleController.getString(toDark ? R.string.AccDescrSwitchToDayTheme : R.string.AccDescrSwitchToNightTheme));
+            button.setContentDescription(texts.getString(toDark ? R.string.AccDescrSwitchToDayTheme : R.string.AccDescrSwitchToNightTheme));
         });
         return button;
     }

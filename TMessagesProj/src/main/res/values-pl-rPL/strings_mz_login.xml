@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="YourNumber">Twój numer telefonu</string>
+    <string name="StartText">Sprawdź numer kierunkowy kraju i wpisz swój numer telefonu.</string>
+    <string name="Country">Kraj</string>
+    <string name="PhoneNumber">Numer telefonu</string>
+    <string name="LoginAccessibilityCountryCode">Numer kierunkowy kraju</string>
+    <string name="AllowFillNumber">Zezwól aplikacji MZGram na odbieranie połączeń, aby automatycznie potwierdzić swój numer telefonu.</string>
+    <string name="Continue">Kontynuuj</string>
+    <string name="AccDescrSwitchToDayTheme">Włącz jasny motyw</string>
+    <string name="AccDescrSwitchToNightTheme">Włącz ciemny motyw</string>
+    <string name="Done">Gotowe</string>
+    <string name="SyncContacts">Synchronizuj kontakty</string>
+    <string name="WrongCountry">Nieprawidłowy numer kierunkowy</string>
+    <string name="YourPhone">Twój telefon</string>
+    <string name="StartTextPasskey">Wpisz numer telefonu\nlub **zaloguj się kluczem dostępu &gt;**</string>
+    <string name="SyncContactsOn">Kontakty z tego urządzenia zostaną dodane do tego konta.</string>
+    <string name="SyncContactsOff">Kontakty z tego urządzenia nie zostaną dodane do tego konta.</string>
+</resources>

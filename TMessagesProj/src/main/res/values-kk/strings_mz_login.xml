@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="YourNumber">Телефон нөміріңіз</string>
+    <string name="StartText">Ел кодын тексеріп, телефон нөміріңізді енгізіңіз.</string>
+    <string name="Country">Ел</string>
+    <string name="PhoneNumber">Телефон нөмірі</string>
+    <string name="LoginAccessibilityCountryCode">Ел коды</string>
+    <string name="AllowFillNumber">Телефон нөміріңізді автоматты түрде растау үшін MZGram қолданбасына қоңырауларды қабылдауға рұқсат беріңіз.</string>
+    <string name="Continue">Жалғастыру</string>
+    <string name="AccDescrSwitchToDayTheme">Ашық тақырыпқа ауысу</string>
+    <string name="AccDescrSwitchToNightTheme">Қараңғы тақырыпқа ауысу</string>
+    <string name="Done">Дайын</string>
+    <string name="SyncContacts">Контактілерді синхрондау</string>
+    <string name="WrongCountry">Ел коды қате</string>
+    <string name="YourPhone">Телефоныңыз</string>
+    <string name="StartTextPasskey">Телефон нөміріңізді енгізіңіз\nнемесе **кіру кілтімен кіріңіз &gt;**</string>
+    <string name="SyncContactsOn">Осы құрылғыдағы контактілер осы аккаунтқа қосылады.</string>
+    <string name="SyncContactsOff">Осы құрылғыдағы контактілер осы аккаунтқа қосылмайды.</string>
+</resources>

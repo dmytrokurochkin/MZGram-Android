@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="AccDescrSwitchToDayTheme">Zum hellen Design wechseln</string>
+    <string name="AccDescrSwitchToNightTheme">Zum dunklen Design wechseln</string>
+    <string name="StartTextPasskey">Gib deine Telefonnummer ein\noder **melde dich mit einem Passkey an &gt;**</string>
+    <string name="Continue">Weiter</string>
+    <string name="Done">Fertig</string>
+</resources>

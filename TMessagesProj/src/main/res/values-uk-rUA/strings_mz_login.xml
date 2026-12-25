@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MZGram: phone entry before the first language pack arrives. -->
+    <string name="YourNumber">Ваш номер телефону</string>
+    <string name="StartText">Перевірте код країни й введіть свій номер телефону.</string>
+    <string name="Country">Країна</string>
+    <string name="PhoneNumber">Номер телефону</string>
+    <string name="LoginAccessibilityCountryCode">Код країни</string>
+    <string name="AllowFillNumber">Дозвольте MZGram приймати виклики, щоб автоматично підтвердити ваш номер телефону.</string>
+    <string name="Continue">Продовжити</string>
+    <string name="AccDescrSwitchToDayTheme">Увімкнути світлу тему</string>
+    <string name="AccDescrSwitchToNightTheme">Увімкнути темну тему</string>
+    <string name="Done">Готово</string>
+    <string name="SyncContacts">Синхронізувати контакти</string>
+    <string name="WrongCountry">Неправильний код країни</string>
+    <string name="YourPhone">Ваш телефон</string>
+    <string name="StartTextPasskey">Введіть номер телефону\nабо **увійдіть за допомогою ключа доступу &gt;**</string>
+    <string name="SyncContactsOn">Контакти з цього пристрою буде додано до цього акаунта.</string>
+    <string name="SyncContactsOff">Контакти з цього пристрою не буде додано до цього акаунта.</string>
+</resources>

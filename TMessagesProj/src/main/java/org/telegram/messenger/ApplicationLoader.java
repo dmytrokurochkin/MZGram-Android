@@ -536,19 +536,27 @@ public class ApplicationLoader extends Application implements CameraXConfig.Prov
         Utilities.stageQueue.postRunnable(ApplicationLoader::startPushServiceInternal);
     }
 
+    // MZGram: notifications come through Google, UnifiedPush or microG, not only through the app's own connection
+    public static boolean hasRemotePush() {
+        final boolean remoteFailed = TextUtils.isEmpty(SharedConfig.pushString)
+                && ("__FIREBASE_FAILED__".equals(SharedConfig.pushStringStatus)
+                || UnifiedPushService.UP_FAILED.equals(SharedConfig.pushStringStatus));
+        return ExtConfig.INSTANCE.getPushServiceType().Int() != 0 && !remoteFailed
+                && PushListenerController.getProvider().hasServices();
+    }
+
     private static void startPushServiceInternal() {
         SharedPreferences preferences = MessagesController.getNotificationsSettings(UserConfig.selectedAccount);
         if (!preferences.contains("pushService")) {
             preferences = MessagesController.getGlobalNotificationsSettings();
         }
-        final int pushServiceType = ExtConfig.INSTANCE.getPushServiceType().Int();
         final boolean remoteFailed = TextUtils.isEmpty(SharedConfig.pushString)
                 && ("__FIREBASE_FAILED__".equals(SharedConfig.pushStringStatus)
                 || UnifiedPushService.UP_FAILED.equals(SharedConfig.pushStringStatus));
-        final boolean remotePush = pushServiceType != 0 && !remoteFailed
-                && PushListenerController.getProvider().hasServices();
         boolean enabled;
-        if (remotePush) {
+        if (ExtConfig.INSTANCE.getReliableDelivery().Bool()) {
+            enabled = true;
+        } else if (hasRemotePush()) {
             enabled = false;
             if (MessagesController.getGlobalNotificationsSettings().contains("pushService")) {
                 AndroidUtilities.runOnUIThread(org.mzgram.core.utils.AndroidUtil::clearInAppPush);

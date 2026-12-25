@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Хабарлама мәзірінде «ЖИ-ден сұрау» көрсету</string>
     <string name="MZAiAskSite">Сайтта AI-дан сұрау</string>
     <string name="MZAiSitesHeader">AI сайттары</string>
+    <string name="MZReliable">Сенімді жеткізу</string>
+    <string name="MZReliableInfo">Тұрақты хабарландыру байланысты ұстап тұрады, сонда хабарлар мен қоңыраулар уақытында келеді. Хабарлар кешігетін телефондар үшін. Батареяны көбірек жұмсайды.</string>
+    <string name="MZReliableNotification">MZGram байланыста</string>
+    <string name="MZReliableSuggest">Бұл телефон MZGram-ды фонда шектейді, сондықтан хабарлар кешігуі мүмкін. Сенімді жеткізу байланысты ұстап тұрады.</string>
 </resources>

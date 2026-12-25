@@ -383,6 +383,13 @@ object ExtConfig {
             ConfigItem.configTypeInt,
             1
         )
+    // A permanent quiet notification keeps the connection, whichever way notifications arrive
+    val reliableDelivery =
+        addConfig(
+            "ReliableDelivery",
+            ConfigItem.configTypeBool,
+            false
+        )
     val pushServiceTypeInAppDialog =
         addConfig(
             "PushServiceTypeInAppDialog",

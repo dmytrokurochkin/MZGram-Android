@@ -42,7 +42,7 @@ public class NotificationsService extends Service {
         final String channelId = visible ? CHANNEL_ID : CHANNEL_ID_QUIET;
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         NotificationChannel channel = new NotificationChannel(channelId,
-                LocaleController.getString(R.string.MZGramPushService),
+                LocaleController.getString(ExtConfig.INSTANCE.getReliableDelivery().Bool() ? R.string.MZReliable : R.string.MZGramPushService),
                 visible ? NotificationManager.IMPORTANCE_DEFAULT : NotificationManager.IMPORTANCE_MIN);
         channel.setShowBadge(false);
         notificationManager.createNotificationChannel(channel);
@@ -51,7 +51,7 @@ public class NotificationsService extends Service {
                 .setOngoing(true)
                 .setPriority(visible ? NotificationCompat.PRIORITY_DEFAULT : NotificationCompat.PRIORITY_MIN)
                 .setSmallIcon(R.drawable.mzgram_notification)
-                .setContentText(LocaleController.getString(R.string.MZGramPushService))
+                .setContentText(LocaleController.getString(R.string.MZReliableNotification))
                 .setContentIntent(openAppIntent())
                 .build();
         try {
@@ -111,7 +111,7 @@ public class NotificationsService extends Service {
         if (!preferences.contains("pushService")) {
             preferences = MessagesController.getGlobalNotificationsSettings();
         }
-        if (preferences.getBoolean("pushService", true)) {
+        if (ExtConfig.INSTANCE.getReliableDelivery().Bool() || preferences.getBoolean("pushService", true)) {
             Intent intent = new Intent("org.telegram.start");
             intent.setPackage(getPackageName());
             try {

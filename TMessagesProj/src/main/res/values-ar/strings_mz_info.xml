@@ -347,6 +347,7 @@
     <string name="MZInfo_mapPreview_on">بدون معاينات</string>
     <string name="MZInfo_pushServiceType">كيف تصل إشعارات الرسائل الجديدة إلى هاتفك: عبر خدمات Google Play (الطريقة المعتادة)، أو عبر UnifiedPush أو microG، أو يحتفظ التطبيق باتصاله الخاص في الخلفية (داخل التطبيق)، وهذا يستهلك بطارية أكثر.</string>
     <string name="MZInfo_pushServiceTypeUnifiedGateway">عنوان بوابة UnifiedPush التي تمرر الإشعارات إلى تطبيق التوزيع لديك. اضغط مطولًا على هذا الصف لترى كم إشعارًا وصل عبرها.</string>
+    <string name="MZInfo_reliableDelivery">يُبقي إشعار دائم الاتصال قائمًا كي تصل الرسائل والمكالمات في وقتها. للهواتف التي تتأخر فيها الرسائل. يستهلك بطارية أكثر.</string>
     <string name="MZInfo_pushServiceTypeInAppDialog">عندما تصل الإشعارات «داخل التطبيق» يحتفظ التطبيق بإشعار دائم «خدمة الإشعارات الفورية». مع التفعيل يظهر كإشعار عادي؛ ومع الإيقاف يُجعل هادئًا وصغيرًا بقدر ما يسمح Android. يُعاد تشغيل التطبيق لتطبيق ذلك.</string>
     <string name="MZInfo_disableNotificationBubbles">لا يمكن فتح المحادثات من الإشعارات كفقاعات عائمة فوق التطبيقات الأخرى.</string>
     <string name="MZInfo_pushStatus">يعرض ما إذا كانت الإشعارات تعمل وما الذي وصل آخرًا. انسخ التقرير وأرفقه حين تخبرنا بمشكلة في الإشعارات.</string>

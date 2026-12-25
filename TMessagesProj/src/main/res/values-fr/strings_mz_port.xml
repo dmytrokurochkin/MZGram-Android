@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Afficher « Demander à l\'IA » dans le menu du message</string>
     <string name="MZAiAskSite">Demander à l\'IA sur son site</string>
     <string name="MZAiSitesHeader">Sites d\'IA</string>
+    <string name="MZReliable">Livraison fiable</string>
+    <string name="MZReliableInfo">Une notification permanente garde la connexion pour que les messages et les appels arrivent à temps. Pour les téléphones où les messages arrivent en retard. Consomme plus de batterie.</string>
+    <string name="MZReliableNotification">MZGram est connecté</string>
+    <string name="MZReliableSuggest">Ce téléphone limite MZGram en arrière-plan, les messages peuvent donc arriver en retard. La livraison fiable garde la connexion.</string>
 </resources>

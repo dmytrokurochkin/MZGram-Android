@@ -34,6 +34,7 @@ public class DeviceCheckActivity extends UniversalFragment {
     private static final int BUTTON_POPUPS = 5;
     private static final int BUTTON_LOCK_SCREEN = 6;
     private static final int BUTTON_SHARE = 7;
+    private static final int BUTTON_RELIABLE = 8;
 
     @Override
     protected CharSequence getTitle() {
@@ -52,6 +53,9 @@ public class DeviceCheckActivity extends UniversalFragment {
         items.add(UItem.asButton(BUTTON_CALLS, getString(R.string.DeviceCheckCalls), stateText(DeviceCheck.calls())));
         items.add(UItem.asButton(BUTTON_BATTERY, getString(R.string.DeviceCheckBattery), stateText(DeviceCheck.battery())));
         items.add(UItem.asShadow(null));
+        items.add(UItem.asCheck(BUTTON_RELIABLE, getString(R.string.MZReliable)).setChecked(ReliableDelivery.isOn()));
+        // The phone limits the app in the background: here is what helps
+        items.add(UItem.asShadow(getString(ReliableDelivery.isSuggested() ? R.string.MZReliableSuggest : R.string.MZReliableInfo)));
         if (DeviceCheck.isMiui()) {
             final String version = DeviceCheck.miuiVersion();
             items.add(UItem.asHeader(version != null ? "MIUI " + version : "MIUI"));
@@ -90,6 +94,11 @@ public class DeviceCheckActivity extends UniversalFragment {
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
+        if (item.id == BUTTON_RELIABLE) {
+            ReliableDelivery.set(!ReliableDelivery.isOn());
+            listView.adapter.update(true);
+            return;
+        }
         final Intent intent = intentFor(item.id);
         if (intent == null) {
             return;

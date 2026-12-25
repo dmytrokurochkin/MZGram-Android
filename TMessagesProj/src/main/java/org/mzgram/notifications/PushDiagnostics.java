@@ -207,6 +207,7 @@ public final class PushDiagnostics {
             }
         }
         t.append("Google Play Services: ").append(PushListenerController.getProvider().hasServices() ? gmsVersion(context) : "no").append('\n');
+        t.append("Reliable Delivery: ").append(ReliableDelivery.isOn() ? "on" : "off").append('\n');
         t.append("In-app service: ").append(MessagesController.getNotificationsSettings(UserConfig.selectedAccount).getBoolean("pushService", false) ? "on" : "off")
                 .append(", push connection ").append(ConnectionsManager.getInstance(UserConfig.selectedAccount).isPushConnectionEnabled() ? "on" : "off").append('\n');
         t.append("Standby bucket: ").append(standbyBucket(context)).append('\n');

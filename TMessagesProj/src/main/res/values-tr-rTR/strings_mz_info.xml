@@ -347,6 +347,7 @@
     <string name="MZInfo_mapPreview_on">Önizleme yok</string>
     <string name="MZInfo_pushServiceType">Yeni mesaj bildirimlerinin telefonunuza nasıl ulaştığı: Google Play Hizmetleri üzerinden (olağan yol), UnifiedPush veya microG üzerinden ya da uygulama arka planda kendi bağlantısını tutar (Uygulama içi); bu daha çok pil harcar.</string>
     <string name="MZInfo_pushServiceTypeUnifiedGateway">Bildirimleri dağıtıcı uygulamanıza ileten UnifiedPush ağ geçidinin adresi. Kaç bildirimin onun üzerinden geldiğini görmek için bu satıra basılı tutun.</string>
+    <string name="MZInfo_reliableDelivery">Kalıcı bir bildirim bağlantıyı açık tutar, böylece mesajlar ve aramalar zamanında gelir. Mesajların geç geldiği telefonlar için. Daha fazla pil kullanır.</string>
     <string name="MZInfo_pushServiceTypeInAppDialog">Bildirimler Uygulama içi geldiğinde uygulama kalıcı bir \"Bildirim (Push) Servisi\" bildirimi tutar. Bu açıkken normal bir bildirim gibi gösterilir; kapalıyken Android\'in izin verdiği kadar sessiz ve küçük yapılır. Uygulamak için uygulama yeniden başlar.</string>
     <string name="MZInfo_disableNotificationBubbles">Sohbetler bildirimlerden diğer uygulamaların üstünde yüzen baloncuklar olarak açılamaz.</string>
     <string name="MZInfo_pushStatus">Bildirimlerin çalışıp çalışmadığını ve en son neyin geldiğini gösterir. Bir bildirim sorununu bize anlatırken raporu kopyalayıp ekleyin.</string>

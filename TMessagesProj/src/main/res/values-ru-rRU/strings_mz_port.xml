@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Показывать «Спросить ИИ» в меню сообщения</string>
     <string name="MZAiAskSite">Спросить AI на сайте</string>
     <string name="MZAiSitesHeader">AI-сайты</string>
+    <string name="MZReliable">Надёжная доставка</string>
+    <string name="MZReliableInfo">Постоянное уведомление держит соединение, чтобы сообщения и звонки приходили вовремя. Для телефонов, где сообщения опаздывают. Больше расходует батарею.</string>
+    <string name="MZReliableNotification">MZGram на связи</string>
+    <string name="MZReliableSuggest">Этот телефон ограничивает MZGram в фоне, поэтому сообщения могут опаздывать. Надёжная доставка держит соединение.</string>
 </resources>

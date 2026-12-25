@@ -347,6 +347,7 @@
     <string name="MZInfo_mapPreview_on">No previews</string>
     <string name="MZInfo_pushServiceType">How notifications about new messages reach your phone: through Google Play Services (the usual way), through UnifiedPush or microG, or the app keeps its own connection in the background (In-App), which uses more battery.</string>
     <string name="MZInfo_pushServiceTypeUnifiedGateway">The address of the UnifiedPush gateway that passes notifications to your distributor app. Hold this row to see how many notifications came through it.</string>
+    <string name="MZInfo_reliableDelivery">A permanent notification keeps the connection, so that messages and calls come on time. For phones where messages come late. Uses more battery.</string>
     <string name="MZInfo_pushServiceTypeInAppDialog">When notifications come In-App, the app keeps a permanent “Push Service” notification. With this on, it is shown like a usual notification; when off, it is made as quiet and small as Android allows. The app restarts to apply it.</string>
     <string name="MZInfo_disableNotificationBubbles">Chats cannot open from notifications as floating bubbles over other apps.</string>
     <string name="MZInfo_pushStatus">Shows whether notifications work and what arrived last. Copy the report and attach it when you tell us about a notification problem.</string>

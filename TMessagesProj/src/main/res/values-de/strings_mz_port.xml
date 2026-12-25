@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">„KI fragen“ im Nachrichtenmenü zeigen</string>
     <string name="MZAiAskSite">KI auf der Website fragen</string>
     <string name="MZAiSitesHeader">KI-Websites</string>
+    <string name="MZReliable">Zuverlässige Zustellung</string>
+    <string name="MZReliableInfo">Eine dauerhafte Benachrichtigung hält die Verbindung, damit Nachrichten und Anrufe rechtzeitig ankommen. Für Telefone, auf denen Nachrichten zu spät kommen. Braucht mehr Akku.</string>
+    <string name="MZReliableNotification">MZGram ist verbunden</string>
+    <string name="MZReliableSuggest">Dieses Telefon schränkt MZGram im Hintergrund ein, daher können Nachrichten zu spät kommen. Zuverlässige Zustellung hält die Verbindung.</string>
 </resources>

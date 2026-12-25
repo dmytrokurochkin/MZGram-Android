@@ -69,4 +69,8 @@
     <string name="MZAiSiteShowAsk">Mesaj menüsünde “Yapay zekâya sor”u göster</string>
     <string name="MZAiAskSite">Yapay zekâya sitede sor</string>
     <string name="MZAiSitesHeader">Yapay zekâ siteleri</string>
+    <string name="MZReliable">Güvenilir teslim</string>
+    <string name="MZReliableInfo">Kalıcı bir bildirim bağlantıyı açık tutar, böylece mesajlar ve aramalar zamanında gelir. Mesajların geç geldiği telefonlar için. Daha fazla pil kullanır.</string>
+    <string name="MZReliableNotification">MZGram bağlı</string>
+    <string name="MZReliableSuggest">Bu telefon MZGram\'ı arka planda sınırlıyor, bu yüzden mesajlar geç gelebilir. Güvenilir teslim bağlantıyı açık tutar.</string>
 </resources>

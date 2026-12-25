@@ -347,6 +347,7 @@
     <string name="MZInfo_mapPreview_on">Keine Vorschau</string>
     <string name="MZInfo_pushServiceType">Wie Benachrichtigungen über neue Nachrichten dein Telefon erreichen: über die Google-Play-Dienste (der übliche Weg), über UnifiedPush oder microG, oder die App hält eine eigene Verbindung im Hintergrund (In der App), was mehr Akku braucht.</string>
     <string name="MZInfo_pushServiceTypeUnifiedGateway">Die Adresse des UnifiedPush-Gateways, das Benachrichtigungen an deine Verteiler-App weitergibt. Halte diese Zeile, um zu sehen, wie viele Benachrichtigungen darüber kamen.</string>
+    <string name="MZInfo_reliableDelivery">Eine dauerhafte Benachrichtigung hält die Verbindung, damit Nachrichten und Anrufe rechtzeitig ankommen. Für Telefone, auf denen Nachrichten zu spät kommen. Braucht mehr Akku.</string>
     <string name="MZInfo_pushServiceTypeInAppDialog">Kommen Benachrichtigungen In der App, hält die App eine dauerhafte Benachrichtigung „Push-Dienst“. Ist dies an, wird sie wie eine normale Benachrichtigung gezeigt; ist es aus, wird sie so leise und klein gemacht, wie Android es erlaubt. Die App startet neu, um es anzuwenden.</string>
     <string name="MZInfo_disableNotificationBubbles">Chats lassen sich aus Benachrichtigungen nicht als schwebende Bubbles über anderen Apps öffnen.</string>
     <string name="MZInfo_pushStatus">Zeigt, ob Benachrichtigungen funktionieren und was zuletzt kam. Kopiere den Bericht und hänge ihn an, wenn du uns ein Benachrichtigungsproblem meldest.</string>

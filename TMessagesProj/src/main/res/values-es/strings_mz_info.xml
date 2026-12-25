@@ -347,6 +347,7 @@
     <string name="MZInfo_mapPreview_on">Sin vistas previas</string>
     <string name="MZInfo_pushServiceType">Cómo llegan a tu teléfono las notificaciones de mensajes nuevos: por los Servicios de Google Play (lo habitual), por UnifiedPush o microG, o la app mantiene su propia conexión en segundo plano (En la app), que gasta más batería.</string>
     <string name="MZInfo_pushServiceTypeUnifiedGateway">La dirección de la pasarela UnifiedPush que pasa las notificaciones a tu app distribuidora. Mantén pulsada esta fila para ver cuántas notificaciones llegaron por ella.</string>
+    <string name="MZInfo_reliableDelivery">Una notificación permanente mantiene la conexión para que los mensajes y las llamadas lleguen a tiempo. Para teléfonos donde los mensajes llegan tarde. Gasta más batería.</string>
     <string name="MZInfo_pushServiceTypeInAppDialog">Cuando las notificaciones llegan En la app, la app mantiene una notificación permanente «Servicio de notificaciones push». Con esto activado se muestra como una notificación normal; desactivado, se hace tan discreta y pequeña como permite Android. La app se reinicia para aplicarlo.</string>
     <string name="MZInfo_disableNotificationBubbles">Los chats no pueden abrirse desde las notificaciones como burbujas flotantes sobre otras apps.</string>
     <string name="MZInfo_pushStatus">Muestra si las notificaciones funcionan y qué llegó por última vez. Copia el informe y adjúntalo cuando nos cuentes un problema con las notificaciones.</string>

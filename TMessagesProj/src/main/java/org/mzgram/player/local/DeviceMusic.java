@@ -79,14 +79,45 @@ public final class DeviceMusic {
 
     /** The player expects message objects. They stay in memory and have no server document. */
     private static final class LocalSong extends MessageObject {
+        final String coverUrl;
+
         LocalSong(int account, MusicLibrary.Track track) {
+            this(account, track, "");
+        }
+
+        LocalSong(int account, MusicLibrary.Track track, String coverUrl) {
             super(account, message(account, track), false, false);
+            this.coverUrl = coverUrl == null ? "" : coverUrl;
             mediaExists = attachPathExists = true;
         }
     }
 
     public static boolean isLocal(MessageObject song) {
         return song instanceof LocalSong;
+    }
+
+    public static String onlineCoverUrl(MessageObject song) {
+        return song instanceof LocalSong local ? local.coverUrl : "";
+    }
+
+    public static MessageObject onlineSong(int account, org.mzgram.player.online.OnlineTrack track, File cachedFile) {
+        String mime = cachedFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4";
+        MusicLibrary.Track local = new MusicLibrary.Track(
+                track.id.hashCode() & 0x7fffffffL,
+                0L,
+                cachedFile.getAbsolutePath(),
+                track.title,
+                track.artist,
+                track.album,
+                cachedFile.getParent() == null ? "" : cachedFile.getParent(),
+                "",
+                mime,
+                track.seconds,
+                System.currentTimeMillis() / 1000L,
+                cachedFile.length(),
+                0
+        );
+        return new LocalSong(account, local, track.coverUrl);
     }
 
     static MessageObject song(int account, MusicLibrary.Track track) {

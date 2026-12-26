@@ -70,32 +70,38 @@ public final class AudioFileCover {
         callbacks.add(callback);
         pending.put(key, callbacks);
         final String attachPath = messageObject.messageOwner.attachPath;
+        final String remoteCoverUrl = org.mzgram.player.local.DeviceMusic.onlineCoverUrl(messageObject);
         final File downloaded = FileLoader.getInstance(account).getPathToAttach(document);
         Utilities.globalQueue.postRunnable(() -> {
-            File file = null;
-            if (!TextUtils.isEmpty(attachPath)) {
-                final File attach = new File(attachPath);
-                if (attach.exists()) {
-                    file = attach;
+            Bitmap cover = null;
+            if (!TextUtils.isEmpty(remoteCoverUrl)) {
+                cover = org.mzgram.player.online.RemoteArtwork.loadSync(remoteCoverUrl);
+            }
+            if (cover == null) {
+                File file = null;
+                if (!TextUtils.isEmpty(attachPath)) {
+                    final File attach = new File(attachPath);
+                    if (attach.exists()) {
+                        file = attach;
+                    }
+                }
+                if (file == null) {
+                    file = downloaded;
+                }
+                if (file != null && file.length() > 0) {
+                    final AudioInfo info = AudioInfo.getAudioInfo(file);
+                    cover = info != null ? info.getSmallCover() : null;
                 }
             }
-            if (file == null) {
-                file = downloaded;
-            }
-            if (file == null || file.length() == 0) {
-                AndroidUtilities.runOnUIThread(() -> pending.remove(key));
-                return;
-            }
-            final AudioInfo info = AudioInfo.getAudioInfo(file);
-            final Bitmap cover = info != null ? info.getSmallCover() : null;
+            final Bitmap resultCover = cover;
             AndroidUtilities.runOnUIThread(() -> {
-                covers.put(key, Optional.ofNullable(cover));
+                covers.put(key, Optional.ofNullable(resultCover));
                 final ArrayList<Consumer<Bitmap>> done = pending.remove(key);
-                if (done == null || cover == null) {
+                if (done == null || resultCover == null) {
                     return;
                 }
                 for (Consumer<Bitmap> c : done) {
-                    c.accept(cover);
+                    c.accept(resultCover);
                 }
             });
         });

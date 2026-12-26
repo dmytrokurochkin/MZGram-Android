@@ -56,4 +56,21 @@
     <string name="MZMusicShare">مشاركة</string>
     <string name="MZMusicTrackInfo">معلومات المقطع</string>
     <string name="MZMusicFileSize">الحجم</string>
+    <string name="MZMusicOnline">عبر الإنترنت</string>
+    <string name="MZMusicSourceAll">الكل</string>
+    <string name="MZMusicSourceYouTube">YouTube</string>
+    <string name="MZMusicSourceTelegram">Telegram</string>
+    <string name="MZMusicOnlineSearchAll">البحث في YouTube وTelegram</string>
+    <string name="MZMusicOnlineSearchYt">البحث في YouTube</string>
+    <string name="MZMusicOnlineSearchTg">البحث في Telegram</string>
+    <string name="MZMusicOnlineSource">المصدر</string>
+    <string name="MZMusicOnlineChat">المحادثة</string>
+    <string name="MZMusicOnlineSearching">جارٍ البحث...</string>
+    <string name="MZMusicOnlineEmptyTitle">البحث عن موسيقى عبر الإنترنت</string>
+    <string name="MZMusicOnlineEmptyBody">اكتب اسم مقطع أو فنان للبحث في YouTube وTelegram.</string>
+    <string name="MZMusicOnlineError">تعذر تحميل الصوت عبر الإنترنت. حاول مرة أخرى.</string>
+    <string name="MZMusicYtConsentTitle">البحث في YouTube Music؟</string>
+    <string name="MZMusicYtConsentBody">للعثور على المقاطع وتشغيلها من YouTube، يرسل MZGram عبارة البحث إلى music.youtube.com. يمكنك التبديل إلى Telegram فقط في أي وقت.</string>
+    <string name="MZMusicYtConsentAllow">السماح لـ YouTube</string>
+    <string name="MZMusicYtConsentTelegramOnly">Telegram فقط</string>
 </resources>

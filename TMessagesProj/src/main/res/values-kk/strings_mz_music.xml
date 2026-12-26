@@ -56,4 +56,21 @@
     <string name="MZMusicShare">Бөлісу</string>
     <string name="MZMusicTrackInfo">Трек туралы</string>
     <string name="MZMusicFileSize">Өлшемі</string>
+    <string name="MZMusicOnline">Онлайн</string>
+    <string name="MZMusicSourceAll">Барлығы</string>
+    <string name="MZMusicSourceYouTube">YouTube</string>
+    <string name="MZMusicSourceTelegram">Telegram</string>
+    <string name="MZMusicOnlineSearchAll">YouTube және Telegram іздеу</string>
+    <string name="MZMusicOnlineSearchYt">YouTube-тан іздеу</string>
+    <string name="MZMusicOnlineSearchTg">Telegram-нан іздеу</string>
+    <string name="MZMusicOnlineSource">Көзі</string>
+    <string name="MZMusicOnlineChat">Чат</string>
+    <string name="MZMusicOnlineSearching">Ізделуде...</string>
+    <string name="MZMusicOnlineEmptyTitle">Онлайн музыка іздеу</string>
+    <string name="MZMusicOnlineEmptyBody">YouTube және Telegram-нан іздеу үшін трек немесе орындаушы атын жазыңыз.</string>
+    <string name="MZMusicOnlineError">Онлайн аудионы жүктеу мүмкін болмады. Қайта көріңіз.</string>
+    <string name="MZMusicYtConsentTitle">YouTube Music-тен іздеу керек пе?</string>
+    <string name="MZMusicYtConsentBody">YouTube-тан тректерді тауып ойнату үшін MZGram іздеу сұрауын music.youtube.com сайтына жібереді. Кез келген уақытта тек Telegram-ға ауыса аласыз.</string>
+    <string name="MZMusicYtConsentAllow">YouTube-қа рұқсат беру</string>
+    <string name="MZMusicYtConsentTelegramOnly">Тек Telegram</string>
 </resources>

@@ -56,4 +56,21 @@
     <string name="MZMusicShare">Udostępnij</string>
     <string name="MZMusicTrackInfo">Informacje o utworze</string>
     <string name="MZMusicFileSize">Rozmiar</string>
+    <string name="MZMusicOnline">Online</string>
+    <string name="MZMusicSourceAll">Wszystkie</string>
+    <string name="MZMusicSourceYouTube">YouTube</string>
+    <string name="MZMusicSourceTelegram">Telegram</string>
+    <string name="MZMusicOnlineSearchAll">Szukaj w YouTube i Telegramie</string>
+    <string name="MZMusicOnlineSearchYt">Szukaj w YouTube</string>
+    <string name="MZMusicOnlineSearchTg">Szukaj w Telegramie</string>
+    <string name="MZMusicOnlineSource">Źródło</string>
+    <string name="MZMusicOnlineChat">Czat</string>
+    <string name="MZMusicOnlineSearching">Wyszukiwanie...</string>
+    <string name="MZMusicOnlineEmptyTitle">Szukaj muzyki online</string>
+    <string name="MZMusicOnlineEmptyBody">Wpisz utwór lub wykonawcę, aby szukać w YouTube i Telegramie.</string>
+    <string name="MZMusicOnlineError">Nie udało się załadować dźwięku online. Spróbuj ponownie.</string>
+    <string name="MZMusicYtConsentTitle">Szukać w YouTube Music?</string>
+    <string name="MZMusicYtConsentBody">Aby wyszukiwać i odtwarzać utwory z YouTube, MZGram wysyła zapytanie do music.youtube.com. W każdej chwili możesz przełączyć się tylko na Telegram.</string>
+    <string name="MZMusicYtConsentAllow">Zezwól na YouTube</string>
+    <string name="MZMusicYtConsentTelegramOnly">Tylko Telegram</string>
 </resources>

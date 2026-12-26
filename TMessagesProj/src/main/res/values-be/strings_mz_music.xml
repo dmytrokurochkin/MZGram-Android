@@ -56,4 +56,21 @@
     <string name="MZMusicShare">Падзяліцца</string>
     <string name="MZMusicTrackInfo">Пра трэк</string>
     <string name="MZMusicFileSize">Памер</string>
+    <string name="MZMusicOnline">Анлайн</string>
+    <string name="MZMusicSourceAll">Усе</string>
+    <string name="MZMusicSourceYouTube">YouTube</string>
+    <string name="MZMusicSourceTelegram">Telegram</string>
+    <string name="MZMusicOnlineSearchAll">Пошук у YouTube і Telegram</string>
+    <string name="MZMusicOnlineSearchYt">Пошук у YouTube</string>
+    <string name="MZMusicOnlineSearchTg">Пошук у Telegram</string>
+    <string name="MZMusicOnlineSource">Крыніца</string>
+    <string name="MZMusicOnlineChat">Чат</string>
+    <string name="MZMusicOnlineSearching">Пошук...</string>
+    <string name="MZMusicOnlineEmptyTitle">Пошук музыкі анлайн</string>
+    <string name="MZMusicOnlineEmptyBody">Увядзіце назву трэка або выканаўцу для пошуку ў YouTube і Telegram.</string>
+    <string name="MZMusicOnlineError">Не ўдалося загрузіць анлайн-аўдыя. Паспрабуйце яшчэ раз.</string>
+    <string name="MZMusicYtConsentTitle">Шукаць у YouTube Music?</string>
+    <string name="MZMusicYtConsentBody">Каб знаходзіць і прайграваць трэкі з YouTube, MZGram адпраўляе пошукавы запыт на music.youtube.com. Вы заўсёды можаце пераключыцца толькі на Telegram.</string>
+    <string name="MZMusicYtConsentAllow">Дазволіць YouTube</string>
+    <string name="MZMusicYtConsentTelegramOnly">Толькі Telegram</string>
 </resources>

@@ -56,4 +56,21 @@
     <string name="MZMusicShare">Paylaş</string>
     <string name="MZMusicTrackInfo">Parça bilgisi</string>
     <string name="MZMusicFileSize">Boyut</string>
+    <string name="MZMusicOnline">Çevrimiçi</string>
+    <string name="MZMusicSourceAll">Tümü</string>
+    <string name="MZMusicSourceYouTube">YouTube</string>
+    <string name="MZMusicSourceTelegram">Telegram</string>
+    <string name="MZMusicOnlineSearchAll">YouTube ve Telegram\'da ara</string>
+    <string name="MZMusicOnlineSearchYt">YouTube\'da ara</string>
+    <string name="MZMusicOnlineSearchTg">Telegram\'da ara</string>
+    <string name="MZMusicOnlineSource">Kaynak</string>
+    <string name="MZMusicOnlineChat">Sohbet</string>
+    <string name="MZMusicOnlineSearching">Aranıyor...</string>
+    <string name="MZMusicOnlineEmptyTitle">Çevrimiçi müzik ara</string>
+    <string name="MZMusicOnlineEmptyBody">YouTube ve Telegram\'da aramak için bir parça veya sanatçı yazın.</string>
+    <string name="MZMusicOnlineError">Çevrimiçi ses yüklenemedi. Tekrar deneyin.</string>
+    <string name="MZMusicYtConsentTitle">YouTube Music\'te aransın mı?</string>
+    <string name="MZMusicYtConsentBody">YouTube\'dan parça bulmak ve çalmak için MZGram arama sorgunuzu music.youtube.com adresine gönderir. İstediğiniz zaman yalnızca Telegram\'a geçebilirsiniz.</string>
+    <string name="MZMusicYtConsentAllow">YouTube\'a izin ver</string>
+    <string name="MZMusicYtConsentTelegramOnly">Yalnızca Telegram</string>
 </resources>

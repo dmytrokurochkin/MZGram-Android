@@ -3009,6 +3009,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
         }
         if (deviceMusic) {
+            // MZGram: the loop above reads from the end. Use the library order for device music.
+            Collections.reverse(playlist);
             playlistReordered = true;
         } else {
             sortPlaylist();

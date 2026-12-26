@@ -114,7 +114,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private static final int[] TAB_ICONS = {
             R.drawable.search_music_filled,
             R.drawable.msg_list,
-            R.drawable.filled_add_album,
+            R.drawable.msg_photos,
             R.drawable.msg_contacts,
             R.drawable.msg_folders
     };
@@ -869,7 +869,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private void showTrackMenu(View anchor, Track song, int indexInList) {
         if (anchor == null || playlists == null) return;
         ItemOptions options = ItemOptions.makeOptions(this, anchor);
-        options.add(R.drawable.ic_play, getString(R.string.MZMusicPlayNext), () -> enqueue(song, true));
+        options.add(R.drawable.ic_playinline, getString(R.string.MZMusicPlayNext), () -> enqueue(song, true));
         options.add(R.drawable.msg_list, getString(R.string.MZMusicAddQueue), () -> enqueue(song, false));
 
         boolean fav = playlists.isFavorite(song.path);
@@ -1277,7 +1277,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 cover = selectedGroup.coverTrack;
                 fallbackIcon = detailMode == DETAIL_FOLDER ? R.drawable.msg_folders
                         : detailMode == DETAIL_ARTIST ? R.drawable.msg_contacts
-                        : R.drawable.filled_add_album;
+                        : R.drawable.search_music_filled;
             }
             artIcon.setImageResource(fallbackIcon);
             if (detailMode == DETAIL_FOLDER) {
@@ -1298,8 +1298,8 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
     private final class TrackHolder extends RecyclerView.ViewHolder {
         final LinearLayout container;
-        final FrameLayout artWrap;
-        final ImageView artImage, artPlaceholder, playingOverlay, favBadge, more;
+        final FrameLayout artWrap, playingOverlay;
+        final ImageView artImage, artPlaceholder, favBadge, more;
         final TextView title, subtitle, duration;
 
         TrackHolder(Context context) {
@@ -1327,12 +1327,14 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             artImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
             artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
 
-            playingOverlay = new ImageView(context);
-            playingOverlay.setImageResource(R.drawable.ic_play);
-            playingOverlay.setColorFilter(0xFFFFFFFF);
-            playingOverlay.setScaleType(ImageView.ScaleType.CENTER);
+            playingOverlay = new FrameLayout(context);
             playingOverlay.setBackgroundColor(0x77000000);
             playingOverlay.setVisibility(View.GONE);
+            ImageView playingIcon = new ImageView(context);
+            playingIcon.setImageResource(R.drawable.ic_play);
+            playingIcon.setColorFilter(0xFFFFFFFF);
+            playingIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            playingOverlay.addView(playingIcon, LayoutHelper.createFrame(22, 22, Gravity.CENTER));
             artWrap.addView(playingOverlay, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
             container.addView(artWrap, LayoutHelper.createLinear(50, 50, 0, 0, 12, 0));
 
@@ -1558,7 +1560,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             clipRounded(artWrap, 12);
 
             artIcon = new ImageView(context);
-            artIcon.setImageResource(R.drawable.filled_add_album);
+            artIcon.setImageResource(R.drawable.search_music_filled);
             artIcon.setColorFilter(colors.primary);
             artWrap.addView(artIcon, LayoutHelper.createFrame(38, 38, Gravity.CENTER));
 
@@ -1666,7 +1668,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 container.setOnClickListener(v -> openGroup(DETAIL_ARTIST, group));
             } else {
                 String summary = formatSummary(group.tracks);
-                subtitle.setText(group.subtitle.isEmpty() ? summary : group.subtitle + " · " + summary);
+                subtitle.setText(group.subtitle.isEmpty() ? summary : summary + " · " + group.subtitle);
                 artImage.setVisibility(View.GONE);
                 artIcon.setVisibility(View.VISIBLE);
                 container.setOnClickListener(v -> openGroup(DETAIL_FOLDER, group));

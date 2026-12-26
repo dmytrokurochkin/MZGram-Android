@@ -390,20 +390,21 @@ public final class YouTubeMusicClient {
                 if (bestWebm == null || candidate.bitrate > bestWebm.bitrate) bestWebm = candidate;
             }
         }
-        return bestMp4 != null ? bestMp4 : bestWebm;
+        // Prefer Opus/WebM (higher bitrate and decoded reliably by Media3/FFmpeg without system Codec2 quirks).
+        return bestWebm != null ? bestWebm : bestMp4;
     }
 
     public static File fetchToCache(Context context, OnlineTrack track) throws IOException, JSONException {
         File dir = cacheDir(context);
-        File cachedM4a = new File(dir, track.id + ".m4a");
-        if (cachedM4a.exists() && cachedM4a.length() > 4096) {
-            cachedM4a.setLastModified(System.currentTimeMillis());
-            return cachedM4a;
-        }
         File cachedWebm = new File(dir, track.id + ".webm");
         if (cachedWebm.exists() && cachedWebm.length() > 4096) {
             cachedWebm.setLastModified(System.currentTimeMillis());
             return cachedWebm;
+        }
+        File cachedM4a = new File(dir, track.id + ".m4a");
+        if (cachedM4a.exists() && cachedM4a.length() > 4096) {
+            cachedM4a.setLastModified(System.currentTimeMillis());
+            return cachedM4a;
         }
 
         ResolvedStream stream = resolveAudioStream(track.id);

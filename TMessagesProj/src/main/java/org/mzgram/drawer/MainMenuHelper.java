@@ -85,7 +85,7 @@ public final class MainMenuHelper {
     public static void addConfiguredItemOptions(ItemOptions io, MenuContext ctx, IntPredicate skip) {
         boolean hasAnyItem = false;
         boolean dividerPending = false;
-        final List<Integer> layout = MainMenuLayout.getLayout();
+        final List<Integer> layout = MainMenuLayout.getDrawerLayout();
         for (int i = 0; i < layout.size(); i++) {
             final Integer id = layout.get(i);
             if (id == null) {

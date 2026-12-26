@@ -3053,6 +3053,41 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         return true;
     }
 
+    // MZGram: insert a track next or at the end of the active music queue.
+    public boolean enqueueTrack(MessageObject messageObject, boolean playNext) {
+        if (messageObject == null) {
+            return false;
+        }
+        if (playingMessageObject == null || !playingMessageObject.isMusic() || playlist.isEmpty()) {
+            ArrayList<MessageObject> single = new ArrayList<>(1);
+            single.add(messageObject);
+            return setPlaylist(single, messageObject, 0, false, null);
+        }
+        boolean reversed = isPlaylistOrderReversed();
+        ArrayList<MessageObject> target = SharedConfig.shuffleMusic && !shuffledPlaylist.isEmpty() ? shuffledPlaylist : playlist;
+        int curIdx = target.indexOf(playingMessageObject);
+        if (curIdx < 0) {
+            curIdx = Math.max(0, Math.min(currentPlaylistNum, target.size() - 1));
+        }
+        int insertAt;
+        if (playNext) {
+            insertAt = reversed ? Math.min(curIdx + 1, target.size()) : Math.max(0, curIdx);
+        } else {
+            insertAt = reversed ? target.size() : 0;
+        }
+        target.add(insertAt, messageObject);
+        if (insertAt <= curIdx) {
+            currentPlaylistNum = curIdx + 1;
+        }
+        if (target != playlist) {
+            playlist.add(reversed ? playlist.size() : 0, messageObject);
+        }
+        playlistMap.put(messageObject.getId(), messageObject);
+        playlistReordered = true;
+        NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingDidStart, playingMessageObject);
+        return true;
+    }
+
     private void sortPlaylist() {
         if (playlistReordered) {
             return;

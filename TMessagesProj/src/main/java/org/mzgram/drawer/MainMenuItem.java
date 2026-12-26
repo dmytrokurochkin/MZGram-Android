@@ -20,7 +20,8 @@ public enum MainMenuItem {
     RECENT_CHATS(108),
     WALLET(109),
     MZGRAM_SETTINGS(110),
-    KILL_APP(111);
+    KILL_APP(111),
+    DEVICE_MUSIC(112);
 
     private final int id;
 

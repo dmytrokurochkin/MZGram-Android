@@ -27,6 +27,7 @@ public final class MainMenuLayout {
         if (bottomBarHidden) {
             layout.add(MainMenuItem.CONTACTS.getId());
         }
+        layout.add(MainMenuItem.DEVICE_MUSIC.getId());
         layout.add(MainMenuItem.SAVED.getId());
         layout.add(MainMenuItem.WALLET.getId());
         layout.add(MainMenuItem.FEED.getId());

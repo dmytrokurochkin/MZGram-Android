@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">En el teléfono</string>
+    <string name="MZMusicLists">Listas</string>
+    <string name="MZMusicTitle">Título</string>
+    <string name="MZMusicArtist">Artista</string>
+    <string name="MZMusicNewest">Más recientes</string>
+    <string name="MZMusicSort">Orden: %1$s</string>
+    <string name="MZMusicSearch">Pista, artista o álbum</string>
+    <string name="MZMusicNewList">Nueva lista</string>
+    <string name="MZMusicEdit">Editar lista</string>
+    <string name="MZMusicName">Nombre de la lista</string>
+    <string name="MZMusicDuplicate">Este nombre ya existe. Elige otro.</string>
+    <string name="MZMusicDelete">Eliminar lista</string>
+    <string name="MZMusicDeleteAsk">¿Eliminar la lista %1$s?</string>
+    <string name="MZMusicKeepFiles">Los archivos seguirán en tu teléfono.</string>
+    <string name="MZMusicAdd">Añadir a una lista</string>
+    <string name="MZMusicAdded">Se añadió a la lista</string>
+    <string name="MZMusicAlready">Ya está en esta lista</string>
+    <string name="MZMusicRemove">Quitar de la lista</string>
+    <string name="MZMusicCount">Pistas: %1$d</string>
+    <string name="MZMusicCancel">Cancelar</string>
+    <string name="MZMusicPermission">Permite el acceso al audio para ver y escuchar la música de tu teléfono.</string>
+    <string name="MZMusicAccess">Permitir acceso</string>
+    <string name="MZMusicSettings">Abrir ajustes</string>
+    <string name="MZMusicFailure">No se pudo leer la biblioteca. Inténtalo de nuevo.</string>
+    <string name="MZMusicLoading">Cargando música</string>
+    <string name="MZMusicNoLists">Crea una lista o toca + junto a una pista.</string>
+    <string name="MZMusicNotFound">Sin resultados. Prueba con otro nombre.</string>
+    <string name="MZMusicEmpty">No hay música. Añade pistas a la carpeta Music.</string>
+    <string name="MZMusicEmptyList">Toca + junto a una pista en la sección En el teléfono.</string>
+    <string name="MZMusicRefresh">Actualizar</string>
+    <string name="MZMusicMissing">No se puede abrir el archivo. Comprueba si sigue en el teléfono.</string>
+</resources>

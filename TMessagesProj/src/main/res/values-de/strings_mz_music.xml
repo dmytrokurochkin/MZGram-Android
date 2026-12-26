@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">Auf dem Gerät</string>
+    <string name="MZMusicLists">Playlists</string>
+    <string name="MZMusicTitle">Titel</string>
+    <string name="MZMusicArtist">Interpret</string>
+    <string name="MZMusicNewest">Neueste zuerst</string>
+    <string name="MZMusicSort">Sortierung: %1$s</string>
+    <string name="MZMusicSearch">Titel, Interpret oder Album</string>
+    <string name="MZMusicNewList">Neue Playlist</string>
+    <string name="MZMusicEdit">Playlist bearbeiten</string>
+    <string name="MZMusicName">Name der Playlist</string>
+    <string name="MZMusicDuplicate">Name bereits vergeben. Wähle einen anderen.</string>
+    <string name="MZMusicDelete">Playlist löschen</string>
+    <string name="MZMusicDeleteAsk">Playlist %1$s löschen?</string>
+    <string name="MZMusicKeepFiles">Die Dateien bleiben auf dem Gerät.</string>
+    <string name="MZMusicAdd">Zu Playlist hinzufügen</string>
+    <string name="MZMusicAdded">Zur Playlist hinzugefügt</string>
+    <string name="MZMusicAlready">Bereits in dieser Playlist</string>
+    <string name="MZMusicRemove">Aus Playlist entfernen</string>
+    <string name="MZMusicCount">Titel: %1$d</string>
+    <string name="MZMusicCancel">Abbrechen</string>
+    <string name="MZMusicPermission">Erlaube den Zugriff auf Audiodateien, um Musik auf dem Gerät anzuzeigen und abzuspielen.</string>
+    <string name="MZMusicAccess">Zugriff erlauben</string>
+    <string name="MZMusicSettings">Einstellungen öffnen</string>
+    <string name="MZMusicFailure">Mediathek nicht lesbar. Versuche es erneut.</string>
+    <string name="MZMusicLoading">Musik wird geladen</string>
+    <string name="MZMusicNoLists">Erstelle eine Playlist oder tippe neben einem Titel auf +.</string>
+    <string name="MZMusicNotFound">Keine Treffer. Versuche einen anderen Namen.</string>
+    <string name="MZMusicEmpty">Keine Musik gefunden. Lege Titel im Ordner Music ab.</string>
+    <string name="MZMusicEmptyList">Tippe unter Auf dem Gerät neben einem Titel auf +.</string>
+    <string name="MZMusicRefresh">Aktualisieren</string>
+    <string name="MZMusicMissing">Datei lässt sich nicht öffnen. Prüfe, ob sie noch auf dem Gerät ist.</string>
+</resources>

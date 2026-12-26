@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">Cihazda</string>
+    <string name="MZMusicLists">Çalma listeleri</string>
+    <string name="MZMusicTitle">Başlık</string>
+    <string name="MZMusicArtist">Sanatçı</string>
+    <string name="MZMusicNewest">En yeni önce</string>
+    <string name="MZMusicSort">Sıralama: %1$s</string>
+    <string name="MZMusicSearch">Parça, sanatçı veya albüm</string>
+    <string name="MZMusicNewList">Yeni çalma listesi</string>
+    <string name="MZMusicEdit">Listeyi düzenle</string>
+    <string name="MZMusicName">Liste adı</string>
+    <string name="MZMusicDuplicate">Bu ad kullanılıyor. Başka bir ad seçin.</string>
+    <string name="MZMusicDelete">Listeyi sil</string>
+    <string name="MZMusicDeleteAsk">%1$s listesi silinsin mi?</string>
+    <string name="MZMusicKeepFiles">Dosyalar cihazınızda kalacak.</string>
+    <string name="MZMusicAdd">Listeye ekle</string>
+    <string name="MZMusicAdded">Listeye eklendi</string>
+    <string name="MZMusicAlready">Bu parça zaten listede</string>
+    <string name="MZMusicRemove">Listeden çıkar</string>
+    <string name="MZMusicCount">Parça sayısı: %1$d</string>
+    <string name="MZMusicCancel">İptal</string>
+    <string name="MZMusicPermission">Cihazdaki müzikleri görmek ve dinlemek için ses dosyalarına erişim izni verin.</string>
+    <string name="MZMusicAccess">Erişime izin ver</string>
+    <string name="MZMusicSettings">Ayarları aç</string>
+    <string name="MZMusicFailure">Kitaplık okunamadı. Tekrar deneyin.</string>
+    <string name="MZMusicLoading">Müzik yükleniyor</string>
+    <string name="MZMusicNoLists">Bir liste oluşturun veya parçanın yanındaki + simgesine dokunun.</string>
+    <string name="MZMusicNotFound">Eşleşme yok. Başka bir ad deneyin.</string>
+    <string name="MZMusicEmpty">Müzik bulunamadı. Music klasörüne parça ekleyin.</string>
+    <string name="MZMusicEmptyList">Cihazda bölümünde parçanın yanındaki + simgesine dokunun.</string>
+    <string name="MZMusicRefresh">Yenile</string>
+    <string name="MZMusicMissing">Dosya açılamadı. Hâlâ cihazda olup olmadığını kontrol edin.</string>
+</resources>

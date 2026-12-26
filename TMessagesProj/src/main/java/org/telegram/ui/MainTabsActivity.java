@@ -116,7 +116,7 @@ import org.mzgram.ext.ExtConfig;
 
 public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
 
-    public static final int TABS_COUNT = 4;
+    public static final int TABS_COUNT = 5; // MZGram: the device music tab
     private static final int POSITION_CHATS = 0;
     private static final int POSITION_CONTACTS = 1;
     private static final int POSITION_CALLS_OR_SETTINGS = 2;
@@ -129,6 +129,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private static final int INDEX_PROFILE = 4;
     private static final int INDEX_FEED = 5;
     private static final int INDEX_NEWS = 6;
+    private static final int INDEX_MUSIC = 7;
 
     private boolean lastHasContactsOrFeedTab;
     private boolean lastOfficialNewsTabEnabled;
@@ -143,6 +144,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             return MainTabsHelper.isContactsTabHidden() || isFeedTabEnabled() ? -1 : getPositionContacts();
         } else if (index == INDEX_FEED) {
             return isLocalFeedTabEnabled() ? getPositionContacts() : -1;
+        } else if (index == INDEX_MUSIC) {
+            return MainTabsHelper.getMusicPosition();
         } else if (index == INDEX_PROFILE) {
             return getPositionProfile();
         } else {
@@ -425,7 +428,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         lastHasContactsOrFeedTab = hasContactsOrFeedTab();
         lastOfficialNewsTabEnabled = isOfficialNewsTabEnabled();
 
-        tabs = new GlassTabView[INDEX_NEWS + 1];
+        tabs = new GlassTabView[INDEX_MUSIC + 1];
         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
         tabs[INDEX_CONTACTS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CONTACTS, R.string.MainTabsContacts);
         tabs[INDEX_SETTINGS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.SETTINGS, R.string.Settings);
@@ -433,6 +436,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabs[INDEX_PROFILE] = GlassTabView.createAvatar(context, resourceProvider, currentAccount, R.string.MainTabsProfile);
         tabs[INDEX_FEED] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.FEED, R.string.Feed);
         tabs[INDEX_NEWS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.NEWS, R.string.NewsTitle);
+        tabs[INDEX_MUSIC] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.MUSIC, R.string.MZPlayerMusic);
         tabs[INDEX_CHATS].setOnLongClickListener(this::openFoldersSelector);
         tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
         tabs[INDEX_CALLS].setOnLongClickListener(this::openCallsSelector);
@@ -449,7 +453,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_FEED]);
 
-        final int[] displayOrder = {INDEX_CHATS, INDEX_NEWS, INDEX_FEED, INDEX_CONTACTS, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
+        tabsView.addTabToIgnoreClick(tabs[INDEX_MUSIC]);
+        final int[] displayOrder = {INDEX_CHATS, INDEX_NEWS, INDEX_FEED, INDEX_CONTACTS, INDEX_MUSIC, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
         for (int index : displayOrder) {
             final GlassTabView view = tabs[index];
             final int tabIndex = index;
@@ -1049,6 +1054,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             args.putBoolean("needFinishFragment", false);
             args.putBoolean("hasMainTabs", true);
             return prepareTabFragment(new ContactsActivity(args));
+        } else if (position == MainTabsHelper.getMusicPosition()) {
+            return prepareTabFragment(new org.mzgram.player.local.MusicLibraryActivity(true));
         } else if (position == getPositionCallsOrSettings()) {
             if (MainTabsHelper.isCallsTabShown(currentAccount)) {
                 Bundle args = new Bundle();
@@ -1074,6 +1081,17 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             return prepareTabFragment(new ProfileActivity(args));
         }
         return null;
+    }
+
+    // MZGram: open the same library from the drawer or the player.
+    public void openDeviceMusic() {
+        if (viewPager == null || tabsView == null || !tabsView.isShown()) {
+            presentFragment(new org.mzgram.player.local.MusicLibraryActivity(false));
+            return;
+        }
+        int position = MainTabsHelper.getMusicPosition();
+        selectTab(position, true);
+        viewPager.scrollToPosition(position);
     }
 
     public void setTabsVisibleByTab(boolean visible) {

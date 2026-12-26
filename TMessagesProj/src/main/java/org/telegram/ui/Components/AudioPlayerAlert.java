@@ -1454,7 +1454,9 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         listAdapter.notifyDataSetChanged();
 
         actionBar.setTitle(LocaleController.getString(R.string.AttachMusic));
-        if (savedMusicList != null) {
+        if (org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
+            actionBar.setTitle(getString(R.string.MZMusicDevice));
+        } else if (savedMusicList != null) {
             if (savedMusicList.dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
                 actionBar.setTitle(getString(R.string.ProfilePlaylistTitleMine));
             } else {
@@ -2370,7 +2372,8 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             }
             final boolean sameMessageObject = messageObject == lastMessageObject;
             lastMessageObject = messageObject;
-            if (messageObject.eventId != 0 || messageObject.getId() <= -2000000000) {
+            // MZGram: local music has its own options, independent of chat actions.
+            if (!org.mzgram.player.local.DeviceMusic.isLocal(messageObject) && (messageObject.eventId != 0 || messageObject.getId() <= -2000000000)) {
                 optionsButton.setVisibility(View.INVISIBLE);
             } else {
                 optionsButton.setVisibility(View.VISIBLE);
@@ -2939,6 +2942,15 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         }
 
         final ItemOptions o = ItemOptions.makeOptions(container, resourcesProvider, v, true);
+        o.add(R.drawable.search_music_filled, getString(R.string.MZMusicDevice), () -> {
+            o.dismiss();
+            dismiss();
+            org.mzgram.player.local.MusicLibraryActivity.open();
+        });
+        if (org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
+            o.show();
+            return;
+        }
         ItemOptions o2 = buildSaveOptions(o, messageObject);
         if (!isMyList()) {
             o.addIf(!noforwards, R.drawable.msg_stories_save, getString(R.string.AudioSaveTo), () -> o.openSwipeback(o2));
@@ -3088,7 +3100,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
     private void setVisibleInProfile(boolean visible) {
-        if (isMyList() || noforwards) {
+        if (isMyList() || noforwards || org.mzgram.player.local.DeviceMusic.isLocal(MediaController.getInstance().getPlayingMessageObject())) {
             saveToProfileButton.setVisibility(View.GONE);
             unsaveFromProfileButton.setVisibility(View.GONE);
             return;

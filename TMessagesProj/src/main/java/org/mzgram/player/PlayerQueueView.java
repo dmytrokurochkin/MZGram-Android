@@ -540,7 +540,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
     }
 
     private static boolean direct() {
-        return MediaController.getInstance().currentSavedMusicList != null ? !SharedConfig.playOrderReversed : SharedConfig.playOrderReversed;
+        return MediaController.getInstance().isPlaylistOrderReversed();
     }
 
     private MessageObject itemAt(int position) {

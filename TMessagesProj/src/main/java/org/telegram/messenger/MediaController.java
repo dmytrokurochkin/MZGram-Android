@@ -1999,7 +1999,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         } else if (id == NotificationCenter.musicDidLoad) {
             long did = (Long) args[0];
             long topicId = (Long) args[3];
-            if (playingMessageObject != null && playingMessageObject.isMusic() && playingMessageObject.getDialogId() == did && playlistTopicId == topicId && !playingMessageObject.scheduled) {
+            if (playingMessageObject != null && playingMessageObject.isMusic() && !org.mzgram.player.local.DeviceMusic.isLocal(playingMessageObject) && playingMessageObject.getDialogId() == did && playlistTopicId == topicId && !playingMessageObject.scheduled) {
                 ArrayList<MessageObject> arrayListBegin = (ArrayList<MessageObject>) args[1];
                 ArrayList<MessageObject> arrayListEnd = (ArrayList<MessageObject>) args[2];
                 playlist.addAll(0, arrayListBegin);
@@ -2985,7 +2985,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
             return playMessage(current);
         }
-        forceLoopCurrentPlaylist = !loadMusic;
+        // MZGram: the device queue follows the same repeat settings as other music.
+        boolean deviceMusic = org.mzgram.player.local.DeviceMusic.isLocal(current);
+        forceLoopCurrentPlaylist = !loadMusic && !deviceMusic;
         playlistMergeDialogId = mergeDialogId;
         playMusicAgain = !playlist.isEmpty();
         clearPlaylist();
@@ -3006,7 +3008,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 playlistMap.put(id, messageObject);
             }
         }
-        sortPlaylist();
+        if (deviceMusic) {
+            playlistReordered = true;
+        } else {
+            sortPlaylist();
+        }
         currentPlaylistNum = playlist.indexOf(current);
         if (currentPlaylistNum == -1) {
             clearPlaylist();
@@ -3194,7 +3200,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     
     // saved music lists are stored top to bottom, while chat playlists are stored oldest first
     public boolean isPlaylistOrderReversed() {
-        return currentSavedMusicList != null ? !SharedConfig.playOrderReversed : SharedConfig.playOrderReversed;
+        return currentSavedMusicList != null || org.mzgram.player.local.DeviceMusic.isLocal(playingMessageObject)
+                ? !SharedConfig.playOrderReversed : SharedConfig.playOrderReversed;
     }
 
     private boolean traversePlaylist(ArrayList<MessageObject> playlist, int direction) {
@@ -3285,6 +3292,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
 
         MessageObject nextAudio = currentPlayList.get(nextIndex);
+        if (org.mzgram.player.local.DeviceMusic.isLocal(nextAudio)) return;
         File file = null;
         if (!TextUtils.isEmpty(nextAudio.messageOwner.attachPath)) {
             file = new File(nextAudio.messageOwner.attachPath);
@@ -3875,6 +3883,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             if (!exists) {
                 file = null;
             }
+        }
+        if (file == null && org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
+            return false;
         }
         final File cacheFile = file != null ? file : FileLoader.getInstance(messageObject.currentAccount).getPathToMessage(messageObject.messageOwner);
         boolean canStream = SharedConfig.streamMedia && (messageObject.isMusic() || messageObject.isRoundVideo() || messageObject.isVideo() && messageObject.canStreamVideo()) && !messageObject.shouldEncryptPhotoOrVideo() && !DialogObject.isEncryptedDialog(messageObject.getDialogId());

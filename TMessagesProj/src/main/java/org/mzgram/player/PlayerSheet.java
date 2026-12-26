@@ -1313,7 +1313,10 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             return;
         }
         MessagesController.SavedMusicList saved = MediaController.getInstance().currentSavedMusicList;
-        if (saved != null) {
+        if (org.mzgram.player.local.DeviceMusic.isLocal(mo)) {
+            headerLabel.setText(getString(R.string.MZMusicDevice));
+            headerTitle.setText(getString(R.string.MZPlayerMusic));
+        } else if (saved != null) {
             headerLabel.setText(getString(R.string.MZPlayerFromProfile));
             headerTitle.setText(DialogObject.getShortName(saved.currentAccount, saved.dialogId));
         } else if (MediaController.getInstance().currentPlaylistIsGlobalSearch()) {
@@ -1332,7 +1335,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
 
     private void updateLike(boolean animated) {
         MessageObject mo = current;
-        boolean visible = PlayerStyle.showLike() && mo != null && mo.getDocument() != null && !PlayerActions.noForwards(mo);
+        boolean visible = PlayerStyle.showLike() && !org.mzgram.player.local.DeviceMusic.isLocal(mo) && mo != null && mo.getDocument() != null && !PlayerActions.noForwards(mo);
         setProfileVisible(visible);
         if (!visible) {
             return;
@@ -1800,7 +1803,13 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         // In landscape the menu is taller than the screen: it scrolls and is centred.
         ItemOptions o = ItemOptions.makeOptions(container, rp, anchor, true, false, true);
         o.allowCenter(true);
-        if (!noForwards) {
+        boolean local = org.mzgram.player.local.DeviceMusic.isLocal(mo);
+        o.add(R.drawable.search_music_filled, getString(R.string.MZMusicDevice), () -> {
+            o.dismiss();
+            dismissImmediately();
+            org.mzgram.player.local.MusicLibraryActivity.open();
+        });
+        if (!local && !noForwards) {
             ItemOptions sub = o.makeSwipeback();
             sub.add(R.drawable.ic_ab_back, getString(R.string.Back), o::closeSwipeback);
             sub.addGap();
@@ -1827,7 +1836,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
                 dismissImmediately();
                 PlayerActions.forward(activity, mo);
             });
-        } else {
+        } else if (!local) {
             o.add(R.drawable.menu_download_round, getString(R.string.AudioSaveToMusicFolder), () -> {
                 o.dismiss();
                 PlayerActions.saveToMusic(activity, mo, root, rp);

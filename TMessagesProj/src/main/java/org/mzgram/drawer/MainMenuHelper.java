@@ -274,6 +274,9 @@ public final class MainMenuHelper {
             case NEW_CHANNEL:
                 return new MenuItemInfo(R.drawable.msg_channel, LocaleController.getString(R.string.NewChannel),
                         () -> presentChannelCreate(fragment), null);
+            case DEVICE_MUSIC:
+                return new MenuItemInfo(R.drawable.search_music_filled, LocaleController.getString(R.string.MZPlayerMusic),
+                        () -> org.mzgram.player.local.MusicLibraryActivity.open(), null);
             case SAVED:
                 return new MenuItemInfo(R.drawable.msg_saved, LocaleController.getString(R.string.SavedMessages), () -> {
                     final Bundle args = new Bundle();
@@ -423,6 +426,7 @@ public final class MainMenuHelper {
             case CONTACTS -> new MenuItemInfo(R.drawable.msg_contacts, LocaleController.getString(R.string.Contacts), null, null);
             case NEW_CHANNEL -> new MenuItemInfo(R.drawable.msg_channel, LocaleController.getString(R.string.NewChannel), null, null);
             case CALLS -> new MenuItemInfo(R.drawable.msg_calls, LocaleController.getString(R.string.Calls), null, null);
+            case DEVICE_MUSIC -> new MenuItemInfo(R.drawable.search_music_filled, LocaleController.getString(R.string.MZPlayerMusic), null, null);
             case SAVED -> new MenuItemInfo(R.drawable.msg_saved, LocaleController.getString(R.string.SavedMessages), null, null);
             case FEED -> new MenuItemInfo(R.drawable.ic_feed, LocaleController.getString(R.string.Feed), null, null);
             case SETTINGS -> new MenuItemInfo(R.drawable.msg_settings, LocaleController.getString(R.string.Settings), null, null);

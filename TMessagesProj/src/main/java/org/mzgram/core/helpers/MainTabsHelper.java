@@ -72,6 +72,10 @@ public final class MainTabsHelper {
     }
 
     public static int getCallsOrSettingsPosition() {
+        return getMusicPosition() + 1;
+    }
+
+    public static int getMusicPosition() {
         return hasContactsOrFeedTab() ? 2 : 1;
     }
 
@@ -79,7 +83,7 @@ public final class MainTabsHelper {
         if (isProfileTabHidden()) {
             return -1;
         }
-        return hasContactsOrFeedTab() ? 3 : 2;
+        return getCallsOrSettingsPosition() + 1;
     }
 
     public static int getFragmentsCount() {

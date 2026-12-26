@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">Телефонда</string>
+    <string name="MZMusicLists">Плейлисттер</string>
+    <string name="MZMusicTitle">Атауы</string>
+    <string name="MZMusicArtist">Орындаушы</string>
+    <string name="MZMusicNewest">Алдымен жаңалары</string>
+    <string name="MZMusicSort">Сұрыптау: %1$s</string>
+    <string name="MZMusicSearch">Трек, орындаушы немесе альбом</string>
+    <string name="MZMusicNewList">Жаңа плейлист</string>
+    <string name="MZMusicEdit">Плейлистті өңдеу</string>
+    <string name="MZMusicName">Плейлист атауы</string>
+    <string name="MZMusicDuplicate">Бұл атау бар. Басқасын таңдаңыз.</string>
+    <string name="MZMusicDelete">Плейлистті жою</string>
+    <string name="MZMusicDeleteAsk">%1$s плейлисті жойылсын ба?</string>
+    <string name="MZMusicKeepFiles">Файлдар телефонда қалады.</string>
+    <string name="MZMusicAdd">Плейлистке қосу</string>
+    <string name="MZMusicAdded">Плейлистке қосылды</string>
+    <string name="MZMusicAlready">Трек бұл плейлистте бар</string>
+    <string name="MZMusicRemove">Плейлисттен алып тастау</string>
+    <string name="MZMusicCount">Трек саны: %1$d</string>
+    <string name="MZMusicCancel">Бас тарту</string>
+    <string name="MZMusicPermission">Телефондағы музыканы көру және тыңдау үшін аудиоға рұқсат беріңіз.</string>
+    <string name="MZMusicAccess">Рұқсат беру</string>
+    <string name="MZMusicSettings">Баптауларды ашу</string>
+    <string name="MZMusicFailure">Кітапхананы оқу мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="MZMusicLoading">Музыка жүктелуде</string>
+    <string name="MZMusicNoLists">Плейлист жасаңыз немесе тректің жанындағы + белгісін басыңыз.</string>
+    <string name="MZMusicNotFound">Ештеңе табылмады. Басқа атауды көріңіз.</string>
+    <string name="MZMusicEmpty">Музыка жоқ. Music қалтасына тректер қосыңыз.</string>
+    <string name="MZMusicEmptyList">Телефонда бөлімінде тректің жанындағы + белгісін басыңыз.</string>
+    <string name="MZMusicRefresh">Жаңарту</string>
+    <string name="MZMusicMissing">Файл ашылмады. Оның телефонда бар екенін тексеріңіз.</string>
+</resources>

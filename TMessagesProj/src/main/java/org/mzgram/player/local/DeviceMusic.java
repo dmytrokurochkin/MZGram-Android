@@ -1,0 +1,106 @@
+package org.mzgram.player.local;
+
+import android.Manifest;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.provider.MediaStore.Audio.Media;
+
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLRPC;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class DeviceMusic {
+    private DeviceMusic() {}
+
+    static String permission() {
+        return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
+    }
+
+    static boolean allowed(Context context) {
+        return context.checkSelfPermission(permission()) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static String tag(String value) {
+        return value == null || MediaStore.UNKNOWN_STRING.equals(value) ? "" : value.trim();
+    }
+
+    // Only indexed music. Do not scan app storage or include voice messages, alarms and ringtones.
+    static MusicLibrary read(ContentResolver resolver) {
+        String[] columns = {Media._ID, Media.DATA, Media.TITLE, Media.ARTIST, Media.ALBUM, Media.MIME_TYPE,
+                Media.DURATION, Media.DATE_ADDED, Media.SIZE, Media.DISPLAY_NAME};
+        String where = Media.IS_MUSIC + " != 0 AND " + Media.IS_RINGTONE + " = 0 AND "
+                + Media.IS_NOTIFICATION + " = 0 AND " + Media.IS_ALARM + " = 0";
+        ArrayList<MusicLibrary.Track> tracks = new ArrayList<>();
+        try (Cursor cursor = resolver.query(Media.EXTERNAL_CONTENT_URI, columns, where, null, null)) {
+            if (cursor == null) throw new IllegalStateException("MediaStore unavailable");
+            while (cursor.moveToNext()) {
+                String path = cursor.getString(1);
+                if (path == null || path.isEmpty()) continue;
+                String title = tag(cursor.getString(2));
+                if (title.isEmpty()) title = tag(cursor.getString(9));
+                if (title.isEmpty()) title = new File(path).getName();
+                String mime = tag(cursor.getString(5));
+                tracks.add(new MusicLibrary.Track(cursor.getLong(0), path, title, tag(cursor.getString(3)),
+                        tag(cursor.getString(4)), mime.isEmpty() ? "audio/mpeg" : mime,
+                        Math.max(0, (int) (cursor.getLong(6) / 1000)), cursor.getLong(7), cursor.getLong(8)));
+            }
+        }
+        return new MusicLibrary(tracks);
+    }
+
+    /** The player expects message objects. They stay in memory and have no server document. */
+    private static final class LocalSong extends MessageObject {
+        LocalSong(int account, MusicLibrary.Track track) {
+            super(account, message(account, track), false, false);
+            mediaExists = attachPathExists = true;
+        }
+    }
+
+    public static boolean isLocal(MessageObject song) {
+        return song instanceof LocalSong;
+    }
+
+    static ArrayList<MessageObject> queue(int account, List<MusicLibrary.Track> tracks) {
+        ArrayList<MessageObject> result = new ArrayList<>(tracks.size());
+        for (MusicLibrary.Track track : tracks) result.add(new LocalSong(account, track));
+        return result;
+    }
+
+    private static TLRPC.Message message(int account, MusicLibrary.Track track) {
+        TLRPC.TL_message message = new TLRPC.TL_message();
+        message.out = true;
+        message.id = Integer.MIN_VALUE | (int) track.id;
+        message.peer_id = new TLRPC.TL_peerUser();
+        message.from_id = new TLRPC.TL_peerUser();
+        message.peer_id.user_id = message.from_id.user_id = UserConfig.getInstance(account).getClientUserId();
+        message.date = (int) track.added;
+        message.message = "";
+        message.attachPath = track.path;
+        message.media = new TLRPC.TL_messageMediaDocument();
+        message.media.flags |= 3;
+        message.flags |= TLRPC.MESSAGE_FLAG_HAS_MEDIA | TLRPC.MESSAGE_FLAG_HAS_FROM_ID;
+        TLRPC.Document doc = message.media.document = new TLRPC.TL_document();
+        doc.file_reference = new byte[0];
+        doc.date = message.date;
+        doc.mime_type = track.mime;
+        doc.size = track.size;
+        TLRPC.TL_documentAttributeAudio audio = new TLRPC.TL_documentAttributeAudio();
+        audio.duration = track.seconds;
+        audio.title = track.title;
+        audio.performer = track.artist;
+        audio.flags = 3;
+        doc.attributes.add(audio);
+        TLRPC.TL_documentAttributeFilename name = new TLRPC.TL_documentAttributeFilename();
+        name.file_name = new File(track.path).getName();
+        doc.attributes.add(name);
+        return message;
+    }
+}

@@ -187,6 +187,9 @@ public final class ExtendedDefaultDataSource implements DataSource {
             }
         } else if ("tg".equals(scheme)) {
             dataSource = getStreamDataSource();
+        } else if ("mzonline".equals(scheme)) {
+            // MZGram: progressive chunked HTTP streaming for online YouTube audio.
+            dataSource = getOnlineStreamDataSource();
         } else if (SCHEME_ASSET.equals(scheme)) {
             dataSource = getAssetDataSource();
         } else if (SCHEME_CONTENT.equals(scheme)) {
@@ -261,6 +264,15 @@ public final class ExtendedDefaultDataSource implements DataSource {
             addListenersToDataSource(streamLoadOperation);
         }
         return streamLoadOperation;
+    }
+
+    private DataSource onlineStreamDataSource;
+    private DataSource getOnlineStreamDataSource() {
+        if (onlineStreamDataSource == null) {
+            onlineStreamDataSource = new org.mzgram.player.online.YouTubeStreamDataSource(context);
+            addListenersToDataSource(onlineStreamDataSource);
+        }
+        return onlineStreamDataSource;
     }
 
     private DataSource getContentDataSource() {

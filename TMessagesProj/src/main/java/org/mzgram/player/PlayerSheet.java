@@ -403,6 +403,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         artistView.setSingleLine(true);
         artistView.setHorizontallyScrolling(false);
         artistView.setEllipsize(TextUtils.TruncateAt.END);
+        if (!previewMode) {
+            artistView.setOnClickListener(v -> openPlayingArtist());
+        }
         titles.addView(artistView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
         titleRow.addView(titles, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f));
         layout.addView(titleRow);
@@ -428,6 +431,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         smallArtist.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         smallArtist.setSingleLine(true);
         smallArtist.setEllipsize(TextUtils.TruncateAt.END);
+        if (!previewMode) {
+            smallArtist.setOnClickListener(v -> openPlayingArtist());
+        }
         smallTitles.addView(smallArtist, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 2, 0, 0));
         smallRow.addView(smallTitles, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL, 14, 0, 0, 0));
         lyricsPanel.addView(smallRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 12, 0, 0));
@@ -1794,6 +1800,26 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         if (activity != null) {
             new AudioPlayerAlert(activity, resourcesProvider).show();
         }
+    }
+
+    private void openPlayingArtist() {
+        MessageObject mo = MediaController.getInstance().getPlayingMessageObject();
+        if (mo == null || !mo.isMusic()) {
+            return;
+        }
+        String author = mo.getMusicAuthor(false);
+        if (TextUtils.isEmpty(author)) {
+            author = mo.getMusicAuthor();
+        }
+        if (TextUtils.isEmpty(author)) {
+            return;
+        }
+        String unknown = getString(R.string.MZMusicUnknownArtist);
+        if (author.trim().equalsIgnoreCase(unknown) || author.trim().equalsIgnoreCase("Unknown Artist")) {
+            return;
+        }
+        dismiss();
+        org.mzgram.player.local.MusicLibraryActivity.openArtist(author.trim());
     }
 
     private void showMenu(View anchor) {

@@ -82,4 +82,11 @@
     <string name="MZMusicDownload">Спампаваць на тэлефон</string>
     <string name="MZMusicDownloaded">Захавана ў Music/MZGram</string>
     <string name="MZMusicAlreadyDownloaded">Ужо захавана на тэлефоне</string>
+    <string name="MZMusicTopSongs">Папулярныя песні</string>
+    <string name="MZMusicSinglesEps">Сінглы і EP</string>
+    <string name="MZMusicSimilarArtists">Падобныя выканаўцы</string>
+    <string name="MZMusicQuickPicks">Хуткі выбар</string>
+    <string name="MZMusicRecommended">Рэкамендавана для вас</string>
+    <string name="MZMusicBasedOnListening">На аснове праслухоўванняў</string>
+    <string name="MZMusicRadio">Радыё</string>
 </resources>

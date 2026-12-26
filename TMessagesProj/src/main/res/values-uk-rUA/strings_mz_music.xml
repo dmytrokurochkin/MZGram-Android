@@ -82,4 +82,11 @@
     <string name="MZMusicDownload">Завантажити на телефон</string>
     <string name="MZMusicDownloaded">Збережено в Music/MZGram</string>
     <string name="MZMusicAlreadyDownloaded">Уже збережено на телефоні</string>
+    <string name="MZMusicTopSongs">Популярні пісні</string>
+    <string name="MZMusicSinglesEps">Сингли та EP</string>
+    <string name="MZMusicSimilarArtists">Схожі виконавці</string>
+    <string name="MZMusicQuickPicks">Швидкий вибір</string>
+    <string name="MZMusicRecommended">Рекомендовано для вас</string>
+    <string name="MZMusicBasedOnListening">На основі прослуховувань</string>
+    <string name="MZMusicRadio">Радіо</string>
 </resources>

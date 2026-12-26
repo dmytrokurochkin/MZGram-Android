@@ -80,15 +80,19 @@ public final class DeviceMusic {
     /** The player expects message objects. They stay in memory and have no server document. */
     private static final class LocalSong extends MessageObject {
         final String coverUrl;
+        final String onlineVideoId;
 
         LocalSong(int account, MusicLibrary.Track track) {
-            this(account, track, "");
+            this(account, track, "", "");
         }
 
-        LocalSong(int account, MusicLibrary.Track track, String coverUrl) {
+        LocalSong(int account, MusicLibrary.Track track, String coverUrl, String onlineVideoId) {
             super(account, message(account, track), false, false);
             this.coverUrl = coverUrl == null ? "" : coverUrl;
-            mediaExists = attachPathExists = true;
+            this.onlineVideoId = onlineVideoId == null ? "" : onlineVideoId;
+            boolean hasPath = track.path != null && !track.path.isEmpty();
+            mediaExists = true;
+            attachPathExists = hasPath;
         }
     }
 
@@ -100,27 +104,48 @@ public final class DeviceMusic {
         return song instanceof LocalSong local ? local.coverUrl : "";
     }
 
+    public static String onlineVideoId(MessageObject song) {
+        return song instanceof LocalSong local ? local.onlineVideoId : "";
+    }
+
     public static MessageObject onlineSong(int account, org.mzgram.player.online.OnlineTrack track, File cachedFile) {
-        boolean isWebm = cachedFile.getName().endsWith(".webm");
+        return onlineStreamSong(account, track, cachedFile);
+    }
+
+    /**
+     * Creates a playable MessageObject for an online YouTube track immediately without waiting for download.
+     * When optionalLocalFile is null, MediaController streams progressively via mzonline://yt/<videoId>.
+     */
+    public static MessageObject onlineStreamSong(int account, org.mzgram.player.online.OnlineTrack track, File optionalLocalFile) {
+        boolean hasLocal = optionalLocalFile != null && optionalLocalFile.exists() && optionalLocalFile.length() > 4096;
+        boolean isWebm = !hasLocal || optionalLocalFile.getName().endsWith(".webm");
         String ext = isWebm ? ".webm" : ".m4a";
         String mime = isWebm ? "audio/webm" : "audio/mp4";
         String cleanFileName = org.mzgram.player.online.YouTubeMusicClient.safeFileName(track, ext);
+        String localPath = hasLocal ? optionalLocalFile.getAbsolutePath() : "";
+        String parentPath = hasLocal && optionalLocalFile.getParent() != null ? optionalLocalFile.getParent() : "";
+        long fileSize = hasLocal ? optionalLocalFile.length() : 0L;
         MusicLibrary.Track local = new MusicLibrary.Track(
                 track.id.hashCode() & 0x7fffffffL,
                 0L,
-                cachedFile.getAbsolutePath(),
+                localPath,
                 track.title,
                 track.artist,
                 track.album,
-                cachedFile.getParent() == null ? "" : cachedFile.getParent(),
+                parentPath,
                 "",
                 mime,
                 track.seconds,
                 System.currentTimeMillis() / 1000L,
-                cachedFile.length(),
+                fileSize,
                 0
         );
-        LocalSong song = new LocalSong(account, local, track.coverUrl);
+        String fullCoverUrl = org.mzgram.player.online.YouTubeMusicClient.upgradeThumbnailUrl(track.coverUrl);
+        LocalSong song = new LocalSong(account, local, fullCoverUrl, track.isYouTube() ? track.id : "");
+        android.graphics.Bitmap cachedFull = org.mzgram.player.online.RemoteArtwork.getCachedFull(fullCoverUrl);
+        if (cachedFull != null && !cachedFull.isRecycled()) {
+            song.audioCover = cachedFull;
+        }
         if (song.getDocument() != null) {
             for (TLRPC.DocumentAttribute attr : song.getDocument().attributes) {
                 if (attr instanceof TLRPC.TL_documentAttributeFilename) {

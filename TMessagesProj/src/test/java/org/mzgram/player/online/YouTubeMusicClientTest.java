@@ -18,12 +18,29 @@ public class YouTubeMusicClientTest {
     @Test
     public void upgradesGoogleThumbnailResolution() {
         assertEquals(
-                "https://lh3.googleusercontent.com/abc=w720-h720-l90-rj",
+                "https://lh3.googleusercontent.com/abc=w1080-h1080-l90-rj",
                 YouTubeMusicClient.upgradeThumbnailUrl("https://lh3.googleusercontent.com/abc=w60-h60-l90-rj")
         );
         assertEquals(
+                "https://yt3.googleusercontent.com/xyz=w1080-h1080-l90-rj",
+                YouTubeMusicClient.upgradeThumbnailUrl("https://yt3.googleusercontent.com/xyz=w120-h120-l90-rj")
+        );
+        assertEquals(
+                "https://yt3.googleusercontent.com/xyz=s1080",
+                YouTubeMusicClient.upgradeThumbnailUrl("https://yt3.googleusercontent.com/xyz=s576")
+        );
+        // Preserve wide artist banners without squishing aspect ratio
+        assertEquals(
+                "https://lh3.googleusercontent.com/banner=w1080-h450-p-l90-rj",
+                YouTubeMusicClient.upgradeThumbnailUrl("https://lh3.googleusercontent.com/banner=w1080-h450-p-l90-rj")
+        );
+        assertEquals(
+                "https://yt3.googleusercontent.com/xyz=w360-h360-l90-rj",
+                YouTubeMusicClient.listThumbnailUrl("https://yt3.googleusercontent.com/xyz=w1080-h1080-l90-rj")
+        );
+        assertEquals(
                 "https://i.ytimg.com/vi/khnokW3Mw24/hqdefault.jpg",
-                YouTubeMusicClient.upgradeThumbnailUrl("https://i.ytimg.com/vi/khnokW3Mw24/hqdefault.jpg")
+                YouTubeMusicClient.upgradeThumbnailUrl("https://i.ytimg.com/vi/khnokW3Mw24/mqdefault.jpg")
         );
     }
 

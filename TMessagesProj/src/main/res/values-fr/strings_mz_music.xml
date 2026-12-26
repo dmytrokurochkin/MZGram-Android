@@ -82,4 +82,11 @@
     <string name="MZMusicDownload">Télécharger sur l\'appareil</string>
     <string name="MZMusicDownloaded">Enregistré dans Music/MZGram</string>
     <string name="MZMusicAlreadyDownloaded">Déjà enregistré sur l\'appareil</string>
+    <string name="MZMusicTopSongs">Titres populaires</string>
+    <string name="MZMusicSinglesEps">Singles et EP</string>
+    <string name="MZMusicSimilarArtists">Artistes similaires</string>
+    <string name="MZMusicQuickPicks">Sélection rapide</string>
+    <string name="MZMusicRecommended">Recommandé pour vous</string>
+    <string name="MZMusicBasedOnListening">Selon vos écoutes</string>
+    <string name="MZMusicRadio">Radio</string>
 </resources>

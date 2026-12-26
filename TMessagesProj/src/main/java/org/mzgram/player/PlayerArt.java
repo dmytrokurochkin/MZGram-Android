@@ -83,6 +83,10 @@ public final class PlayerArt {
         if (messageObject == null || messageObject.isVoice() || messageObject.isRoundVideo()) {
             return false;
         }
+        // Online YouTube tracks already have their exact official cover URL; never replace it with Apple Music.
+        if (!TextUtils.isEmpty(org.mzgram.player.local.DeviceMusic.onlineCoverUrl(messageObject))) {
+            return false;
+        }
         Bitmap cover = fileCover(messageObject);
         if (cover != null) {
             return Math.max(cover.getWidth(), cover.getHeight()) < MIN_ARTWORK_SIZE;
@@ -92,6 +96,10 @@ public final class PlayerArt {
     }
 
     public static ImageLocation thumbLocation(MessageObject messageObject) {
+        String onlineCover = org.mzgram.player.local.DeviceMusic.onlineCoverUrl(messageObject);
+        if (!TextUtils.isEmpty(onlineCover)) {
+            return ImageLocation.getForPath(org.mzgram.player.online.YouTubeMusicClient.listThumbnailUrl(onlineCover));
+        }
         TLRPC.PhotoSize thumb = documentThumb(messageObject, SMALL_THUMB_SIZE);
         if (thumb != null) {
             return ImageLocation.getForDocument(thumb, messageObject.getDocument());
@@ -104,6 +112,10 @@ public final class PlayerArt {
     }
 
     public static ImageLocation fullLocation(MessageObject messageObject) {
+        String onlineCover = org.mzgram.player.local.DeviceMusic.onlineCoverUrl(messageObject);
+        if (!TextUtils.isEmpty(onlineCover)) {
+            return ImageLocation.getForPath(onlineCover);
+        }
         TLRPC.PhotoSize thumb = documentThumb(messageObject, FULL_THUMB_SIZE);
         if (thumb != null) {
             return ImageLocation.getForDocument(thumb, messageObject.getDocument());

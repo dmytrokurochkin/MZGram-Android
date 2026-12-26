@@ -65,7 +65,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
     private static final int EMBEDDED_CARD_DP = HEIGHT_DP;
     private static final int BUTTON_DP = 44;
     private static final int PLAY_BUTTON_DP = 48;
-    private static final int MIN_TEXT_DP = 120;
+    private static final int MIN_TEXT_DP = 72;
     private static final ArrayList<PlayerMiniView> attachedViews = new ArrayList<>();
 
     private final BaseFragment fragment;
@@ -412,7 +412,7 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
         coverRadius = coverMode == PlayerStyle.MINI_COVER_ROUND ? dp(coverSize) / 2 : dp(compact ? 10 : 12);
         cover.setRadius(coverRadius);
         LinearLayout.LayoutParams textParams = (LinearLayout.LayoutParams) texts.getLayoutParams();
-        int textStart = coverVisible ? dp(12) : dp(shape == PlayerStyle.MINI_SHAPE_PILL ? 10 : 6);
+        int textStart = coverVisible ? dp(10) : dp(shape == PlayerStyle.MINI_SHAPE_PILL ? 10 : 6);
         if (textParams.leftMargin != textStart) {
             textParams.leftMargin = textStart;
             texts.setLayoutParams(textParams);

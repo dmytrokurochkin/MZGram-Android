@@ -82,4 +82,11 @@
     <string name="MZMusicDownload">تنزيل إلى الجهاز</string>
     <string name="MZMusicDownloaded">تم الحفظ في Music/MZGram</string>
     <string name="MZMusicAlreadyDownloaded">محفوظ بالفعل على الجهاز</string>
+    <string name="MZMusicTopSongs">الأغاني الأكثر شهرة</string>
+    <string name="MZMusicSinglesEps">الأغاني المنفردة وEP</string>
+    <string name="MZMusicSimilarArtists">فنانون مشابهون</string>
+    <string name="MZMusicQuickPicks">اختيارات سريعة</string>
+    <string name="MZMusicRecommended">مقترح لك</string>
+    <string name="MZMusicBasedOnListening">بناءً على استماعك</string>
+    <string name="MZMusicRadio">راديو</string>
 </resources>

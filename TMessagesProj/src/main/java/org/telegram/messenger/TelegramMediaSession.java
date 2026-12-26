@@ -549,6 +549,8 @@ public class TelegramMediaSession {
                         audioInfo != null && messageObject.isMusic() ? audioInfo.getAlbum() : null);
         if (albumArt != null && !albumArt.isRecycled()) {
             meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, albumArt);
+            // MZGram: also populate METADATA_KEY_ART for high-res lockscreen artwork consistency.
+            meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ART, albumArt);
         }
         session.setMetadata(meta.build());
     }

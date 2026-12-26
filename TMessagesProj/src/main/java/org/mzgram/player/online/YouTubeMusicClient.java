@@ -54,11 +54,31 @@ public final class YouTubeMusicClient {
     private static final String WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
     private static final String VISIONOS_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
     private static final int RANGE_CHUNK_BYTES = 512 * 1024;
+    private static final long STREAM_CACHE_TTL_MS = 10L * 60L * 1000L;
     private static volatile String cachedVisitorData = "";
+    private static final java.util.Map<String, CachedStream> STREAM_CACHE =
+            java.util.Collections.synchronizedMap(new LinkedHashMap<String, CachedStream>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<String, CachedStream> eldest) {
+                    return size() > 16;
+                }
+            });
+
+    private static final class CachedStream {
+        final ResolvedStream stream;
+        final long expiresAtMs;
+
+        CachedStream(ResolvedStream stream, long expiresAtMs) {
+            this.stream = stream;
+            this.expiresAtMs = expiresAtMs;
+        }
+    }
 
     private static final long MAX_CACHE_BYTES = 150L * 1024L * 1024L;
     private static final Pattern DURATION_PATTERN = Pattern.compile("^\\d{1,2}:\\d{2}(:\\d{2})?$");
-    private static final Pattern SIZE_PARAM = Pattern.compile("=w\\d+-h\\d+");
+    private static final Pattern YEAR_PATTERN = Pattern.compile("^(19|20)\\d{2}$");
+    private static final Pattern SIZE_WH_PARAM = Pattern.compile("=w(\\d+)-h(\\d+)");
+    private static final Pattern SIZE_S_PARAM = Pattern.compile("=s(\\d+)");
     private static final Pattern NOISE_BRACKETS = Pattern.compile(
             "[\\(\\[\\{]\\s*(official\\s*(music\\s*)?(video|audio|lyric\\s*video|visualizer)|lyric\\s*video|lyrics|audio|hd|hq|4k|video)\\s*[\\)\\]\\}]",
             Pattern.CASE_INSENSITIVE);
@@ -112,10 +132,42 @@ public final class YouTubeMusicClient {
         return tracks;
     }
 
-    public static ArrayList<OnlineTrack> browse(String browseId, Locale locale, int limit) throws IOException, JSONException {
-        if (browseId == null || browseId.trim().isEmpty()) {
-            return new ArrayList<>();
+    public static final class BrowsePage {
+        public final boolean isArtist;
+        public final String browseId;
+        public final String title;
+        public final String subtitle;
+        public final String artistName;
+        public final String artistBrowseId;
+        public final String coverUrl;
+        public final ArrayList<OnlineTrack> songs;
+        public final ArrayList<OnlineTrack> albums;
+        public final ArrayList<OnlineTrack> singles;
+        public final ArrayList<OnlineTrack> relatedArtists;
+
+        public BrowsePage(boolean isArtist, String browseId, String title, String subtitle,
+                          String artistName, String artistBrowseId, String coverUrl,
+                          ArrayList<OnlineTrack> songs, ArrayList<OnlineTrack> albums,
+                          ArrayList<OnlineTrack> singles, ArrayList<OnlineTrack> relatedArtists) {
+            this.isArtist = isArtist;
+            this.browseId = browseId == null ? "" : browseId;
+            this.title = title == null ? "" : title;
+            this.subtitle = subtitle == null ? "" : subtitle;
+            this.artistName = artistName == null ? "" : artistName;
+            this.artistBrowseId = artistBrowseId == null ? "" : artistBrowseId;
+            this.coverUrl = coverUrl == null ? "" : coverUrl;
+            this.songs = songs == null ? new ArrayList<>() : songs;
+            this.albums = albums == null ? new ArrayList<>() : albums;
+            this.singles = singles == null ? new ArrayList<>() : singles;
+            this.relatedArtists = relatedArtists == null ? new ArrayList<>() : relatedArtists;
         }
+    }
+
+    public static BrowsePage browsePage(String browseId, OnlineTrack seed, Locale locale) throws IOException, JSONException {
+        if (browseId == null || browseId.trim().isEmpty()) {
+            return new BrowsePage(false, "", "", "", "", "", "", null, null, null, null);
+        }
+        String cleanId = browseId.trim();
         String lang = locale == null || locale.getLanguage().isEmpty() ? "en" : locale.getLanguage();
         JSONObject client = new JSONObject()
                 .put("clientName", "WEB_REMIX")
@@ -124,9 +176,259 @@ public final class YouTubeMusicClient {
                 .put("gl", "US");
         JSONObject payload = new JSONObject()
                 .put("context", new JSONObject().put("client", client))
-                .put("browseId", browseId.trim());
+                .put("browseId", cleanId);
         String body = postJson(BROWSE_URL, payload.toString(), WEB_UA, "https://music.youtube.com");
-        return parseSearchResponse(body, FILTER_SONGS, limit);
+        return parseBrowsePage(body, cleanId, seed);
+    }
+
+    static BrowsePage parseBrowsePage(String jsonBody, String browseId, OnlineTrack seed) throws JSONException {
+        JSONObject root = new JSONObject(jsonBody);
+        boolean isArtist = browseId.startsWith("UC") || (seed != null && seed.isArtist());
+
+        String title = seed != null ? seed.title : "";
+        String subtitle = "";
+        String artistName = seed != null ? (isArtist ? seed.title : seed.artist) : "";
+        String artistBrowseId = isArtist ? browseId : "";
+        String coverUrl = seed != null ? seed.coverUrl : "";
+
+        // Parse Artist header (musicImmersiveHeaderRenderer / musicVisualHeaderRenderer)
+        JSONObject header = root.optJSONObject("header");
+        if (header != null) {
+            JSONObject artistHdr = header.optJSONObject("musicImmersiveHeaderRenderer");
+            if (artistHdr == null) artistHdr = header.optJSONObject("musicVisualHeaderRenderer");
+            if (artistHdr == null) artistHdr = header.optJSONObject("musicDetailHeaderRenderer");
+            if (artistHdr != null) {
+                String t = readRuns(artistHdr.optJSONObject("title"));
+                if (!t.isEmpty()) title = t;
+                if (isArtist && !title.isEmpty()) artistName = title;
+
+                String listeners = readRuns(artistHdr.optJSONObject("monthlyListenerCount"));
+                String subs = "";
+                JSONObject subBtn = artistHdr.optJSONObject("subscriptionButton");
+                if (subBtn != null) {
+                    JSONObject sbr = subBtn.optJSONObject("subscribeButtonRenderer");
+                    if (sbr != null) {
+                        subs = readRuns(sbr.optJSONObject("longSubscriberCountText"));
+                        if (subs.isEmpty()) subs = readRuns(sbr.optJSONObject("subscriberCountText"));
+                    }
+                }
+                if (!listeners.isEmpty() && !subs.isEmpty()) {
+                    subtitle = listeners + " · " + subs;
+                } else if (!listeners.isEmpty()) {
+                    subtitle = listeners;
+                } else if (!subs.isEmpty()) {
+                    subtitle = subs;
+                } else {
+                    String s = readRuns(artistHdr.optJSONObject("subtitle"));
+                    if (!s.isEmpty()) subtitle = s;
+                }
+                String hdrThumb = extractDeepThumbnail(artistHdr.optJSONObject("thumbnail"));
+                if (!hdrThumb.isEmpty()) coverUrl = hdrThumb;
+            }
+        }
+
+        // Parse Album header (musicResponsiveHeaderRenderer)
+        JSONObject respHdr = findFirstObject(root, "musicResponsiveHeaderRenderer");
+        if (respHdr != null) {
+            String t = readRuns(respHdr.optJSONObject("title"));
+            if (!t.isEmpty()) title = t;
+
+            JSONObject strap = respHdr.optJSONObject("straplineTextOne");
+            if (strap != null) {
+                String strapArtist = readRuns(strap);
+                if (!strapArtist.isEmpty()) artistName = strapArtist;
+                String strapBid = findFirstBrowseIdWithPrefix(strap, "UC");
+                if (!strapBid.isEmpty()) artistBrowseId = strapBid;
+            }
+
+            String sub1 = readRuns(respHdr.optJSONObject("subtitle")).replace(" • ", " · ");
+            String sub2 = readRuns(respHdr.optJSONObject("secondSubtitle")).replace(" • ", " · ");
+            if (!sub1.isEmpty() && !sub2.isEmpty()) {
+                subtitle = sub1 + " · " + sub2;
+            } else if (!sub1.isEmpty()) {
+                subtitle = sub1;
+            } else if (!sub2.isEmpty()) {
+                subtitle = sub2;
+            }
+            String hdrThumb = extractDeepThumbnail(respHdr.optJSONObject("thumbnail"));
+            if (!hdrThumb.isEmpty()) coverUrl = hdrThumb;
+        }
+
+        // Collect songs (Top songs on Artist page, or full tracklist on Album page)
+        LinkedHashMap<String, OnlineTrack> songMap = new LinkedHashMap<>();
+        collectRenderers(root, songMap, FILTER_SONGS, isArtist ? 15 : 60);
+        ArrayList<OnlineTrack> songs = new ArrayList<>(songMap.size());
+        for (OnlineTrack raw : songMap.values()) {
+            String trackArtist = raw.artist.isEmpty() ? artistName : raw.artist;
+            String trackAlbum = raw.album.isEmpty() ? (isArtist ? "" : title) : raw.album;
+            String trackCover = raw.coverUrl.isEmpty() ? coverUrl : raw.coverUrl;
+            songs.add(new OnlineTrack(
+                    raw.source,
+                    OnlineTrack.KIND_SONG,
+                    raw.id,
+                    raw.browseId,
+                    raw.title,
+                    trackArtist,
+                    trackAlbum,
+                    raw.seconds,
+                    trackCover,
+                    raw.telegramMessage
+            ));
+        }
+
+        // Collect carousels (Albums, Singles & EPs, Fans might also like)
+        ArrayList<OnlineTrack> albums = new ArrayList<>();
+        ArrayList<OnlineTrack> singles = new ArrayList<>();
+        ArrayList<OnlineTrack> relatedArtists = new ArrayList<>();
+        if (isArtist) {
+            ArrayList<JSONObject> carousels = new ArrayList<>();
+            collectObjectsByKey(root, "musicCarouselShelfRenderer", carousels);
+            for (JSONObject carousel : carousels) {
+                String shelfTitle = "";
+                JSONObject cHdr = carousel.optJSONObject("header");
+                if (cHdr != null) {
+                    JSONObject basic = cHdr.optJSONObject("musicCarouselShelfBasicHeaderRenderer");
+                    if (basic != null) shelfTitle = readRuns(basic.optJSONObject("title")).toLowerCase(Locale.ROOT);
+                }
+                boolean shelfLooksSingle = shelfTitle.contains("single") || shelfTitle.contains("ep")
+                        || shelfTitle.contains("сингл") || shelfTitle.contains("мініальбом")
+                        || shelfTitle.contains("мини-альбом");
+
+                JSONArray contents = carousel.optJSONArray("contents");
+                if (contents == null) continue;
+                for (int i = 0; i < contents.length(); i++) {
+                    JSONObject entry = contents.optJSONObject(i);
+                    if (entry == null) continue;
+                    JSONObject twoRow = entry.optJSONObject("musicTwoRowItemRenderer");
+                    if (twoRow == null) continue;
+                    String itemTitle = readRuns(twoRow.optJSONObject("title"));
+                    if (itemTitle.isEmpty()) continue;
+                    String itemSub = readRuns(twoRow.optJSONObject("subtitle")).replace(" • ", " · ");
+                    String itemBid = extractBrowseId(twoRow);
+                    if (itemBid == null || itemBid.isEmpty()) continue;
+                    String itemCover = extractDeepThumbnail(twoRow.optJSONObject("thumbnailRenderer"));
+
+                    if (itemBid.startsWith("UC")) {
+                        if (relatedArtists.size() < 12 && !containsBrowseId(relatedArtists, itemBid)) {
+                            relatedArtists.add(new OnlineTrack(
+                                    OnlineTrack.SOURCE_YOUTUBE, OnlineTrack.KIND_ARTIST,
+                                    "", itemBid, itemTitle, itemSub, "", 0, itemCover, null));
+                        }
+                    } else if (itemBid.startsWith("MPRE") || itemBid.startsWith("OLAK")) {
+                        String lowerSub = itemSub.toLowerCase(Locale.ROOT);
+                        boolean isSingle = shelfLooksSingle || lowerSub.startsWith("single")
+                                || lowerSub.startsWith("ep") || lowerSub.startsWith("сингл");
+                        ArrayList<OnlineTrack> target = isSingle ? singles : albums;
+                        if (target.size() < 15 && !containsBrowseId(target, itemBid)) {
+                            target.add(new OnlineTrack(
+                                    OnlineTrack.SOURCE_YOUTUBE, OnlineTrack.KIND_ALBUM,
+                                    "", itemBid, itemTitle, artistName, itemSub, 0, itemCover, null));
+                        }
+                    }
+                }
+            }
+        }
+
+        return new BrowsePage(isArtist, browseId, title, subtitle, artistName, artistBrowseId,
+                coverUrl, songs, albums, singles, relatedArtists);
+    }
+
+    private static boolean containsBrowseId(List<OnlineTrack> list, String browseId) {
+        for (OnlineTrack t : list) {
+            if (browseId.equals(t.browseId)) return true;
+        }
+        return false;
+    }
+
+    private static JSONObject findFirstObject(Object node, String key) {
+        if (node instanceof JSONObject obj) {
+            JSONObject hit = obj.optJSONObject(key);
+            if (hit != null) return hit;
+            JSONArray names = obj.names();
+            if (names != null) {
+                for (int i = 0; i < names.length(); i++) {
+                    JSONObject found = findFirstObject(obj.opt(names.optString(i)), key);
+                    if (found != null) return found;
+                }
+            }
+        } else if (node instanceof JSONArray arr) {
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject found = findFirstObject(arr.opt(i), key);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static void collectObjectsByKey(Object node, String key, ArrayList<JSONObject> out) {
+        if (node instanceof JSONObject obj) {
+            JSONObject hit = obj.optJSONObject(key);
+            if (hit != null) out.add(hit);
+            JSONArray names = obj.names();
+            if (names != null) {
+                for (int i = 0; i < names.length(); i++) {
+                    collectObjectsByKey(obj.opt(names.optString(i)), key, out);
+                }
+            }
+        } else if (node instanceof JSONArray arr) {
+            for (int i = 0; i < arr.length(); i++) {
+                collectObjectsByKey(arr.opt(i), key, out);
+            }
+        }
+    }
+
+    private static String findFirstBrowseIdWithPrefix(Object node, String prefix) {
+        if (node instanceof JSONObject obj) {
+            String bid = obj.optString("browseId", "");
+            if (bid.startsWith(prefix)) return bid;
+            JSONArray names = obj.names();
+            if (names != null) {
+                for (int i = 0; i < names.length(); i++) {
+                    String found = findFirstBrowseIdWithPrefix(obj.opt(names.optString(i)), prefix);
+                    if (!found.isEmpty()) return found;
+                }
+            }
+        } else if (node instanceof JSONArray arr) {
+            for (int i = 0; i < arr.length(); i++) {
+                String found = findFirstBrowseIdWithPrefix(arr.opt(i), prefix);
+                if (!found.isEmpty()) return found;
+            }
+        }
+        return "";
+    }
+
+    private static String extractDeepThumbnail(JSONObject obj) {
+        if (obj == null) return "";
+        JSONArray thumbs = findFirstThumbnailsArray(obj);
+        if (thumbs == null || thumbs.length() == 0) return "";
+        JSONObject best = thumbs.optJSONObject(thumbs.length() - 1);
+        if (best == null) return "";
+        return upgradeThumbnailUrl(best.optString("url", ""));
+    }
+
+    private static JSONArray findFirstThumbnailsArray(Object node) {
+        if (node instanceof JSONObject obj) {
+            JSONArray arr = obj.optJSONArray("thumbnails");
+            if (arr != null && arr.length() > 0) return arr;
+            JSONArray names = obj.names();
+            if (names != null) {
+                for (int i = 0; i < names.length(); i++) {
+                    JSONArray found = findFirstThumbnailsArray(obj.opt(names.optString(i)));
+                    if (found != null) return found;
+                }
+            }
+        } else if (node instanceof JSONArray arr) {
+            for (int i = 0; i < arr.length(); i++) {
+                JSONArray found = findFirstThumbnailsArray(arr.opt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    public static ArrayList<OnlineTrack> browse(String browseId, Locale locale, int limit) throws IOException, JSONException {
+        BrowsePage page = browsePage(browseId, null, locale);
+        return page.songs.size() > limit ? new ArrayList<>(page.songs.subList(0, limit)) : page.songs;
     }
 
     private static ArrayList<OnlineTrack> runSearch(String query, String lang, String params, int filter, int limit)
@@ -215,18 +517,72 @@ public final class YouTubeMusicClient {
         int seconds = 0;
 
         if (flexColumns.length() > 1) {
-            List<String> parts = readColumnParts(flexColumns.optJSONObject(1));
-            List<String> labels = new ArrayList<>();
-            for (String p : parts) {
-                if (p.isEmpty() || p.equals("•") || p.equals("·") || p.equals("&") || p.equals(",")) continue;
-                if (DURATION_PATTERN.matcher(p).matches()) {
-                    seconds = parseDuration(p);
-                } else if (!looksLikeCount(p) && !isMediaTypeLabel(p)) {
-                    labels.add(p);
+            ArrayList<String> artistParts = new ArrayList<>();
+            ArrayList<String> fallbackLabels = new ArrayList<>();
+            String year = "";
+            for (int colIdx = 1; colIdx < flexColumns.length(); colIdx++) {
+                JSONArray runs = readColumnRuns(flexColumns.optJSONObject(colIdx));
+                if (runs == null) continue;
+                for (int i = 0; i < runs.length(); i++) {
+                    JSONObject run = runs.optJSONObject(i);
+                    if (run == null) continue;
+                    String p = run.optString("text", "").trim();
+                    if (p.isEmpty() || p.equals("•") || p.equals("·") || p.equals("&") || p.equals(",")) continue;
+                    if (DURATION_PATTERN.matcher(p).matches()) {
+                        seconds = parseDuration(p);
+                        continue;
+                    }
+                    if (kind == OnlineTrack.KIND_ARTIST) {
+                        if (!isMediaTypeLabel(p)) {
+                            fallbackLabels.add(p);
+                        }
+                        continue;
+                    }
+                    String runBid = "";
+                    JSONObject nav = run.optJSONObject("navigationEndpoint");
+                    if (nav != null) {
+                        JSONObject be = nav.optJSONObject("browseEndpoint");
+                        if (be != null) runBid = be.optString("browseId", "");
+                    }
+                    if (runBid.startsWith("UC")) {
+                        if (!artistParts.contains(p)) artistParts.add(p);
+                    } else if (runBid.startsWith("MPRE") || runBid.startsWith("OLAK")) {
+                        if (album.isEmpty()) album = p;
+                    } else if (kind == OnlineTrack.KIND_ALBUM && YEAR_PATTERN.matcher(p).matches()) {
+                        if (year.isEmpty()) year = p;
+                    } else if (!looksLikeCount(p) && !isMediaTypeLabel(p)) {
+                        fallbackLabels.add(p);
+                    }
                 }
             }
-            if (!labels.isEmpty()) artist = labels.get(0);
-            if (labels.size() > 1) album = labels.get(1);
+            if (kind == OnlineTrack.KIND_ARTIST) {
+                if (!fallbackLabels.isEmpty()) artist = fallbackLabels.get(0);
+            } else if (kind == OnlineTrack.KIND_ALBUM) {
+                if (!artistParts.isEmpty()) {
+                    artist = joinComma(artistParts);
+                } else if (!fallbackLabels.isEmpty()) {
+                    artist = fallbackLabels.get(0);
+                }
+                if (!year.isEmpty()) {
+                    album = year;
+                } else if (album.isEmpty() && fallbackLabels.size() > 1) {
+                    album = fallbackLabels.get(1);
+                }
+            } else {
+                if (!artistParts.isEmpty()) {
+                    artist = joinComma(artistParts);
+                } else if (!fallbackLabels.isEmpty()) {
+                    artist = fallbackLabels.get(0);
+                }
+                if (album.isEmpty()) {
+                    for (String lbl : fallbackLabels) {
+                        if (!lbl.equals(artist) && !artistParts.contains(lbl)) {
+                            album = lbl;
+                            break;
+                        }
+                    }
+                }
+            }
         }
 
         if (seconds == 0 && kind == OnlineTrack.KIND_SONG) {
@@ -315,23 +671,21 @@ public final class YouTubeMusicClient {
         return sb.toString().trim();
     }
 
-    private static List<String> readColumnParts(JSONObject column) {
-        ArrayList<String> parts = new ArrayList<>();
-        if (column == null) return parts;
+    private static JSONArray readColumnRuns(JSONObject column) {
+        if (column == null) return null;
         JSONObject renderer = column.optJSONObject("musicResponsiveListItemFlexColumnRenderer");
-        if (renderer == null) return parts;
+        if (renderer == null) return null;
         JSONObject textObj = renderer.optJSONObject("text");
-        if (textObj == null) return parts;
-        JSONArray runs = textObj.optJSONArray("runs");
-        if (runs == null) return parts;
-        for (int i = 0; i < runs.length(); i++) {
-            JSONObject run = runs.optJSONObject(i);
-            if (run != null) {
-                String t = run.optString("text", "").trim();
-                if (!t.isEmpty()) parts.add(t);
-            }
+        return textObj == null ? null : textObj.optJSONArray("runs");
+    }
+
+    private static String joinComma(List<String> items) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < items.size(); i++) {
+            if (i > 0) sb.append(", ");
+            sb.append(items.get(i));
         }
-        return parts;
+        return sb.toString();
     }
 
     private static String extractThumbnail(JSONObject item) {
@@ -349,15 +703,63 @@ public final class YouTubeMusicClient {
         return upgradeThumbnailUrl(url);
     }
 
-    static String upgradeThumbnailUrl(String url) {
+    /** Upgrades Google / YouTube cover URLs to crisp 1080px for full player, hero banners, and lockscreen. */
+    public static String upgradeThumbnailUrl(String url) {
         if (url == null || url.isEmpty()) return "";
-        if (url.contains("lh3.googleusercontent.com")) {
-            Matcher m = SIZE_PARAM.matcher(url);
+        if (url.contains("googleusercontent.com")) {
+            Matcher m = SIZE_WH_PARAM.matcher(url);
             if (m.find()) {
-                return m.replaceFirst("=w720-h720");
+                int w = safeParseInt(m.group(1));
+                int h = safeParseInt(m.group(2));
+                if (w > 0 && h > 0 && w != h) {
+                    if (w >= 1080) return url;
+                    int targetW = 1080;
+                    int targetH = Math.max(300, Math.round((float) h * targetW / w));
+                    return m.replaceFirst("=w" + targetW + "-h" + targetH);
+                }
+                return m.replaceFirst("=w1080-h1080");
+            }
+            Matcher ms = SIZE_S_PARAM.matcher(url);
+            if (ms.find()) {
+                return ms.replaceFirst("=s1080");
+            }
+        }
+        if (url.contains("i.ytimg.com")) {
+            if (url.contains("/default.jpg")) return url.replace("/default.jpg", "/hqdefault.jpg");
+            if (url.contains("/mqdefault.jpg")) return url.replace("/mqdefault.jpg", "/hqdefault.jpg");
+        }
+        return url;
+    }
+
+    /** Returns a fast, memory-efficient 360px variant of Google/YouTube artwork for list & grid thumbnails. */
+    public static String listThumbnailUrl(String url) {
+        if (url == null || url.isEmpty()) return "";
+        if (url.contains("googleusercontent.com")) {
+            Matcher m = SIZE_WH_PARAM.matcher(url);
+            if (m.find()) {
+                int w = safeParseInt(m.group(1));
+                int h = safeParseInt(m.group(2));
+                if (w > 0 && h > 0 && w != h) {
+                    int targetW = 540;
+                    int targetH = Math.max(180, Math.round((float) h * targetW / w));
+                    return m.replaceFirst("=w" + targetW + "-h" + targetH);
+                }
+                return m.replaceFirst("=w360-h360");
+            }
+            Matcher ms = SIZE_S_PARAM.matcher(url);
+            if (ms.find()) {
+                return ms.replaceFirst("=s360");
             }
         }
         return url;
+    }
+
+    private static int safeParseInt(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (Throwable ignored) {
+            return 0;
+        }
     }
 
     /** Fetches similar/related radio mix tracks for continuous autoplay after a YouTube song. */
@@ -443,25 +845,110 @@ public final class YouTubeMusicClient {
         return first == null ? "" : first.optString("text", "").trim();
     }
 
+    /**
+     * Builds personalized home recommendations adapted to the user's real listening history:
+     * 1) Radio mixes seeded by recently played YouTube tracks (brings in same artist + similar bands/genres).
+     * 2) Fallback to top listened artists or local on-device library artists -> radio mix from their top track.
+     * 3) Fallback to general popular songs only when zero history and zero local artists exist.
+     */
+    public static ArrayList<OnlineTrack> fetchPersonalizedHome(
+            List<String> recentVideoIds,
+            List<String> topArtists,
+            List<String> localArtists,
+            Locale locale,
+            int limit) throws IOException, JSONException {
+        ArrayList<OnlineTrack> combined = new ArrayList<>();
+
+        if (recentVideoIds != null && !recentVideoIds.isEmpty()) {
+            try {
+                ArrayList<OnlineTrack> mix1 = fetchRadioMix(recentVideoIds.get(0), locale, 14);
+                combined.addAll(mix1);
+            } catch (Throwable ignored) {
+            }
+            if (recentVideoIds.size() > 1) {
+                try {
+                    ArrayList<OnlineTrack> mix2 = fetchRadioMix(recentVideoIds.get(1), locale, 8);
+                    // Interleave second recent track's mix so diverse tastes show up in the 3x3 grid.
+                    int insertAt = 3;
+                    for (OnlineTrack t : mix2) {
+                        if (insertAt < combined.size()) {
+                            combined.add(insertAt, t);
+                            insertAt += 3;
+                        } else {
+                            combined.add(t);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+
+        if (combined.size() < 9) {
+            ArrayList<String> artistSeeds = new ArrayList<>();
+            if (topArtists != null) {
+                for (String a : topArtists) {
+                    if (a != null && !a.trim().isEmpty() && !artistSeeds.contains(a.trim())) {
+                        artistSeeds.add(a.trim());
+                    }
+                }
+            }
+            if (artistSeeds.isEmpty() && localArtists != null) {
+                for (String a : localArtists) {
+                    if (a != null && !a.trim().isEmpty() && !artistSeeds.contains(a.trim())) {
+                        artistSeeds.add(a.trim());
+                        if (artistSeeds.size() >= 2) break;
+                    }
+                }
+            }
+            for (int i = 0; i < Math.min(2, artistSeeds.size()) && combined.size() < limit; i++) {
+                try {
+                    ArrayList<OnlineTrack> songs = search(artistSeeds.get(i), FILTER_SONGS, locale, 6);
+                    if (!songs.isEmpty()) {
+                        for (int k = 0; k < Math.min(3, songs.size()); k++) {
+                            combined.add(songs.get(k));
+                        }
+                        String vid = songs.get(0).id;
+                        if (vid.length() == 11) {
+                            combined.addAll(fetchRadioMix(vid, locale, 12));
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+
+        if (combined.isEmpty()) {
+            combined.addAll(search("popular music", FILTER_SONGS, locale, limit));
+        }
+
+        ArrayList<OnlineTrack> deduped = deduplicate(combined);
+        return deduped.size() > limit ? new ArrayList<>(deduped.subList(0, limit)) : deduped;
+    }
+
     /** Fetches quick-pick recommendations seeded by a recent artist or general popular music. */
     public static ArrayList<OnlineTrack> fetchRecommendations(String seedArtist, Locale locale, int limit)
             throws IOException, JSONException {
-        String q = (seedArtist != null && !seedArtist.trim().isEmpty())
-                ? seedArtist.trim() + " mix"
-                : "top hits music";
-        return search(q, locale, limit);
+        List<String> artists = (seedArtist != null && !seedArtist.trim().isEmpty())
+                ? java.util.Collections.singletonList(seedArtist.trim())
+                : java.util.Collections.emptyList();
+        return fetchPersonalizedHome(null, artists, null, locale, limit);
     }
 
     private static boolean looksLikeCount(String text) {
         String lower = text.toLowerCase(Locale.ROOT);
         return lower.contains("play") || lower.contains("view") || lower.contains("прослух")
-                || lower.contains("перегляд") || lower.contains("просм");
+                || lower.contains("відтвор") || lower.contains("перегляд") || lower.contains("просм");
     }
 
     private static boolean isMediaTypeLabel(String text) {
         String lower = text.toLowerCase(Locale.ROOT);
-        return lower.equals("song") || lower.equals("video") || lower.equals("пісня")
-                || lower.equals("відео") || lower.equals("песня") || lower.equals("видео");
+        return lower.equals("song") || lower.equals("video") || lower.equals("artist")
+                || lower.equals("album") || lower.equals("single") || lower.equals("ep")
+                || lower.equals("playlist") || lower.equals("пісня") || lower.equals("відео")
+                || lower.equals("виконавець") || lower.equals("альбом") || lower.equals("сингл")
+                || lower.equals("песня") || lower.equals("видео") || lower.equals("исполнитель")
+                || lower.equals("künstler") || lower.equals("artista") || lower.equals("artiste")
+                || lower.equals("wykonawca") || lower.equals("sanatçı");
     }
 
     static int parseDuration(String text) {
@@ -496,6 +983,24 @@ public final class YouTubeMusicClient {
         } catch (Throwable ignored) {
         }
         return "";
+    }
+
+    public static ResolvedStream resolveAudioStreamCached(String videoId) throws IOException, JSONException {
+        if (videoId == null || videoId.length() != 11) {
+            throw new IOException("Invalid videoId");
+        }
+        CachedStream cached = STREAM_CACHE.get(videoId);
+        if (cached != null && System.currentTimeMillis() < cached.expiresAtMs) {
+            return cached.stream;
+        }
+        return resolveAudioStreamFresh(videoId);
+    }
+
+    public static ResolvedStream resolveAudioStreamFresh(String videoId) throws IOException, JSONException {
+        STREAM_CACHE.remove(videoId);
+        ResolvedStream resolved = resolveAudioStream(videoId, false);
+        STREAM_CACHE.put(videoId, new CachedStream(resolved, System.currentTimeMillis() + STREAM_CACHE_TTL_MS));
+        return resolved;
     }
 
     public static ResolvedStream resolveAudioStream(String videoId) throws IOException, JSONException {
@@ -809,6 +1314,33 @@ public final class YouTubeMusicClient {
         if (!temp.renameTo(target)) {
             temp.delete();
             throw new IOException("Failed to finalize audio file");
+        }
+    }
+
+    public static File findCachedFile(Context context, String videoId) {
+        if (context == null || videoId == null || videoId.length() != 11) return null;
+        File dir = new File(context.getCacheDir(), "mzgram_online_music");
+        if (!dir.isDirectory()) return null;
+        File cachedWebm = new File(dir, videoId + ".webm");
+        if (cachedWebm.exists() && cachedWebm.length() > 4096 && cachedWebm.canRead()) {
+            return cachedWebm;
+        }
+        File cachedM4a = new File(dir, videoId + ".m4a");
+        if (cachedM4a.exists() && cachedM4a.length() > 4096 && cachedM4a.canRead()) {
+            return cachedM4a;
+        }
+        return null;
+    }
+
+    static File getCacheDirectory(Context context) throws IOException {
+        return cacheDir(context);
+    }
+
+    static void trimCacheDirectory(Context context) {
+        try {
+            File dir = new File(context.getCacheDir(), "mzgram_online_music");
+            if (dir.isDirectory()) trimCache(dir);
+        } catch (Throwable ignored) {
         }
     }
 

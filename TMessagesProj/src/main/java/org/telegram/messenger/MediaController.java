@@ -3921,11 +3921,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 file = null;
             }
         }
-        if (file == null && org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
+        // MZGram: allow progressive HTTP streaming for online YouTube tracks without pre-downloading the full file.
+        String mzOnlineVid = org.mzgram.player.local.DeviceMusic.onlineVideoId(messageObject);
+        if (file == null && TextUtils.isEmpty(mzOnlineVid) && org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
             return false;
         }
         final File cacheFile = file != null ? file : FileLoader.getInstance(messageObject.currentAccount).getPathToMessage(messageObject.messageOwner);
-        boolean canStream = SharedConfig.streamMedia && (messageObject.isMusic() || messageObject.isRoundVideo() || messageObject.isVideo() && messageObject.canStreamVideo()) && !messageObject.shouldEncryptPhotoOrVideo() && !DialogObject.isEncryptedDialog(messageObject.getDialogId());
+        boolean canStream = !TextUtils.isEmpty(mzOnlineVid) || (SharedConfig.streamMedia && (messageObject.isMusic() || messageObject.isRoundVideo() || messageObject.isVideo() && messageObject.canStreamVideo()) && !messageObject.shouldEncryptPhotoOrVideo() && !DialogObject.isEncryptedDialog(messageObject.getDialogId()));
         if (cacheFile != file && !(exists = cacheFile.exists()) && !canStream) {
             FileLoader.getInstance(messageObject.currentAccount).loadFile(messageObject.getDocument(), messageObject, FileLoader.PRIORITY_LOW, messageObject.shouldEncryptPhotoOrVideo() ? 2 : 0);
             downloadingCurrentMessage = true;
@@ -4158,6 +4160,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     }
                     audioPlayer.preparePlayer(Uri.fromFile(cacheFile), "other");
                     isStreamingCurrentAudio = false;
+                } else if (!TextUtils.isEmpty(mzOnlineVid)) {
+                    // MZGram: stream online YouTube audio progressively via YouTubeStreamDataSource.
+                    audioPlayer.preparePlayer(Uri.parse("mzonline://yt/" + mzOnlineVid), "other");
+                    isStreamingCurrentAudio = true;
                 } else {
                     int reference = FileLoader.getInstance(messageObject.currentAccount).getFileReference(messageObject);
                     TLRPC.Document document = messageObject.getDocument();

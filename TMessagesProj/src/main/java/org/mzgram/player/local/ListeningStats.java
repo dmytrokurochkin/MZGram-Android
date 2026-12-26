@@ -39,6 +39,7 @@ public final class ListeningStats {
     private static final String KEY_ARTISTS = "artists_json";
     private static final String KEY_TRACKS = "tracks_json";
     private static final String KEY_LAST_ARTIST = "last_artist";
+    private static final String KEY_RECENT_YT_IDS = "recent_yt_ids";
 
     public static final class Entry {
         public final String label;
@@ -57,6 +58,10 @@ public final class ListeningStats {
     }
 
     public void recordPlay(String title, String artist, int seconds) {
+        recordPlay(title, artist, seconds, null);
+    }
+
+    public void recordPlay(String title, String artist, int seconds, String youtubeVideoId) {
         String cleanTitle = title == null ? "" : title.trim();
         String cleanArtist = artist == null ? "" : artist.trim();
         if (cleanTitle.isEmpty()) return;
@@ -74,6 +79,9 @@ public final class ListeningStats {
         }
         String trackKey = cleanArtist.isEmpty() ? cleanTitle : (cleanTitle + " — " + cleanArtist);
         editor.putString(KEY_TRACKS, incrementMap(prefs.getString(KEY_TRACKS, "{}"), trackKey));
+        if (youtubeVideoId != null && youtubeVideoId.trim().length() == 11) {
+            editor.putString(KEY_RECENT_YT_IDS, pushRecentId(prefs.getString(KEY_RECENT_YT_IDS, "[]"), youtubeVideoId.trim()));
+        }
         editor.apply();
     }
 
@@ -86,9 +94,53 @@ public final class ListeningStats {
     }
 
     public String seedArtist() {
+        String last = prefs.getString(KEY_LAST_ARTIST, "");
+        if (!last.isEmpty()) return last;
         List<Entry> top = topArtists(1);
-        if (!top.isEmpty()) return top.get(0).label;
-        return prefs.getString(KEY_LAST_ARTIST, "");
+        return top.isEmpty() ? "" : top.get(0).label;
+    }
+
+    public List<String> recentYouTubeIds(int limit) {
+        ArrayList<String> out = new ArrayList<>();
+        try {
+            org.json.JSONArray arr = new org.json.JSONArray(prefs.getString(KEY_RECENT_YT_IDS, "[]"));
+            for (int i = 0; i < arr.length() && out.size() < limit; i++) {
+                String id = arr.optString(i, "").trim();
+                if (id.length() == 11 && !out.contains(id)) out.add(id);
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    public List<String> topArtistNames(int limit) {
+        ArrayList<String> names = new ArrayList<>();
+        String last = prefs.getString(KEY_LAST_ARTIST, "").trim();
+        if (!last.isEmpty()) names.add(last);
+        for (Entry e : topArtists(limit + 2)) {
+            if (!e.label.isEmpty() && !names.contains(e.label)) {
+                names.add(e.label);
+                if (names.size() >= limit) break;
+            }
+        }
+        return names;
+    }
+
+    private static String pushRecentId(String raw, String videoId) {
+        try {
+            org.json.JSONArray prev = new org.json.JSONArray(raw == null || raw.isEmpty() ? "[]" : raw);
+            org.json.JSONArray next = new org.json.JSONArray();
+            next.put(videoId);
+            for (int i = 0; i < prev.length() && next.length() < 8; i++) {
+                String id = prev.optString(i, "").trim();
+                if (id.length() == 11 && !id.equals(videoId)) {
+                    next.put(id);
+                }
+            }
+            return next.toString();
+        } catch (Throwable e) {
+            return "[\"" + videoId + "\"]";
+        }
     }
 
     public List<Entry> topArtists(int limit) {

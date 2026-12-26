@@ -82,4 +82,11 @@
     <string name="MZMusicDownload">Cihaza indir</string>
     <string name="MZMusicDownloaded">Music/MZGram klasörüne kaydedildi</string>
     <string name="MZMusicAlreadyDownloaded">Zaten cihaza kaydedilmiş</string>
+    <string name="MZMusicTopSongs">Popüler şarkılar</string>
+    <string name="MZMusicSinglesEps">Single ve EP\'ler</string>
+    <string name="MZMusicSimilarArtists">Benzer sanatçılar</string>
+    <string name="MZMusicQuickPicks">Hızlı seçimler</string>
+    <string name="MZMusicRecommended">Senin için önerilenler</string>
+    <string name="MZMusicBasedOnListening">Dinleme geçmişine göre</string>
+    <string name="MZMusicRadio">Radyo</string>
 </resources>

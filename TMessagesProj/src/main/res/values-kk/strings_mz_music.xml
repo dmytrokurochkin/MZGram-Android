@@ -82,4 +82,11 @@
     <string name="MZMusicDownload">Құрылғыға жүктеп алу</string>
     <string name="MZMusicDownloaded">Music/MZGram қалтасына сақталды</string>
     <string name="MZMusicAlreadyDownloaded">Құрылғыда бұрыннан сақталған</string>
+    <string name="MZMusicTopSongs">Танымал әндер</string>
+    <string name="MZMusicSinglesEps">Синглдер мен EP</string>
+    <string name="MZMusicSimilarArtists">Ұқсас орындаушылар</string>
+    <string name="MZMusicQuickPicks">Жылдам таңдау</string>
+    <string name="MZMusicRecommended">Сізге ұсынылған</string>
+    <string name="MZMusicBasedOnListening">Тыңдау тарихына негізделген</string>
+    <string name="MZMusicRadio">Радио</string>
 </resources>

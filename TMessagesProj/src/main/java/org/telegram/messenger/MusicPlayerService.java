@@ -414,28 +414,51 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
 
             albumArt = audioInfo != null ? audioInfo.getSmallCover() : null;
             fullAlbumArt = audioInfo != null ? audioInfo.getCover() : null;
-            // MZGram: provide crisp high-resolution cover art for online YouTube tracks on lockscreen.
+            // MZGram: provide crisp 1080x1080 cover art for online YouTube tracks on lockscreen and prevent blurry iTunes fallback.
             String mzOnlineCover = org.mzgram.player.local.DeviceMusic.onlineCoverUrl(messageObject);
-            if (fullAlbumArt == null && !TextUtils.isEmpty(mzOnlineCover)) {
-                Bitmap cached = org.mzgram.player.online.RemoteArtwork.getCached(mzOnlineCover);
-                if (cached != null) {
+            if (!TextUtils.isEmpty(mzOnlineCover)) {
+                Bitmap cached = (messageObject.audioCover != null && !messageObject.audioCover.isRecycled())
+                        ? messageObject.audioCover
+                        : org.mzgram.player.online.RemoteArtwork.getCachedFull(mzOnlineCover);
+                if (cached != null && !cached.isRecycled()) {
                     fullAlbumArt = cached;
-                    if (albumArt == null) {
+                    if (cached.getWidth() > 384 || cached.getHeight() > 384) {
+                        int max = Math.max(cached.getWidth(), cached.getHeight());
+                        int w = Math.max(1, Math.round(cached.getWidth() * 256f / max));
+                        int h = Math.max(1, Math.round(cached.getHeight() * 256f / max));
+                        albumArt = Bitmap.createScaledBitmap(cached, w, h, true);
+                    } else {
                         albumArt = cached;
                     }
+                } else {
+                    final MessageObject targetMsg = messageObject;
+                    org.mzgram.player.online.RemoteArtwork.loadFullAsync(mzOnlineCover, bmp -> {
+                        if (bmp != null && !bmp.isRecycled()) {
+                            targetMsg.audioCover = bmp;
+                            MessageObject currentPlaying = MediaController.getInstance().getPlayingMessageObject();
+                            if (currentPlaying == targetMsg) {
+                                createNotification(currentPlaying, true);
+                            }
+                        }
+                    });
+                }
+            } else if (fullAlbumArt == null && messageObject.audioCover != null && !messageObject.audioCover.isRecycled()) {
+                fullAlbumArt = messageObject.audioCover;
+                if (albumArt == null) {
+                    albumArt = messageObject.audioCover;
                 }
             }
 
             loadingFilePath = null;
             imageReceiver.setImageBitmap((BitmapDrawable) null);
-            if (albumArt == null && !TextUtils.isEmpty(artworkUrl)) {
+            if (albumArt == null && TextUtils.isEmpty(mzOnlineCover) && !TextUtils.isEmpty(artworkUrl)) {
                 fullAlbumArt = loadArtworkFromUrl(artworkUrlBig, true, !forBitmap);
                 if (fullAlbumArt == null) {
                     fullAlbumArt = albumArt = loadArtworkFromUrl(artworkUrl, false, !forBitmap);
                 } else {
                     albumArt = loadArtworkFromUrl(artworkUrlBig, false, !forBitmap);
                 }
-            } else {
+            } else if (TextUtils.isEmpty(mzOnlineCover)) {
                 loadingFilePath = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(messageObject.getDocument()).getAbsolutePath();
             }
         } else if (messageObject.isVoice() || messageObject.isRoundVideo()) {
@@ -575,6 +598,8 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
                     .putString(MediaMetadataCompat.METADATA_KEY_ALBUM, audioInfo != null && messageObject.isMusic() ? audioInfo.getAlbum() : null);
             if (fullAlbumArt != null && !fullAlbumArt.isRecycled()) {
                 meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, fullAlbumArt);
+                // MZGram: also populate METADATA_KEY_ART so OEM lockscreens render full-res artwork.
+                meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ART, fullAlbumArt);
             }
 
             mediaSession.setMetadata(meta.build());

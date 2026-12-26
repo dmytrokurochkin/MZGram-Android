@@ -460,11 +460,61 @@ public final class YouTubeMusicClient {
     }
 
     private static void collectRenderers(Object node, LinkedHashMap<String, OnlineTrack> out, int filter, int limit) {
+        collectRenderers(node, out, filter, limit, "");
+    }
+
+    private static void collectRenderers(Object node, LinkedHashMap<String, OnlineTrack> out,
+                                         int filter, int limit, String inheritedArtist) {
         if (out.size() >= limit || node == null) return;
         if (node instanceof JSONObject obj) {
+            JSONObject card = obj.optJSONObject("musicCardShelfRenderer");
+            if (card != null) {
+                String cardTitle = readRuns(card.optJSONObject("title"));
+                String cardSub = readRuns(card.optJSONObject("subtitle"));
+                String cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("onTap"), "UC");
+                if (cardBid.isEmpty()) cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("title"), "UC");
+                if (cardBid.isEmpty()) cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("onTap"), "MPRE");
+                if (cardBid.isEmpty()) cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("title"), "MPRE");
+                String cardCover = extractDeepThumbnail(card.optJSONObject("thumbnail"));
+
+                String nextInherited = inheritedArtist;
+                if (!cardTitle.isEmpty() && !cardBid.isEmpty()) {
+                    boolean cardIsArtist = cardBid.startsWith("UC");
+                    if (cardIsArtist) {
+                        nextInherited = cardTitle;
+                    }
+                    boolean wantCard = filter == FILTER_ALL
+                            || (cardIsArtist && filter == FILTER_ARTISTS)
+                            || (!cardIsArtist && filter == FILTER_ALBUMS);
+                    if (wantCard) {
+                        String cleanSub = cleanCardSubtitle(cardSub);
+                        OnlineTrack top = new OnlineTrack(
+                                OnlineTrack.SOURCE_YOUTUBE,
+                                cardIsArtist ? OnlineTrack.KIND_ARTIST : OnlineTrack.KIND_ALBUM,
+                                "",
+                                cardBid,
+                                cardTitle,
+                                cleanSub,
+                                "",
+                                0,
+                                cardCover,
+                                null
+                        );
+                        if (!out.containsKey(top.key())) {
+                            out.put(top.key(), top);
+                            if (out.size() >= limit) return;
+                        }
+                    }
+                }
+                JSONArray cardContents = card.optJSONArray("contents");
+                if (cardContents != null) {
+                    collectRenderers(cardContents, out, filter, limit, nextInherited);
+                }
+                return;
+            }
             JSONObject item = obj.optJSONObject("musicResponsiveListItemRenderer");
             if (item != null) {
-                OnlineTrack track = parseItem(item, filter);
+                OnlineTrack track = parseItem(item, filter, inheritedArtist);
                 if (track != null && !out.containsKey(track.key())) {
                     out.put(track.key(), track);
                     if (out.size() >= limit) return;
@@ -473,19 +523,32 @@ public final class YouTubeMusicClient {
             JSONArray names = obj.names();
             if (names != null) {
                 for (int i = 0; i < names.length(); i++) {
-                    collectRenderers(obj.opt(names.optString(i)), out, filter, limit);
+                    collectRenderers(obj.opt(names.optString(i)), out, filter, limit, inheritedArtist);
                     if (out.size() >= limit) return;
                 }
             }
         } else if (node instanceof JSONArray arr) {
             for (int i = 0; i < arr.length(); i++) {
-                collectRenderers(arr.opt(i), out, filter, limit);
+                collectRenderers(arr.opt(i), out, filter, limit, inheritedArtist);
                 if (out.size() >= limit) return;
             }
         }
     }
 
-    private static OnlineTrack parseItem(JSONObject item, int filter) {
+    private static String cleanCardSubtitle(String raw) {
+        if (raw == null || raw.isEmpty()) return "";
+        String[] parts = raw.split("\\s*[•·]\\s*");
+        StringBuilder sb = new StringBuilder();
+        for (String p : parts) {
+            String t = p.trim();
+            if (t.isEmpty() || isMediaTypeLabel(t)) continue;
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(t);
+        }
+        return sb.toString();
+    }
+
+    private static OnlineTrack parseItem(JSONObject item, int filter, String inheritedArtist) {
         JSONArray flexColumns = item.optJSONArray("flexColumns");
         if (flexColumns == null || flexColumns.length() == 0) return null;
 
@@ -598,6 +661,9 @@ public final class YouTubeMusicClient {
             }
         }
 
+        if (artist.isEmpty() && kind == OnlineTrack.KIND_SONG && inheritedArtist != null && !inheritedArtist.isEmpty()) {
+            artist = inheritedArtist;
+        }
         String coverUrl = extractThumbnail(item);
         return new OnlineTrack(
                 OnlineTrack.SOURCE_YOUTUBE,

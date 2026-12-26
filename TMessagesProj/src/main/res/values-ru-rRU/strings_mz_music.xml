@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">На телефоне</string>
+    <string name="MZMusicLists">Плейлисты</string>
+    <string name="MZMusicTitle">Название</string>
+    <string name="MZMusicArtist">Исполнитель</string>
+    <string name="MZMusicNewest">Сначала новые</string>
+    <string name="MZMusicSort">Сортировка: %1$s</string>
+    <string name="MZMusicSearch">Трек, исполнитель или альбом</string>
+    <string name="MZMusicNewList">Новый плейлист</string>
+    <string name="MZMusicEdit">Изменить плейлист</string>
+    <string name="MZMusicName">Название плейлиста</string>
+    <string name="MZMusicDuplicate">Такое название уже есть. Выберите другое.</string>
+    <string name="MZMusicDelete">Удалить плейлист</string>
+    <string name="MZMusicDeleteAsk">Удалить плейлист %1$s?</string>
+    <string name="MZMusicKeepFiles">Файлы останутся на телефоне.</string>
+    <string name="MZMusicAdd">Добавить в плейлист</string>
+    <string name="MZMusicAdded">Добавлено в плейлист</string>
+    <string name="MZMusicAlready">Трек уже в этом плейлисте</string>
+    <string name="MZMusicRemove">Убрать из плейлиста</string>
+    <string name="MZMusicCount">Треков: %1$d</string>
+    <string name="MZMusicCancel">Отмена</string>
+    <string name="MZMusicPermission">Разрешите доступ к аудио, чтобы видеть и слушать музыку с телефона.</string>
+    <string name="MZMusicAccess">Разрешить доступ</string>
+    <string name="MZMusicSettings">Открыть настройки</string>
+    <string name="MZMusicFailure">Не удалось прочитать библиотеку. Попробуйте ещё раз.</string>
+    <string name="MZMusicLoading">Загрузка музыки</string>
+    <string name="MZMusicNoLists">Создайте плейлист или нажмите + рядом с треком.</string>
+    <string name="MZMusicNotFound">Совпадений нет. Попробуйте другое название.</string>
+    <string name="MZMusicEmpty">Музыки пока нет. Добавьте треки в папку Music.</string>
+    <string name="MZMusicEmptyList">Нажмите + рядом с треком в разделе «На телефоне».</string>
+    <string name="MZMusicRefresh">Обновить</string>
+    <string name="MZMusicMissing">Не удалось открыть файл. Проверьте, остался ли он на телефоне.</string>
+</resources>

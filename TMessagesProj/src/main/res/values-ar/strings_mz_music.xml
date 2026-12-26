@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">على الجهاز</string>
+    <string name="MZMusicLists">قوائم التشغيل</string>
+    <string name="MZMusicTitle">العنوان</string>
+    <string name="MZMusicArtist">الفنان</string>
+    <string name="MZMusicNewest">الأحدث أولاً</string>
+    <string name="MZMusicSort">الترتيب حسب %1$s</string>
+    <string name="MZMusicSearch">المقطع أو الفنان أو الألبوم</string>
+    <string name="MZMusicNewList">قائمة تشغيل جديدة</string>
+    <string name="MZMusicEdit">تعديل القائمة</string>
+    <string name="MZMusicName">اسم قائمة التشغيل</string>
+    <string name="MZMusicDuplicate">هذا الاسم مستخدم. اختر اسما آخر.</string>
+    <string name="MZMusicDelete">حذف قائمة التشغيل</string>
+    <string name="MZMusicDeleteAsk">هل تريد حذف قائمة %1$s؟</string>
+    <string name="MZMusicKeepFiles">ستبقى الملفات على جهازك.</string>
+    <string name="MZMusicAdd">إضافة إلى قائمة تشغيل</string>
+    <string name="MZMusicAdded">تمت الإضافة إلى القائمة</string>
+    <string name="MZMusicAlready">المقطع موجود في القائمة</string>
+    <string name="MZMusicRemove">إزالة من قائمة التشغيل</string>
+    <string name="MZMusicCount">عدد المقاطع %1$d</string>
+    <string name="MZMusicCancel">إلغاء</string>
+    <string name="MZMusicPermission">اسمح بالوصول إلى ملفات الصوت لعرض الموسيقى على جهازك والاستماع إليها.</string>
+    <string name="MZMusicAccess">السماح بالوصول</string>
+    <string name="MZMusicSettings">فتح الإعدادات</string>
+    <string name="MZMusicFailure">تعذرت قراءة المكتبة. حاول مجددا.</string>
+    <string name="MZMusicLoading">جار تحميل الموسيقى</string>
+    <string name="MZMusicNoLists">أنشئ قائمة تشغيل أو اضغط على + بجوار المقطع.</string>
+    <string name="MZMusicNotFound">لا توجد نتائج. جرب اسما آخر.</string>
+    <string name="MZMusicEmpty">لا توجد موسيقى. أضف المقاطع إلى مجلد Music.</string>
+    <string name="MZMusicEmptyList">اضغط على + بجوار المقطع في قسم على الجهاز.</string>
+    <string name="MZMusicRefresh">تحديث</string>
+    <string name="MZMusicMissing">تعذر فتح الملف. تحقق من أنه لا يزال على الجهاز.</string>
+</resources>

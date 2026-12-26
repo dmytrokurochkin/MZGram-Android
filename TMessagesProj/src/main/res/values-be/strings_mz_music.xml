@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MZMusicDevice">На тэлефоне</string>
+    <string name="MZMusicLists">Плэйлісты</string>
+    <string name="MZMusicTitle">Назва</string>
+    <string name="MZMusicArtist">Выканаўца</string>
+    <string name="MZMusicNewest">Спачатку новыя</string>
+    <string name="MZMusicSort">Сартаванне: %1$s</string>
+    <string name="MZMusicSearch">Трэк, выканаўца ці альбом</string>
+    <string name="MZMusicNewList">Новы плэйліст</string>
+    <string name="MZMusicEdit">Змяніць плэйліст</string>
+    <string name="MZMusicName">Назва плэйліста</string>
+    <string name="MZMusicDuplicate">Такая назва ўжо ёсць. Выберыце іншую.</string>
+    <string name="MZMusicDelete">Выдаліць плэйліст</string>
+    <string name="MZMusicDeleteAsk">Выдаліць плэйліст %1$s?</string>
+    <string name="MZMusicKeepFiles">Файлы застануцца на тэлефоне.</string>
+    <string name="MZMusicAdd">Дадаць у плэйліст</string>
+    <string name="MZMusicAdded">Дададзена ў плэйліст</string>
+    <string name="MZMusicAlready">Трэк ужо ў гэтым плэйлісце</string>
+    <string name="MZMusicRemove">Прыбраць з плэйліста</string>
+    <string name="MZMusicCount">Трэкаў: %1$d</string>
+    <string name="MZMusicCancel">Скасаваць</string>
+    <string name="MZMusicPermission">Дазвольце доступ да аўдыя, каб бачыць і слухаць музыку з тэлефона.</string>
+    <string name="MZMusicAccess">Дазволіць доступ</string>
+    <string name="MZMusicSettings">Адкрыць налады</string>
+    <string name="MZMusicFailure">Не ўдалося прачытаць бібліятэку. Паспрабуйце зноў.</string>
+    <string name="MZMusicLoading">Загрузка музыкі</string>
+    <string name="MZMusicNoLists">Стварыце плэйліст або націсніце + побач з трэкам.</string>
+    <string name="MZMusicNotFound">Супадзенняў няма. Паспрабуйце іншую назву.</string>
+    <string name="MZMusicEmpty">Музыкі пакуль няма. Дадайце трэкі ў папку Music.</string>
+    <string name="MZMusicEmptyList">Націсніце + побач з трэкам у раздзеле «На тэлефоне».</string>
+    <string name="MZMusicRefresh">Абнавіць</string>
+    <string name="MZMusicMissing">Не ўдалося адкрыць файл. Праверце, ці ён яшчэ на тэлефоне.</string>
+</resources>

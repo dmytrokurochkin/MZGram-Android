@@ -55,7 +55,7 @@ public class DrawerMenuView extends ScrollView {
         final MainMenuHelper.MenuContext ctx = MainMenuHelper.createMenuContext(currentAccount, fragment);
         boolean hasAnyItem = false;
         boolean dividerPending = false;
-        final List<Integer> layout = MainMenuLayout.getLayout();
+        final List<Integer> layout = MainMenuLayout.getDrawerLayout();
         for (int i = 0; i < layout.size(); i++) {
             final Integer id = layout.get(i);
             if (id == null) {

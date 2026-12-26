@@ -42,6 +42,23 @@ public final class MainMenuLayout {
         return parse()[0];
     }
 
+    public static List<Integer> getDrawerLayout() {
+        return buildDrawerLayout(getLayout(), isBottomNavigationBarHidden());
+    }
+
+    static List<Integer> buildDrawerLayout(List<Integer> visible, boolean bottomBarHidden) {
+        final Integer music = MainMenuItem.DEVICE_MUSIC.getId();
+        if (!bottomBarHidden || visible.contains(music)) {
+            return visible;
+        }
+        // The drawer is the way into the library when the bottom bar is hidden.
+        // Leave the stored layout alone, so showing the bottom bar restores the user's choice.
+        final ArrayList<Integer> drawer = new ArrayList<>(visible);
+        final int saved = drawer.indexOf(MainMenuItem.SAVED.getId());
+        drawer.add(saved < 0 ? 0 : saved, music);
+        return drawer;
+    }
+
     public static List<Integer> getHiddenItems() {
         return parse()[1];
     }

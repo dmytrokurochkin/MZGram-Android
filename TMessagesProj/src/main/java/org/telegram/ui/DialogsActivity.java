@@ -14316,6 +14316,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     presentFragment(new DialogsActivity(args));
                 });
             }
+            // MZGram: keep device music reachable from the overflow menu when the bottom bar is hidden.
+            if (hideBottomNavigationBar) {
+                io.add(R.drawable.search_music_filled, getString(R.string.MZPlayerMusic),
+                        () -> org.mzgram.player.local.MusicLibraryActivity.open());
+            }
             io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {
                 Bundle args = new Bundle();
                 args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());

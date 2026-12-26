@@ -1085,7 +1085,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     // MZGram: open the same library from the drawer or the player.
     public void openDeviceMusic() {
-        if (viewPager == null || tabsView == null || !tabsView.isShown()) {
+        if (MainTabsLayout.isBottomNavigationHidden() || viewPager == null || tabsView == null || !tabsView.isShown()) {
             presentFragment(new org.mzgram.player.local.MusicLibraryActivity(false));
             return;
         }
@@ -1116,8 +1116,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                 viewPager.setPosition(getStartPosition());
             }
 
-            // Fragment positions are cached. Drop non-chats fragments to avoid mismatches after layout changes.
-            for (int pos = 1; pos <= 3; pos++) {
+            // MZGram: drop every non-chats tab position (including the 5th tab) after layout changes.
+            for (int pos = 1; pos < TABS_COUNT; pos++) {
                 dropFragmentAtPosition(pos);
             }
 

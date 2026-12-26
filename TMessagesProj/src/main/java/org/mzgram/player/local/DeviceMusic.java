@@ -34,8 +34,11 @@ public final class DeviceMusic {
 
     // Only indexed music. Do not scan app storage or include voice messages, alarms and ringtones.
     static MusicLibrary read(ContentResolver resolver) {
-        String[] columns = {Media._ID, Media.DATA, Media.TITLE, Media.ARTIST, Media.ALBUM, Media.MIME_TYPE,
-                Media.DURATION, Media.DATE_ADDED, Media.SIZE, Media.DISPLAY_NAME};
+        String[] columns = {
+                Media._ID, Media.DATA, Media.TITLE, Media.ARTIST, Media.ALBUM,
+                Media.ALBUM_ID, Media.MIME_TYPE, Media.DURATION, Media.DATE_ADDED,
+                Media.SIZE, Media.DISPLAY_NAME, Media.TRACK
+        };
         String where = Media.IS_MUSIC + " != 0 AND " + Media.IS_RINGTONE + " = 0 AND "
                 + Media.IS_NOTIFICATION + " = 0 AND " + Media.IS_ALARM + " = 0";
         ArrayList<MusicLibrary.Track> tracks = new ArrayList<>();
@@ -44,13 +47,31 @@ public final class DeviceMusic {
             while (cursor.moveToNext()) {
                 String path = cursor.getString(1);
                 if (path == null || path.isEmpty()) continue;
+                File file = new File(path);
+                File parent = file.getParentFile();
+                String folderPath = parent == null ? "" : parent.getAbsolutePath();
+                String folderName = parent == null || parent.getName().isEmpty() ? folderPath : parent.getName();
                 String title = tag(cursor.getString(2));
-                if (title.isEmpty()) title = tag(cursor.getString(9));
-                if (title.isEmpty()) title = new File(path).getName();
-                String mime = tag(cursor.getString(5));
-                tracks.add(new MusicLibrary.Track(cursor.getLong(0), path, title, tag(cursor.getString(3)),
-                        tag(cursor.getString(4)), mime.isEmpty() ? "audio/mpeg" : mime,
-                        Math.max(0, (int) (cursor.getLong(6) / 1000)), cursor.getLong(7), cursor.getLong(8)));
+                if (title.isEmpty()) title = tag(cursor.getString(10));
+                if (title.isEmpty()) title = file.getName();
+                String mime = tag(cursor.getString(6));
+                int rawTrack = cursor.getInt(11);
+                int trackNumber = rawTrack > 0 ? rawTrack % 1000 : 0;
+                tracks.add(new MusicLibrary.Track(
+                        cursor.getLong(0),
+                        cursor.getLong(5),
+                        path,
+                        title,
+                        tag(cursor.getString(3)),
+                        tag(cursor.getString(4)),
+                        folderPath,
+                        folderName,
+                        mime.isEmpty() ? "audio/mpeg" : mime,
+                        Math.max(0, (int) (cursor.getLong(7) / 1000)),
+                        cursor.getLong(8),
+                        cursor.getLong(9),
+                        trackNumber
+                ));
             }
         }
         return new MusicLibrary(tracks);
@@ -66,6 +87,10 @@ public final class DeviceMusic {
 
     public static boolean isLocal(MessageObject song) {
         return song instanceof LocalSong;
+    }
+
+    static MessageObject song(int account, MusicLibrary.Track track) {
+        return new LocalSong(account, track);
     }
 
     static ArrayList<MessageObject> queue(int account, List<MusicLibrary.Track> tracks) {
@@ -88,6 +113,8 @@ public final class DeviceMusic {
         message.media.flags |= 3;
         message.flags |= TLRPC.MESSAGE_FLAG_HAS_MEDIA | TLRPC.MESSAGE_FLAG_HAS_FROM_ID;
         TLRPC.Document doc = message.media.document = new TLRPC.TL_document();
+        // Keep unique document id per local track so AudioFileCover caches covers independently.
+        doc.id = track.id != 0 ? track.id : track.path.hashCode();
         doc.file_reference = new byte[0];
         doc.date = message.date;
         doc.mime_type = track.mime;

@@ -5,9 +5,14 @@ import static org.telegram.messenger.LocaleController.getString;
 import static org.telegram.ui.Components.LayoutHelper.MATCH_PARENT;
 import static org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT;
 
+import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Outline;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
@@ -17,19 +22,25 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.annotation.NonNull;
+import androidx.core.graphics.ColorUtils;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.json.JSONException;
 import org.mzgram.appearance.MainTabsUiHelper;
 import org.mzgram.player.Md3Player;
+import org.mzgram.player.PlayerColors;
+import org.mzgram.player.local.MusicLibrary.Group;
 import org.mzgram.player.local.MusicLibrary.Track;
 import org.mzgram.player.local.MusicPlaylists.Playlist;
 import org.telegram.messenger.AndroidUtilities;
@@ -39,36 +50,113 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.MainTabsActivity;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Locale;
 
 public final class MusicLibraryActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate,
         NotificationCenter.NotificationCenterDelegate {
+
     private static final int REQUEST_AUDIO = 7341;
-    private static final int[] SORT = {R.string.MZMusicTitle, R.string.MZMusicArtist, R.string.MZMusicNewest};
+    private static final int MENU_REFRESH = 1;
+    private static final int MENU_PLAYLIST_EDIT = 2;
+
+    private static final int TAB_TRACKS = 0;
+    private static final int TAB_PLAYLISTS = 1;
+    private static final int TAB_ALBUMS = 2;
+    private static final int TAB_ARTISTS = 3;
+    private static final int TAB_FOLDERS = 4;
+
+    private static final int DETAIL_NONE = 0;
+    private static final int DETAIL_FAVORITES = 1;
+    private static final int DETAIL_PLAYLIST = 2;
+    private static final int DETAIL_ALBUM = 3;
+    private static final int DETAIL_ARTIST = 4;
+    private static final int DETAIL_FOLDER = 5;
+
+    private static final int VIEW_TRACKS_HEADER = 0;
+    private static final int VIEW_DETAIL_HEADER = 1;
+    private static final int VIEW_TRACK = 2;
+    private static final int VIEW_PLAYLIST_NEW = 3;
+    private static final int VIEW_PLAYLIST_FAV = 4;
+    private static final int VIEW_PLAYLIST = 5;
+    private static final int VIEW_ALBUM_CARD = 6;
+    private static final int VIEW_GROUP_ROW = 7;
+
+    private static final int[] SORT = {
+            R.string.MZMusicTitle,
+            R.string.MZMusicArtist,
+            R.string.MZMusicNewest,
+            R.string.MZMusicSortAlbum,
+            R.string.MZMusicSortDuration
+    };
+
+    private static final int[] TAB_TITLES = {
+            R.string.MZMusicTracks,
+            R.string.MZMusicLists,
+            R.string.MZMusicAlbums,
+            R.string.MZMusicArtists,
+            R.string.MZMusicFolders
+    };
+
+    private static final int[] TAB_ICONS = {
+            R.drawable.search_music_filled,
+            R.drawable.msg_list,
+            R.drawable.filled_add_album,
+            R.drawable.msg_contacts,
+            R.drawable.msg_folders
+    };
 
     private final boolean inTabs;
+    private PlayerColors colors;
     private MusicPlaylists playlists;
     private MusicLibrary music;
+
     private ArrayList<Track> tracks = new ArrayList<>();
-    private boolean showLists, loading, denied, failed;
-    private Playlist selected;
+    private ArrayList<Group> groups = new ArrayList<>();
+
+    private int activeTab = TAB_TRACKS;
+    private int detailMode = DETAIL_NONE;
+    private Playlist selectedPlaylist;
+    private Group selectedGroup;
+
+    private boolean loading, denied, failed;
     private int loadId, filterId, playId, bottomPadding, topPadding;
 
-    private LinearLayout controls, state;
-    private TextView songsButton, listsButton, action, notice, retry;
+    private LinearLayout rootLayout;
+    private LinearLayout controls;
+    private HorizontalScrollView chipScroll;
+    private final LinearLayout[] chipViews = new LinearLayout[TAB_TITLES.length];
+    private final ImageView[] chipIcons = new ImageView[TAB_TITLES.length];
+    private final TextView[] chipLabels = new TextView[TAB_TITLES.length];
+
+    private LinearLayout searchPill;
     private EditText search;
+    private ImageView searchClear;
+
+    private LinearLayout state;
+    private FrameLayout stateIconWrap;
+    private ImageView stateIcon;
+    private TextView stateTitle, notice, retry;
+
     private RecyclerView list;
+    private GridLayoutManager layoutManager;
+    private ActionBarMenuItem refreshItem, editPlaylistItem;
+
     private final Rows rows = new Rows();
-    private final Runnable filter = this::filter;
+    private final Runnable filterRunnable = this::filter;
 
     public MusicLibraryActivity(boolean inTabs) {
         this.inTabs = inTabs;
@@ -87,6 +175,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     public boolean onFragmentCreate() {
         getNotificationCenter().addObserver(this, NotificationCenter.messagePlayingDidStart);
         getNotificationCenter().addObserver(this, NotificationCenter.messagePlayingDidReset);
+        getNotificationCenter().addObserver(this, NotificationCenter.messagePlayingPlayStateChanged);
         return super.onFragmentCreate();
     }
 
@@ -95,9 +184,10 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         ++loadId;
         ++filterId;
         ++playId;
-        AndroidUtilities.cancelRunOnUIThread(filter);
+        AndroidUtilities.cancelRunOnUIThread(filterRunnable);
         getNotificationCenter().removeObserver(this, NotificationCenter.messagePlayingDidStart);
         getNotificationCenter().removeObserver(this, NotificationCenter.messagePlayingDidReset);
+        getNotificationCenter().removeObserver(this, NotificationCenter.messagePlayingPlayStateChanged);
         if (list != null) list.setAdapter(null);
         super.onFragmentDestroy();
     }
@@ -107,34 +197,75 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         if (list != null) rows.notifyDataSetChanged();
     }
 
+    private void refreshPalette() {
+        Theme.ResourcesProvider rp = getResourceProvider();
+        colors = PlayerColors.fromSeed(PlayerColors.noCoverSeed(rp), PlayerColors.isDark(rp));
+    }
+
     @Override
     public View createView(Context context) {
+        refreshPalette();
+
         actionBar.setAddToContainer(false);
+        actionBar.setCastShadows(false);
+        actionBar.setBackgroundColor(colors.surface);
+        actionBar.setTitleColor(colors.onSurface);
+        actionBar.setSubtitleColor(colors.onSurfaceVariant);
+        actionBar.setItemsColor(colors.onSurface, false);
+        actionBar.setItemsBackgroundColor(colors.ripple(), false);
+
+        ActionBarMenu menu = actionBar.createMenu();
+        refreshItem = menu.addItem(MENU_REFRESH, R.drawable.msg_retry);
+        refreshItem.setContentDescription(getString(R.string.MZMusicRefresh));
+        editPlaylistItem = menu.addItem(MENU_PLAYLIST_EDIT, R.drawable.ic_ab_other);
+        editPlaylistItem.setContentDescription(getString(R.string.MZMusicEdit));
+        editPlaylistItem.setVisibility(View.GONE);
+
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
-                if (id == -1 && onBackPressed(true)) finishFragment();
+                if (id == -1) {
+                    if (onBackPressed(true)) finishFragment();
+                } else if (id == MENU_REFRESH) {
+                    LocalArtwork.clear();
+                    load();
+                } else if (id == MENU_PLAYLIST_EDIT && selectedPlaylist != null) {
+                    editMenu(selectedPlaylist);
+                }
             }
         });
-        LinearLayout root = new LinearLayout(context);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundWhite));
-        fragmentView = root;
+
+        rootLayout = new LinearLayout(context);
+        rootLayout.setOrientation(LinearLayout.VERTICAL);
+        rootLayout.setBackgroundColor(colors.surface);
+        fragmentView = rootLayout;
+
         AndroidUtilities.removeFromParent(actionBar);
-        root.addView(actionBar, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+        rootLayout.addView(actionBar, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
 
         controls = new LinearLayout(context);
         controls.setOrientation(LinearLayout.VERTICAL);
-        root.addView(controls, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
-        LinearLayout tabs = new LinearLayout(context);
-        tabs.setGravity(Gravity.CENTER_VERTICAL);
-        songsButton = button(context, R.string.MZMusicDevice, v -> display(false, null));
-        listsButton = button(context, R.string.MZMusicLists, v -> display(true, null));
-        tabs.addView(songsButton, LayoutHelper.createLinear(0, 48, 1f));
-        tabs.addView(listsButton, LayoutHelper.createLinear(0, 48, 1f));
-        controls.addView(tabs, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 12, 8, 12, 4));
+        rootLayout.addView(controls, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
 
-        search = field(context, R.string.MZMusicSearch);
+        // Material 3 pill search bar
+        searchPill = new LinearLayout(context);
+        searchPill.setOrientation(LinearLayout.HORIZONTAL);
+        searchPill.setGravity(Gravity.CENTER_VERTICAL);
+        searchPill.setPadding(dp(14), 0, dp(6), 0);
+        searchPill.setBackground(pillDrawable(colors.surfaceHigh, 24, 0, 0));
+
+        ImageView searchIcon = new ImageView(context);
+        searchIcon.setImageResource(R.drawable.msg_search);
+        searchIcon.setColorFilter(colors.onSurfaceVariant);
+        searchPill.addView(searchIcon, LayoutHelper.createLinear(20, 20, 0, 0, 10, 0));
+
+        search = new EditText(context);
+        search.setSingleLine();
+        search.setBackground(null);
+        search.setHint(getString(R.string.MZMusicSearch));
+        search.setTextSize(15);
+        search.setTextColor(colors.onSurface);
+        search.setHintTextColor(colors.onSurfaceVariant);
         search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         search.setOnEditorActionListener((v, id, event) -> {
             AndroidUtilities.hideKeyboard(v);
@@ -144,40 +275,135 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override public void afterTextChanged(Editable s) {
+                if (searchClear != null) {
+                    searchClear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
+                }
                 ++filterId;
-                AndroidUtilities.cancelRunOnUIThread(filter);
-                AndroidUtilities.runOnUIThread(filter, 160);
+                AndroidUtilities.cancelRunOnUIThread(filterRunnable);
+                AndroidUtilities.runOnUIThread(filterRunnable, 140);
             }
         });
-        controls.addView(search, LayoutHelper.createLinear(MATCH_PARENT, 48, 16, 8, 16, 0));
-        action = button(context, R.string.MZMusicNewList, v -> {
-            if (selected != null) editMenu(selected);
-            else if (showLists) editName(null, null);
-            else sortMenu();
-        });
-        action.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-        controls.addView(action, LayoutHelper.createLinear(MATCH_PARENT, 48, 12, 0, 12, 0));
+        searchPill.addView(search, LayoutHelper.createLinear(0, MATCH_PARENT, 1f));
 
+        searchClear = new ImageView(context);
+        searchClear.setImageResource(R.drawable.msg_close);
+        searchClear.setColorFilter(colors.onSurfaceVariant);
+        searchClear.setScaleType(ImageView.ScaleType.CENTER);
+        searchClear.setBackground(Theme.createSelectorDrawable(colors.ripple(), Theme.RIPPLE_MASK_CIRCLE_20DP));
+        searchClear.setContentDescription(getString(R.string.ClearSearch));
+        searchClear.setVisibility(View.GONE);
+        searchClear.setOnClickListener(v -> {
+            search.setText("");
+            AndroidUtilities.hideKeyboard(search);
+        });
+        searchPill.addView(searchClear, LayoutHelper.createLinear(36, 36));
+        controls.addView(searchPill, LayoutHelper.createLinear(MATCH_PARENT, 46, 16, 4, 16, 8));
+
+        // Scrollable Material 3 category chips
+        chipScroll = new HorizontalScrollView(context);
+        chipScroll.setHorizontalScrollBarEnabled(false);
+        chipScroll.setClipToPadding(false);
+        chipScroll.setPadding(dp(16), 0, dp(16), dp(8));
+
+        LinearLayout chipRow = new LinearLayout(context);
+        chipRow.setOrientation(LinearLayout.HORIZONTAL);
+        chipRow.setGravity(Gravity.CENTER_VERTICAL);
+        for (int i = 0; i < TAB_TITLES.length; i++) {
+            final int tabIndex = i;
+            LinearLayout chip = new LinearLayout(context);
+            chip.setOrientation(LinearLayout.HORIZONTAL);
+            chip.setGravity(Gravity.CENTER_VERTICAL);
+            chip.setPadding(dp(14), 0, dp(16), 0);
+            chip.setOnClickListener(v -> selectTab(tabIndex));
+
+            ImageView icon = new ImageView(context);
+            icon.setImageResource(TAB_ICONS[i]);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            chip.addView(icon, LayoutHelper.createLinear(18, 18, 0, 0, 7, 0));
+
+            TextView label = new TextView(context);
+            label.setText(getString(TAB_TITLES[i]));
+            label.setTextSize(13.5f);
+            label.setTypeface(AndroidUtilities.bold());
+            label.setSingleLine();
+            chip.addView(label, LayoutHelper.createLinear(WRAP_CONTENT, WRAP_CONTENT));
+
+            chipViews[i] = chip;
+            chipIcons[i] = icon;
+            chipLabels[i] = label;
+            chipRow.addView(chip, LayoutHelper.createLinear(WRAP_CONTENT, 38, 0, 0, i == TAB_TITLES.length - 1 ? 0 : 8, 0));
+        }
+        chipScroll.addView(chipRow, LayoutHelper.createFrame(WRAP_CONTENT, WRAP_CONTENT));
+        controls.addView(chipScroll, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+        // Empty / Permission / Loading state
         state = new LinearLayout(context);
         state.setOrientation(LinearLayout.VERTICAL);
         state.setGravity(Gravity.CENTER);
-        notice = label(context, 16, Theme.key_windowBackgroundWhiteGrayText);
-        notice.setGravity(Gravity.CENTER);
-        state.addView(notice, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 24, 0, 24, 12));
-        retry = button(context, R.string.MZMusicAccess, v -> requestOrRetry());
-        retry.setBackground(Theme.AdaptiveRipple.filledRect(getThemedColor(Theme.key_featuredStickers_addButton), 24));
-        retry.setTextColor(getThemedColor(Theme.key_featuredStickers_buttonText));
-        state.addView(retry, LayoutHelper.createLinear(WRAP_CONTENT, 48));
-        root.addView(state, LayoutHelper.createLinear(MATCH_PARENT, 0, 1f));
+        state.setPadding(dp(28), dp(24), dp(28), dp(24));
 
+        stateIconWrap = new FrameLayout(context);
+        stateIconWrap.setBackground(pillDrawable(colors.secondaryContainer, 34, 0, 0));
+        stateIcon = new ImageView(context);
+        stateIcon.setImageResource(R.drawable.search_music_filled);
+        stateIcon.setColorFilter(colors.onSecondaryContainer);
+        stateIconWrap.addView(stateIcon, LayoutHelper.createFrame(32, 32, Gravity.CENTER));
+        state.addView(stateIconWrap, LayoutHelper.createLinear(68, 68, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 16));
+
+        stateTitle = new TextView(context);
+        stateTitle.setTextSize(17);
+        stateTitle.setTypeface(AndroidUtilities.bold());
+        stateTitle.setTextColor(colors.onSurface);
+        stateTitle.setGravity(Gravity.CENTER);
+        state.addView(stateTitle, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 0, 0, 6));
+
+        notice = new TextView(context);
+        notice.setTextSize(14);
+        notice.setTextColor(colors.onSurfaceVariant);
+        notice.setGravity(Gravity.CENTER);
+        state.addView(notice, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 0, 0, 18));
+
+        retry = new TextView(context);
+        retry.setTextSize(14.5f);
+        retry.setTypeface(AndroidUtilities.bold());
+        retry.setGravity(Gravity.CENTER);
+        retry.setPadding(dp(24), 0, dp(24), 0);
+        retry.setBackground(Theme.AdaptiveRipple.filledRect(colors.primary, 22));
+        retry.setTextColor(colors.onPrimary);
+        retry.setOnClickListener(v -> requestOrRetry());
+        state.addView(retry, LayoutHelper.createLinear(WRAP_CONTENT, 44, Gravity.CENTER_HORIZONTAL));
+        rootLayout.addView(state, LayoutHelper.createLinear(MATCH_PARENT, 0, 1f));
+
+        // Main RecyclerView (switches between 1-col list and 2-col album grid)
         list = new RecyclerView(context);
-        list.setLayoutManager(new LinearLayoutManager(context));
+        layoutManager = new GridLayoutManager(context, 1);
+        list.setLayoutManager(layoutManager);
         list.setClipToPadding(false);
+        list.setItemAnimator(null);
         list.setAdapter(rows);
-        root.addView(list, LayoutHelper.createLinear(MATCH_PARENT, 0, 1f));
+        rootLayout.addView(list, LayoutHelper.createLinear(MATCH_PARENT, 0, 1f));
+
+        updateChipStyles();
         insets();
         bind();
-        return root;
+        return rootLayout;
+    }
+
+    private void updateChipStyles() {
+        for (int i = 0; i < chipViews.length; i++) {
+            if (chipViews[i] == null) continue;
+            boolean selected = (i == activeTab);
+            chipViews[i].setSelected(selected);
+            if (selected) {
+                chipViews[i].setBackground(Theme.AdaptiveRipple.filledRect(colors.secondaryContainer, 19));
+                chipIcons[i].setColorFilter(colors.onSecondaryContainer);
+                chipLabels[i].setTextColor(colors.onSecondaryContainer);
+            } else {
+                chipViews[i].setBackground(pillDrawable(colors.surfaceLow, 19, dp(1), colors.outlineVariant));
+                chipIcons[i].setColorFilter(colors.onSurfaceVariant);
+                chipLabels[i].setTextColor(colors.onSurfaceVariant);
+            }
+        }
     }
 
     @Override
@@ -185,10 +411,20 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         super.onResume();
         if (fragmentView == null) return;
         try {
-            String name = selected == null ? null : selected.name;
+            String prevPlaylistName = selectedPlaylist == null ? null : selectedPlaylist.name;
             playlists = new MusicPlaylists(fragmentView.getContext());
-            selected = null;
-            for (Playlist p : playlists.lists) if (p.name.equals(name)) selected = p;
+            if (detailMode == DETAIL_PLAYLIST && prevPlaylistName != null) {
+                selectedPlaylist = null;
+                for (Playlist p : playlists.lists) {
+                    if (p.name.equals(prevPlaylistName)) {
+                        selectedPlaylist = p;
+                        break;
+                    }
+                }
+                if (selectedPlaylist == null) {
+                    detailMode = DETAIL_NONE;
+                }
+            }
         } catch (JSONException e) {
             playlists = null;
             failed = true;
@@ -206,6 +442,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         if (!DeviceMusic.allowed(context)) {
             music = null;
             tracks.clear();
+            groups.clear();
             loading = false;
             bind();
             return;
@@ -225,10 +462,270 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 loading = false;
                 music = loaded;
                 failed = loaded == null;
-                if (failed) bind();
-                else filter();
+                if (failed) {
+                    bind();
+                } else {
+                    refreshSelectedGroup();
+                    filter();
+                }
             });
         });
+    }
+
+    private void refreshSelectedGroup() {
+        if (music == null || detailMode == DETAIL_NONE || detailMode == DETAIL_FAVORITES || detailMode == DETAIL_PLAYLIST || selectedGroup == null) {
+            return;
+        }
+        String key = selectedGroup.key;
+        Locale locale = Locale.getDefault();
+        ArrayList<Group> all;
+        if (detailMode == DETAIL_ALBUM) {
+            all = music.albums("", getString(R.string.MZMusicUnknownAlbum), getString(R.string.MZMusicUnknownArtist), locale);
+        } else if (detailMode == DETAIL_ARTIST) {
+            all = music.artists("", getString(R.string.MZMusicUnknownArtist), locale);
+        } else {
+            all = music.folders("", locale);
+        }
+        Group matched = null;
+        for (Group g : all) {
+            if (g.key.equals(key)) {
+                matched = g;
+                break;
+            }
+        }
+        selectedGroup = matched;
+        if (selectedGroup == null) {
+            detailMode = DETAIL_NONE;
+        }
+    }
+
+    private void selectTab(int tab) {
+        if (activeTab == tab && detailMode == DETAIL_NONE) {
+            if (list != null) list.scrollToPosition(0);
+            return;
+        }
+        activeTab = tab;
+        detailMode = DETAIL_NONE;
+        selectedPlaylist = null;
+        selectedGroup = null;
+        updateChipStyles();
+        if (list != null) list.scrollToPosition(0);
+        filter();
+    }
+
+    private void openFavorites() {
+        detailMode = DETAIL_FAVORITES;
+        selectedPlaylist = null;
+        selectedGroup = null;
+        clearSearchAndFilter();
+    }
+
+    private void openPlaylist(Playlist playlist) {
+        detailMode = DETAIL_PLAYLIST;
+        selectedPlaylist = playlist;
+        selectedGroup = null;
+        clearSearchAndFilter();
+    }
+
+    private void openGroup(int mode, Group group) {
+        detailMode = mode;
+        selectedPlaylist = null;
+        selectedGroup = group;
+        clearSearchAndFilter();
+    }
+
+    private void exitDetail() {
+        detailMode = DETAIL_NONE;
+        selectedPlaylist = null;
+        selectedGroup = null;
+        clearSearchAndFilter();
+    }
+
+    private void clearSearchAndFilter() {
+        AndroidUtilities.hideKeyboard(search);
+        if (search.length() > 0) {
+            search.setText("");
+        }
+        search.clearFocus();
+        AndroidUtilities.cancelRunOnUIThread(filterRunnable);
+        if (list != null) list.scrollToPosition(0);
+        filter();
+    }
+
+    private void filter() {
+        int request = ++filterId;
+        if (playlists == null || music == null || loading) {
+            bind();
+            return;
+        }
+        final MusicLibrary source = music;
+        final String query = search == null ? "" : search.getText().toString();
+        final int order = playlists.order;
+        final int tab = activeTab;
+        final int mode = detailMode;
+        final ArrayList<String> playlistPaths;
+        if (mode == DETAIL_PLAYLIST && selectedPlaylist != null) {
+            playlistPaths = new ArrayList<>(selectedPlaylist.paths);
+        } else if (mode == DETAIL_FAVORITES) {
+            playlistPaths = new ArrayList<>(playlists.favorites);
+        } else if (selectedGroup != null && (mode == DETAIL_ALBUM || mode == DETAIL_ARTIST || mode == DETAIL_FOLDER)) {
+            playlistPaths = new ArrayList<>(selectedGroup.tracks.size());
+            for (Track t : selectedGroup.tracks) playlistPaths.add(t.path);
+        } else {
+            playlistPaths = null;
+        }
+        final String unknownAlbum = getString(R.string.MZMusicUnknownAlbum);
+        final String unknownArtist = getString(R.string.MZMusicUnknownArtist);
+        final Locale locale = Locale.getDefault();
+
+        Utilities.globalQueue.postRunnable(() -> {
+            ArrayList<Track> nextTracks = new ArrayList<>();
+            ArrayList<Group> nextGroups = new ArrayList<>();
+            if (mode != DETAIL_NONE) {
+                nextTracks = source.select(playlistPaths, query, order, locale);
+            } else if (tab == TAB_TRACKS) {
+                nextTracks = source.select(null, query, order, locale);
+            } else if (tab == TAB_ALBUMS) {
+                nextGroups = source.albums(query, unknownAlbum, unknownArtist, locale);
+            } else if (tab == TAB_ARTISTS) {
+                nextGroups = source.artists(query, unknownArtist, locale);
+            } else if (tab == TAB_FOLDERS) {
+                nextGroups = source.folders(query, locale);
+            }
+            ArrayList<Track> finalTracks = nextTracks;
+            ArrayList<Group> finalGroups = nextGroups;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (request != filterId) return;
+                tracks = finalTracks;
+                groups = finalGroups;
+                bind();
+            });
+        });
+    }
+
+    private boolean isAlbumGridActive() {
+        return detailMode == DETAIL_NONE && activeTab == TAB_ALBUMS;
+    }
+
+    private void bind() {
+        if (list == null) return;
+        boolean inDetail = detailMode != DETAIL_NONE;
+
+        if (!inDetail) {
+            actionBar.setTitle(getString(R.string.MZPlayerMusic));
+            actionBar.setSubtitle(null);
+        } else if (detailMode == DETAIL_FAVORITES) {
+            actionBar.setTitle(getString(R.string.MZMusicFavorites));
+            actionBar.setSubtitle(formatSummary(tracks));
+        } else if (detailMode == DETAIL_PLAYLIST && selectedPlaylist != null) {
+            actionBar.setTitle(selectedPlaylist.name);
+            actionBar.setSubtitle(formatSummary(tracks));
+        } else if (selectedGroup != null) {
+            actionBar.setTitle(selectedGroup.title);
+            actionBar.setSubtitle(formatSummary(tracks));
+        }
+
+        actionBar.setBackButtonImage(inTabs && !inDetail ? 0 : R.drawable.ic_ab_back);
+        if (refreshItem != null) {
+            refreshItem.setVisibility(!inDetail && DeviceMusic.allowed(list.getContext()) ? View.VISIBLE : View.GONE);
+        }
+        if (editPlaylistItem != null) {
+            editPlaylistItem.setVisibility(detailMode == DETAIL_PLAYLIST && selectedPlaylist != null ? View.VISIBLE : View.GONE);
+        }
+
+        boolean granted = DeviceMusic.allowed(list.getContext());
+        boolean ready = granted && music != null && playlists != null && !failed;
+        controls.setVisibility(ready ? View.VISIBLE : View.GONE);
+        chipScroll.setVisibility(ready && !inDetail ? View.VISIBLE : View.GONE);
+        searchPill.setVisibility(ready && !(activeTab == TAB_PLAYLISTS && !inDetail) ? View.VISIBLE : View.GONE);
+
+        int desiredSpan = isAlbumGridActive() ? 2 : 1;
+        if (layoutManager.getSpanCount() != desiredSpan) {
+            layoutManager.setSpanCount(desiredSpan);
+        }
+        int hPad = desiredSpan == 2 ? dp(10) : 0;
+        list.setPadding(hPad, 0, hPad, computeBottomPadding());
+
+        rows.notifyDataSetChanged();
+
+        boolean hasContent = ready && hasVisibleItems();
+        list.setVisibility(hasContent ? View.VISIBLE : View.GONE);
+        state.setVisibility(hasContent ? View.GONE : View.VISIBLE);
+        if (hasContent) return;
+
+        if (!granted) {
+            stateIcon.setImageResource(R.drawable.search_music_filled);
+            stateTitle.setText(getString(R.string.MZPlayerMusic));
+            notice.setText(getString(R.string.MZMusicPermission));
+            retry.setVisibility(View.VISIBLE);
+            retry.setText(getString(goToSettings() ? R.string.MZMusicSettings : R.string.MZMusicAccess));
+        } else if (failed) {
+            stateIcon.setImageResource(R.drawable.msg_retry);
+            stateTitle.setText(getString(R.string.MZPlayerMusic));
+            notice.setText(getString(R.string.MZMusicFailure));
+            retry.setVisibility(View.VISIBLE);
+            retry.setText(getString(R.string.MZMusicRefresh));
+        } else if (loading || music == null) {
+            stateIcon.setImageResource(R.drawable.search_music_filled);
+            stateTitle.setText(getString(R.string.MZMusicLoading));
+            notice.setText("");
+            retry.setVisibility(View.GONE);
+        } else if (search.length() > 0) {
+            stateIcon.setImageResource(R.drawable.msg_search);
+            stateTitle.setText(getString(R.string.MZMusicNotFound));
+            notice.setText("");
+            retry.setVisibility(View.GONE);
+        } else if (detailMode == DETAIL_FAVORITES) {
+            stateIcon.setImageResource(R.drawable.msg_fave);
+            stateTitle.setText(getString(R.string.MZMusicFavorites));
+            notice.setText(getString(R.string.MZMusicFavoritesEmpty));
+            retry.setVisibility(View.GONE);
+        } else if (detailMode == DETAIL_PLAYLIST) {
+            stateIcon.setImageResource(R.drawable.msg_list);
+            stateTitle.setText(selectedPlaylist == null ? "" : selectedPlaylist.name);
+            notice.setText(getString(R.string.MZMusicEmptyList));
+            retry.setVisibility(View.GONE);
+        } else {
+            stateIcon.setImageResource(R.drawable.search_music_filled);
+            stateTitle.setText(getString(R.string.MZPlayerMusic));
+            notice.setText(getString(R.string.MZMusicEmpty));
+            retry.setVisibility(View.VISIBLE);
+            retry.setText(getString(R.string.MZMusicRefresh));
+        }
+    }
+
+    private boolean hasVisibleItems() {
+        if (detailMode == DETAIL_NONE && activeTab == TAB_PLAYLISTS) {
+            return true;
+        }
+        if (detailMode != DETAIL_NONE) {
+            return !tracks.isEmpty();
+        }
+        if (activeTab == TAB_TRACKS) {
+            return !tracks.isEmpty();
+        }
+        return !groups.isEmpty();
+    }
+
+    private String formatSummary(ArrayList<Track> listTracks) {
+        int count = listTracks.size();
+        int totalSec = MusicLibrary.sumSeconds(listTracks);
+        String countText = String.format(getString(R.string.MZMusicCount), count);
+        if (totalSec <= 0) return countText;
+        return countText + " · " + formatTotalDuration(totalSec);
+    }
+
+    private String formatTotalDuration(int totalSeconds) {
+        int mins = totalSeconds / 60;
+        int hours = mins / 60;
+        int remMins = mins % 60;
+        if (hours > 0) {
+            return String.format(Locale.ROOT, "%d h %02d min", hours, remMins);
+        }
+        if (mins > 0) {
+            return String.format(Locale.ROOT, "%d min", mins);
+        }
+        return String.format(Locale.ROOT, "%d s", Math.max(1, totalSeconds));
     }
 
     private void requestOrRetry() {
@@ -258,90 +755,44 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         load();
     }
 
-    private void display(boolean lists, Playlist playlist) {
-        showLists = lists;
-        selected = playlist;
-        AndroidUtilities.hideKeyboard(search);
-        search.setText("");
-        search.clearFocus();
-        AndroidUtilities.cancelRunOnUIThread(filter);
-        list.scrollToPosition(0);
-        filter();
-    }
-
-    private void filter() {
-        int request = ++filterId;
-        if (playlists == null || music == null || loading || (showLists && selected == null)) {
-            bind();
-            return;
-        }
-        MusicLibrary source = music;
-        ArrayList<String> paths = selected == null ? null : new ArrayList<>(selected.paths);
-        String query = search.getText().toString();
-        int order = playlists.order;
-        Utilities.globalQueue.postRunnable(() -> {
-            ArrayList<Track> result = source.select(paths, query, order, Locale.getDefault());
-            AndroidUtilities.runOnUIThread(() -> {
-                if (request != filterId) return;
-                tracks = result;
-                bind();
+    private void showSortMenu(View anchor) {
+        if (playlists == null || anchor == null) return;
+        ItemOptions options = ItemOptions.makeOptions(this, anchor);
+        for (int i = 0; i < SORT.length; i++) {
+            final int sortIndex = i;
+            options.addChecked(playlists.order == i, getString(SORT[i]), () -> {
+                playlists.sortBy(sortIndex);
+                if (list != null) list.scrollToPosition(0);
+                filter();
             });
-        });
-    }
-
-    private void bind() {
-        if (list == null) return;
-        actionBar.setTitle(selected == null ? getString(R.string.MZPlayerMusic) : selected.name);
-        actionBar.setBackButtonImage(inTabs && selected == null ? 0 : R.drawable.ic_ab_back);
-        boolean granted = DeviceMusic.allowed(list.getContext());
-        boolean ready = granted && music != null && playlists != null && !failed;
-        boolean folders = showLists && selected == null;
-        controls.setVisibility(ready ? View.VISIBLE : View.GONE);
-        search.setVisibility(folders ? View.GONE : View.VISIBLE);
-        highlight(songsButton, !showLists);
-        highlight(listsButton, showLists);
-        if (ready) {
-            action.setText(selected != null ? getString(R.string.MZMusicEdit)
-                    : folders ? getString(R.string.MZMusicNewList)
-                    : String.format(getString(R.string.MZMusicSort), getString(SORT[playlists.order])));
         }
-        rows.notifyDataSetChanged();
-        boolean empty = !ready || rows.getItemCount() == 0;
-        list.setVisibility(empty ? View.GONE : View.VISIBLE);
-        state.setVisibility(empty ? View.VISIBLE : View.GONE);
-        if (!empty) return;
-        notice.setText(getString(!granted ? R.string.MZMusicPermission : failed ? R.string.MZMusicFailure
-                : loading || music == null ? R.string.MZMusicLoading : folders ? R.string.MZMusicNoLists
-                : search.length() != 0 ? R.string.MZMusicNotFound : selected == null ? R.string.MZMusicEmpty : R.string.MZMusicEmptyList));
-        retry.setVisibility(!granted || failed || (!loading && !showLists && search.length() == 0) ? View.VISIBLE : View.GONE);
-        retry.setText(getString(granted ? R.string.MZMusicRefresh : goToSettings() ? R.string.MZMusicSettings : R.string.MZMusicAccess));
-    }
-
-    private void sortMenu() {
-        CharSequence[] labels = new CharSequence[SORT.length];
-        for (int i = 0; i < SORT.length; ++i) labels[i] = getString(SORT[i]);
-        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider()).setTitle(action.getText())
-                .setItems(labels, (dialog, index) -> {
-                    playlists.sortBy(index);
-                    list.scrollToPosition(0);
-                    filter();
-                }).create());
+        options.show();
     }
 
     private void editName(Playlist existing, Track song) {
         Context context = getParentActivity();
-        EditText name = field(context, R.string.MZMusicName);
+        if (context == null) return;
+        EditText name = new EditText(context);
+        name.setSingleLine();
+        name.setHint(getString(R.string.MZMusicName));
+        name.setTextSize(16);
+        name.setPadding(dp(16), 0, dp(16), 0);
+        name.setTextColor(colors.onSurface);
+        name.setHintTextColor(colors.onSurfaceVariant);
+        name.setBackground(pillDrawable(colors.surfaceHigh, 16, 0, 0));
         name.setFilters(new InputFilter[]{new InputFilter.LengthFilter(64)});
         if (existing != null) {
             name.setText(existing.name);
             name.selectAll();
         }
         LinearLayout box = new LinearLayout(context);
-        box.addView(name, LayoutHelper.createLinear(MATCH_PARENT, 52, 20, 0, 20, 0));
-        AlertDialog dialog = new AlertDialog.Builder(context, getResourceProvider())
+        box.addView(name, LayoutHelper.createLinear(MATCH_PARENT, 50, 20, 8, 20, 4));
+        AlertDialog dialog = new AlertDialog.Builder(context, colors.provider(getResourceProvider()))
                 .setTitle(getString(existing == null ? R.string.MZMusicNewList : R.string.IconPackRename))
-                .setView(box).setNegativeButton(getString(R.string.MZMusicCancel), null)
-                .setPositiveButton(getString(R.string.MZChatsMenuSave), null).create();
+                .setView(box)
+                .setNegativeButton(getString(R.string.MZMusicCancel), null)
+                .setPositiveButton(getString(R.string.MZChatsMenuSave), null)
+                .create();
         showDialog(dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String value = name.getText().toString().trim();
@@ -359,7 +810,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             playlists.save();
             AndroidUtilities.hideKeyboard(name);
             dialog.dismiss();
-            if (song != null) toast(R.string.MZMusicAdded);
+            if (song != null) bulletin(R.drawable.msg_list, R.string.MZMusicAdded);
             filter();
         });
         name.requestFocus();
@@ -367,54 +818,180 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     }
 
     private void editMenu(Playlist p) {
-        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider()).setTitle(p.name)
+        Context context = getParentActivity();
+        if (context == null) return;
+        showDialog(new AlertDialog.Builder(context, colors.provider(getResourceProvider()))
+                .setTitle(p.name)
                 .setItems(new CharSequence[]{getString(R.string.IconPackRename), getString(R.string.MZMusicDelete)}, (dialog, index) -> {
                     if (index == 0) {
                         editName(p, null);
                         return;
                     }
-                    showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                    showDialog(new AlertDialog.Builder(context, colors.provider(getResourceProvider()))
                             .setTitle(String.format(getString(R.string.MZMusicDeleteAsk), p.name))
                             .setMessage(getString(R.string.MZMusicKeepFiles))
                             .setNegativeButton(getString(R.string.MZMusicCancel), null)
                             .setPositiveButton(getString(R.string.MZMusicDelete), (d, which) -> {
                                 playlists.lists.remove(p);
                                 playlists.save();
-                                display(true, null);
+                                if (selectedPlaylist == p) {
+                                    exitDetail();
+                                } else {
+                                    filter();
+                                }
                             }).create());
                 }).create());
     }
 
-    private void songMenu(Track song) {
-        if (selected != null) {
-            Playlist p = selected;
-            showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
-                    .setTitle(song.title).setMessage(getString(R.string.MZMusicKeepFiles))
-                    .setNegativeButton(getString(R.string.MZMusicCancel), null)
-                    .setPositiveButton(getString(R.string.MZMusicRemove), (d, which) -> {
-                        p.paths.remove(song.path);
-                        playlists.save();
-                        filter();
-                    }).create());
-            return;
-        }
+    private void showAddToPlaylistDialog(Track song) {
+        Context context = getParentActivity();
+        if (context == null || playlists == null) return;
         CharSequence[] items = new CharSequence[playlists.lists.size() + 1];
-        items[0] = getString(R.string.MZMusicNewList);
-        for (int i = 1; i < items.length; ++i) items[i] = playlists.lists.get(i - 1).name;
-        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider()).setTitle(getString(R.string.MZMusicAdd))
+        items[0] = "+ " + getString(R.string.MZMusicNewList);
+        for (int i = 1; i < items.length; ++i) {
+            Playlist p = playlists.lists.get(i - 1);
+            items[i] = p.name + "  (" + (music == null ? p.paths.size() : music.count(p.paths)) + ")";
+        }
+        showDialog(new AlertDialog.Builder(context, colors.provider(getResourceProvider()))
+                .setTitle(getString(R.string.MZMusicAdd))
                 .setItems(items, (dialog, index) -> {
                     if (index == 0) {
                         editName(null, song);
                     } else if (playlists.lists.get(index - 1).paths.add(song.path)) {
                         playlists.save();
-                        toast(R.string.MZMusicAdded);
+                        bulletin(R.drawable.msg_list, R.string.MZMusicAdded);
                     } else {
-                        toast(R.string.MZMusicAlready);
+                        bulletin(R.drawable.msg_info, R.string.MZMusicAlready);
                     }
                 }).create());
     }
 
+    private void showTrackMenu(View anchor, Track song, int indexInList) {
+        if (anchor == null || playlists == null) return;
+        ItemOptions options = ItemOptions.makeOptions(this, anchor);
+        options.add(R.drawable.ic_play, getString(R.string.MZMusicPlayNext), () -> enqueue(song, true));
+        options.add(R.drawable.msg_list, getString(R.string.MZMusicAddQueue), () -> enqueue(song, false));
+
+        boolean fav = playlists.isFavorite(song.path);
+        options.add(R.drawable.msg_fave, getString(fav ? R.string.MZMusicUnfavorite : R.string.MZMusicFavorite), () -> {
+            boolean nowFav = playlists.toggleFavorite(song.path);
+            bulletin(R.drawable.msg_fave, nowFav ? R.string.MZMusicFavorited : R.string.MZMusicUnfavorited);
+            if (detailMode == DETAIL_FAVORITES) {
+                filter();
+            } else {
+                rows.notifyDataSetChanged();
+            }
+        });
+
+        options.add(R.drawable.msg_add, getString(R.string.MZMusicAdd), () -> showAddToPlaylistDialog(song));
+
+        if (detailMode == DETAIL_PLAYLIST && selectedPlaylist != null) {
+            Playlist p = selectedPlaylist;
+            options.addGap();
+            if (indexInList > 0) {
+                options.add(R.drawable.msg_arrow_back, getString(R.string.MZMusicMoveUp), () -> {
+                    if (playlists.move(p, song.path, -1)) filter();
+                });
+            }
+            if (indexInList < tracks.size() - 1) {
+                options.add(R.drawable.msg_arrow_forward, getString(R.string.MZMusicMoveDown), () -> {
+                    if (playlists.move(p, song.path, +1)) filter();
+                });
+            }
+            options.add(R.drawable.msg_delete, getString(R.string.MZMusicRemove), true, () -> {
+                p.paths.remove(song.path);
+                playlists.save();
+                filter();
+            });
+        }
+
+        options.addGap();
+        options.add(R.drawable.msg_share, getString(R.string.MZMusicShare), () -> shareTrack(song));
+        options.add(R.drawable.msg_info, getString(R.string.MZMusicTrackInfo), () -> showTrackInfo(song));
+        options.show();
+    }
+
+    private void shareTrack(Track song) {
+        if (getParentActivity() == null) return;
+        try {
+            Uri uri = song.id > 0
+                    ? ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, song.id)
+                    : Uri.fromFile(new File(song.path));
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType(song.mime != null && !song.mime.isEmpty() ? song.mime : "audio/*");
+            intent.putExtra(Intent.EXTRA_STREAM, uri);
+            intent.putExtra(Intent.EXTRA_TITLE, song.title);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getParentActivity().startActivity(Intent.createChooser(intent, song.title));
+        } catch (Throwable e) {
+            bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
+        }
+    }
+
+    private void showTrackInfo(Track song) {
+        Context context = getParentActivity();
+        if (context == null) return;
+        StringBuilder sb = new StringBuilder();
+        sb.append(getString(R.string.MZMusicArtist)).append(": ")
+                .append(song.artist.isEmpty() ? getString(R.string.MZMusicUnknownArtist) : song.artist).append("\n");
+        sb.append(getString(R.string.MZMusicSortAlbum)).append(": ")
+                .append(song.album.isEmpty() ? getString(R.string.MZMusicUnknownAlbum) : song.album).append("\n");
+        sb.append(getString(R.string.MZMusicSortDuration)).append(": ")
+                .append(MusicLibrary.formatTrackTime(song.seconds)).append("\n");
+        sb.append(getString(R.string.MZMusicFileSize)).append(": ")
+                .append(AndroidUtilities.formatFileSize(song.size)).append("\n");
+        if (!song.folderPath.isEmpty()) {
+            sb.append(getString(R.string.MZMusicFolders)).append(": ")
+                    .append(MusicLibrary.shortenPath(song.folderPath));
+        }
+        showDialog(new AlertDialog.Builder(context, colors.provider(getResourceProvider()))
+                .setTitle(song.title)
+                .setMessage(sb.toString())
+                .setPositiveButton(getString(R.string.OK), null)
+                .create());
+    }
+
+    private void enqueue(Track song, boolean playNext) {
+        if (!DeviceMusic.allowed(list.getContext())) {
+            load();
+            return;
+        }
+        int account = currentAccount;
+        Utilities.globalQueue.postRunnable(() -> {
+            if (!new File(song.path).canRead()) {
+                AndroidUtilities.runOnUIThread(() -> bulletin(R.drawable.msg_info, R.string.MZMusicMissing));
+                return;
+            }
+            MessageObject msg = DeviceMusic.song(account, song);
+            AndroidUtilities.runOnUIThread(() -> {
+                if (getParentActivity() == null) return;
+                boolean ok = MediaController.getInstance().enqueueTrack(msg, playNext);
+                if (ok) {
+                    bulletin(playNext ? R.drawable.ic_play : R.drawable.msg_list,
+                            playNext ? R.string.MZMusicQueuedNext : R.string.MZMusicQueuedEnd);
+                } else {
+                    bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
+                }
+            });
+        });
+    }
+
+    private void playAll(boolean shuffle) {
+        if (tracks.isEmpty()) return;
+        ArrayList<Track> queue = new ArrayList<>(tracks);
+        if (shuffle) {
+            Collections.shuffle(queue);
+        }
+        playQueue(queue, 0);
+    }
+
     private void play(Track song) {
+        int index = tracks.indexOf(song);
+        if (index < 0) return;
+        playQueue(new ArrayList<>(tracks), index);
+    }
+
+    private void playQueue(ArrayList<Track> queue, int startIndex) {
         if (!DeviceMusic.allowed(list.getContext())) {
             load();
             return;
@@ -422,170 +999,737 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         AndroidUtilities.hideKeyboard(search);
         int request = ++playId;
         int account = currentAccount;
-        ArrayList<Track> queue = new ArrayList<>(tracks);
+        Track target = startIndex >= 0 && startIndex < queue.size() ? queue.get(startIndex) : null;
         Utilities.globalQueue.postRunnable(() -> {
             queue.removeIf(t -> !new File(t.path).canRead());
-            int index = queue.indexOf(song);
-            ArrayList<MessageObject> messages = index < 0 ? null : DeviceMusic.queue(account, queue);
+            int index = target == null ? 0 : queue.indexOf(target);
+            if (index < 0 && !queue.isEmpty()) index = 0;
+            ArrayList<MessageObject> messages = queue.isEmpty() ? null : DeviceMusic.queue(account, queue);
+            int finalIndex = index;
             AndroidUtilities.runOnUIThread(() -> {
                 if (request != playId || getParentActivity() == null || !list.isShown()) return;
                 if (messages == null || !DeviceMusic.allowed(list.getContext())) {
-                    toast(R.string.MZMusicMissing);
+                    bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
                     load();
                     return;
                 }
                 MediaController controller = MediaController.getInstance();
-                if (controller.setPlaylist(messages, messages.get(index), 0, false, null)) {
+                if (controller.setPlaylist(messages, messages.get(finalIndex), 0, false, null)) {
                     Md3Player.open(this, null);
                 } else {
-                    toast(R.string.MZMusicMissing);
+                    bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
                 }
             });
         });
     }
 
-    private void toast(int text) {
-        Toast.makeText(list.getContext(), getString(text), Toast.LENGTH_SHORT).show();
+    private void bulletin(int iconRes, int textRes) {
+        if (getParentActivity() == null) return;
+        BulletinFactory.of(this).createSimpleBulletin(iconRes, getString(textRes)).show();
     }
 
-    private final class Rows extends RecyclerView.Adapter<Row> {
-        @Override public int getItemCount() {
-            return showLists && selected == null ? playlists == null ? 0 : playlists.lists.size() : tracks.size();
+    private GradientDrawable pillDrawable(int fillColor, int radiusDp, int strokeWidthPx, int strokeColor) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(fillColor);
+        d.setCornerRadius(dp(radiusDp));
+        if (strokeWidthPx > 0) {
+            d.setStroke(strokeWidthPx, strokeColor);
         }
+        return d;
+    }
 
-        @Override public Row onCreateViewHolder(ViewGroup parent, int type) {
-            return new Row(new LinearLayout(parent.getContext()));
-        }
-
-        @Override public void onBindViewHolder(Row row, int position) {
-            boolean folder = showLists && selected == null;
-            Playlist p = folder ? playlists.lists.get(position) : null;
-            Track song = folder ? null : tracks.get(position);
-            MessageObject current = MediaController.getInstance().getPlayingMessageObject();
-            boolean active = !folder && DeviceMusic.isLocal(current) && song.path.equals(current.messageOwner.attachPath);
-            row.icon.setImageResource(folder ? R.drawable.msg_list : R.drawable.search_music_filled);
-            row.title.setText(folder ? p.name : song.title);
-            row.title.setTextColor(getThemedColor(active ? Theme.key_windowBackgroundWhiteBlueText : Theme.key_windowBackgroundWhiteBlackText));
-            if (folder) row.subtitle.setText(String.format(getString(R.string.MZMusicCount), music.count(p.paths)));
-            else {
-                String time = String.format(Locale.ROOT, "%d:%02d", song.seconds / 60, song.seconds % 60);
-                String artist = song.artist.isEmpty() ? song.album : song.artist;
-                row.subtitle.setText(artist.isEmpty() ? time : artist + "  " + time);
+    private void clipRounded(View view, int radiusDp) {
+        view.setClipToOutline(true);
+        view.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View v, Outline outline) {
+                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(radiusDp));
             }
-            row.more.setImageResource(folder ? R.drawable.ic_ab_other : selected == null ? R.drawable.msg_add : R.drawable.msg_delete);
-            row.more.setContentDescription(getString(folder ? R.string.MZMusicEdit : selected == null ? R.string.MZMusicAdd : R.string.MZMusicRemove)
-                    + " " + row.title.getText());
-            row.more.setOnClickListener(v -> { if (folder) editMenu(p); else songMenu(song); });
-            row.itemView.setOnClickListener(v -> { if (folder) display(true, p); else play(song); });
+        });
+    }
+
+    private LinearLayout createActionPill(Context context, int iconRes, int labelRes,
+                                          int bgColor, int fgColor, View.OnClickListener onClick) {
+        LinearLayout pill = new LinearLayout(context);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER);
+        pill.setBackground(Theme.AdaptiveRipple.filledRect(bgColor, 22));
+        pill.setOnClickListener(onClick);
+
+        ImageView icon = new ImageView(context);
+        icon.setImageResource(iconRes);
+        icon.setColorFilter(fgColor);
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        pill.addView(icon, LayoutHelper.createLinear(18, 18, 0, 0, 8, 0));
+
+        TextView label = new TextView(context);
+        label.setText(getString(labelRes));
+        label.setTextSize(14);
+        label.setTypeface(AndroidUtilities.bold());
+        label.setTextColor(fgColor);
+        label.setSingleLine();
+        pill.addView(label, LayoutHelper.createLinear(WRAP_CONTENT, WRAP_CONTENT));
+        return pill;
+    }
+
+    private final class Rows extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+        @Override
+        public int getItemCount() {
+            if (playlists == null || music == null) return 0;
+            if (detailMode != DETAIL_NONE) {
+                return tracks.isEmpty() ? 0 : 1 + tracks.size();
+            }
+            if (activeTab == TAB_TRACKS) {
+                return tracks.isEmpty() ? 0 : 1 + tracks.size();
+            }
+            if (activeTab == TAB_PLAYLISTS) {
+                return 2 + playlists.lists.size(); // New playlist + Favorites + custom playlists
+            }
+            return groups.size();
+        }
+
+        @Override
+        public int getItemViewType(int position) {
+            if (detailMode != DETAIL_NONE) {
+                return position == 0 ? VIEW_DETAIL_HEADER : VIEW_TRACK;
+            }
+            if (activeTab == TAB_TRACKS) {
+                return position == 0 ? VIEW_TRACKS_HEADER : VIEW_TRACK;
+            }
+            if (activeTab == TAB_PLAYLISTS) {
+                if (position == 0) return VIEW_PLAYLIST_NEW;
+                if (position == 1) return VIEW_PLAYLIST_FAV;
+                return VIEW_PLAYLIST;
+            }
+            if (activeTab == TAB_ALBUMS) {
+                return VIEW_ALBUM_CARD;
+            }
+            return VIEW_GROUP_ROW;
+        }
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+            Context c = parent.getContext();
+            return switch (type) {
+                case VIEW_TRACKS_HEADER -> new TracksHeaderHolder(c);
+                case VIEW_DETAIL_HEADER -> new DetailHeaderHolder(c);
+                case VIEW_TRACK -> new TrackHolder(c);
+                case VIEW_PLAYLIST_NEW -> new NewPlaylistHolder(c);
+                case VIEW_PLAYLIST_FAV, VIEW_PLAYLIST -> new PlaylistHolder(c);
+                case VIEW_ALBUM_CARD -> new AlbumCardHolder(c);
+                default -> new GroupRowHolder(c);
+            };
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+            int type = getItemViewType(position);
+            if (type == VIEW_TRACKS_HEADER) {
+                ((TracksHeaderHolder) holder).bind();
+            } else if (type == VIEW_DETAIL_HEADER) {
+                ((DetailHeaderHolder) holder).bind();
+            } else if (type == VIEW_TRACK) {
+                int trackIndex = position - 1;
+                ((TrackHolder) holder).bind(tracks.get(trackIndex), trackIndex);
+            } else if (type == VIEW_PLAYLIST_NEW) {
+                ((NewPlaylistHolder) holder).bind();
+            } else if (type == VIEW_PLAYLIST_FAV) {
+                ((PlaylistHolder) holder).bindFavorites();
+            } else if (type == VIEW_PLAYLIST) {
+                ((PlaylistHolder) holder).bindPlaylist(playlists.lists.get(position - 2));
+            } else if (type == VIEW_ALBUM_CARD) {
+                ((AlbumCardHolder) holder).bind(groups.get(position));
+            } else if (type == VIEW_GROUP_ROW) {
+                ((GroupRowHolder) holder).bind(groups.get(position));
+            }
         }
     }
 
-    private final class Row extends RecyclerView.ViewHolder {
+    private final class TracksHeaderHolder extends RecyclerView.ViewHolder {
+        final TextView summary;
+        final TextView sortPill;
+
+        TracksHeaderHolder(Context context) {
+            super(new LinearLayout(context));
+            LinearLayout root = (LinearLayout) itemView;
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            root.setPadding(dp(16), dp(2), dp(16), dp(8));
+
+            LinearLayout topRow = new LinearLayout(context);
+            topRow.setOrientation(LinearLayout.HORIZONTAL);
+            topRow.setGravity(Gravity.CENTER_VERTICAL);
+
+            summary = new TextView(context);
+            summary.setTextSize(13.5f);
+            summary.setTextColor(colors.onSurfaceVariant);
+            summary.setSingleLine();
+            topRow.addView(summary, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 0, 0, 8, 0));
+
+            sortPill = new TextView(context);
+            sortPill.setTextSize(13);
+            sortPill.setTypeface(AndroidUtilities.bold());
+            sortPill.setTextColor(colors.onSecondaryContainer);
+            sortPill.setPadding(dp(12), dp(6), dp(12), dp(6));
+            sortPill.setBackground(Theme.AdaptiveRipple.filledRect(colors.surfaceContainer, 14));
+            sortPill.setOnClickListener(v -> showSortMenu(v));
+            topRow.addView(sortPill, LayoutHelper.createLinear(WRAP_CONTENT, WRAP_CONTENT));
+            root.addView(topRow, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 0, 0, 10));
+
+            LinearLayout actions = new LinearLayout(context);
+            actions.setOrientation(LinearLayout.HORIZONTAL);
+            actions.addView(createActionPill(context, R.drawable.ic_play, R.string.MZMusicPlayAll,
+                    colors.primary, colors.onPrimary, v -> playAll(false)),
+                    LayoutHelper.createLinear(0, 44, 1f, 0, 0, 5, 0));
+            actions.addView(createActionPill(context, R.drawable.player_new_shuffle, R.string.MZMusicShuffle,
+                    colors.secondaryContainer, colors.onSecondaryContainer, v -> playAll(true)),
+                    LayoutHelper.createLinear(0, 44, 1f, 5, 0, 0, 0));
+            root.addView(actions, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+        }
+
+        void bind() {
+            summary.setText(formatSummary(tracks));
+            sortPill.setText(getString(SORT[playlists.order]) + " ▾");
+        }
+    }
+
+    private final class DetailHeaderHolder extends RecyclerView.ViewHolder {
+        final FrameLayout artWrap;
+        final ImageView artImage, artIcon;
         final TextView title, subtitle;
-        final ImageView icon, more;
-        Row(LinearLayout root) {
-            super(root);
-            Context context = root.getContext();
-            root.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, dp(68)));
-            root.setGravity(Gravity.CENTER_VERTICAL);
-            root.setBackground(Theme.getSelectorDrawable(false));
-            root.setPadding(dp(12), 0, dp(12), 0);
-            icon = new ImageView(context);
-            icon.setColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteBlueText));
-            icon.setBackground(Theme.createRoundRectDrawable(dp(12), getThemedColor(Theme.key_windowBackgroundGray)));
-            icon.setScaleType(ImageView.ScaleType.CENTER);
-            root.addView(icon, LayoutHelper.createLinear(44, 44));
+
+        DetailHeaderHolder(Context context) {
+            super(new LinearLayout(context));
+            LinearLayout outer = (LinearLayout) itemView;
+            outer.setOrientation(LinearLayout.VERTICAL);
+            outer.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            outer.setPadding(dp(16), dp(4), dp(16), dp(10));
+
+            LinearLayout card = new LinearLayout(context);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(dp(14), dp(14), dp(14), dp(14));
+            card.setBackground(pillDrawable(colors.surfaceLow, 20, dp(1), colors.outlineVariant));
+
+            LinearLayout infoRow = new LinearLayout(context);
+            infoRow.setOrientation(LinearLayout.HORIZONTAL);
+            infoRow.setGravity(Gravity.CENTER_VERTICAL);
+
+            artWrap = new FrameLayout(context);
+            artWrap.setBackground(pillDrawable(colors.primaryContainer, 16, 0, 0));
+            clipRounded(artWrap, 16);
+            artIcon = new ImageView(context);
+            artIcon.setColorFilter(colors.onPrimaryContainer);
+            artWrap.addView(artIcon, LayoutHelper.createFrame(32, 32, Gravity.CENTER));
+            artImage = new ImageView(context);
+            artImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+            infoRow.addView(artWrap, LayoutHelper.createLinear(68, 68, 0, 0, 14, 0));
+
+            LinearLayout textCol = new LinearLayout(context);
+            textCol.setOrientation(LinearLayout.VERTICAL);
+            title = new TextView(context);
+            title.setTextSize(17.5f);
+            title.setTypeface(AndroidUtilities.bold());
+            title.setTextColor(colors.onSurface);
+            title.setMaxLines(2);
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            textCol.addView(title, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            subtitle = new TextView(context);
+            subtitle.setTextSize(13.5f);
+            subtitle.setTextColor(colors.onSurfaceVariant);
+            subtitle.setSingleLine();
+            subtitle.setEllipsize(TextUtils.TruncateAt.END);
+            textCol.addView(subtitle, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 4, 0, 0));
+            infoRow.addView(textCol, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f));
+            card.addView(infoRow, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 0, 0, 14));
+
+            LinearLayout actions = new LinearLayout(context);
+            actions.setOrientation(LinearLayout.HORIZONTAL);
+            actions.addView(createActionPill(context, R.drawable.ic_play, R.string.MZMusicPlayAll,
+                    colors.primary, colors.onPrimary, v -> playAll(false)),
+                    LayoutHelper.createLinear(0, 42, 1f, 0, 0, 5, 0));
+            actions.addView(createActionPill(context, R.drawable.player_new_shuffle, R.string.MZMusicShuffle,
+                    colors.secondaryContainer, colors.onSecondaryContainer, v -> playAll(true)),
+                    LayoutHelper.createLinear(0, 42, 1f, 5, 0, 0, 0));
+            card.addView(actions, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            outer.addView(card, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+        }
+
+        void bind() {
+            Track cover = tracks.isEmpty() ? null : tracks.get(0);
+            int fallbackIcon = R.drawable.search_music_filled;
+            if (detailMode == DETAIL_FAVORITES) {
+                title.setText(getString(R.string.MZMusicFavorites));
+                subtitle.setText(formatSummary(tracks));
+                fallbackIcon = R.drawable.msg_fave;
+            } else if (detailMode == DETAIL_PLAYLIST && selectedPlaylist != null) {
+                title.setText(selectedPlaylist.name);
+                subtitle.setText(formatSummary(tracks));
+                fallbackIcon = R.drawable.msg_list;
+            } else if (selectedGroup != null) {
+                title.setText(selectedGroup.title);
+                String extra = selectedGroup.subtitle.isEmpty() ? "" : selectedGroup.subtitle + " · ";
+                subtitle.setText(extra + formatSummary(tracks));
+                cover = selectedGroup.coverTrack;
+                fallbackIcon = detailMode == DETAIL_FOLDER ? R.drawable.msg_folders
+                        : detailMode == DETAIL_ARTIST ? R.drawable.msg_contacts
+                        : R.drawable.filled_add_album;
+            }
+            artIcon.setImageResource(fallbackIcon);
+            if (detailMode == DETAIL_FOLDER) {
+                artImage.setVisibility(View.GONE);
+                artIcon.setVisibility(View.VISIBLE);
+            } else {
+                LocalArtwork.bind(artImage, cover, dp(128), () -> {
+                    artImage.setVisibility(View.GONE);
+                    artIcon.setVisibility(View.VISIBLE);
+                }, bmp -> {
+                    artImage.setImageBitmap(bmp);
+                    artImage.setVisibility(View.VISIBLE);
+                    artIcon.setVisibility(View.GONE);
+                });
+            }
+        }
+    }
+
+    private final class TrackHolder extends RecyclerView.ViewHolder {
+        final LinearLayout container;
+        final FrameLayout artWrap;
+        final ImageView artImage, artPlaceholder, playingOverlay, favBadge, more;
+        final TextView title, subtitle, duration;
+
+        TrackHolder(Context context) {
+            super(new FrameLayout(context));
+            FrameLayout outer = (FrameLayout) itemView;
+            outer.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            outer.setPadding(dp(8), dp(2), dp(8), dp(2));
+
+            container = new LinearLayout(context);
+            container.setOrientation(LinearLayout.HORIZONTAL);
+            container.setGravity(Gravity.CENTER_VERTICAL);
+            container.setPadding(dp(10), dp(8), dp(4), dp(8));
+            outer.addView(container, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT));
+
+            artWrap = new FrameLayout(context);
+            artWrap.setBackground(pillDrawable(colors.surfaceContainer, 12, 0, 0));
+            clipRounded(artWrap, 12);
+
+            artPlaceholder = new ImageView(context);
+            artPlaceholder.setImageResource(R.drawable.search_music_filled);
+            artPlaceholder.setColorFilter(colors.primary);
+            artWrap.addView(artPlaceholder, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
+
+            artImage = new ImageView(context);
+            artImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+
+            playingOverlay = new ImageView(context);
+            playingOverlay.setImageResource(R.drawable.ic_play);
+            playingOverlay.setColorFilter(0xFFFFFFFF);
+            playingOverlay.setScaleType(ImageView.ScaleType.CENTER);
+            playingOverlay.setBackgroundColor(0x77000000);
+            playingOverlay.setVisibility(View.GONE);
+            artWrap.addView(playingOverlay, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+            container.addView(artWrap, LayoutHelper.createLinear(50, 50, 0, 0, 12, 0));
+
             LinearLayout labels = new LinearLayout(context);
             labels.setOrientation(LinearLayout.VERTICAL);
-            title = label(context, 16, Theme.key_windowBackgroundWhiteBlackText);
-            subtitle = label(context, 14, Theme.key_windowBackgroundWhiteGrayText);
-            for (TextView line : new TextView[]{title, subtitle}) {
-                line.setSingleLine();
-                line.setEllipsize(TextUtils.TruncateAt.END);
-                labels.addView(line, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
-            }
-            root.addView(labels, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 12, 0, 4, 0));
+
+            LinearLayout titleRow = new LinearLayout(context);
+            titleRow.setOrientation(LinearLayout.HORIZONTAL);
+            titleRow.setGravity(Gravity.CENTER_VERTICAL);
+
+            title = new TextView(context);
+            title.setTextSize(15.5f);
+            title.setSingleLine();
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            titleRow.addView(title, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f));
+
+            favBadge = new ImageView(context);
+            favBadge.setImageResource(R.drawable.msg_fave);
+            favBadge.setColorFilter(colors.primary);
+            favBadge.setVisibility(View.GONE);
+            titleRow.addView(favBadge, LayoutHelper.createLinear(14, 14, 4, 0, 2, 0));
+            labels.addView(titleRow, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            subtitle = new TextView(context);
+            subtitle.setTextSize(13.5f);
+            subtitle.setTextColor(colors.onSurfaceVariant);
+            subtitle.setSingleLine();
+            subtitle.setEllipsize(TextUtils.TruncateAt.END);
+            labels.addView(subtitle, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 2, 0, 0));
+            container.addView(labels, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 0, 0, 8, 0));
+
+            duration = new TextView(context);
+            duration.setTextSize(12.5f);
+            duration.setTextColor(colors.onSurfaceVariant);
+            duration.setSingleLine();
+            container.addView(duration, LayoutHelper.createLinear(WRAP_CONTENT, WRAP_CONTENT, 0, 0, 2, 0));
+
             more = new ImageView(context);
-            more.setColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
+            more.setImageResource(R.drawable.ic_ab_other);
+            more.setColorFilter(colors.onSurfaceVariant);
             more.setScaleType(ImageView.ScaleType.CENTER);
-            more.setBackground(Theme.getSelectorDrawable(false));
-            root.addView(more, LayoutHelper.createLinear(48, 48));
+            more.setBackground(Theme.createSelectorDrawable(colors.ripple(), Theme.RIPPLE_MASK_CIRCLE_20DP));
+            container.addView(more, LayoutHelper.createLinear(42, 42));
+        }
+
+        void bind(Track song, int index) {
+            MessageObject current = MediaController.getInstance().getPlayingMessageObject();
+            boolean active = DeviceMusic.isLocal(current) && song.path.equals(current.messageOwner.attachPath);
+
+            if (active) {
+                int activeBg = ColorUtils.setAlphaComponent(colors.secondaryContainer, 130);
+                container.setBackground(Theme.AdaptiveRipple.filledRect(activeBg, 14));
+                title.setTextColor(colors.primary);
+                title.setTypeface(AndroidUtilities.bold());
+                playingOverlay.setVisibility(View.VISIBLE);
+            } else {
+                container.setBackground(Theme.AdaptiveRipple.filledRect(colors.surface, 14));
+                title.setTextColor(colors.onSurface);
+                title.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
+                playingOverlay.setVisibility(View.GONE);
+            }
+
+            title.setText(song.title);
+            favBadge.setVisibility(playlists != null && playlists.isFavorite(song.path) ? View.VISIBLE : View.GONE);
+
+            String artistText = song.artist.isEmpty() ? getString(R.string.MZMusicUnknownArtist) : song.artist;
+            String sub = song.album.isEmpty() ? artistText : artistText + " · " + song.album;
+            subtitle.setText(sub);
+            duration.setText(MusicLibrary.formatTrackTime(song.seconds));
+
+            LocalArtwork.bind(artImage, song, dp(96), () -> {
+                artImage.setVisibility(View.GONE);
+                artPlaceholder.setVisibility(View.VISIBLE);
+            }, bmp -> {
+                artImage.setImageBitmap(bmp);
+                artImage.setVisibility(View.VISIBLE);
+                artPlaceholder.setVisibility(View.GONE);
+            });
+
+            more.setContentDescription(getString(R.string.AccDescrMoreOptions) + " " + song.title);
+            more.setOnClickListener(v -> showTrackMenu(v, song, index));
+            container.setOnClickListener(v -> play(song));
+            container.setOnLongClickListener(v -> {
+                showTrackMenu(more, song, index);
+                return true;
+            });
         }
     }
 
-    private TextView label(Context context, int size, int color) {
-        TextView v = new TextView(context);
-        v.setTextSize(size);
-        v.setTextColor(getThemedColor(color));
-        return v;
+    private final class NewPlaylistHolder extends RecyclerView.ViewHolder {
+        NewPlaylistHolder(Context context) {
+            super(new FrameLayout(context));
+            FrameLayout outer = (FrameLayout) itemView;
+            outer.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            outer.setPadding(dp(16), dp(4), dp(16), dp(8));
+
+            LinearLayout row = createActionPill(context, R.drawable.msg_add, R.string.MZMusicNewList,
+                    colors.primaryContainer, colors.onPrimaryContainer, v -> editName(null, null));
+            outer.addView(row, LayoutHelper.createFrame(MATCH_PARENT, 46));
+        }
+
+        void bind() {}
     }
 
-    private TextView button(Context context, int id, View.OnClickListener onClick) {
-        TextView v = label(context, 15, Theme.key_windowBackgroundWhiteBlueText);
-        v.setText(getString(id));
-        v.setTypeface(AndroidUtilities.bold());
-        v.setPadding(dp(12), 0, dp(12), 0);
-        v.setGravity(Gravity.CENTER);
-        v.setOnClickListener(onClick);
-        v.setBackground(Theme.getSelectorDrawable(false));
-        return v;
+    private final class PlaylistHolder extends RecyclerView.ViewHolder {
+        final LinearLayout container;
+        final FrameLayout artWrap;
+        final ImageView artImage, artIcon, more;
+        final TextView title, subtitle;
+
+        PlaylistHolder(Context context) {
+            super(new FrameLayout(context));
+            FrameLayout outer = (FrameLayout) itemView;
+            outer.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            outer.setPadding(dp(8), dp(2), dp(8), dp(2));
+
+            container = new LinearLayout(context);
+            container.setOrientation(LinearLayout.HORIZONTAL);
+            container.setGravity(Gravity.CENTER_VERTICAL);
+            container.setPadding(dp(10), dp(8), dp(4), dp(8));
+            container.setBackground(Theme.AdaptiveRipple.filledRect(colors.surface, 14));
+            outer.addView(container, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT));
+
+            artWrap = new FrameLayout(context);
+            clipRounded(artWrap, 12);
+            artIcon = new ImageView(context);
+            artWrap.addView(artIcon, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
+            artImage = new ImageView(context);
+            artImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+            container.addView(artWrap, LayoutHelper.createLinear(52, 52, 0, 0, 12, 0));
+
+            LinearLayout labels = new LinearLayout(context);
+            labels.setOrientation(LinearLayout.VERTICAL);
+            title = new TextView(context);
+            title.setTextSize(15.5f);
+            title.setTypeface(AndroidUtilities.bold());
+            title.setTextColor(colors.onSurface);
+            title.setSingleLine();
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            labels.addView(title, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            subtitle = new TextView(context);
+            subtitle.setTextSize(13.5f);
+            subtitle.setTextColor(colors.onSurfaceVariant);
+            subtitle.setSingleLine();
+            subtitle.setEllipsize(TextUtils.TruncateAt.END);
+            labels.addView(subtitle, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 2, 0, 0));
+            container.addView(labels, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 0, 0, 6, 0));
+
+            more = new ImageView(context);
+            more.setImageResource(R.drawable.ic_ab_other);
+            more.setColorFilter(colors.onSurfaceVariant);
+            more.setScaleType(ImageView.ScaleType.CENTER);
+            more.setBackground(Theme.createSelectorDrawable(colors.ripple(), Theme.RIPPLE_MASK_CIRCLE_20DP));
+            container.addView(more, LayoutHelper.createLinear(42, 42));
+        }
+
+        void bindFavorites() {
+            ArrayList<Track> favTracks = music.resolve(playlists.favorites);
+            artWrap.setBackground(pillDrawable(colors.primaryContainer, 12, 0, 0));
+            artIcon.setImageResource(R.drawable.msg_fave);
+            artIcon.setColorFilter(colors.onPrimaryContainer);
+            artImage.setVisibility(View.GONE);
+            artIcon.setVisibility(View.VISIBLE);
+
+            title.setText(getString(R.string.MZMusicFavorites));
+            subtitle.setText(formatSummary(favTracks));
+            more.setVisibility(View.GONE);
+            container.setOnClickListener(v -> openFavorites());
+        }
+
+        void bindPlaylist(Playlist p) {
+            ArrayList<Track> pTracks = music.resolve(p.paths);
+            artWrap.setBackground(pillDrawable(colors.secondaryContainer, 12, 0, 0));
+            artIcon.setImageResource(R.drawable.msg_list);
+            artIcon.setColorFilter(colors.onSecondaryContainer);
+
+            Track cover = pTracks.isEmpty() ? null : pTracks.get(0);
+            LocalArtwork.bind(artImage, cover, dp(96), () -> {
+                artImage.setVisibility(View.GONE);
+                artIcon.setVisibility(View.VISIBLE);
+            }, bmp -> {
+                artImage.setImageBitmap(bmp);
+                artImage.setVisibility(View.VISIBLE);
+                artIcon.setVisibility(View.GONE);
+            });
+
+            title.setText(p.name);
+            subtitle.setText(formatSummary(pTracks));
+            more.setVisibility(View.VISIBLE);
+            more.setContentDescription(getString(R.string.MZMusicEdit) + " " + p.name);
+            more.setOnClickListener(v -> editMenu(p));
+            container.setOnClickListener(v -> openPlaylist(p));
+        }
     }
 
-    private void highlight(TextView button, boolean selected) {
-        button.setSelected(selected);
-        button.setBackground(Theme.AdaptiveRipple.filledRect(getThemedColor(selected
-                ? Theme.key_windowBackgroundGray : Theme.key_windowBackgroundWhite), 24));
-        button.setTextColor(getThemedColor(selected ? Theme.key_windowBackgroundWhiteBlueText : Theme.key_windowBackgroundWhiteBlackText));
+    private final class AlbumCardHolder extends RecyclerView.ViewHolder {
+        final LinearLayout card;
+        final FrameLayout artWrap;
+        final ImageView artImage, artIcon;
+        final TextView title, subtitle;
+
+        AlbumCardHolder(Context context) {
+            super(new FrameLayout(context));
+            FrameLayout outer = (FrameLayout) itemView;
+            outer.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            outer.setPadding(dp(6), dp(6), dp(6), dp(6));
+
+            card = new LinearLayout(context);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(dp(8), dp(8), dp(8), dp(10));
+            card.setBackground(Theme.AdaptiveRipple.filledRect(colors.surfaceLow, 16));
+            outer.addView(card, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT));
+
+            artWrap = new FrameLayout(context) {
+                @Override
+                protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                    super.onMeasure(widthMeasureSpec, widthMeasureSpec);
+                }
+            };
+            artWrap.setBackground(pillDrawable(colors.surfaceContainer, 12, 0, 0));
+            clipRounded(artWrap, 12);
+
+            artIcon = new ImageView(context);
+            artIcon.setImageResource(R.drawable.filled_add_album);
+            artIcon.setColorFilter(colors.primary);
+            artWrap.addView(artIcon, LayoutHelper.createFrame(38, 38, Gravity.CENTER));
+
+            artImage = new ImageView(context);
+            artImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+            card.addView(artWrap, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 0, 0, 8));
+
+            title = new TextView(context);
+            title.setTextSize(14.5f);
+            title.setTypeface(AndroidUtilities.bold());
+            title.setTextColor(colors.onSurface);
+            title.setSingleLine();
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            card.addView(title, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 2, 0, 2, 0));
+
+            subtitle = new TextView(context);
+            subtitle.setTextSize(12.5f);
+            subtitle.setTextColor(colors.onSurfaceVariant);
+            subtitle.setSingleLine();
+            subtitle.setEllipsize(TextUtils.TruncateAt.END);
+            card.addView(subtitle, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 2, 2, 2, 0));
+        }
+
+        void bind(Group group) {
+            title.setText(group.title);
+            subtitle.setText(group.subtitle + " · " + group.tracks.size());
+            LocalArtwork.bind(artImage, group.coverTrack, dp(220), () -> {
+                artImage.setVisibility(View.GONE);
+                artIcon.setVisibility(View.VISIBLE);
+            }, bmp -> {
+                artImage.setImageBitmap(bmp);
+                artImage.setVisibility(View.VISIBLE);
+                artIcon.setVisibility(View.GONE);
+            });
+            card.setOnClickListener(v -> openGroup(DETAIL_ALBUM, group));
+        }
     }
 
-    private EditText field(Context context, int hint) {
-        EditText field = new EditText(context);
-        field.setSingleLine();
-        field.setHint(getString(hint));
-        field.setTextSize(16);
-        field.setPadding(dp(16), 0, dp(16), 0);
-        field.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
-        field.setHintTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
-        field.setBackground(Theme.createRoundRectDrawable(dp(24), getThemedColor(Theme.key_windowBackgroundGray)));
-        return field;
+    private final class GroupRowHolder extends RecyclerView.ViewHolder {
+        final LinearLayout container;
+        final FrameLayout artWrap;
+        final ImageView artImage, artIcon;
+        final TextView title, subtitle;
+
+        GroupRowHolder(Context context) {
+            super(new FrameLayout(context));
+            FrameLayout outer = (FrameLayout) itemView;
+            outer.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            outer.setPadding(dp(8), dp(2), dp(8), dp(2));
+
+            container = new LinearLayout(context);
+            container.setOrientation(LinearLayout.HORIZONTAL);
+            container.setGravity(Gravity.CENTER_VERTICAL);
+            container.setPadding(dp(10), dp(8), dp(12), dp(8));
+            container.setBackground(Theme.AdaptiveRipple.filledRect(colors.surface, 14));
+            outer.addView(container, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT));
+
+            artWrap = new FrameLayout(context);
+            artIcon = new ImageView(context);
+            artWrap.addView(artIcon, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
+            artImage = new ImageView(context);
+            artImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+            container.addView(artWrap, LayoutHelper.createLinear(50, 50, 0, 0, 12, 0));
+
+            LinearLayout labels = new LinearLayout(context);
+            labels.setOrientation(LinearLayout.VERTICAL);
+            title = new TextView(context);
+            title.setTextSize(15.5f);
+            title.setTypeface(AndroidUtilities.bold());
+            title.setTextColor(colors.onSurface);
+            title.setSingleLine();
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            labels.addView(title, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            subtitle = new TextView(context);
+            subtitle.setTextSize(13.5f);
+            subtitle.setTextColor(colors.onSurfaceVariant);
+            subtitle.setSingleLine();
+            subtitle.setEllipsize(TextUtils.TruncateAt.END);
+            labels.addView(subtitle, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 2, 0, 0));
+            container.addView(labels, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f));
+        }
+
+        void bind(Group group) {
+            boolean isArtist = activeTab == TAB_ARTISTS;
+            int radius = isArtist ? 25 : 14;
+            artWrap.setBackground(pillDrawable(colors.secondaryContainer, radius, 0, 0));
+            clipRounded(artWrap, radius);
+            artIcon.setImageResource(isArtist ? R.drawable.msg_contacts : R.drawable.msg_folders);
+            artIcon.setColorFilter(colors.onSecondaryContainer);
+
+            title.setText(group.title);
+            if (isArtist) {
+                subtitle.setText(formatSummary(group.tracks));
+                LocalArtwork.bind(artImage, group.coverTrack, dp(96), () -> {
+                    artImage.setVisibility(View.GONE);
+                    artIcon.setVisibility(View.VISIBLE);
+                }, bmp -> {
+                    artImage.setImageBitmap(bmp);
+                    artImage.setVisibility(View.VISIBLE);
+                    artIcon.setVisibility(View.GONE);
+                });
+                container.setOnClickListener(v -> openGroup(DETAIL_ARTIST, group));
+            } else {
+                String summary = formatSummary(group.tracks);
+                subtitle.setText(group.subtitle.isEmpty() ? summary : group.subtitle + " · " + summary);
+                artImage.setVisibility(View.GONE);
+                artIcon.setVisibility(View.VISIBLE);
+                container.setOnClickListener(v -> openGroup(DETAIL_FOLDER, group));
+            }
+        }
     }
 
-    @Override public boolean onBackPressed(boolean invoked) {
+    @Override
+    public boolean onBackPressed(boolean invoked) {
         if (!super.onBackPressed(invoked)) return false;
         if (search != null && search.length() != 0) {
             if (invoked) search.setText("");
             return false;
         }
-        if (selected != null) {
-            if (invoked) display(true, null);
+        if (detailMode != DETAIL_NONE) {
+            if (invoked) exitDetail();
             return false;
         }
         return true;
     }
 
-    @Override public void setMiniPlayerInset(float inset, int padding) {
+    @Override
+    public void setMiniPlayerInset(float inset, int padding) {
         bottomPadding = padding;
         insets();
     }
 
-    @Override public void setMiniPlayerTopPadding(int padding) {
+    @Override
+    public void setMiniPlayerTopPadding(int padding) {
         topPadding = padding;
         insets();
     }
 
+    private int computeBottomPadding() {
+        int bottom = inTabs ? dp(MainTabsUiHelper.getTabsViewHeightDp()) + bottomPadding : bottomPadding;
+        return bottom + dp(12);
+    }
+
     private void insets() {
         if (list == null) return;
-        int bottom = inTabs ? dp(MainTabsUiHelper.getTabsViewHeightDp()) + bottomPadding : 0;
-        list.setPadding(0, 0, 0, bottom + dp(12));
+        int bottom = computeBottomPadding();
+        int hPad = isAlbumGridActive() ? dp(10) : 0;
+        list.setPadding(hPad, 0, hPad, bottom);
         controls.setPadding(0, topPadding, 0, 0);
-        state.setPadding(0, 0, 0, bottom);
+        state.setPadding(dp(28), dp(24), dp(28), bottom);
     }
 
-    @Override public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
-        return search == null || !search.hasFocus();
+    @Override
+    public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
+        if (search != null && search.hasFocus()) return false;
+        if (chipScroll != null && chipScroll.getVisibility() == View.VISIBLE) {
+            int[] loc = new int[2];
+            chipScroll.getLocationOnScreen(loc);
+            float y = ev.getRawY();
+            if (y >= loc[1] && y <= loc[1] + chipScroll.getHeight()) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override public void onParentScrollToTop() {
+    @Override
+    public void onParentScrollToTop() {
         if (list != null) list.scrollToPosition(0);
     }
 }

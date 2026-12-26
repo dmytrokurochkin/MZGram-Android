@@ -4,11 +4,16 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+
+import androidx.core.content.ContextCompat;
 
 import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.R;
 import org.telegram.ui.Components.BackupImageView;
 
 public class CoverImage extends BackupImageView {
@@ -22,7 +27,9 @@ public class CoverImage extends BackupImageView {
     private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private boolean disc;
     private final RectF rect = new RectF();
-    private final PlayerIcon note;
+    private final Drawable placeholderIcon;
+    private int placeholderIconColor;
+    private final int iconSizePx;
     private int radius;
     private String currentKey;
     private MessageObject message;
@@ -31,7 +38,9 @@ public class CoverImage extends BackupImageView {
 
     public CoverImage(Context context, int noteSizeDp) {
         super(context);
-        note = PlayerIcon.stroke(PlayerIcon.NOTE, noteSizeDp);
+        Drawable d = ContextCompat.getDrawable(context, R.drawable.mzgram_notification);
+        placeholderIcon = d != null ? d.mutate() : PlayerIcon.stroke(PlayerIcon.NOTE, noteSizeDp);
+        iconSizePx = org.telegram.messenger.AndroidUtilities.dp(noteSizeDp);
         getImageReceiver().setDelegate((imageReceiver, set, thumb, memCache) -> {
             if (set) {
                 onBitmap(imageReceiver.getBitmap());
@@ -52,8 +61,23 @@ public class CoverImage extends BackupImageView {
 
     public void setColors(int background, int foreground) {
         placeholderPaint.setColor(background);
-        note.setColor(foreground);
+        placeholderIconColor = foreground;
+        if (placeholderIcon instanceof PlayerIcon) {
+            ((PlayerIcon) placeholderIcon).setColor(foreground);
+        } else {
+            placeholderIcon.setColorFilter(foreground, PorterDuff.Mode.SRC_IN);
+        }
         invalidate();
+    }
+
+    public Bitmap capturePlaceholderSnapshot() {
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) return null;
+        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        draw(c);
+        return bmp;
     }
 
     public void setDisc(boolean disc, int holeColor) {
@@ -138,8 +162,11 @@ public class CoverImage extends BackupImageView {
         if (!getImageReceiver().hasBitmapImage()) {
             rect.set(0, 0, getWidth(), getHeight());
             canvas.drawRoundRect(rect, radius, radius, placeholderPaint);
-            note.setBounds(0, 0, getWidth(), getHeight());
-            note.draw(canvas);
+            int size = Math.min(iconSizePx, Math.min(getWidth(), getHeight()) * 2 / 3);
+            int left = (getWidth() - size) / 2;
+            int top = (getHeight() - size) / 2;
+            placeholderIcon.setBounds(left, top, left + size, top + size);
+            placeholderIcon.draw(canvas);
         }
         super.onDraw(canvas);
         if (disc && getImageReceiver().hasBitmapImage()) {

@@ -414,6 +414,17 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
 
             albumArt = audioInfo != null ? audioInfo.getSmallCover() : null;
             fullAlbumArt = audioInfo != null ? audioInfo.getCover() : null;
+            // MZGram: provide crisp high-resolution cover art for online YouTube tracks on lockscreen.
+            String mzOnlineCover = org.mzgram.player.local.DeviceMusic.onlineCoverUrl(messageObject);
+            if (fullAlbumArt == null && !TextUtils.isEmpty(mzOnlineCover)) {
+                Bitmap cached = org.mzgram.player.online.RemoteArtwork.getCached(mzOnlineCover);
+                if (cached != null) {
+                    fullAlbumArt = cached;
+                    if (albumArt == null) {
+                        albumArt = cached;
+                    }
+                }
+            }
 
             loadingFilePath = null;
             imageReceiver.setImageBitmap((BitmapDrawable) null);

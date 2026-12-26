@@ -968,6 +968,9 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         morphSnapshot = mini.captureCard();
         Bitmap bitmap = coverView instanceof CoverImage ? ((CoverImage) coverView).getImageReceiver().getBitmap() : null;
         morphCoverBitmap = bitmap != null ? bitmap : mini.getCoverBitmap();
+        if (morphCoverBitmap == null && coverView instanceof CoverImage) {
+            morphCoverBitmap = ((CoverImage) coverView).capturePlaceholderSnapshot();
+        }
         rectInRoot(coverView, morphCoverTo);
         morphCoverToRadius = coverView == cover ? cover.getRadius() * cover.getScaleX() : dp(16);
         if (activity != null && activity.getWindow() != null) {

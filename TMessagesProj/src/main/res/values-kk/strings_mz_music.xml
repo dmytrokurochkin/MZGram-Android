@@ -73,4 +73,13 @@
     <string name="MZMusicYtConsentBody">YouTube-тан тректерді тауып ойнату үшін MZGram іздеу сұрауын music.youtube.com сайтына жібереді. Кез келген уақытта тек Telegram-ға ауыса аласыз.</string>
     <string name="MZMusicYtConsentAllow">YouTube-қа рұқсат беру</string>
     <string name="MZMusicYtConsentTelegramOnly">Тек Telegram</string>
+    <string name="MZMusicStatsTitle">Тыңдау статистикасы</string>
+    <string name="MZMusicStatsEmpty">Жеке статистикаңызды көру үшін бірнеше трек тыңдаңыз.</string>
+    <string name="MZMusicStatsTime">Тыңдау уақыты</string>
+    <string name="MZMusicStatsPlays">Ойнатылған тректер</string>
+    <string name="MZMusicStatsTopArtists">Үздік орындаушылар</string>
+    <string name="MZMusicStatsTopTracks">Үздік тректер</string>
+    <string name="MZMusicDownload">Құрылғыға жүктеп алу</string>
+    <string name="MZMusicDownloaded">Music/MZGram қалтасына сақталды</string>
+    <string name="MZMusicAlreadyDownloaded">Құрылғыда бұрыннан сақталған</string>
 </resources>

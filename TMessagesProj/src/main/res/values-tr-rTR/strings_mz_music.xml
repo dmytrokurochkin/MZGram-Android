@@ -73,4 +73,13 @@
     <string name="MZMusicYtConsentBody">YouTube\'dan parça bulmak ve çalmak için MZGram arama sorgunuzu music.youtube.com adresine gönderir. İstediğiniz zaman yalnızca Telegram\'a geçebilirsiniz.</string>
     <string name="MZMusicYtConsentAllow">YouTube\'a izin ver</string>
     <string name="MZMusicYtConsentTelegramOnly">Yalnızca Telegram</string>
+    <string name="MZMusicStatsTitle">Dinleme istatistikleri</string>
+    <string name="MZMusicStatsEmpty">Kişisel istatistiklerinizi görmek için birkaç parça dinleyin.</string>
+    <string name="MZMusicStatsTime">Dinleme süresi</string>
+    <string name="MZMusicStatsPlays">Çalınan parçalar</string>
+    <string name="MZMusicStatsTopArtists">En çok dinlenen sanatçılar</string>
+    <string name="MZMusicStatsTopTracks">En çok dinlenen parçalar</string>
+    <string name="MZMusicDownload">Cihaza indir</string>
+    <string name="MZMusicDownloaded">Music/MZGram klasörüne kaydedildi</string>
+    <string name="MZMusicAlreadyDownloaded">Zaten cihaza kaydedilmiş</string>
 </resources>

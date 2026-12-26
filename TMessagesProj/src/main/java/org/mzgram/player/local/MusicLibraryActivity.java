@@ -33,6 +33,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -50,6 +51,7 @@ import org.mzgram.player.online.RemoteArtwork;
 import org.mzgram.player.online.TelegramMusicSearch;
 import org.mzgram.player.online.YouTubeMusicClient;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.NotificationCenter;
@@ -78,6 +80,8 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private static final int REQUEST_AUDIO = 7341;
     private static final int MENU_REFRESH = 1;
     private static final int MENU_PLAYLIST_EDIT = 2;
+    private static final int MENU_STATS = 3;
+    private static final int MAX_LOCAL_QUEUE_WINDOW = 150;
 
     private static final int TAB_TRACKS = 0;
     private static final int TAB_ONLINE = 1;
@@ -105,6 +109,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private static final int VIEW_ONLINE_CONSENT = 9;
     private static final int VIEW_ONLINE_TRACK = 10;
     private static final int VIEW_ONLINE_STATUS = 11;
+    private static final int VIEW_ONLINE_QUICK_GRID = 12;
 
     private static final int[] SORT = {
             R.string.MZMusicTitle,
@@ -136,6 +141,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private PlayerColors colors;
     private MusicPlaylists playlists;
     private OnlineMusicPreferences onlinePrefs;
+    private ListeningStats listeningStats;
     private MusicLibrary music;
 
     private ArrayList<Track> tracks = new ArrayList<>();
@@ -145,6 +151,8 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private ArrayList<OnlineTrack> onlineTelegram = new ArrayList<>();
     private boolean onlineLoading, onlineError;
     private String onlineLastQuery = "";
+    private int onlineFilter = YouTubeMusicClient.FILTER_ALL;
+    private OnlineTrack browsingOnline;
     private String bufferingTrackKey = "";
     private int onlineSearchId;
     private int tgSearchReqId = -1;
@@ -175,7 +183,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
     private RecyclerView list;
     private GridLayoutManager layoutManager;
-    private ActionBarMenuItem refreshItem, editPlaylistItem;
+    private ActionBarMenuItem refreshItem, editPlaylistItem, statsItem;
 
     private final Rows rows = new Rows();
     private final Runnable filterRunnable = this::filter;
@@ -240,6 +248,8 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         actionBar.setItemsBackgroundColor(colors.ripple(), false);
 
         ActionBarMenu menu = actionBar.createMenu();
+        statsItem = menu.addItem(MENU_STATS, R.drawable.msg_stats);
+        statsItem.setContentDescription(getString(R.string.MZMusicStatsTitle));
         refreshItem = menu.addItem(MENU_REFRESH, R.drawable.msg_retry);
         refreshItem.setContentDescription(getString(R.string.MZMusicRefresh));
         editPlaylistItem = menu.addItem(MENU_PLAYLIST_EDIT, R.drawable.ic_ab_other);
@@ -251,6 +261,8 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             public void onItemClick(int id) {
                 if (id == -1) {
                     if (onBackPressed(true)) finishFragment();
+                } else if (id == MENU_STATS) {
+                    showStatsDialog();
                 } else if (id == MENU_REFRESH) {
                     LocalArtwork.clear();
                     load();
@@ -441,6 +453,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         super.onResume();
         if (fragmentView == null) return;
         onlinePrefs = new OnlineMusicPreferences(fragmentView.getContext());
+        listeningStats = new ListeningStats(fragmentView.getContext());
         try {
             String prevPlaylistName = selectedPlaylist == null ? null : selectedPlaylist.name;
             playlists = new MusicPlaylists(fragmentView.getContext());
@@ -649,8 +662,45 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private void setOnlineSource(int source) {
         if (onlinePrefs == null) return;
         onlinePrefs.setSource(source);
+        browsingOnline = null;
         updateSearchHint();
         runOnlineSearch();
+    }
+
+    private void setOnlineFilter(int filter) {
+        if (onlineFilter == filter && browsingOnline == null) return;
+        onlineFilter = filter;
+        browsingOnline = null;
+        runOnlineSearch();
+    }
+
+    private void openOnlineBrowse(OnlineTrack item) {
+        if (item == null || item.browseId.isEmpty()) return;
+        browsingOnline = item;
+        int request = ++onlineSearchId;
+        onlineLoading = true;
+        onlineError = false;
+        onlineTracks.clear();
+        bind();
+        Locale locale = Locale.getDefault();
+        Utilities.globalQueue.postRunnable(() -> {
+            ArrayList<OnlineTrack> items = new ArrayList<>();
+            boolean err = false;
+            try {
+                items = YouTubeMusicClient.browse(item.browseId, locale, 30);
+            } catch (Throwable e) {
+                err = true;
+            }
+            ArrayList<OnlineTrack> finalItems = items;
+            boolean finalErr = err;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (request != onlineSearchId) return;
+                onlineLoading = false;
+                onlineTracks = finalItems;
+                onlineError = finalErr && finalItems.isEmpty();
+                bind();
+            });
+        });
     }
 
     private void updateSearchHint() {
@@ -677,12 +727,43 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
         String query = search == null ? "" : search.getText().toString().trim();
         onlineLastQuery = query;
+        browsingOnline = null;
         if (query.isEmpty()) {
-            onlineLoading = false;
-            onlineTracks.clear();
+            boolean wantRecs = onlinePrefs != null && onlinePrefs.includesYouTube() && onlinePrefs.isYouTubeConsented();
+            if (!wantRecs) {
+                onlineLoading = false;
+                onlineTracks.clear();
+                onlineYoutube.clear();
+                onlineTelegram.clear();
+                bind();
+                return;
+            }
+            onlineLoading = true;
             onlineYoutube.clear();
             onlineTelegram.clear();
+            onlineTracks.clear();
             bind();
+            String seed = listeningStats == null ? "" : listeningStats.seedArtist();
+            Locale locale = Locale.getDefault();
+            Utilities.globalQueue.postRunnable(() -> {
+                ArrayList<OnlineTrack> recs = new ArrayList<>();
+                boolean err = false;
+                try {
+                    recs = YouTubeMusicClient.fetchRecommendations(seed, locale, 16);
+                } catch (Throwable e) {
+                    err = true;
+                }
+                ArrayList<OnlineTrack> finalRecs = recs;
+                boolean finalErr = err;
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (request != onlineSearchId) return;
+                    onlineLoading = false;
+                    onlineYoutube = finalRecs;
+                    onlineTracks = finalRecs;
+                    onlineError = finalErr && finalRecs.isEmpty();
+                    bind();
+                });
+            });
             return;
         }
 
@@ -719,11 +800,12 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
         if (wantYt) {
             Locale locale = Locale.getDefault();
+            int filterMode = onlineFilter;
             Utilities.globalQueue.postRunnable(() -> {
                 ArrayList<OnlineTrack> ytList = new ArrayList<>();
                 boolean err = false;
                 try {
-                    ytList = YouTubeMusicClient.search(query, locale, 20);
+                    ytList = YouTubeMusicClient.search(query, filterMode, locale, 20);
                 } catch (Throwable e) {
                     err = true;
                 }
@@ -738,13 +820,19 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             });
         }
 
-        if (wantTg) {
+        if (wantTg && (onlineFilter == YouTubeMusicClient.FILTER_ALL || onlineFilter == YouTubeMusicClient.FILTER_SONGS)) {
             tgSearchReqId = TelegramMusicSearch.search(currentAccount, query, 20, tgList -> {
                 if (request != onlineSearchId) return;
                 tgSearchReqId = -1;
                 onlineTelegram = tgList;
                 finishOne.run();
             });
+        } else if (wantTg) {
+            pending[0]--;
+            if (pending[0] <= 0) {
+                onlineLoading = false;
+                bind();
+            }
         }
     }
 
@@ -760,7 +848,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 merged.add(onlineTelegram.get(ti++));
             }
         }
-        onlineTracks = merged;
+        onlineTracks = YouTubeMusicClient.deduplicate(merged);
     }
 
     private void playOnline(OnlineTrack track) {
@@ -779,6 +867,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 startIndex = 0;
             }
             if (MediaController.getInstance().setPlaylist(tgQueue, tgQueue.get(startIndex), 0, false, null)) {
+                if (listeningStats != null) listeningStats.recordPlay(track.title, track.artist, track.seconds);
                 Md3Player.open(this, null);
             } else {
                 bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
@@ -796,7 +885,11 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         Utilities.globalQueue.postRunnable(() -> {
             File cached = null;
             try {
-                cached = YouTubeMusicClient.fetchToCache(appContext, track);
+                // Reuse already downloaded file from Music/MZGram if present (0 network traffic!).
+                cached = YouTubeMusicClient.findDownloadedFile(appContext, track);
+                if (cached == null) {
+                    cached = YouTubeMusicClient.fetchToCache(appContext, track);
+                }
                 if (!track.coverUrl.isEmpty()) {
                     RemoteArtwork.loadSync(track.coverUrl);
                 }
@@ -815,11 +908,42 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 ArrayList<MessageObject> queue = new ArrayList<>(1);
                 queue.add(msg);
                 if (MediaController.getInstance().setPlaylist(queue, msg, 0, false, null)) {
+                    if (listeningStats != null) listeningStats.recordPlay(track.title, track.artist, track.seconds);
                     Md3Player.open(this, null);
+                    prefetchRadioMix(request, account, appContext, track);
                 } else {
                     bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
                 }
             });
+        });
+    }
+
+    private void prefetchRadioMix(int sessionRequestId, int account, Context appContext, OnlineTrack seed) {
+        if (seed == null || !seed.isYouTube() || seed.id.length() != 11) return;
+        Locale locale = Locale.getDefault();
+        Utilities.globalQueue.postRunnable(() -> {
+            ArrayList<OnlineTrack> radio;
+            try {
+                radio = YouTubeMusicClient.fetchRadioMix(seed.id, locale, 5);
+            } catch (Throwable e) {
+                return;
+            }
+            for (OnlineTrack next : radio) {
+                if (sessionRequestId != playId) return;
+                try {
+                    File cached = YouTubeMusicClient.fetchToCache(appContext, next);
+                    if (!next.coverUrl.isEmpty()) {
+                        RemoteArtwork.loadSync(next.coverUrl);
+                    }
+                    if (sessionRequestId != playId) return;
+                    MessageObject nextMsg = DeviceMusic.onlineSong(account, next, cached);
+                    AndroidUtilities.runOnUIThread(() -> {
+                        if (sessionRequestId != playId) return;
+                        MediaController.getInstance().enqueueTrack(nextMsg, false);
+                    });
+                } catch (Throwable ignored) {
+                }
+            }
         });
     }
 
@@ -863,11 +987,78 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         });
     }
 
+    private void downloadOnlineTrack(OnlineTrack track) {
+        if (!track.isYouTube() || fragmentView == null) return;
+        Context appContext = fragmentView.getContext().getApplicationContext();
+        bufferingTrackKey = track.key();
+        rows.notifyDataSetChanged();
+        Utilities.globalQueue.postRunnable(() -> {
+            boolean already = YouTubeMusicClient.findDownloadedFile(appContext, track) != null;
+            File saved = null;
+            try {
+                saved = YouTubeMusicClient.downloadToDevice(appContext, track);
+            } catch (Throwable ignored) {
+            }
+            boolean ok = saved != null;
+            AndroidUtilities.runOnUIThread(() -> {
+                bufferingTrackKey = "";
+                rows.notifyDataSetChanged();
+                if (getParentActivity() == null) return;
+                if (ok) {
+                    bulletin(R.drawable.msg_download, already ? R.string.MZMusicAlreadyDownloaded : R.string.MZMusicDownloaded);
+                    load();
+                } else {
+                    bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
+                }
+            });
+        });
+    }
+
+    private void shareOnlineTrack(OnlineTrack track) {
+        if (!track.isYouTube() || fragmentView == null) return;
+        Context appContext = fragmentView.getContext().getApplicationContext();
+        bufferingTrackKey = track.key();
+        rows.notifyDataSetChanged();
+        Utilities.globalQueue.postRunnable(() -> {
+            File file = null;
+            try {
+                file = YouTubeMusicClient.prepareShareFile(appContext, track);
+            } catch (Throwable ignored) {
+            }
+            File finalFile = file;
+            AndroidUtilities.runOnUIThread(() -> {
+                bufferingTrackKey = "";
+                rows.notifyDataSetChanged();
+                if (finalFile == null || getParentActivity() == null) {
+                    bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
+                    return;
+                }
+                try {
+                    Uri uri = FileProvider.getUriForFile(getParentActivity(),
+                            ApplicationLoader.getApplicationId() + ".provider", finalFile);
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType(finalFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4");
+                    intent.putExtra(Intent.EXTRA_STREAM, uri);
+                    intent.putExtra(Intent.EXTRA_TITLE, track.artist.isEmpty() ? track.title : (track.artist + " - " + track.title));
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    getParentActivity().startActivity(Intent.createChooser(intent, track.title));
+                } catch (Throwable e) {
+                    bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
+                }
+            });
+        });
+    }
+
     private void showOnlineTrackMenu(View anchor, OnlineTrack track) {
         if (anchor == null) return;
         ItemOptions options = ItemOptions.makeOptions(this, anchor);
         options.add(R.drawable.ic_playinline, getString(R.string.MZMusicPlayNext), () -> enqueueOnline(track, true));
         options.add(R.drawable.msg_list, getString(R.string.MZMusicAddQueue), () -> enqueueOnline(track, false));
+        if (track.isYouTube()) {
+            options.addGap();
+            options.add(R.drawable.msg_download, getString(R.string.MZMusicDownload), () -> downloadOnlineTrack(track));
+            options.add(R.drawable.msg_share, getString(R.string.MZMusicShare), () -> shareOnlineTrack(track));
+        }
         options.addGap();
         options.add(R.drawable.msg_info, getString(R.string.MZMusicTrackInfo), () -> {
             Context context = getParentActivity();
@@ -903,8 +1094,15 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         boolean inDetail = detailMode != DETAIL_NONE;
 
         if (!inDetail) {
-            actionBar.setTitle(getString(R.string.MZPlayerMusic));
-            actionBar.setSubtitle(null);
+            if (isOnlineTabActive() && browsingOnline != null) {
+                actionBar.setTitle(browsingOnline.title);
+                actionBar.setSubtitle(browsingOnline.isArtist()
+                        ? getString(R.string.MZMusicArtists)
+                        : getString(R.string.MZMusicSortAlbum));
+            } else {
+                actionBar.setTitle(getString(R.string.MZPlayerMusic));
+                actionBar.setSubtitle(null);
+            }
         } else if (detailMode == DETAIL_FAVORITES) {
             actionBar.setTitle(getString(R.string.MZMusicFavorites));
             actionBar.setSubtitle(formatSummary(tracks));
@@ -916,7 +1114,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             actionBar.setSubtitle(formatSummary(tracks));
         }
 
-        actionBar.setBackButtonImage(inTabs && !inDetail ? 0 : R.drawable.ic_ab_back);
+        actionBar.setBackButtonImage(inTabs && !inDetail && browsingOnline == null ? 0 : R.drawable.ic_ab_back);
         if (refreshItem != null) {
             refreshItem.setVisibility(!inDetail && DeviceMusic.allowed(list.getContext()) ? View.VISIBLE : View.GONE);
         }
@@ -1287,30 +1485,130 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         playQueue(new ArrayList<>(tracks), index);
     }
 
+    private void showStatsDialog() {
+        Context context = getParentActivity();
+        if (context == null) return;
+        if (listeningStats == null) listeningStats = new ListeningStats(context);
+
+        int plays = listeningStats.totalPlays();
+        StringBuilder sb = new StringBuilder();
+        if (plays == 0) {
+            sb.append(getString(R.string.MZMusicStatsEmpty));
+        } else {
+            sb.append(getString(R.string.MZMusicStatsTime)).append(": ")
+                    .append(ListeningStats.formatTotalTime(listeningStats.totalSeconds())).append("\n");
+            sb.append(getString(R.string.MZMusicStatsPlays)).append(": ").append(plays).append("\n");
+            java.util.List<ListeningStats.Entry> artists = listeningStats.topArtists(4);
+            if (!artists.isEmpty()) {
+                sb.append("\n").append(getString(R.string.MZMusicStatsTopArtists)).append(":\n");
+                for (int i = 0; i < artists.size(); i++) {
+                    sb.append(i + 1).append(". ").append(artists.get(i).label)
+                            .append(" (").append(artists.get(i).count).append(")\n");
+                }
+            }
+            java.util.List<ListeningStats.Entry> topTracks = listeningStats.topTracks(4);
+            if (!topTracks.isEmpty()) {
+                sb.append("\n").append(getString(R.string.MZMusicStatsTopTracks)).append(":\n");
+                for (int i = 0; i < topTracks.size(); i++) {
+                    sb.append(i + 1).append(". ").append(topTracks.get(i).label)
+                            .append(" (").append(topTracks.get(i).count).append(")\n");
+                }
+            }
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, colors.provider(getResourceProvider()))
+                .setTitle(getString(R.string.MZMusicStatsTitle))
+                .setMessage(sb.toString().trim())
+                .setPositiveButton(getString(R.string.OK), null);
+        if (plays > 0) {
+            builder.setNeutralButton(getString(R.string.MZMusicShare), (d, w) -> shareStatsCard());
+        }
+        showDialog(builder.create());
+    }
+
+    private void shareStatsCard() {
+        Context context = getParentActivity();
+        if (context == null || listeningStats == null) return;
+        Context app = context.getApplicationContext();
+        PlayerColors c = colors;
+        String heading = getString(R.string.MZMusicStatsTitle);
+        String timeLbl = getString(R.string.MZMusicStatsTime);
+        String playsLbl = getString(R.string.MZMusicStatsPlays);
+        String artistsLbl = getString(R.string.MZMusicStatsTopArtists);
+        String tracksLbl = getString(R.string.MZMusicStatsTopTracks);
+        Utilities.globalQueue.postRunnable(() -> {
+            File card = null;
+            try {
+                card = listeningStats.renderShareCard(app, c, heading, timeLbl, playsLbl, artistsLbl, tracksLbl);
+            } catch (Throwable ignored) {
+            }
+            File finalCard = card;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (finalCard == null || getParentActivity() == null) return;
+                try {
+                    Uri uri = FileProvider.getUriForFile(getParentActivity(),
+                            ApplicationLoader.getApplicationId() + ".provider", finalCard);
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("image/png");
+                    intent.putExtra(Intent.EXTRA_STREAM, uri);
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    getParentActivity().startActivity(Intent.createChooser(intent, heading));
+                } catch (Throwable ignored) {
+                }
+            });
+        });
+    }
+
     private void playQueue(ArrayList<Track> queue, int startIndex) {
         if (!DeviceMusic.allowed(list.getContext())) {
             load();
             return;
         }
+        if (queue.isEmpty()) return;
         AndroidUtilities.hideKeyboard(search);
         int request = ++playId;
         int account = currentAccount;
-        Track target = startIndex >= 0 && startIndex < queue.size() ? queue.get(startIndex) : null;
+        int safeIndex = Math.max(0, Math.min(startIndex, queue.size() - 1));
+        Track target = queue.get(safeIndex);
+
+        // Slice a fast window around the tapped track so libraries with 700+ songs start instantaneously.
+        ArrayList<Track> window;
+        int windowIndex;
+        if (queue.size() <= MAX_LOCAL_QUEUE_WINDOW) {
+            window = queue;
+            windowIndex = safeIndex;
+        } else {
+            int half = MAX_LOCAL_QUEUE_WINDOW / 2;
+            int from = Math.max(0, safeIndex - half);
+            int to = Math.min(queue.size(), from + MAX_LOCAL_QUEUE_WINDOW);
+            if (to - from < MAX_LOCAL_QUEUE_WINDOW) {
+                from = Math.max(0, to - MAX_LOCAL_QUEUE_WINDOW);
+            }
+            window = new ArrayList<>(queue.subList(from, to));
+            windowIndex = safeIndex - from;
+        }
+
         Utilities.globalQueue.postRunnable(() -> {
-            queue.removeIf(t -> !new File(t.path).canRead());
-            int index = target == null ? 0 : queue.indexOf(target);
-            if (index < 0 && !queue.isEmpty()) index = 0;
-            ArrayList<MessageObject> messages = queue.isEmpty() ? null : DeviceMusic.queue(account, queue);
-            int finalIndex = index;
+            if (!new File(target.path).canRead()) {
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (request != playId || getParentActivity() == null) return;
+                    bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
+                    load();
+                });
+                return;
+            }
+            ArrayList<MessageObject> messages = DeviceMusic.queue(account, window);
+            int finalIndex = windowIndex;
             AndroidUtilities.runOnUIThread(() -> {
                 if (request != playId || getParentActivity() == null || !list.isShown()) return;
-                if (messages == null || !DeviceMusic.allowed(list.getContext())) {
+                if (messages.isEmpty() || !DeviceMusic.allowed(list.getContext())) {
                     bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
                     load();
                     return;
                 }
                 MediaController controller = MediaController.getInstance();
                 if (controller.setPlaylist(messages, messages.get(finalIndex), 0, false, null)) {
+                    if (listeningStats != null) listeningStats.recordPlay(target.title, target.artist, target.seconds);
                     Md3Player.open(this, null);
                 } else {
                     bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
@@ -1370,13 +1668,23 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
     private final class Rows extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
+        private boolean showQuickGrid() {
+            return isOnlineTabActive() && browsingOnline == null && onlineLastQuery.isEmpty()
+                    && !needsYouTubeConsent() && onlineTracks.size() >= 6;
+        }
+
         @Override
         public int getItemCount() {
             if (isOnlineTabActive()) {
-                int header = 1; // source filter pills
+                int header = 1; // source + filter pills
                 int consent = needsYouTubeConsent() ? 1 : 0;
-                int body = onlineTracks.isEmpty() ? 1 : onlineTracks.size(); // status card or results
-                return header + consent + body;
+                if (onlineTracks.isEmpty()) return header + consent + 1;
+                if (showQuickGrid()) {
+                    int gridCount = Math.min(9, onlineTracks.size());
+                    int rest = Math.max(0, onlineTracks.size() - gridCount);
+                    return header + consent + 1 + rest;
+                }
+                return header + consent + onlineTracks.size();
             }
             if (playlists == null || music == null) return 0;
             if (detailMode != DETAIL_NONE) {
@@ -1400,7 +1708,9 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                     if (position == offset) return VIEW_ONLINE_CONSENT;
                     offset++;
                 }
-                return onlineTracks.isEmpty() ? VIEW_ONLINE_STATUS : VIEW_ONLINE_TRACK;
+                if (onlineTracks.isEmpty()) return VIEW_ONLINE_STATUS;
+                if (showQuickGrid() && position == offset) return VIEW_ONLINE_QUICK_GRID;
+                return VIEW_ONLINE_TRACK;
             }
             if (detailMode != DETAIL_NONE) {
                 return position == 0 ? VIEW_DETAIL_HEADER : VIEW_TRACK;
@@ -1432,6 +1742,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 case VIEW_ALBUM_CARD -> new AlbumCardHolder(c);
                 case VIEW_ONLINE_HEADER -> new OnlineHeaderHolder(c);
                 case VIEW_ONLINE_CONSENT -> new OnlineConsentHolder(c);
+                case VIEW_ONLINE_QUICK_GRID -> new OnlineQuickGridHolder(c);
                 case VIEW_ONLINE_TRACK -> new OnlineTrackHolder(c);
                 case VIEW_ONLINE_STATUS -> new OnlineStatusHolder(c);
                 default -> new GroupRowHolder(c);
@@ -1460,9 +1771,12 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 ((OnlineHeaderHolder) holder).bind();
             } else if (type == VIEW_ONLINE_CONSENT) {
                 ((OnlineConsentHolder) holder).bind();
+            } else if (type == VIEW_ONLINE_QUICK_GRID) {
+                ((OnlineQuickGridHolder) holder).bind();
             } else if (type == VIEW_ONLINE_TRACK) {
                 int offset = 1 + (needsYouTubeConsent() ? 1 : 0);
-                ((OnlineTrackHolder) holder).bind(onlineTracks.get(position - offset));
+                int idx = showQuickGrid() ? (Math.min(9, onlineTracks.size()) + (position - offset - 1)) : (position - offset);
+                ((OnlineTrackHolder) holder).bind(onlineTracks.get(idx));
             } else if (type == VIEW_ONLINE_STATUS) {
                 ((OnlineStatusHolder) holder).bind();
             } else if (type == VIEW_GROUP_ROW) {
@@ -1623,6 +1937,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private final class TrackHolder extends RecyclerView.ViewHolder {
         final LinearLayout container;
         final FrameLayout artWrap, playingOverlay;
+        final PlayingWaveView playingWave;
         final ImageView artImage, artPlaceholder, favBadge, more;
         final TextView title, subtitle, duration;
 
@@ -1643,7 +1958,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             clipRounded(artWrap, 12);
 
             artPlaceholder = new ImageView(context);
-            artPlaceholder.setImageResource(R.drawable.search_music_filled);
+            artPlaceholder.setImageResource(R.drawable.mzgram_notification);
             artPlaceholder.setColorFilter(colors.primary);
             artWrap.addView(artPlaceholder, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
 
@@ -1652,13 +1967,11 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             artWrap.addView(artImage, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
 
             playingOverlay = new FrameLayout(context);
-            playingOverlay.setBackgroundColor(0x77000000);
+            playingOverlay.setBackgroundColor(0x88000000);
             playingOverlay.setVisibility(View.GONE);
-            ImageView playingIcon = new ImageView(context);
-            playingIcon.setImageResource(R.drawable.ic_play);
-            playingIcon.setColorFilter(0xFFFFFFFF);
-            playingIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            playingOverlay.addView(playingIcon, LayoutHelper.createFrame(22, 22, Gravity.CENTER));
+            playingWave = new PlayingWaveView(context);
+            playingWave.setBarColor(0xFFFFFFFF);
+            playingOverlay.addView(playingWave, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
             artWrap.addView(playingOverlay, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
             container.addView(artWrap, LayoutHelper.createLinear(50, 50, 0, 0, 12, 0));
 
@@ -1714,11 +2027,13 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 title.setTextColor(colors.primary);
                 title.setTypeface(AndroidUtilities.bold());
                 playingOverlay.setVisibility(View.VISIBLE);
+                playingWave.setPlaying(!MediaController.getInstance().isMessagePaused());
             } else {
                 container.setBackground(Theme.AdaptiveRipple.filledRect(colors.surface, 14));
                 title.setTextColor(colors.onSurface);
                 title.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
                 playingOverlay.setVisibility(View.GONE);
+                playingWave.setPlaying(false);
             }
 
             title.setText(song.title);
@@ -1884,7 +2199,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             clipRounded(artWrap, 12);
 
             artIcon = new ImageView(context);
-            artIcon.setImageResource(R.drawable.search_music_filled);
+            artIcon.setImageResource(R.drawable.mzgram_notification);
             artIcon.setColorFilter(colors.primary);
             artWrap.addView(artIcon, LayoutHelper.createFrame(38, 38, Gravity.CENTER));
 
@@ -2003,6 +2318,13 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     @Override
     public boolean onBackPressed(boolean invoked) {
         if (!super.onBackPressed(invoked)) return false;
+        if (browsingOnline != null) {
+            if (invoked) {
+                browsingOnline = null;
+                runOnlineSearch();
+            }
+            return false;
+        }
         if (search != null && search.length() != 0) {
             if (invoked) search.setText("");
             return false;
@@ -2016,15 +2338,19 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
     private final class OnlineHeaderHolder extends RecyclerView.ViewHolder {
         final TextView[] pills = new TextView[3];
+        final LinearLayout filterRow;
+        final TextView[] filterPills = new TextView[4];
 
         OnlineHeaderHolder(Context context) {
             super(new LinearLayout(context));
             LinearLayout root = (LinearLayout) itemView;
-            root.setOrientation(LinearLayout.HORIZONTAL);
-            root.setGravity(Gravity.CENTER_VERTICAL);
+            root.setOrientation(LinearLayout.VERTICAL);
             root.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
-            root.setPadding(dp(16), dp(2), dp(16), dp(8));
+            root.setPadding(dp(16), dp(2), dp(16), dp(6));
 
+            LinearLayout sourceRow = new LinearLayout(context);
+            sourceRow.setOrientation(LinearLayout.HORIZONTAL);
+            sourceRow.setGravity(Gravity.CENTER_VERTICAL);
             int[] labels = {
                     R.string.MZMusicSourceAll,
                     R.string.MZMusicSourceYouTube,
@@ -2038,11 +2364,36 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 pill.setTypeface(AndroidUtilities.bold());
                 pill.setGravity(Gravity.CENTER);
                 pill.setSingleLine();
-                pill.setPadding(dp(14), 0, dp(14), 0);
+                pill.setPadding(dp(12), 0, dp(12), 0);
                 pill.setOnClickListener(v -> setOnlineSource(src));
                 pills[i] = pill;
-                root.addView(pill, LayoutHelper.createLinear(0, 36, 1f, i == 0 ? 0 : 4, 0, i == 2 ? 0 : 4, 0));
+                sourceRow.addView(pill, LayoutHelper.createLinear(0, 36, 1f, i == 0 ? 0 : 4, 0, i == 2 ? 0 : 4, 0));
             }
+            root.addView(sourceRow, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            filterRow = new LinearLayout(context);
+            filterRow.setOrientation(LinearLayout.HORIZONTAL);
+            filterRow.setGravity(Gravity.CENTER_VERTICAL);
+            int[] filterLabels = {
+                    R.string.MZMusicSourceAll,
+                    R.string.MZMusicTracks,
+                    R.string.MZMusicAlbums,
+                    R.string.MZMusicArtists
+            };
+            for (int i = 0; i < 4; i++) {
+                final int f = i;
+                TextView fp = new TextView(context);
+                fp.setText(getString(filterLabels[i]));
+                fp.setTextSize(12.5f);
+                fp.setTypeface(AndroidUtilities.bold());
+                fp.setGravity(Gravity.CENTER);
+                fp.setSingleLine();
+                fp.setPadding(dp(10), 0, dp(10), 0);
+                fp.setOnClickListener(v -> setOnlineFilter(f));
+                filterPills[i] = fp;
+                filterRow.addView(fp, LayoutHelper.createLinear(0, 32, 1f, i == 0 ? 0 : 3, 0, i == 3 ? 0 : 3, 0));
+            }
+            root.addView(filterRow, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT, 0, 8, 0, 2));
         }
 
         void bind() {
@@ -2056,6 +2407,94 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                     pills[i].setBackground(pillDrawable(colors.surfaceLow, 18, dp(1), colors.outlineVariant));
                     pills[i].setTextColor(colors.onSurfaceVariant);
                 }
+            }
+            boolean showFilters = browsingOnline == null && !onlineLastQuery.isEmpty()
+                    && (onlinePrefs == null || onlinePrefs.includesYouTube());
+            filterRow.setVisibility(showFilters ? View.VISIBLE : View.GONE);
+            if (showFilters) {
+                for (int i = 0; i < filterPills.length; i++) {
+                    boolean sel = (i == onlineFilter);
+                    if (sel) {
+                        filterPills[i].setBackground(Theme.AdaptiveRipple.filledRect(colors.secondaryContainer, 16));
+                        filterPills[i].setTextColor(colors.onSecondaryContainer);
+                    } else {
+                        filterPills[i].setBackground(pillDrawable(colors.surface, 16, dp(1), colors.outlineVariant));
+                        filterPills[i].setTextColor(colors.onSurfaceVariant);
+                    }
+                }
+            }
+        }
+    }
+
+    private final class OnlineQuickGridHolder extends RecyclerView.ViewHolder {
+        final FrameLayout[] tiles = new FrameLayout[9];
+        final ImageView[] images = new ImageView[9];
+        final TextView[] titles = new TextView[9];
+
+        OnlineQuickGridHolder(Context context) {
+            super(new LinearLayout(context));
+            LinearLayout root = (LinearLayout) itemView;
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+            root.setPadding(dp(12), dp(4), dp(12), dp(12));
+
+            for (int r = 0; r < 3; r++) {
+                LinearLayout row = new LinearLayout(context);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                for (int c = 0; c < 3; c++) {
+                    int idx = r * 3 + c;
+                    FrameLayout tile = new FrameLayout(context) {
+                        @Override
+                        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                            super.onMeasure(widthMeasureSpec, widthMeasureSpec);
+                        }
+                    };
+                    tile.setBackground(pillDrawable(colors.surfaceContainer, 14, 0, 0));
+                    clipRounded(tile, 14);
+
+                    ImageView img = new ImageView(context);
+                    img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    tile.addView(img, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+
+                    View scrim = new View(context);
+                    scrim.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                            new int[]{0x00000000, 0xCC000000}));
+                    tile.addView(scrim, LayoutHelper.createFrame(MATCH_PARENT, 52, Gravity.BOTTOM));
+
+                    TextView lbl = new TextView(context);
+                    lbl.setTextSize(12);
+                    lbl.setTypeface(AndroidUtilities.bold());
+                    lbl.setTextColor(0xFFFFFFFF);
+                    lbl.setSingleLine();
+                    lbl.setEllipsize(TextUtils.TruncateAt.END);
+                    lbl.setPadding(dp(8), 0, dp(8), dp(7));
+                    tile.addView(lbl, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM));
+
+                    tiles[idx] = tile;
+                    images[idx] = img;
+                    titles[idx] = lbl;
+                    row.addView(tile, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 4, 4, 4, 4));
+                }
+                root.addView(row, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+            }
+        }
+
+        void bind() {
+            int count = Math.min(9, onlineTracks.size());
+            for (int i = 0; i < 9; i++) {
+                if (i >= count) {
+                    tiles[i].setVisibility(View.INVISIBLE);
+                    continue;
+                }
+                tiles[i].setVisibility(View.VISIBLE);
+                OnlineTrack track = onlineTracks.get(i);
+                titles[i].setText(track.title);
+                final ImageView img = images[i];
+                RemoteArtwork.bind(img, track.coverUrl, () -> img.setImageDrawable(null), img::setImageBitmap);
+                tiles[i].setOnClickListener(v -> {
+                    if (track.isSong()) playOnline(track);
+                    else openOnlineBrowse(track);
+                });
             }
         }
     }
@@ -2183,7 +2622,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             clipRounded(artWrap, 12);
 
             artPlaceholder = new ImageView(context);
-            artPlaceholder.setImageResource(R.drawable.search_music_filled);
+            artPlaceholder.setImageResource(R.drawable.mzgram_notification);
             artPlaceholder.setColorFilter(colors.primary);
             artWrap.addView(artPlaceholder, LayoutHelper.createFrame(24, 24, Gravity.CENTER));
 
@@ -2249,8 +2688,20 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             boolean isBuffering = track.key().equals(bufferingTrackKey);
             loadingOverlay.setVisibility(isBuffering ? View.VISIBLE : View.GONE);
 
+            int artRadius = track.isArtist() ? 25 : 12;
+            artWrap.setBackground(pillDrawable(colors.surfaceContainer, artRadius, 0, 0));
+            clipRounded(artWrap, artRadius);
+
             title.setText(track.title);
-            if (track.isYouTube()) {
+            if (track.isArtist()) {
+                badge.setText(getString(R.string.MZMusicArtist));
+                badge.setTextColor(colors.onSecondaryContainer);
+                badge.setBackground(pillDrawable(colors.secondaryContainer, 6, 0, 0));
+            } else if (track.isAlbum()) {
+                badge.setText(getString(R.string.MZMusicSortAlbum));
+                badge.setTextColor(colors.onPrimaryContainer);
+                badge.setBackground(pillDrawable(colors.primaryContainer, 6, 0, 0));
+            } else if (track.isYouTube()) {
                 badge.setText(getString(R.string.MZMusicSourceYouTube));
                 int ytFg = colors.dark ? 0xFFFF8A80 : 0xFFC62828;
                 int ytBg = ColorUtils.setAlphaComponent(0xFFE53935, colors.dark ? 45 : 28);
@@ -2265,9 +2716,10 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             }
 
             String artist = track.artist.isEmpty() ? getString(R.string.MZMusicUnknownArtist) : track.artist;
-            String sub = track.album.isEmpty() ? artist : artist + " · " + track.album;
+            String sub = track.isArtist() ? track.artist : (track.album.isEmpty() ? artist : artist + " · " + track.album);
             subtitle.setText(sub);
-            duration.setText(track.seconds > 0 ? MusicLibrary.formatTrackTime(track.seconds) : "");
+            duration.setText(track.isSong() && track.seconds > 0 ? MusicLibrary.formatTrackTime(track.seconds) : "");
+            more.setVisibility(track.isSong() ? View.VISIBLE : View.GONE);
 
             if (track.isYouTube() && !track.coverUrl.isEmpty()) {
                 RemoteArtwork.bind(artImage, track.coverUrl, () -> {
@@ -2286,10 +2738,16 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
             more.setContentDescription(getString(R.string.AccDescrMoreOptions) + " " + track.title);
             more.setOnClickListener(v -> showOnlineTrackMenu(v, track));
-            container.setOnClickListener(v -> playOnline(track));
+            container.setOnClickListener(v -> {
+                if (track.isSong()) playOnline(track);
+                else openOnlineBrowse(track);
+            });
             container.setOnLongClickListener(v -> {
-                showOnlineTrackMenu(more, track);
-                return true;
+                if (track.isSong()) {
+                    showOnlineTrackMenu(more, track);
+                    return true;
+                }
+                return false;
             });
         }
     }

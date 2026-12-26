@@ -73,4 +73,13 @@
     <string name="MZMusicYtConsentBody">Um Titel von YouTube zu finden und abzuspielen, sendet MZGram deine Suchanfrage an music.youtube.com. Du kannst jederzeit auf nur Telegram wechseln.</string>
     <string name="MZMusicYtConsentAllow">YouTube erlauben</string>
     <string name="MZMusicYtConsentTelegramOnly">Nur Telegram</string>
+    <string name="MZMusicStatsTitle">Hörstatistiken</string>
+    <string name="MZMusicStatsEmpty">Spiele ein paar Titel ab, um hier deine persönlichen Statistiken zu sehen.</string>
+    <string name="MZMusicStatsTime">Hörzeit</string>
+    <string name="MZMusicStatsPlays">Gespielte Titel</string>
+    <string name="MZMusicStatsTopArtists">Top-Künstler</string>
+    <string name="MZMusicStatsTopTracks">Top-Titel</string>
+    <string name="MZMusicDownload">Auf Gerät herunterladen</string>
+    <string name="MZMusicDownloaded">In Music/MZGram gespeichert</string>
+    <string name="MZMusicAlreadyDownloaded">Bereits auf dem Gerät gespeichert</string>
 </resources>

@@ -6,7 +6,6 @@ import android.util.LruCache;
 import android.widget.ImageView;
 
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.Utilities;
 
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -14,11 +13,14 @@ import java.net.URL;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
-/** Lightweight async cover-art cache for online music results. */
+/** Parallel async cover-art cache for online music results and high-res player/lockscreen art. */
 public final class RemoteArtwork {
-    private static final int MAX_BYTES = 8 * 1024 * 1024;
+    private static final int MAX_BYTES = 16 * 1024 * 1024;
+    private static final ExecutorService POOL = Executors.newFixedThreadPool(3);
     private static final LruCache<String, Bitmap> CACHE = new LruCache<String, Bitmap>(MAX_BYTES) {
         @Override
         protected int sizeOf(String key, Bitmap value) {
@@ -32,6 +34,12 @@ public final class RemoteArtwork {
     public static void clear() {
         CACHE.evictAll();
         FAILED.clear();
+    }
+
+    public static Bitmap getCached(String url) {
+        if (url == null || url.isEmpty()) return null;
+        Bitmap cached = CACHE.get(url);
+        return cached != null && !cached.isRecycled() ? cached : null;
     }
 
     public static Bitmap loadSync(String url) {
@@ -77,7 +85,8 @@ public final class RemoteArtwork {
         }
         showPlaceholder.run();
         if (FAILED.contains(url)) return;
-        Utilities.globalQueue.postRunnable(() -> {
+        POOL.execute(() -> {
+            if (!url.equals(target.getTag())) return;
             Bitmap bmp = loadSync(url);
             AndroidUtilities.runOnUIThread(() -> {
                 if (!url.equals(target.getTag())) return;

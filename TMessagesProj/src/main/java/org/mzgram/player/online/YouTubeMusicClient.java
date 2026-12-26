@@ -1,6 +1,13 @@
 package org.mzgram.player.online;
 
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -9,6 +16,7 @@ import org.json.JSONObject;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,9 +39,18 @@ import java.util.regex.Pattern;
  */
 public final class YouTubeMusicClient {
     private static final String SEARCH_URL = "https://music.youtube.com/youtubei/v1/search?prettyPrint=false";
+    private static final String BROWSE_URL = "https://music.youtube.com/youtubei/v1/browse?prettyPrint=false";
+    private static final String NEXT_URL = "https://music.youtube.com/youtubei/v1/next?prettyPrint=false";
     private static final String VISITOR_URL = "https://www.youtube.com/youtubei/v1/visitor_id?prettyPrint=false";
     private static final String PLAYER_URL = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false";
     private static final String SONGS_PARAMS = "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D";
+    private static final String ALBUMS_PARAMS = "EgWKAQIYAWoKEAkQBRAKEAMQBA%3D%3D";
+    private static final String ARTISTS_PARAMS = "EgWKAQIgAWoKEAkQBRAKEAMQBA%3D%3D";
+
+    public static final int FILTER_ALL = 0;
+    public static final int FILTER_SONGS = 1;
+    public static final int FILTER_ALBUMS = 2;
+    public static final int FILTER_ARTISTS = 3;
     private static final String WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
     private static final String VISIONOS_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
     private static final int RANGE_CHUNK_BYTES = 512 * 1024;
@@ -42,6 +59,10 @@ public final class YouTubeMusicClient {
     private static final long MAX_CACHE_BYTES = 150L * 1024L * 1024L;
     private static final Pattern DURATION_PATTERN = Pattern.compile("^\\d{1,2}:\\d{2}(:\\d{2})?$");
     private static final Pattern SIZE_PARAM = Pattern.compile("=w\\d+-h\\d+");
+    private static final Pattern NOISE_BRACKETS = Pattern.compile(
+            "[\\(\\[\\{]\\s*(official\\s*(music\\s*)?(video|audio|lyric\\s*video|visualizer)|lyric\\s*video|lyrics|audio|hd|hq|4k|video)\\s*[\\)\\]\\}]",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern NON_ALNUM = Pattern.compile("[^\\p{L}\\p{Nd}]+");
 
     private YouTubeMusicClient() {}
 
@@ -70,18 +91,45 @@ public final class YouTubeMusicClient {
     }
 
     public static ArrayList<OnlineTrack> search(String query, Locale locale, int limit) throws IOException, JSONException {
+        return search(query, FILTER_SONGS, locale, limit);
+    }
+
+    public static ArrayList<OnlineTrack> search(String query, int filter, Locale locale, int limit) throws IOException, JSONException {
         if (query == null || query.trim().isEmpty()) {
             return new ArrayList<>();
         }
         String lang = locale == null || locale.getLanguage().isEmpty() ? "en" : locale.getLanguage();
-        ArrayList<OnlineTrack> tracks = runSearch(query.trim(), lang, SONGS_PARAMS, limit);
-        if (tracks.isEmpty()) {
-            tracks = runSearch(query.trim(), lang, null, limit);
+        String params = switch (filter) {
+            case FILTER_SONGS -> SONGS_PARAMS;
+            case FILTER_ALBUMS -> ALBUMS_PARAMS;
+            case FILTER_ARTISTS -> ARTISTS_PARAMS;
+            default -> null;
+        };
+        ArrayList<OnlineTrack> tracks = runSearch(query.trim(), lang, params, filter, limit);
+        if (tracks.isEmpty() && params != null) {
+            tracks = runSearch(query.trim(), lang, null, FILTER_ALL, limit);
         }
         return tracks;
     }
 
-    private static ArrayList<OnlineTrack> runSearch(String query, String lang, String params, int limit)
+    public static ArrayList<OnlineTrack> browse(String browseId, Locale locale, int limit) throws IOException, JSONException {
+        if (browseId == null || browseId.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+        String lang = locale == null || locale.getLanguage().isEmpty() ? "en" : locale.getLanguage();
+        JSONObject client = new JSONObject()
+                .put("clientName", "WEB_REMIX")
+                .put("clientVersion", "1.20251201.01.00")
+                .put("hl", lang)
+                .put("gl", "US");
+        JSONObject payload = new JSONObject()
+                .put("context", new JSONObject().put("client", client))
+                .put("browseId", browseId.trim());
+        String body = postJson(BROWSE_URL, payload.toString(), WEB_UA, "https://music.youtube.com");
+        return parseSearchResponse(body, FILTER_SONGS, limit);
+    }
+
+    private static ArrayList<OnlineTrack> runSearch(String query, String lang, String params, int filter, int limit)
             throws IOException, JSONException {
         JSONObject client = new JSONObject()
                 .put("clientName", "WEB_REMIX")
@@ -95,51 +143,72 @@ public final class YouTubeMusicClient {
             payload.put("params", params);
         }
         String body = postJson(SEARCH_URL, payload.toString(), WEB_UA, "https://music.youtube.com");
-        return parseSearchResponse(body, limit);
+        return parseSearchResponse(body, filter, limit);
     }
 
     static ArrayList<OnlineTrack> parseSearchResponse(String jsonBody, int limit) throws JSONException {
+        return parseSearchResponse(jsonBody, FILTER_SONGS, limit);
+    }
+
+    static ArrayList<OnlineTrack> parseSearchResponse(String jsonBody, int filter, int limit) throws JSONException {
         JSONObject root = new JSONObject(jsonBody);
         LinkedHashMap<String, OnlineTrack> found = new LinkedHashMap<>();
-        collectRenderers(root, found, limit);
+        collectRenderers(root, found, filter, limit);
         return new ArrayList<>(found.values());
     }
 
-    private static void collectRenderers(Object node, LinkedHashMap<String, OnlineTrack> out, int limit) {
+    private static void collectRenderers(Object node, LinkedHashMap<String, OnlineTrack> out, int filter, int limit) {
         if (out.size() >= limit || node == null) return;
         if (node instanceof JSONObject obj) {
             JSONObject item = obj.optJSONObject("musicResponsiveListItemRenderer");
             if (item != null) {
-                OnlineTrack track = parseItem(item);
-                if (track != null && !out.containsKey(track.id)) {
-                    out.put(track.id, track);
+                OnlineTrack track = parseItem(item, filter);
+                if (track != null && !out.containsKey(track.key())) {
+                    out.put(track.key(), track);
                     if (out.size() >= limit) return;
                 }
             }
             JSONArray names = obj.names();
             if (names != null) {
                 for (int i = 0; i < names.length(); i++) {
-                    collectRenderers(obj.opt(names.optString(i)), out, limit);
+                    collectRenderers(obj.opt(names.optString(i)), out, filter, limit);
                     if (out.size() >= limit) return;
                 }
             }
         } else if (node instanceof JSONArray arr) {
             for (int i = 0; i < arr.length(); i++) {
-                collectRenderers(arr.opt(i), out, limit);
+                collectRenderers(arr.opt(i), out, filter, limit);
                 if (out.size() >= limit) return;
             }
         }
     }
 
-    private static OnlineTrack parseItem(JSONObject item) {
-        String videoId = extractVideoId(item);
-        if (videoId == null || videoId.length() != 11) return null;
-
+    private static OnlineTrack parseItem(JSONObject item, int filter) {
         JSONArray flexColumns = item.optJSONArray("flexColumns");
         if (flexColumns == null || flexColumns.length() == 0) return null;
 
         String title = readColumnText(flexColumns.optJSONObject(0));
         if (title.isEmpty()) return null;
+
+        String videoId = extractVideoId(item);
+        String browseId = extractBrowseId(item);
+
+        int kind = OnlineTrack.KIND_SONG;
+        if (videoId == null || videoId.length() != 11) {
+            if (browseId != null && !browseId.isEmpty()) {
+                if (browseId.startsWith("UC") || filter == FILTER_ARTISTS) {
+                    kind = OnlineTrack.KIND_ARTIST;
+                } else if (browseId.startsWith("MPRE") || browseId.startsWith("OLAK") || filter == FILTER_ALBUMS) {
+                    kind = OnlineTrack.KIND_ALBUM;
+                } else {
+                    return null;
+                }
+            } else {
+                return null;
+            }
+        } else if (filter == FILTER_ALBUMS || filter == FILTER_ARTISTS) {
+            return null;
+        }
 
         String artist = "";
         String album = "";
@@ -160,7 +229,7 @@ public final class YouTubeMusicClient {
             if (labels.size() > 1) album = labels.get(1);
         }
 
-        if (seconds == 0) {
+        if (seconds == 0 && kind == OnlineTrack.KIND_SONG) {
             JSONArray fixedColumns = item.optJSONArray("fixedColumns");
             if (fixedColumns != null) {
                 for (int i = 0; i < fixedColumns.length(); i++) {
@@ -174,7 +243,30 @@ public final class YouTubeMusicClient {
         }
 
         String coverUrl = extractThumbnail(item);
-        return new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, videoId, title, artist, album, seconds, coverUrl, null);
+        return new OnlineTrack(
+                OnlineTrack.SOURCE_YOUTUBE,
+                kind,
+                videoId == null ? "" : videoId,
+                browseId == null ? "" : browseId,
+                title,
+                artist,
+                album,
+                seconds,
+                coverUrl,
+                null
+        );
+    }
+
+    private static String extractBrowseId(JSONObject item) {
+        JSONObject nav = item.optJSONObject("navigationEndpoint");
+        if (nav != null) {
+            JSONObject browse = nav.optJSONObject("browseEndpoint");
+            if (browse != null) {
+                String id = browse.optString("browseId", "");
+                if (!id.isEmpty()) return id;
+            }
+        }
+        return null;
     }
 
     private static String extractVideoId(JSONObject item) {
@@ -262,10 +354,102 @@ public final class YouTubeMusicClient {
         if (url.contains("lh3.googleusercontent.com")) {
             Matcher m = SIZE_PARAM.matcher(url);
             if (m.find()) {
-                return m.replaceFirst("=w256-h256");
+                return m.replaceFirst("=w720-h720");
             }
         }
         return url;
+    }
+
+    /** Fetches similar/related radio mix tracks for continuous autoplay after a YouTube song. */
+    public static ArrayList<OnlineTrack> fetchRadioMix(String videoId, Locale locale, int limit)
+            throws IOException, JSONException {
+        if (videoId == null || videoId.length() != 11) return new ArrayList<>();
+        String lang = locale == null || locale.getLanguage().isEmpty() ? "en" : locale.getLanguage();
+        JSONObject client = new JSONObject()
+                .put("clientName", "WEB_REMIX")
+                .put("clientVersion", "1.20251201.01.00")
+                .put("hl", lang)
+                .put("gl", "US");
+        JSONObject payload = new JSONObject()
+                .put("context", new JSONObject().put("client", client))
+                .put("videoId", videoId)
+                .put("playlistId", "RDAMVM" + videoId)
+                .put("enablePersistentPlaylistPanel", true)
+                .put("isAudioOnly", true);
+        String body = postJson(NEXT_URL, payload.toString(), WEB_UA, "https://music.youtube.com");
+        JSONObject root = new JSONObject(body);
+        LinkedHashMap<String, OnlineTrack> found = new LinkedHashMap<>();
+        collectRadioItems(root, videoId, found, limit);
+        return new ArrayList<>(found.values());
+    }
+
+    private static void collectRadioItems(Object node, String skipVideoId, LinkedHashMap<String, OnlineTrack> out, int limit) {
+        if (out.size() >= limit || node == null) return;
+        if (node instanceof JSONObject obj) {
+            JSONObject r = obj.optJSONObject("playlistPanelVideoRenderer");
+            if (r != null) {
+                String vid = r.optString("videoId", "");
+                if (vid.length() == 11 && !vid.equals(skipVideoId) && !out.containsKey(vid)) {
+                    String title = readRuns(r.optJSONObject("title"));
+                    String artist = readFirstRun(r.optJSONObject("shortBylineText"));
+                    int seconds = parseDuration(readRuns(r.optJSONObject("lengthText")));
+                    String cover = "";
+                    JSONObject th = r.optJSONObject("thumbnail");
+                    if (th != null) {
+                        JSONArray arr = th.optJSONArray("thumbnails");
+                        if (arr != null && arr.length() > 0) {
+                            JSONObject last = arr.optJSONObject(arr.length() - 1);
+                            if (last != null) cover = upgradeThumbnailUrl(last.optString("url", ""));
+                        }
+                    }
+                    if (!title.isEmpty()) {
+                        out.put(vid, new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, vid, title, artist, "", seconds, cover, null));
+                        if (out.size() >= limit) return;
+                    }
+                }
+            }
+            JSONArray names = obj.names();
+            if (names != null) {
+                for (int i = 0; i < names.length(); i++) {
+                    collectRadioItems(obj.opt(names.optString(i)), skipVideoId, out, limit);
+                    if (out.size() >= limit) return;
+                }
+            }
+        } else if (node instanceof JSONArray arr) {
+            for (int i = 0; i < arr.length(); i++) {
+                collectRadioItems(arr.opt(i), skipVideoId, out, limit);
+                if (out.size() >= limit) return;
+            }
+        }
+    }
+
+    private static String readRuns(JSONObject obj) {
+        if (obj == null) return "";
+        JSONArray runs = obj.optJSONArray("runs");
+        if (runs == null) return obj.optString("simpleText", "").trim();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < runs.length(); i++) {
+            JSONObject r = runs.optJSONObject(i);
+            if (r != null) sb.append(r.optString("text", ""));
+        }
+        return sb.toString().trim();
+    }
+
+    private static String readFirstRun(JSONObject obj) {
+        if (obj == null) return "";
+        JSONArray runs = obj.optJSONArray("runs");
+        if (runs == null || runs.length() == 0) return obj.optString("simpleText", "").trim();
+        JSONObject first = runs.optJSONObject(0);
+        return first == null ? "" : first.optString("text", "").trim();
+    }
+
+    /** Fetches quick-pick recommendations seeded by a recent artist or general popular music. */
+    public static ArrayList<OnlineTrack> fetchRecommendations(String seedArtist, Locale locale, int limit)
+            throws IOException, JSONException {
+        String q = (seedArtist != null && !seedArtist.trim().isEmpty())
+                ? seedArtist.trim() + " mix"
+                : "top hits music";
+        return search(q, locale, limit);
     }
 
     private static boolean looksLikeCount(String text) {
@@ -315,6 +499,10 @@ public final class YouTubeMusicClient {
     }
 
     public static ResolvedStream resolveAudioStream(String videoId) throws IOException, JSONException {
+        return resolveAudioStream(videoId, false);
+    }
+
+    public static ResolvedStream resolveAudioStream(String videoId, boolean preferMp4) throws IOException, JSONException {
         String visitor = ensureVisitorData();
         ClientProfile[] profiles = new ClientProfile[]{
                 new ClientProfile("VISIONOS", "0.1", "101", "Apple", "RealityDevice14,1", "visionOS", "1.3.21O771", 0, VISIONOS_UA),
@@ -344,7 +532,7 @@ public final class YouTubeMusicClient {
                         .put("racyCheckOk", true);
 
                 String response = postJson(PLAYER_URL, payload.toString(), p.userAgent, null, p.clientId, p.version, visitor);
-                ResolvedStream stream = pickBestAudioFormat(response, p.userAgent);
+                ResolvedStream stream = pickBestAudioFormat(response, p.userAgent, preferMp4);
                 if (stream != null) {
                     return stream;
                 }
@@ -357,6 +545,10 @@ public final class YouTubeMusicClient {
     }
 
     static ResolvedStream pickBestAudioFormat(String jsonBody, String userAgent) throws JSONException {
+        return pickBestAudioFormat(jsonBody, userAgent, false);
+    }
+
+    static ResolvedStream pickBestAudioFormat(String jsonBody, String userAgent, boolean preferMp4) throws JSONException {
         JSONObject root = new JSONObject(jsonBody);
         JSONObject playability = root.optJSONObject("playabilityStatus");
         if (playability != null && !"OK".equals(playability.optString("status"))) {
@@ -390,8 +582,234 @@ public final class YouTubeMusicClient {
                 if (bestWebm == null || candidate.bitrate > bestWebm.bitrate) bestWebm = candidate;
             }
         }
-        // Prefer Opus/WebM (higher bitrate and decoded reliably by Media3/FFmpeg without system Codec2 quirks).
+        if (preferMp4) {
+            return bestMp4 != null ? bestMp4 : bestWebm;
+        }
+        // Prefer Opus/WebM for local playback (higher bitrate and decoded reliably by Media3/FFmpeg).
         return bestWebm != null ? bestWebm : bestMp4;
+    }
+
+    /**
+     * Removes exact duplicate songs (e.g. same song with "Official Audio" / "Official Video" or
+     * identical track from YouTube and Telegram) while preserving remixes, covers, live, acoustic,
+     * slowed/sped-up, instrumental, and other distinct versions.
+     */
+    public static ArrayList<OnlineTrack> deduplicate(List<OnlineTrack> input) {
+        ArrayList<OnlineTrack> out = new ArrayList<>(input.size());
+        for (OnlineTrack candidate : input) {
+            if (!candidate.isSong()) {
+                boolean seen = false;
+                for (OnlineTrack existing : out) {
+                    if (existing.kind == candidate.kind && existing.key().equals(candidate.key())) {
+                        seen = true;
+                        break;
+                    }
+                }
+                if (!seen) out.add(candidate);
+                continue;
+            }
+            boolean duplicate = false;
+            for (OnlineTrack existing : out) {
+                if (isDuplicateSong(existing, candidate)) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                out.add(candidate);
+            }
+        }
+        return out;
+    }
+
+    static boolean isDuplicateSong(OnlineTrack a, OnlineTrack b) {
+        if (!a.isSong() || !b.isSong()) return false;
+        if (!a.id.isEmpty() && a.id.equals(b.id)) return true;
+
+        String ta = normalizeTitle(a.title);
+        String tb = normalizeTitle(b.title);
+        if (ta.isEmpty() || !ta.equals(tb)) return false;
+
+        String aa = normalizeArtist(a.artist);
+        String ab = normalizeArtist(b.artist);
+        if (!aa.isEmpty() && !ab.isEmpty() && !aa.equals(ab) && !aa.contains(ab) && !ab.contains(aa)) {
+            return false;
+        }
+        if (a.seconds > 0 && b.seconds > 0 && Math.abs(a.seconds - b.seconds) > 4) {
+            return false;
+        }
+        return true;
+    }
+
+    private static String normalizeTitle(String raw) {
+        if (raw == null) return "";
+        String cleaned = NOISE_BRACKETS.matcher(raw).replaceAll(" ");
+        return NON_ALNUM.matcher(cleaned.toLowerCase(Locale.ROOT)).replaceAll(" ").trim();
+    }
+
+    private static String normalizeArtist(String raw) {
+        if (raw == null) return "";
+        String lower = raw.toLowerCase(Locale.ROOT).replace(" - topic", "").trim();
+        return NON_ALNUM.matcher(lower).replaceAll(" ").trim();
+    }
+
+    public static String safeFileName(OnlineTrack track, String ext) {
+        String artist = track.artist == null ? "" : track.artist.trim();
+        String title = track.title == null ? "" : track.title.trim();
+        String base = artist.isEmpty() ? title : (artist + " - " + title);
+        if (base.isEmpty()) base = track.id.isEmpty() ? "track" : track.id;
+        String clean = base.replaceAll("[\\\\/:*?\"<>|\\r\\n]+", " ").replaceAll("\\s+", " ").trim();
+        if (clean.length() > 96) clean = clean.substring(0, 96).trim();
+        if (clean.isEmpty()) clean = "track";
+        return clean + ext;
+    }
+
+    public static File findDownloadedFile(Context context, OnlineTrack track) {
+        if (track == null || !track.isYouTube()) return null;
+        File musicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "MZGram");
+        if (!musicDir.isDirectory()) return null;
+        for (String ext : new String[]{".m4a", ".webm"}) {
+            File candidate = new File(musicDir, safeFileName(track, ext));
+            if (candidate.exists() && candidate.length() > 4096 && candidate.canRead()) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    public static File prepareShareFile(Context context, OnlineTrack track) throws IOException, JSONException {
+        File downloaded = findDownloadedFile(context, track);
+        if (downloaded != null) return downloaded;
+        File dir = new File(context.getCacheDir(), "mzgram_online_share");
+        if (!dir.exists()) dir.mkdirs();
+        ResolvedStream stream = resolveAudioStream(track.id, true);
+        File target = new File(dir, safeFileName(track, stream.extension()));
+        if (target.exists() && target.length() > 4096) return target;
+        downloadStreamToFile(stream, target);
+        return target;
+    }
+
+    public static File downloadToDevice(Context context, OnlineTrack track) throws IOException, JSONException {
+        File existing = findDownloadedFile(context, track);
+        if (existing != null) return existing;
+
+        ResolvedStream stream = resolveAudioStream(track.id, true);
+        String ext = stream.extension();
+        String displayName = safeFileName(track, ext);
+        String mime = ext.equals(".webm") ? "audio/webm" : "audio/mp4";
+
+        File dir = cacheDir(context);
+        File temp = new File(dir, "dl_" + track.id + ".tmp");
+        downloadStreamToFile(stream, temp);
+
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentResolver cr = context.getContentResolver();
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Audio.Media.DISPLAY_NAME, displayName);
+            values.put(MediaStore.Audio.Media.TITLE, track.title);
+            if (!track.artist.isEmpty()) values.put(MediaStore.Audio.Media.ARTIST, track.artist);
+            if (!track.album.isEmpty()) values.put(MediaStore.Audio.Media.ALBUM, track.album);
+            values.put(MediaStore.Audio.Media.MIME_TYPE, mime);
+            values.put(MediaStore.Audio.Media.IS_MUSIC, 1);
+            values.put(MediaStore.Audio.Media.RELATIVE_PATH, Environment.DIRECTORY_MUSIC + "/MZGram");
+            values.put(MediaStore.Audio.Media.IS_PENDING, 1);
+
+            Uri uri = cr.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values);
+            if (uri == null) {
+                temp.delete();
+                throw new IOException("Failed to create MediaStore entry");
+            }
+            try (InputStream is = new FileInputStream(temp);
+                 OutputStream os = cr.openOutputStream(uri)) {
+                if (os == null) throw new IOException("Cannot open output stream");
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = is.read(buf)) >= 0) os.write(buf, 0, n);
+            } catch (IOException e) {
+                cr.delete(uri, null, null);
+                temp.delete();
+                throw e;
+            }
+            ContentValues done = new ContentValues();
+            done.put(MediaStore.Audio.Media.IS_PENDING, 0);
+            cr.update(uri, done, null, null);
+            temp.delete();
+            File pub = new File(new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "MZGram"), displayName);
+            return pub;
+        } else {
+            File musicDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "MZGram");
+            if (!musicDir.exists() && !musicDir.mkdirs()) {
+                temp.delete();
+                throw new IOException("Cannot create Music/MZGram folder");
+            }
+            File out = new File(musicDir, displayName);
+            if (out.exists()) out.delete();
+            if (!temp.renameTo(out)) {
+                temp.delete();
+                throw new IOException("Failed to save audio file");
+            }
+            MediaScannerConnection.scanFile(context, new String[]{out.getAbsolutePath()}, new String[]{mime}, null);
+            return out;
+        }
+    }
+
+    private static void downloadStreamToFile(ResolvedStream stream, File target) throws IOException {
+        File temp = new File(target.getParentFile(), target.getName() + ".part");
+        try (OutputStream os = new FileOutputStream(temp)) {
+            long total = stream.contentLength;
+            long offset = 0L;
+            byte[] buf = new byte[16384];
+            while (true) {
+                long end = total > 0
+                        ? Math.min(offset + RANGE_CHUNK_BYTES - 1L, total - 1L)
+                        : (offset + RANGE_CHUNK_BYTES - 1L);
+                HttpURLConnection conn = (HttpURLConnection) new URL(stream.url).openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(20000);
+                conn.setRequestProperty("User-Agent", stream.userAgent);
+                conn.setRequestProperty("Range", "bytes=" + offset + "-" + end);
+                try {
+                    int code = conn.getResponseCode();
+                    if (code == 416 && offset > 0) break;
+                    if (code < 200 || code >= 300) throw new IOException("Audio HTTP " + code);
+                    if (total <= 0) {
+                        String cr = conn.getHeaderField("Content-Range");
+                        if (cr != null && cr.contains("/")) {
+                            try {
+                                total = Long.parseLong(cr.substring(cr.lastIndexOf('/') + 1).trim());
+                            } catch (NumberFormatException ignored) {
+                            }
+                        }
+                    }
+                    long chunkRead = 0L;
+                    try (InputStream is = new BufferedInputStream(conn.getInputStream())) {
+                        int n;
+                        while ((n = is.read(buf)) >= 0) {
+                            os.write(buf, 0, n);
+                            chunkRead += n;
+                        }
+                    }
+                    if (chunkRead <= 0) break;
+                    offset += chunkRead;
+                    if (total > 0 && offset >= total) break;
+                    if (code == 200) break;
+                } finally {
+                    conn.disconnect();
+                }
+            }
+        } catch (IOException e) {
+            temp.delete();
+            throw e;
+        }
+        if (temp.length() < 1024) {
+            temp.delete();
+            throw new IOException("Empty audio stream");
+        }
+        if (target.exists()) target.delete();
+        if (!temp.renameTo(target)) {
+            temp.delete();
+            throw new IOException("Failed to finalize audio file");
+        }
     }
 
     public static File fetchToCache(Context context, OnlineTrack track) throws IOException, JSONException {

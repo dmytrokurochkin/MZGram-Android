@@ -101,7 +101,10 @@ public final class DeviceMusic {
     }
 
     public static MessageObject onlineSong(int account, org.mzgram.player.online.OnlineTrack track, File cachedFile) {
-        String mime = cachedFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4";
+        boolean isWebm = cachedFile.getName().endsWith(".webm");
+        String ext = isWebm ? ".webm" : ".m4a";
+        String mime = isWebm ? "audio/webm" : "audio/mp4";
+        String cleanFileName = org.mzgram.player.online.YouTubeMusicClient.safeFileName(track, ext);
         MusicLibrary.Track local = new MusicLibrary.Track(
                 track.id.hashCode() & 0x7fffffffL,
                 0L,
@@ -117,7 +120,15 @@ public final class DeviceMusic {
                 cachedFile.length(),
                 0
         );
-        return new LocalSong(account, local, track.coverUrl);
+        LocalSong song = new LocalSong(account, local, track.coverUrl);
+        if (song.getDocument() != null) {
+            for (TLRPC.DocumentAttribute attr : song.getDocument().attributes) {
+                if (attr instanceof TLRPC.TL_documentAttributeFilename) {
+                    attr.file_name = cleanFileName;
+                }
+            }
+        }
+        return song;
     }
 
     static MessageObject song(int account, MusicLibrary.Track track) {

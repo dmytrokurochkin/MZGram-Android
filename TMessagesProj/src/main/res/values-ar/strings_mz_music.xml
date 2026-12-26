@@ -73,4 +73,13 @@
     <string name="MZMusicYtConsentBody">للعثور على المقاطع وتشغيلها من YouTube، يرسل MZGram عبارة البحث إلى music.youtube.com. يمكنك التبديل إلى Telegram فقط في أي وقت.</string>
     <string name="MZMusicYtConsentAllow">السماح لـ YouTube</string>
     <string name="MZMusicYtConsentTelegramOnly">Telegram فقط</string>
+    <string name="MZMusicStatsTitle">إحصائيات الاستماع</string>
+    <string name="MZMusicStatsEmpty">استمع إلى بعض المقاطع لعرض إحصائياتك الشخصية هنا.</string>
+    <string name="MZMusicStatsTime">وقت الاستماع</string>
+    <string name="MZMusicStatsPlays">المقاطع المشغّلة</string>
+    <string name="MZMusicStatsTopArtists">أبرز الفنانين</string>
+    <string name="MZMusicStatsTopTracks">أبرز المقاطع</string>
+    <string name="MZMusicDownload">تنزيل إلى الجهاز</string>
+    <string name="MZMusicDownloaded">تم الحفظ في Music/MZGram</string>
+    <string name="MZMusicAlreadyDownloaded">محفوظ بالفعل على الجهاز</string>
 </resources>

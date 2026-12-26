@@ -73,4 +73,13 @@
     <string name="MZMusicYtConsentBody">Щоб знаходити й відтворювати треки з YouTube, MZGram надсилатиме пошуковий запит до music.youtube.com. Ви будь-коли можете перемкнутися лише на Telegram.</string>
     <string name="MZMusicYtConsentAllow">Дозволити YouTube</string>
     <string name="MZMusicYtConsentTelegramOnly">Лише Telegram</string>
+    <string name="MZMusicStatsTitle">Статистика прослуховувань</string>
+    <string name="MZMusicStatsEmpty">Послухайте кілька треків, щоб тут з\'явилася ваша особиста статистика.</string>
+    <string name="MZMusicStatsTime">Час прослуховування</string>
+    <string name="MZMusicStatsPlays">Прослухано треків</string>
+    <string name="MZMusicStatsTopArtists">Топ виконавців</string>
+    <string name="MZMusicStatsTopTracks">Топ треків</string>
+    <string name="MZMusicDownload">Завантажити на телефон</string>
+    <string name="MZMusicDownloaded">Збережено в Music/MZGram</string>
+    <string name="MZMusicAlreadyDownloaded">Уже збережено на телефоні</string>
 </resources>

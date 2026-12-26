@@ -18,7 +18,7 @@ public class YouTubeMusicClientTest {
     @Test
     public void upgradesGoogleThumbnailResolution() {
         assertEquals(
-                "https://lh3.googleusercontent.com/abc=w256-h256-l90-rj",
+                "https://lh3.googleusercontent.com/abc=w720-h720-l90-rj",
                 YouTubeMusicClient.upgradeThumbnailUrl("https://lh3.googleusercontent.com/abc=w60-h60-l90-rj")
         );
         assertEquals(
@@ -38,8 +38,25 @@ public class YouTubeMusicClientTest {
         OnlineTrack tg = new OnlineTrack(OnlineTrack.SOURCE_TELEGRAM, "123_45", "Demo", "Artist", "Chat", 120, "", null);
         assertTrue(yt.isYouTube());
         assertFalse(yt.isTelegram());
-        assertEquals("yt:khnokW3Mw24", yt.key());
+        assertEquals("yt:0:khnokW3Mw24", yt.key());
         assertTrue(tg.isTelegram());
-        assertEquals("tg:123_45", tg.key());
+        assertEquals("tg:0:123_45", tg.key());
+    }
+
+    @Test
+    public void deduplicatesExactCopiesWhileKeepingRemixesAndCovers() {
+        OnlineTrack orig = new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, "aaaaaaaaaaa", "Beat It", "Michael Jackson", "Thriller", 258, "", null);
+        OnlineTrack copy = new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, "bbbbbbbbbbb", "Beat It (Official Audio)", "Michael Jackson - Topic", "", 259, "", null);
+        OnlineTrack remix = new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, "ccccccccccc", "Beat It (Remix)", "Michael Jackson", "", 258, "", null);
+        OnlineTrack cover = new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, "ddddddddddd", "Beat It (Acoustic Cover)", "Michael Jackson", "", 258, "", null);
+        OnlineTrack live = new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, "eeeeeeeeeee", "Beat It (Live)", "Michael Jackson", "", 260, "", null);
+
+        java.util.ArrayList<OnlineTrack> result = YouTubeMusicClient.deduplicate(
+                java.util.Arrays.asList(orig, copy, remix, cover, live));
+        assertEquals(4, result.size());
+        assertEquals("aaaaaaaaaaa", result.get(0).id);
+        assertEquals("ccccccccccc", result.get(1).id);
+        assertEquals("ddddddddddd", result.get(2).id);
+        assertEquals("eeeeeeeeeee", result.get(3).id);
     }
 }

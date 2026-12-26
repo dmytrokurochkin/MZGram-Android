@@ -73,4 +73,13 @@
     <string name="MZMusicYtConsentBody">Para buscar y reproducir pistas de YouTube, MZGram envía tu consulta a music.youtube.com. Puedes cambiar solo a Telegram en cualquier momento.</string>
     <string name="MZMusicYtConsentAllow">Permitir YouTube</string>
     <string name="MZMusicYtConsentTelegramOnly">Solo Telegram</string>
+    <string name="MZMusicStatsTitle">Estadísticas de escucha</string>
+    <string name="MZMusicStatsEmpty">Reproduce algunas canciones para ver aquí tus estadísticas personales.</string>
+    <string name="MZMusicStatsTime">Tiempo de escucha</string>
+    <string name="MZMusicStatsPlays">Canciones reproducidas</string>
+    <string name="MZMusicStatsTopArtists">Artistas principales</string>
+    <string name="MZMusicStatsTopTracks">Canciones principales</string>
+    <string name="MZMusicDownload">Descargar al dispositivo</string>
+    <string name="MZMusicDownloaded">Guardado en Music/MZGram</string>
+    <string name="MZMusicAlreadyDownloaded">Ya guardado en el dispositivo</string>
 </resources>

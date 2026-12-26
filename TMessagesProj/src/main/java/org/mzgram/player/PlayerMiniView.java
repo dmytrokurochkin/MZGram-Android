@@ -61,8 +61,8 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
 
     public static final int HEIGHT_DP = 64;
     private static final int COMPACT_HEIGHT_DP = 52;
-    public static final int EMBEDDED_HEIGHT_DP = 64;
-    private static final int EMBEDDED_CARD_DP = 56;
+    public static final int EMBEDDED_HEIGHT_DP = 72;
+    private static final int EMBEDDED_CARD_DP = HEIGHT_DP;
     private static final int BUTTON_DP = 44;
     private static final int PLAY_BUTTON_DP = 48;
     private static final int MIN_TEXT_DP = 120;
@@ -378,8 +378,8 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             dockProgress = 0f;
         }
         boolean compact = PlayerStyle.miniCompact();
-        int height = embedded ? EMBEDDED_CARD_DP : compact ? COMPACT_HEIGHT_DP : HEIGHT_DP;
-        int coverSize = compact ? 36 : embedded ? 40 : 44;
+        int height = compact ? COMPACT_HEIGHT_DP : HEIGHT_DP;
+        int coverSize = compact ? 36 : 44;
         int coverMode = PlayerStyle.miniCover();
         int shape = PlayerStyle.miniShape();
         boolean heightChanged = height != heightDp;
@@ -390,14 +390,14 @@ public class PlayerMiniView extends FrameLayout implements NotificationCenter.No
             card.setLayoutParams(cardParams);
         }
         if (embedded) {
-            int side = dp(inPanel ? 4 : 8);
+            int side = dp(10);
             if (cardParams.leftMargin != side) {
                 cardParams.leftMargin = cardParams.rightMargin = side;
                 card.setLayoutParams(cardParams);
             }
         }
         card.setPadding(dp((height - coverSize) / 2f), 0, dp(6), 0);
-        cardRadius = shape == PlayerStyle.MINI_SHAPE_PILL ? dp(height) / 2f : dp(shape == PlayerStyle.MINI_SHAPE_SQUARE ? 10 : inPanel ? 14 : 20);
+        cardRadius = shape == PlayerStyle.MINI_SHAPE_PILL ? dp(height) / 2f : dp(shape == PlayerStyle.MINI_SHAPE_SQUARE ? 10 : 20);
         cardBg.setCornerRadius(cardRadius);
         card.invalidateOutline();
 

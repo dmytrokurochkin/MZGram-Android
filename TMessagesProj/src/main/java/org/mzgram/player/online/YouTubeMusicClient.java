@@ -31,9 +31,13 @@ import java.util.regex.Pattern;
  */
 public final class YouTubeMusicClient {
     private static final String SEARCH_URL = "https://music.youtube.com/youtubei/v1/search?prettyPrint=false";
-    private static final String PLAYER_URL = "https://youtubei.googleapis.com/youtubei/v1/player?prettyPrint=false";
+    private static final String VISITOR_URL = "https://www.youtube.com/youtubei/v1/visitor_id?prettyPrint=false";
+    private static final String PLAYER_URL = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false";
     private static final String SONGS_PARAMS = "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D";
     private static final String WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+    private static final String VISIONOS_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
+    private static final int RANGE_CHUNK_BYTES = 512 * 1024;
+    private static volatile String cachedVisitorData = "";
 
     private static final long MAX_CACHE_BYTES = 150L * 1024L * 1024L;
     private static final Pattern DURATION_PATTERN = Pattern.compile("^\\d{1,2}:\\d{2}(:\\d{2})?$");
@@ -46,12 +50,18 @@ public final class YouTubeMusicClient {
         public final String mime;
         public final String userAgent;
         public final int bitrate;
+        public final long contentLength;
 
         public ResolvedStream(String url, String mime, String userAgent, int bitrate) {
+            this(url, mime, userAgent, bitrate, 0L);
+        }
+
+        public ResolvedStream(String url, String mime, String userAgent, int bitrate, long contentLength) {
             this.url = url;
             this.mime = mime;
             this.userAgent = userAgent;
             this.bitrate = bitrate;
+            this.contentLength = Math.max(0L, contentLength);
         }
 
         public String extension() {
@@ -285,14 +295,31 @@ public final class YouTubeMusicClient {
         return 0;
     }
 
+    private static String ensureVisitorData() {
+        String existing = cachedVisitorData;
+        if (existing != null && !existing.isEmpty()) return existing;
+        try {
+            JSONObject payload = new JSONObject().put("context", new JSONObject().put("client",
+                    new JSONObject().put("clientName", "WEB").put("clientVersion", "2.20251201.01.00")));
+            String body = postJson(VISITOR_URL, payload.toString(), WEB_UA, null, null, null, null);
+            JSONObject root = new JSONObject(body);
+            JSONObject rc = root.optJSONObject("responseContext");
+            String vd = rc == null ? "" : rc.optString("visitorData", "");
+            if (!vd.isEmpty()) {
+                cachedVisitorData = vd;
+                return vd;
+            }
+        } catch (Throwable ignored) {
+        }
+        return "";
+    }
+
     public static ResolvedStream resolveAudioStream(String videoId) throws IOException, JSONException {
+        String visitor = ensureVisitorData();
         ClientProfile[] profiles = new ClientProfile[]{
-                new ClientProfile("IOS", "20.10.4", "Apple", "iPhone16,2", "iPhone", "18.3.2.22D82", 0,
-                        "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"),
-                new ClientProfile("IOS_MUSIC", "8.04", "Apple", "iPhone16,2", "iPhone", "18.3.2.22D82", 0,
-                        "com.google.ios.youtubemusic/8.04 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"),
-                new ClientProfile("ANDROID_VR", "1.60.19", "Oculus", "Quest 3", "Android", "12L", 32,
-                        "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip")
+                new ClientProfile("VISIONOS", "0.1", "101", "Apple", "RealityDevice14,1", "visionOS", "1.3.21O771", 0, VISIONOS_UA),
+                new ClientProfile("IOS", "20.10.4", "5", "Apple", "iPhone16,2", "iPhone", "18.3.2.22D82", 0,
+                        "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)")
         };
 
         IOException lastError = null;
@@ -304,8 +331,11 @@ public final class YouTubeMusicClient {
                         .put("deviceMake", p.make)
                         .put("deviceModel", p.model)
                         .put("osName", p.osName)
-                        .put("osVersion", p.osVersion);
+                        .put("osVersion", p.osVersion)
+                        .put("hl", "en")
+                        .put("gl", "US");
                 if (p.sdk > 0) client.put("androidSdkVersion", p.sdk);
+                if (!visitor.isEmpty()) client.put("visitorData", visitor);
 
                 JSONObject payload = new JSONObject()
                         .put("context", new JSONObject().put("client", client))
@@ -313,7 +343,7 @@ public final class YouTubeMusicClient {
                         .put("contentCheckOk", true)
                         .put("racyCheckOk", true);
 
-                String response = postJson(PLAYER_URL, payload.toString(), p.userAgent, null);
+                String response = postJson(PLAYER_URL, payload.toString(), p.userAgent, null, p.clientId, p.version, visitor);
                 ResolvedStream stream = pickBestAudioFormat(response, p.userAgent);
                 if (stream != null) {
                     return stream;
@@ -346,8 +376,14 @@ public final class YouTubeMusicClient {
             String url = f.optString("url", "");
             if (!mime.startsWith("audio/") || url.isEmpty()) continue;
             int bitrate = f.optInt("bitrate", 0);
+            long contentLength = 0L;
+            try {
+                String cl = f.optString("contentLength", "");
+                if (!cl.isEmpty()) contentLength = Long.parseLong(cl);
+            } catch (NumberFormatException ignored) {
+            }
             String cleanMime = mime.contains(";") ? mime.substring(0, mime.indexOf(';')).trim() : mime;
-            ResolvedStream candidate = new ResolvedStream(url, cleanMime, userAgent, bitrate);
+            ResolvedStream candidate = new ResolvedStream(url, cleanMime, userAgent, bitrate, contentLength);
             if (cleanMime.contains("mp4")) {
                 if (bestMp4 == null || candidate.bitrate > bestMp4.bitrate) bestMp4 = candidate;
             } else if (cleanMime.contains("webm")) {
@@ -374,39 +410,68 @@ public final class YouTubeMusicClient {
         File target = new File(dir, track.id + stream.extension());
         File temp = new File(dir, track.id + ".tmp");
 
-        HttpURLConnection conn = (HttpURLConnection) new URL(stream.url).openConnection();
-        conn.setConnectTimeout(15000);
-        conn.setReadTimeout(20000);
-        conn.setRequestProperty("User-Agent", stream.userAgent);
-        try {
-            int code = conn.getResponseCode();
-            if (code < 200 || code >= 300) {
-                throw new IOException("Audio HTTP " + code);
-            }
-            try (InputStream is = new BufferedInputStream(conn.getInputStream());
-                 OutputStream os = new FileOutputStream(temp)) {
-                byte[] buf = new byte[16384];
-                int n;
-                while ((n = is.read(buf)) >= 0) {
-                    os.write(buf, 0, n);
+        try (OutputStream os = new FileOutputStream(temp)) {
+            long total = stream.contentLength;
+            long offset = 0L;
+            byte[] buf = new byte[16384];
+            while (true) {
+                long end = total > 0
+                        ? Math.min(offset + RANGE_CHUNK_BYTES - 1L, total - 1L)
+                        : (offset + RANGE_CHUNK_BYTES - 1L);
+                HttpURLConnection conn = (HttpURLConnection) new URL(stream.url).openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(20000);
+                conn.setRequestProperty("User-Agent", stream.userAgent);
+                conn.setRequestProperty("Range", "bytes=" + offset + "-" + end);
+                try {
+                    int code = conn.getResponseCode();
+                    if (code == 416 && offset > 0) {
+                        break;
+                    }
+                    if (code < 200 || code >= 300) {
+                        throw new IOException("Audio HTTP " + code);
+                    }
+                    if (total <= 0) {
+                        String cr = conn.getHeaderField("Content-Range");
+                        if (cr != null && cr.contains("/")) {
+                            try {
+                                total = Long.parseLong(cr.substring(cr.lastIndexOf('/') + 1).trim());
+                            } catch (NumberFormatException ignored) {
+                            }
+                        }
+                    }
+                    long chunkRead = 0L;
+                    try (InputStream is = new BufferedInputStream(conn.getInputStream())) {
+                        int n;
+                        while ((n = is.read(buf)) >= 0) {
+                            os.write(buf, 0, n);
+                            chunkRead += n;
+                        }
+                    }
+                    if (chunkRead <= 0) break;
+                    offset += chunkRead;
+                    if (total > 0 && offset >= total) break;
+                    if (code == 200) break;
+                } finally {
+                    conn.disconnect();
                 }
             }
-            if (temp.length() < 1024) {
-                temp.delete();
-                throw new IOException("Empty audio stream");
-            }
-            if (target.exists()) target.delete();
-            if (!temp.renameTo(target)) {
-                throw new IOException("Failed to finalize cached audio");
-            }
-            trimCache(dir);
-            return target;
         } catch (IOException e) {
             temp.delete();
             throw e;
-        } finally {
-            conn.disconnect();
         }
+
+        if (temp.length() < 1024) {
+            temp.delete();
+            throw new IOException("Empty audio stream");
+        }
+        if (target.exists()) target.delete();
+        if (!temp.renameTo(target)) {
+            temp.delete();
+            throw new IOException("Failed to finalize cached audio");
+        }
+        trimCache(dir);
+        return target;
     }
 
     private static File cacheDir(Context context) throws IOException {
@@ -439,6 +504,11 @@ public final class YouTubeMusicClient {
     }
 
     private static String postJson(String url, String jsonBody, String userAgent, String origin) throws IOException {
+        return postJson(url, jsonBody, userAgent, origin, null, null, null);
+    }
+
+    private static String postJson(String url, String jsonBody, String userAgent, String origin,
+                                   String clientId, String clientVersion, String visitorData) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setRequestMethod("POST");
         conn.setDoOutput(true);
@@ -449,6 +519,15 @@ public final class YouTubeMusicClient {
         if (origin != null) {
             conn.setRequestProperty("Origin", origin);
             conn.setRequestProperty("Referer", origin + "/");
+        }
+        if (clientId != null && !clientId.isEmpty()) {
+            conn.setRequestProperty("X-YouTube-Client-Name", clientId);
+        }
+        if (clientVersion != null && !clientVersion.isEmpty()) {
+            conn.setRequestProperty("X-YouTube-Client-Version", clientVersion);
+        }
+        if (visitorData != null && !visitorData.isEmpty()) {
+            conn.setRequestProperty("X-Goog-Visitor-Id", visitorData);
         }
         try {
             byte[] bytes = jsonBody.getBytes(StandardCharsets.UTF_8);
@@ -478,13 +557,14 @@ public final class YouTubeMusicClient {
     }
 
     private static final class ClientProfile {
-        final String name, version, make, model, osName, osVersion, userAgent;
+        final String name, version, clientId, make, model, osName, osVersion, userAgent;
         final int sdk;
 
-        ClientProfile(String name, String version, String make, String model,
+        ClientProfile(String name, String version, String clientId, String make, String model,
                       String osName, String osVersion, int sdk, String userAgent) {
             this.name = name;
             this.version = version;
+            this.clientId = clientId;
             this.make = make;
             this.model = model;
             this.osName = osName;

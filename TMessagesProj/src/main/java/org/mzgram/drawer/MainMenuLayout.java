@@ -95,6 +95,12 @@ public final class MainMenuLayout {
             final String[] sections = raw.split(SECTION_SEPARATOR, -1);
             readIds(sections.length > 0 ? sections[0] : "", visible, true);
             readIds(sections.length > 1 ? sections[1] : "", hidden, false);
+            // Existing layouts predate Music. Keep the saved ordering and respect explicit hiding.
+            final int music = MainMenuItem.DEVICE_MUSIC.getId();
+            if (!visible.contains(music) && !hidden.contains(music)) {
+                final int saved = visible.indexOf(MainMenuItem.SAVED.getId());
+                visible.add(saved < 0 ? visible.size() : saved, music);
+            }
         }
 
         for (Integer id : getAllItemIds()) {

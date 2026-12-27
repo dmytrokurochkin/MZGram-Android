@@ -9790,7 +9790,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private int reasonsToHideMainContent = 0;
     private int reasonsToHideDecorView = 0;
 
-    // inugram: keep the main content VISIBLE and drawing instead of setting GONE — GONE freezes
     // the view tree's layout, which dismisses the keyboard and breaks PhotoViewer close-animation
     // target positions. drawing must keep running too: link-preview photo positions inside
     // ChatMessageCell are only assigned at draw time, so suppressing draws leaves stale

@@ -3084,7 +3084,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
         playlistMap.put(messageObject.getId(), messageObject);
         playlistReordered = true;
-        NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingDidStart, playingMessageObject);
+        NotificationCenter.getInstance(playingMessageObject.currentAccount).postNotificationName(NotificationCenter.messagePlayingDidStart, playingMessageObject, playingMessageObject);
         return true;
     }
 

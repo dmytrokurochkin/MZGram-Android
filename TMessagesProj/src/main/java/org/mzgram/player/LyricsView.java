@@ -7,8 +7,6 @@ import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RenderEffect;
 import android.graphics.Shader;
 import android.graphics.drawable.GradientDrawable;
@@ -70,9 +68,6 @@ public class LyricsView extends FrameLayout {
     private final RadialProgressView progress;
     private final GradientDrawable tileBg = new GradientDrawable();
     private final GradientDrawable buttonBg = new GradientDrawable();
-    private final Paint fadePaint = new Paint();
-    private LinearGradient topFade;
-    private LinearGradient bottomFade;
     private Delegate delegate;
     private Lyrics lyrics;
     private int state = -1;
@@ -95,7 +90,22 @@ public class LyricsView extends FrameLayout {
     public LyricsView(Context context) {
         super(context);
 
-        list = new RecyclerListView(context);
+        list = new RecyclerListView(context) {
+            @Override
+            protected boolean isPaddingOffsetRequired() {
+                return true;
+            }
+
+            @Override
+            protected int getTopPaddingOffset() {
+                return -getPaddingTop();
+            }
+
+            @Override
+            protected int getBottomPaddingOffset() {
+                return getPaddingBottom();
+            }
+        };
         layoutManager = new LinearLayoutManager(context);
         list.setLayoutManager(layoutManager);
         list.setAdapter(adapter);
@@ -141,7 +151,6 @@ public class LyricsView extends FrameLayout {
             }
         };
         tile.setWillNotDraw(false);
-        fadePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         tileBg.setCornerRadius(dp(22));
         tile.setBackground(tileBg);
         empty.addView(tile, LayoutHelper.createLinear(64, 64, Gravity.CENTER_HORIZONTAL));
@@ -399,8 +408,6 @@ public class LyricsView extends FrameLayout {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        topFade = new LinearGradient(0, 0, 0, dp(32), 0xff000000, 0x00000000, Shader.TileMode.CLAMP);
-        bottomFade = new LinearGradient(0, h - dp(40), 0, h, 0x00000000, 0xff000000, Shader.TileMode.CLAMP);
         if (h != oldh) {
             applyPadding();
             list.post(() -> scrollToActive(false));

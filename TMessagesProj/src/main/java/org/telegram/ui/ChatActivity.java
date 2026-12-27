@@ -26132,7 +26132,7 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (id == NotificationCenter.messagePlayingDidStart) {
             MessageObject messageObject = (MessageObject) args[0];
-            MessageObject oldPlayingObject = (MessageObject) args[1];
+            MessageObject oldPlayingObject = args.length > 1 ? (MessageObject) args[1] : null;
             if (messageObject.eventId != 0) {
                 return;
             }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGeneralTitle">Genel</string>
     <string name="MZGeneralOtherTitle">Diğer</string>
@@ -134,8 +134,8 @@
     <string name="MZUpdateDownloading">Güncelleme indiriliyor</string>
     <string name="MZUpdateDownloadFailed">Güncelleme indirilemedi</string>
     <string name="MZUpdateCheckFailed">Güncellemeler denetlenemedi</string>
-    <string name="MZUserLookupTitle">\@usinfobot başlatılıyor</string>
-    <string name="MZUserLookupStart">Bir kullanıcıyı kimlikle bulmak için **@usinfobot** gerekir. Yalnızca başlatıldıktan sonra çalışır, bu yüzden ona /start göndereceğiz. Onunla bir sohbet listenizde görünecek.</string>
+    <string name="MZUserLookupTitle">\user lookup bot başlatılıyor</string>
+    <string name="MZUserLookupStart">Bir kullanıcıyı kimlikle bulmak için **user lookup bot** gerekir. Yalnızca başlatıldıktan sonra çalışır, bu yüzden ona /start göndereceğiz. Onunla bir sohbet listenizde görünecek.</string>
     <string name="MZUserLookupStartButton">Başlat</string>
     <string name="MZUserLookupNotFound">%1$d kullanıcısı bulunamadı</string>
     <string name="MZUpdateTitle">Güncelleme mevcut</string>

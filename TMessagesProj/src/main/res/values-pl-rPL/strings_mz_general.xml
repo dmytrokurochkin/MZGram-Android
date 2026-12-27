@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGeneralTitle">Ogólne</string>
     <string name="MZGeneralOtherTitle">Inne</string>
@@ -105,8 +105,8 @@
     <string name="MZUpdateDownloading">Pobieranie aktualizacji</string>
     <string name="MZUpdateDownloadFailed">Nie udało się pobrać aktualizacji</string>
     <string name="MZUpdateCheckFailed">Nie udało się sprawdzić aktualizacji</string>
-    <string name="MZUserLookupTitle">Uruchamianie @usinfobot</string>
-    <string name="MZUserLookupStart">Do wyszukania użytkownika po ID potrzebny jest **@usinfobot**. Działa dopiero po uruchomieniu, więc wyślemy mu /start. Czat z nim pojawi się na liście czatów.</string>
+    <string name="MZUserLookupTitle">Uruchamianie user lookup bot</string>
+    <string name="MZUserLookupStart">Do wyszukania użytkownika po ID potrzebny jest **user lookup bot**. Działa dopiero po uruchomieniu, więc wyślemy mu /start. Czat z nim pojawi się na liście czatów.</string>
     <string name="MZUserLookupStartButton">Uruchom</string>
     <string name="MZUserLookupNotFound">Nie znaleziono użytkownika %1$d</string>
     <string name="MZUpdateTitle">Dostępna aktualizacja</string>

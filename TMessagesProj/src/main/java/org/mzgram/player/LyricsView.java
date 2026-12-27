@@ -90,30 +90,14 @@ public class LyricsView extends FrameLayout {
     public LyricsView(Context context) {
         super(context);
 
-        list = new RecyclerListView(context) {
-            @Override
-            protected boolean isPaddingOffsetRequired() {
-                return true;
-            }
-
-            @Override
-            protected int getTopPaddingOffset() {
-                return -getPaddingTop();
-            }
-
-            @Override
-            protected int getBottomPaddingOffset() {
-                return getPaddingBottom();
-            }
-        };
+        list = new RecyclerListView(context);
         layoutManager = new LinearLayoutManager(context);
         list.setLayoutManager(layoutManager);
         list.setAdapter(adapter);
         list.setItemAnimator(null);
         list.setClipToPadding(false);
         list.setVerticalScrollBarEnabled(false);
-        list.setVerticalFadingEdgeEnabled(true);
-        list.setFadingEdgeLength(dp(36));
+        list.setVerticalFadingEdgeEnabled(false);
         list.setOverScrollMode(OVER_SCROLL_NEVER);
         list.setSelectorDrawableColor(0);
         list.setOnItemClickListener((view, position) -> {
@@ -134,6 +118,22 @@ public class LyricsView extends FrameLayout {
                     userScrollAt = SystemClock.elapsedRealtime();
                     removeCallbacks(resumeFollow);
                     postDelayed(resumeFollow, FOLLOW_RESUME_MS);
+                }
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy == 0) {
+                    return;
+                }
+                int h = recyclerView.getHeight();
+                int topEdge = dp(64);
+                int bottomEdge = h - dp(68);
+                for (int i = 0; i < recyclerView.getChildCount(); i++) {
+                    View child = recyclerView.getChildAt(i);
+                    if (child.getTop() < topEdge || child.getBottom() > bottomEdge) {
+                        child.invalidate();
+                    }
                 }
             }
         });
@@ -401,7 +401,6 @@ public class LyricsView extends FrameLayout {
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
-        // Use native vertical fading edges on RecyclerListView instead of expensive full-screen saveLayer per frame.
         super.dispatchDraw(canvas);
     }
 
@@ -579,6 +578,19 @@ public class LyricsView extends FrameLayout {
             return Math.max(0f, 1f - (t - 0.6f) / 0.4f);
         }
 
+        private float edgeFade() {
+            int listHeight = list.getHeight();
+            if (listHeight <= 0) {
+                return 1f;
+            }
+            float topZone = dp(44);
+            float bottomZone = dp(48);
+            float centerY = (getTop() + getBottom()) * 0.5f;
+            float topFactor = centerY < topZone ? Math.max(0f, centerY / topZone) : 1f;
+            float bottomFactor = (listHeight - centerY) < bottomZone ? Math.max(0f, (listHeight - centerY) / bottomZone) : 1f;
+            return Math.min(topFactor, bottomFactor);
+        }
+
         @Override
         protected void onDraw(@NonNull Canvas canvas) {
             long now = SystemClock.elapsedRealtime();
@@ -587,7 +599,7 @@ public class LyricsView extends FrameLayout {
             boolean animating = opacity.step(dt);
             animating |= scale.step(dt);
             ensureLayout(getWidth());
-            float alpha = Math.max(0f, Math.min(1f, opacity.value));
+            float alpha = Math.max(0f, Math.min(1f, opacity.value)) * edgeFade();
             int baseAlpha = colorActive >>> 24;
             boolean live = role == ROLE_ACTIVE && !plain;
             float progress = live ? lineProgress() : 0f;

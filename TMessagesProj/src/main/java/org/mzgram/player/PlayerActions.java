@@ -106,6 +106,12 @@ public final class PlayerActions {
 
     public static void share(LaunchActivity activity, MessageObject messageObject) {
         try {
+            // MZGram: streaming YouTube tracks may not have a local file yet; prepare a clean share copy in cache without saving to Music/.
+            String onlineVid = org.mzgram.player.local.DeviceMusic.onlineVideoId(messageObject);
+            if (!TextUtils.isEmpty(onlineVid)) {
+                shareOnline(activity, messageObject, onlineVid);
+                return;
+            }
             File f = null;
             if (!TextUtils.isEmpty(messageObject.messageOwner.attachPath)) {
                 f = new File(messageObject.messageOwner.attachPath);
@@ -136,6 +142,150 @@ public final class PlayerActions {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+    private static org.mzgram.player.online.OnlineTrack toOnlineTrack(MessageObject mo, String onlineVid) {
+        String title = mo.getMusicTitle();
+        String artist = mo.getMusicAuthor(false);
+        if (TextUtils.isEmpty(artist)) artist = mo.getMusicAuthor();
+        String cover = org.mzgram.player.local.DeviceMusic.onlineCoverUrl(mo);
+        int secs = Math.max(0, (int) Math.round(mo.getDuration()));
+        return new org.mzgram.player.online.OnlineTrack(
+                org.mzgram.player.online.OnlineTrack.SOURCE_YOUTUBE,
+                onlineVid,
+                title,
+                artist,
+                "",
+                secs,
+                cover,
+                null
+        );
+    }
+
+    private static void shareOnline(LaunchActivity activity, MessageObject messageObject, String onlineVid) {
+        org.mzgram.player.online.OnlineTrack track = toOnlineTrack(messageObject, onlineVid);
+        android.content.Context app = ApplicationLoader.applicationContext;
+        org.telegram.messenger.Utilities.globalQueue.postRunnable(() -> {
+            File file = null;
+            try {
+                file = org.mzgram.player.online.YouTubeMusicClient.prepareShareFile(app, track);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+            File finalFile = file;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (finalFile == null || !finalFile.exists()) {
+                    BaseFragment last = LaunchActivity.getLastFragment();
+                    if (last != null) {
+                        BulletinFactory.of(last).createSimpleBulletin(R.drawable.msg_info, LocaleController.getString(R.string.MZMusicOnlineError)).show();
+                    }
+                    return;
+                }
+                try {
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType(finalFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4");
+                    intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(app, ApplicationLoader.getApplicationId() + ".provider", finalFile));
+                    intent.putExtra(Intent.EXTRA_TITLE, track.artist.isEmpty() ? track.title : (track.artist + " - " + track.title));
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    activity.startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.ShareFile)), 500);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+            });
+        });
+    }
+
+    public static void downloadOnline(LaunchActivity activity, MessageObject messageObject, FrameLayout bulletinHost, Theme.ResourcesProvider resourcesProvider) {
+        String onlineVid = org.mzgram.player.local.DeviceMusic.onlineVideoId(messageObject);
+        if (TextUtils.isEmpty(onlineVid)) return;
+        org.mzgram.player.online.OnlineTrack track = toOnlineTrack(messageObject, onlineVid);
+        android.content.Context app = ApplicationLoader.applicationContext;
+        org.telegram.messenger.Utilities.globalQueue.postRunnable(() -> {
+            boolean already = org.mzgram.player.online.YouTubeMusicClient.findDownloadedFile(app, track) != null;
+            File saved = null;
+            try {
+                saved = org.mzgram.player.online.YouTubeMusicClient.downloadToDevice(app, track);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+            boolean ok = saved != null;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (bulletinHost != null) {
+                    BulletinFactory.of(bulletinHost, resourcesProvider).createSimpleBulletin(
+                            ok ? R.drawable.msg_download : R.drawable.msg_info,
+                            LocaleController.getString(ok ? (already ? R.string.MZMusicAlreadyDownloaded : R.string.MZMusicDownloaded) : R.string.MZMusicOnlineError)
+                    ).show();
+                }
+            });
+        });
+    }
+
+    public static void forwardOnline(LaunchActivity activity, MessageObject messageObject) {
+        String onlineVid = org.mzgram.player.local.DeviceMusic.onlineVideoId(messageObject);
+        if (TextUtils.isEmpty(onlineVid)) return;
+        int account = messageObject.currentAccount;
+        ensureAccount(activity, account);
+        org.mzgram.player.online.OnlineTrack track = toOnlineTrack(messageObject, onlineVid);
+        android.content.Context app = ApplicationLoader.applicationContext;
+
+        Bundle args = new Bundle();
+        args.putBoolean("onlySelect", true);
+        args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_FORWARD);
+        args.putBoolean("canSelectTopics", true);
+        DialogsActivity fragment = new DialogsActivity(args);
+        fragment.setDelegate((fragment1, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
+            ArrayList<Long> targetDids = new ArrayList<>(dids.size());
+            for (int a = 0; a < dids.size(); a++) {
+                targetDids.add(dids.get(a).dialogId);
+            }
+            CharSequence caption = message;
+            fragment1.finishFragment();
+            org.telegram.messenger.Utilities.globalQueue.postRunnable(() -> {
+                File file = null;
+                try {
+                    file = org.mzgram.player.online.YouTubeMusicClient.prepareShareFile(app, track);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+                File finalFile = file;
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (finalFile == null || !finalFile.exists()) {
+                        BaseFragment last = LaunchActivity.getLastFragment();
+                        if (last != null) {
+                            BulletinFactory.of(last).createSimpleBulletin(R.drawable.msg_info, LocaleController.getString(R.string.MZMusicOnlineError)).show();
+                        }
+                        return;
+                    }
+                    String mime = finalFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4";
+                    TLRPC.TL_document doc = new TLRPC.TL_document();
+                    doc.date = ConnectionsManager.getInstance(account).getCurrentTime();
+                    doc.mime_type = mime;
+                    doc.size = finalFile.length();
+                    doc.file_reference = new byte[0];
+                    TLRPC.TL_documentAttributeAudio audioAttr = new TLRPC.TL_documentAttributeAudio();
+                    audioAttr.duration = track.seconds;
+                    audioAttr.title = track.title;
+                    audioAttr.performer = track.artist;
+                    audioAttr.flags = 3;
+                    doc.attributes.add(audioAttr);
+                    TLRPC.TL_documentAttributeFilename nameAttr = new TLRPC.TL_documentAttributeFilename();
+                    nameAttr.file_name = finalFile.getName();
+                    doc.attributes.add(nameAttr);
+
+                    for (long did : targetDids) {
+                        if (caption != null) {
+                            SendMessagesHelper.getInstance(account).sendMessage(SendMessagesHelper.SendMessageParams.of(caption.toString(), did, null, null, null, true, null, null, null, silent(), 0, 0, null, false));
+                        }
+                        SendMessagesHelper.getInstance(account).sendMessage(SendMessagesHelper.SendMessageParams.of(doc, null, finalFile.getAbsolutePath(), did, null, null, null, null, null, null, notify && silent(), scheduleDate, 0, 0, null, null, false, false));
+                    }
+                    if (!targetDids.isEmpty()) {
+                        showForwardBulletin(account, targetDids.get(0), targetDids.size());
+                    }
+                });
+            });
+            return true;
+        });
+        activity.presentFragment(fragment);
     }
 
     public static void saveToMusic(LaunchActivity activity, MessageObject messageObject, FrameLayout bulletinHost, Theme.ResourcesProvider resourcesProvider) {

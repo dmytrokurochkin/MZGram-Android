@@ -212,7 +212,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
         list.setClipToPadding(false);
         list.setVerticalScrollBarEnabled(false);
         list.setSelectorDrawableColor(0);
-        list.setOnItemClickListener((view, position) -> onItemClick(position));
+        list.setOnItemClickListener((view, position) -> onItemClick(view, position));
         list.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
@@ -268,6 +268,8 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
                 if (viewHolder.itemView instanceof Row) {
                     ((Row) viewHolder.itemView).setDragging(false);
                 }
+                // Re-sync adapter & RecyclerView positions after drag settles so clicks always hit the exact track.
+                list.post(() -> syncItems(true));
             }
         });
         touchHelper.attachToRecyclerView(list);
@@ -328,8 +330,21 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
         return dragging;
     }
 
+    // Allows dragging tracks by the right-edge handle in both half-open (phase 1) and full-screen (phase 2) queue.
+    public boolean isPointOnDragHandle(float parentX, float parentY) {
+        if (!canReorder() || getVisibility() != VISIBLE || body.getVisibility() != VISIBLE) {
+            return false;
+        }
+        float localY = parentY - getTranslationY();
+        float listTop = body.getTop() + body.getTranslationY() + list.getTop();
+        if (localY < listTop || localY > getHeight()) {
+            return false;
+        }
+        return parentX >= getWidth() - dp(68);
+    }
+
     private boolean canReorder() {
-        return !SharedConfig.shuffleMusic && expansion >= 1.99f;
+        return !SharedConfig.shuffleMusic && expansion >= 0.99f;
     }
 
     // The panel starts opening: the playing track goes to the top of the list.
@@ -602,8 +617,10 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
         return current != null ? items.indexOf(current) : -1;
     }
 
-    private void onItemClick(int position) {
-        MessageObject mo = itemAt(position);
+    private void onItemClick(View view, int position) {
+        MessageObject mo = view instanceof Row && ((Row) view).message != null
+                ? ((Row) view).message
+                : itemAt(position);
         if (mo == null) {
             return;
         }
@@ -691,19 +708,30 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
             addView(duration, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 36, 0));
             equalizer = new Equalizer(context);
             addView(equalizer, LayoutHelper.createFrame(22, 20, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 36, 0));
-            handle = new View(context);
-            handle.setBackground(handleIcon);
+            FrameLayout handleBox = new FrameLayout(context);
+            View iconView = new View(context);
+            iconView.setBackground(handleIcon);
+            handleBox.addView(iconView, LayoutHelper.createFrame(22, 22, Gravity.CENTER));
+            handle = handleBox;
             handle.setContentDescription(getString(R.string.MZPlayerDragToReorder));
             handle.setOnTouchListener((v, event) -> {
                 if (event.getActionMasked() == MotionEvent.ACTION_DOWN && canReorder()) {
                     RecyclerView.ViewHolder holder = list.findContainingViewHolder(this);
                     if (holder != null) {
+                        dragging = true;
+                        if (getParent() != null) {
+                            getParent().requestDisallowInterceptTouchEvent(true);
+                        }
+                        if (PlayerQueueView.this.getParent() != null) {
+                            PlayerQueueView.this.getParent().requestDisallowInterceptTouchEvent(true);
+                        }
                         touchHelper.startDrag(holder);
+                        return true;
                     }
                 }
                 return false;
             });
-            addView(handle, LayoutHelper.createFrame(22, 22, Gravity.RIGHT | Gravity.CENTER_VERTICAL));
+            addView(handle, LayoutHelper.createFrame(44, 52, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, -10, 0));
             applyColors();
         }
 

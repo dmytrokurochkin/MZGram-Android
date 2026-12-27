@@ -460,6 +460,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         sourceView = new TextView(context);
         sourceView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
         sourceView.setSingleLine(true);
+        sourceView.setVisibility(View.GONE);
         lyricsPanel.addView(sourceView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 16, 0, 8, 0, 0));
         layout.addView(lyricsPanel);
 
@@ -1730,11 +1731,8 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             return;
         }
         lyricsView.setLyrics(lyrics, positionMs());
-        if (lyrics.source == Lyrics.SOURCE_ONLINE) {
-            sourceView.setText(getString(lyrics.synced ? R.string.MZPlayerSourceSynced : R.string.MZPlayerSourcePlain));
-        } else {
-            sourceView.setText(getString(lyrics.synced ? R.string.MZPlayerSourceSyncedFile : R.string.MZPlayerSourcePlainFile));
-        }
+        sourceView.setText(null);
+        sourceView.setVisibility(View.GONE);
     }
 
     private void openQueue() {
@@ -1833,12 +1831,23 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         ItemOptions o = ItemOptions.makeOptions(container, rp, anchor, true, false, true);
         o.allowCenter(true);
         boolean local = org.mzgram.player.local.DeviceMusic.isLocal(mo);
+        boolean onlineYt = !TextUtils.isEmpty(org.mzgram.player.local.DeviceMusic.onlineVideoId(mo));
         o.add(R.drawable.search_music_filled, getString(R.string.MZMusicDevice), () -> {
             o.dismiss();
             dismissImmediately();
             org.mzgram.player.local.MusicLibraryActivity.open();
         });
-        if (!local && !noForwards) {
+        if (onlineYt) {
+            o.add(R.drawable.menu_download_round, getString(R.string.MZMusicDownload), () -> {
+                o.dismiss();
+                PlayerActions.downloadOnline(activity, mo, root, rp);
+            });
+            o.add(R.drawable.msg_forward, getString(R.string.Forward), () -> {
+                o.dismiss();
+                dismissImmediately();
+                PlayerActions.forwardOnline(activity, mo);
+            });
+        } else if (!local && !noForwards) {
             ItemOptions sub = o.makeSwipeback();
             sub.add(R.drawable.ic_ab_back, getString(R.string.Back), o::closeSwipeback);
             sub.addGap();
@@ -3367,7 +3376,8 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         }
 
         private boolean queueTouchStarts(float x, float y) {
-            if (queueView == null || editing || editorFraction > 0f || morphProgress >= 0f || closing || queueView.isReordering()) {
+            if (queueView == null || editing || editorFraction > 0f || morphProgress >= 0f || closing
+                    || queueView.isReordering() || queueView.isPointOnDragHandle(x, y)) {
                 return false;
             }
             if (y >= queueView.getTranslationY()) {

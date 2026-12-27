@@ -103,6 +103,19 @@ public final class RemoteArtwork {
         });
     }
 
+    /** Pre-warms 360px list/grid thumbnails in the background so quick-picks tiles appear instantly. */
+    public static void preloadThumbs(java.util.List<OnlineTrack> tracks, int limit) {
+        if (tracks == null || tracks.isEmpty()) return;
+        int cap = Math.min(limit, tracks.size());
+        for (int i = 0; i < cap; i++) {
+            String raw = tracks.get(i).coverUrl;
+            if (raw == null || raw.isEmpty()) continue;
+            String thumbUrl = YouTubeMusicClient.listThumbnailUrl(raw);
+            if (THUMB_CACHE.get(thumbUrl) != null || FAILED.contains(thumbUrl)) continue;
+            POOL.execute(() -> loadThumbSync(thumbUrl, raw));
+        }
+    }
+
     /** Binds a crisp 360px list/grid thumbnail asynchronously. */
     public static void bind(ImageView target, String url, Runnable showPlaceholder, Consumer<Bitmap> showBitmap) {
         bindInternal(target, url, false, showPlaceholder, showBitmap);

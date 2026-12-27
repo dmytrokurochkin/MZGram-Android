@@ -102,6 +102,8 @@ public class LyricsView extends FrameLayout {
         list.setItemAnimator(null);
         list.setClipToPadding(false);
         list.setVerticalScrollBarEnabled(false);
+        list.setVerticalFadingEdgeEnabled(true);
+        list.setFadingEdgeLength(dp(36));
         list.setOverScrollMode(OVER_SCROLL_NEVER);
         list.setSelectorDrawableColor(0);
         list.setOnItemClickListener((view, position) -> {
@@ -307,20 +309,29 @@ public class LyricsView extends FrameLayout {
     }
 
     private float blurFor(int position) {
-        if (lyrics == null || !lyrics.synced || active < 0 || userDragging || userScrollAt != 0) {
-            return 0f;
-        }
-        int distance = Math.min(Math.abs(position - active), MAX_BLUR_DISTANCE);
-        return dp(BLUR_PER_LINE_DP) * distance;
+        // Avoid stacking hardware RenderEffect blur layers on every RecyclerView row (causes severe GPU jank/freezes).
+        return 0f;
     }
 
     private void updateBlur() {
         for (int i = 0; i < list.getChildCount(); i++) {
             View child = list.getChildAt(i);
             if (child instanceof LineView) {
-                ((LineView) child).setBlur(blurFor(list.getChildAdapterPosition(child)));
+                int pos = list.getChildAdapterPosition(child);
+                ((LineView) child).setDistanceOpacity(distanceOpacityFor(pos), true);
             }
         }
+    }
+
+    private float distanceOpacityFor(int position) {
+        if (lyrics == null || !lyrics.synced || active < 0 || userDragging || userScrollAt != 0) {
+            return position == active ? 1f : 0.62f;
+        }
+        int dist = Math.abs(position - active);
+        if (dist == 0) return 1f;
+        if (dist == 1) return 0.56f;
+        if (dist == 2) return 0.38f;
+        return 0.26f;
     }
 
     private int roleFor(int position) {
@@ -381,19 +392,8 @@ public class LyricsView extends FrameLayout {
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
-        if (list.getVisibility() != VISIBLE || getWidth() == 0 || getHeight() == 0 || topFade == null) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        int w = getWidth();
-        int h = getHeight();
-        int save = canvas.saveLayer(0, 0, w, h, null);
+        // Use native vertical fading edges on RecyclerListView instead of expensive full-screen saveLayer per frame.
         super.dispatchDraw(canvas);
-        fadePaint.setShader(topFade);
-        canvas.drawRect(0, 0, w, dp(32), fadePaint);
-        fadePaint.setShader(bottomFade);
-        canvas.drawRect(0, h - dp(40), w, h, fadePaint);
-        canvas.restoreToCount(save);
     }
 
     @Override
@@ -429,7 +429,8 @@ public class LyricsView extends FrameLayout {
             view.index = position;
             view.setText(TextUtils.isEmpty(text) ? (lyrics.synced ? "" : "♪") : text, !lyrics.synced);
             view.setRole(roleFor(position), false);
-            view.setBlur(blurFor(position));
+            view.setDistanceOpacity(distanceOpacityFor(position), false);
+            view.setBlur(0f);
         }
 
         @Override
@@ -464,10 +465,25 @@ public class LyricsView extends FrameLayout {
         private int role = ROLE_FUTURE;
         private long lastFrame;
         private float blur = -1f;
+        private LinearGradient cachedFill;
+        private int cachedFilledColor;
+        private int cachedUnfilledColor;
+        private boolean cachedFillHorizontal;
 
         LineView(Context context) {
             super(context);
             paint.setTypeface(org.mzgram.core.helpers.TypefaceHelper.lyricsTypeface());
+        }
+
+        void setDistanceOpacity(float targetOpacity, boolean animated) {
+            if (plain) targetOpacity = 1f;
+            if (animated) {
+                opacity.target = targetOpacity;
+                lastFrame = 0;
+            } else {
+                opacity.snap(targetOpacity);
+            }
+            invalidate();
         }
 
         void setText(String value, boolean isPlain) {
@@ -580,29 +596,30 @@ public class LyricsView extends FrameLayout {
                 int unfilled = ColorUtils.setAlphaComponent(colorActive, (int) (alpha * baseAlpha * UNFILLED_ALPHA));
                 ArrayList<Lyrics.Word> words = index >= 0 && lyrics != null && index < lyrics.lines.size() ? lyrics.lines.get(index).words : null;
                 float height = layout.getHeight();
-                LinearGradient fill = words != null
-                        ? new LinearGradient(0, 0, 1, 0, filled, unfilled, Shader.TileMode.CLAMP)
-                        : new LinearGradient(0, 0, 0, 1, filled, unfilled, Shader.TileMode.CLAMP);
-                if (words == null) {
+                boolean horizontal = words != null;
+                if (cachedFill == null || cachedFilledColor != filled || cachedUnfilledColor != unfilled || cachedFillHorizontal != horizontal) {
+                    cachedFilledColor = filled;
+                    cachedUnfilledColor = unfilled;
+                    cachedFillHorizontal = horizontal;
+                    cachedFill = horizontal
+                            ? new LinearGradient(0, 0, 1, 0, filled, unfilled, Shader.TileMode.CLAMP)
+                            : new LinearGradient(0, 0, 0, 1, filled, unfilled, Shader.TileMode.CLAMP);
+                }
+                LinearGradient fill = cachedFill;
+                if (!horizontal) {
                     fillMatrix.setScale(1f, Math.max(1f, height * 0.2f));
                     fillMatrix.postTranslate(0, (progress * 1.2f - 0.2f) * height);
                     fill.setLocalMatrix(fillMatrix);
                 }
                 paint.setShader(fill);
                 paint.setColor(0xffffffff);
-                float g = glow(progress);
-                if (g > 0.01f) {
-                    paint.setShadowLayer(dp(4 + 2 * g), 0, 0, ColorUtils.setAlphaComponent(colorActive, (int) (g * 0.35f * baseAlpha)));
-                } else {
-                    paint.clearShadowLayer();
-                }
+                paint.clearShadowLayer();
                 if (words != null) {
                     drawWords(canvas, fill, cursorAt(words, currentMs()));
                 } else {
                     layout.draw(canvas);
                 }
                 paint.setShader(null);
-                paint.clearShadowLayer();
             } else {
                 paint.setShader(null);
                 paint.clearShadowLayer();
@@ -679,11 +696,7 @@ public class LyricsView extends FrameLayout {
                 float lit = live ? Math.max(0f, Math.min(1f, progress * 3f - i)) : 0f;
                 float dotAlpha = alpha * (0.35f + 0.65f * lit);
                 dotPaint.setColor(ColorUtils.setAlphaComponent(colorActive, (int) (dotAlpha * baseAlpha)));
-                if (lit > 0f) {
-                    dotPaint.setShadowLayer(dp(4 + 2 * lit), 0, 0, ColorUtils.setAlphaComponent(colorActive, (int) (lit * 0.35f * baseAlpha)));
-                } else {
-                    dotPaint.clearShadowLayer();
-                }
+                dotPaint.clearShadowLayer();
                 float cx = size / 2f + i * (size + gap);
                 canvas.drawCircle(cx, cy, size / 2f * (0.9f + 0.1f * lit), dotPaint);
             }

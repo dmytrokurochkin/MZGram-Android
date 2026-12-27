@@ -250,7 +250,16 @@ public class ConnectionsManager extends BaseController {
         try {
             systemLangCode = LocaleController.getSystemLocaleStringIso639().toLowerCase();
             langCode = LocaleController.getLocaleStringIso639().toLowerCase();
-            deviceModel = Build.MANUFACTURER + Build.MODEL;
+            // MZGram: format device model cleanly with a space between manufacturer and model without duplicating brand.
+            String mfr = Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.trim();
+            String mdl = Build.MODEL == null ? "" : Build.MODEL.trim();
+            if (!mfr.isEmpty() && !mdl.isEmpty() && mdl.toLowerCase(java.util.Locale.US).startsWith(mfr.toLowerCase(java.util.Locale.US))) {
+                deviceModel = mdl;
+            } else if (!mfr.isEmpty() && !mdl.isEmpty()) {
+                deviceModel = mfr + " " + mdl;
+            } else {
+                deviceModel = (mfr + mdl).trim();
+            }
             //PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
             appVersion = BuildConfig.VERSION_NAME.split("-")[0];
             /*if (BuildVars.DEBUG_PRIVATE_VERSION) {

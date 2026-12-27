@@ -3612,15 +3612,16 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 artImage.setVisibility(View.GONE);
                 artPlaceholder.setVisibility(View.GONE);
                 tgCover.setVisibility(View.VISIBLE);
+                tgCover.setColors(colors.surfaceContainer, colors.primary);
                 tgCover.setRadius(dp(artRadius));
                 MessageObject tgMsg = track.telegramMessage;
-                tgCover.setMessage(tgMsg);
+                tgCover.setMessage(tgMsg, true);
                 if (tgMsg.audioCover == null) {
                     AudioFileCover.loadSmallCover(tgMsg, bmp -> {
                         if (bmp != null && !bmp.isRecycled()) {
                             tgMsg.audioCover = bmp;
                             if (tgCover.getMessage() == tgMsg) {
-                                tgCover.setMessage(tgMsg);
+                                tgCover.setMessage(tgMsg, true);
                             }
                         }
                     });

@@ -1323,7 +1323,10 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             return;
         }
         MessagesController.SavedMusicList saved = MediaController.getInstance().currentSavedMusicList;
-        if (org.mzgram.player.local.DeviceMusic.isLocal(mo)) {
+        if (org.mzgram.player.local.DeviceMusic.isOnlineYouTube(mo)) {
+            headerLabel.setText(getString(R.string.MZMusicSourceYouTube));
+            headerTitle.setText(getString(R.string.MZPlayerMusic));
+        } else if (org.mzgram.player.local.DeviceMusic.isLocal(mo)) {
             headerLabel.setText(getString(R.string.MZMusicDevice));
             headerTitle.setText(getString(R.string.MZPlayerMusic));
         } else if (saved != null) {
@@ -1331,7 +1334,7 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             headerTitle.setText(DialogObject.getShortName(saved.currentAccount, saved.dialogId));
         } else if (MediaController.getInstance().currentPlaylistIsGlobalSearch()) {
             headerLabel.setText(getString(R.string.MZPlayerFromSearch));
-            headerTitle.setText(getString(R.string.MZPlayerMusic));
+            headerTitle.setText(getString(R.string.MZMusicSourceTelegram));
         } else {
             long did = mo.getDialogId();
             headerLabel.setText(getString(R.string.MZPlayerFromChat));
@@ -1838,8 +1841,8 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         ItemOptions o = ItemOptions.makeOptions(container, rp, anchor, true, false, true);
         o.allowCenter(true);
         boolean local = org.mzgram.player.local.DeviceMusic.isLocal(mo);
-        boolean onlineYt = !TextUtils.isEmpty(org.mzgram.player.local.DeviceMusic.onlineVideoId(mo));
-        o.add(R.drawable.search_music_filled, getString(R.string.MZMusicDevice), () -> {
+        boolean onlineYt = org.mzgram.player.local.DeviceMusic.isOnlineYouTube(mo);
+        o.add(R.drawable.search_music_filled, getString(R.string.MZPlayerMusic), () -> {
             o.dismiss();
             dismissImmediately();
             org.mzgram.player.local.MusicLibraryActivity.open();

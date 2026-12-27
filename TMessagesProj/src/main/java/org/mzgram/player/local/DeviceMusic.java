@@ -108,6 +108,10 @@ public final class DeviceMusic {
         return song instanceof LocalSong local ? local.onlineVideoId : "";
     }
 
+    public static boolean isOnlineYouTube(MessageObject song) {
+        return song instanceof LocalSong local && !local.onlineVideoId.isEmpty();
+    }
+
     public static MessageObject onlineSong(int account, org.mzgram.player.online.OnlineTrack track, File cachedFile) {
         return onlineStreamSong(account, track, cachedFile);
     }

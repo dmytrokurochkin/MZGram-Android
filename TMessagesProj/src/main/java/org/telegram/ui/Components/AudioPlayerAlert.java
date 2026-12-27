@@ -1454,7 +1454,9 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         listAdapter.notifyDataSetChanged();
 
         actionBar.setTitle(LocaleController.getString(R.string.AttachMusic));
-        if (org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
+        if (org.mzgram.player.local.DeviceMusic.isOnlineYouTube(messageObject)) {
+            actionBar.setTitle(getString(R.string.MZMusicSourceYouTube));
+        } else if (org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
             actionBar.setTitle(getString(R.string.MZMusicDevice));
         } else if (savedMusicList != null) {
             if (savedMusicList.dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
@@ -2942,7 +2944,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         }
 
         final ItemOptions o = ItemOptions.makeOptions(container, resourcesProvider, v, true);
-        o.add(R.drawable.search_music_filled, getString(R.string.MZMusicDevice), () -> {
+        o.add(R.drawable.search_music_filled, getString(R.string.MZPlayerMusic), () -> {
             o.dismiss();
             dismiss();
             org.mzgram.player.local.MusicLibraryActivity.open();

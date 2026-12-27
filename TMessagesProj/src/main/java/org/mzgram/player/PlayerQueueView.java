@@ -253,6 +253,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
                 super.onSelectedChanged(viewHolder, actionState);
                 if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && viewHolder != null && viewHolder.itemView instanceof Row) {
                     dragging = true;
+                    list.cancelClickRunnables(true);
                     if (getParent() != null) {
                         getParent().requestDisallowInterceptTouchEvent(true);
                     }
@@ -265,6 +266,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
             public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
                 super.clearView(recyclerView, viewHolder);
                 dragging = false;
+                list.cancelClickRunnables(true);
                 if (viewHolder.itemView instanceof Row) {
                     ((Row) viewHolder.itemView).setDragging(false);
                 }
@@ -713,6 +715,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
             iconView.setBackground(handleIcon);
             handleBox.addView(iconView, LayoutHelper.createFrame(22, 22, Gravity.CENTER));
             handle = handleBox;
+            handle.setClickable(true);
             handle.setContentDescription(getString(R.string.MZPlayerDragToReorder));
             handle.setOnTouchListener((v, event) -> {
                 if (event.getActionMasked() == MotionEvent.ACTION_DOWN && canReorder()) {
@@ -762,7 +765,7 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
             if (mo == null) {
                 return;
             }
-            cover.setMessage(mo);
+            cover.setMessage(mo, true);
             title.setText(mo.getMusicTitle());
             artist.setText(mo.getMusicAuthor());
             int d = (int) Math.round(mo.getDuration());

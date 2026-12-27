@@ -97,6 +97,10 @@ public class CoverImage extends BackupImageView {
     }
 
     public void setMessage(MessageObject messageObject) {
+        setMessage(messageObject, false);
+    }
+
+    public void setMessage(MessageObject messageObject, boolean allowOnlineArt) {
         if (messageObject == null) {
             currentKey = null;
             message = null;
@@ -106,11 +110,11 @@ public class CoverImage extends BackupImageView {
         Bitmap file = PlayerArt.fileCover(messageObject);
         boolean needsArtwork = PlayerArt.needsArtwork(messageObject);
         String artwork = needsArtwork ? PlayerArtwork.cached(messageObject) : null;
-        if (needsArtwork && artwork == null && PlayerArt.isPlaying(messageObject)) {
+        if (needsArtwork && artwork == null && (allowOnlineArt || PlayerArt.isPlaying(messageObject))) {
             PlayerArtwork.fetch(messageObject, url -> {
                 if (message == messageObject) {
                     currentKey = null;
-                    setMessage(messageObject);
+                    setMessage(messageObject, allowOnlineArt);
                 }
             });
         }

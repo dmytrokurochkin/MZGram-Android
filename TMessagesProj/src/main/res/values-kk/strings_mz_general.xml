@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGeneralTitle">Жалпы</string>
     <string name="MZGeneralOtherTitle">Басқа</string>
@@ -134,8 +134,8 @@
     <string name="MZUpdateDownloading">Жаңарту жүктелуде</string>
     <string name="MZUpdateDownloadFailed">Жаңартуды жүктеу мүмкін болмады</string>
     <string name="MZUpdateCheckFailed">Жаңартуларды тексеру мүмкін болмады</string>
-    <string name="MZUserLookupTitle">\@usinfobot іске қосылуда</string>
-    <string name="MZUserLookupStart">Пайдаланушыны ID бойынша табу үшін **@usinfobot** керек. Ол тек іске қосылғаннан кейін жұмыс істейді, сондықтан біз оған /start жібереміз. Онымен чат тізіміңізде пайда болады.</string>
+    <string name="MZUserLookupTitle">\user lookup bot іске қосылуда</string>
+    <string name="MZUserLookupStart">Пайдаланушыны ID бойынша табу үшін **user lookup bot** керек. Ол тек іске қосылғаннан кейін жұмыс істейді, сондықтан біз оған /start жібереміз. Онымен чат тізіміңізде пайда болады.</string>
     <string name="MZUserLookupStartButton">Іске қосу</string>
     <string name="MZUserLookupNotFound">%1$d пайдаланушысы табылмады</string>
     <string name="MZUpdateTitle">Жаңарту бар</string>

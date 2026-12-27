@@ -4,7 +4,6 @@
  * You should have received a copy of the license in this archive (see LICENSE).
  *
  * Copyright Nikolai Kudashov, 2013-2018.
- * Copyright Ruslan Boitsov, 2017-2020.
  */
 
 package org.telegram.ui;

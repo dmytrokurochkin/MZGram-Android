@@ -2,9 +2,6 @@ package org.mzgram.core.translate;
 
 import java.nio.charset.Charset;
 
-/**
- * @author Bin
- */
 public class TransUtils {
 
     public static String encodeURIComponent(String str) {

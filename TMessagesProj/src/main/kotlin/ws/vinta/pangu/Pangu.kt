@@ -1,7 +1,3 @@
-/*
- * Created by Vinta Chen on 2014/11/05.
- * Modified by qwq233 on 2023/07/17
- */
 package ws.vinta.pangu
 
 import java.util.regex.Pattern
@@ -17,8 +13,6 @@ import java.util.regex.Pattern
  * will get married to the one they don't love, the rest only can left the heritage to their cat. Indeed,
  * love and writing need some space in good time.
  *
- * @author Vinta Chen
- * @author qwq233
  * @since 1.0.0
  */
 class Pangu {

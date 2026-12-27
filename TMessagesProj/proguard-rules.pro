@@ -201,7 +201,6 @@
 -keepclassmembers class org.mzgram.core.filters.ArcFilter$ChatFilterEntry { <fields>; }
 -keepclassmembers class org.mzgram.core.filters.ArcFilter$CustomFilteredUser { <fields>; }
 
-# https://github.com/osmdroid/osmdroid/issues/633
 -dontwarn org.osmdroid.tileprovider.modules.NetworkAvailabliltyCheck
 # Osmdroid
 -dontwarn org.osmdroid.**

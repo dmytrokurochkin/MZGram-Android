@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGeneralTitle">عام</string>
     <string name="MZGeneralOtherTitle">أخرى</string>
@@ -136,8 +136,8 @@
     <string name="MZUpdateDownloading">جارٍ تنزيل التحديث</string>
     <string name="MZUpdateDownloadFailed">تعذّر تنزيل التحديث</string>
     <string name="MZUpdateCheckFailed">تعذّر التحقق من التحديثات</string>
-    <string name="MZUserLookupTitle">تشغيل @usinfobot</string>
-    <string name="MZUserLookupStart">للعثور على مستخدم بواسطة المعرّف، يلزم البوت **@usinfobot**. لا يعمل إلا بعد تشغيله، لذلك سنرسل إليه /start. ستظهر محادثة معه في قائمة محادثاتك.</string>
+    <string name="MZUserLookupTitle">تشغيل user lookup bot</string>
+    <string name="MZUserLookupStart">للعثور على مستخدم بواسطة المعرّف، يلزم البوت **user lookup bot**. لا يعمل إلا بعد تشغيله، لذلك سنرسل إليه /start. ستظهر محادثة معه في قائمة محادثاتك.</string>
     <string name="MZUserLookupStartButton">تشغيل</string>
     <string name="MZUserLookupNotFound">المستخدم %1$d غير موجود</string>
     <string name="MZUpdateTitle">يتوفر تحديث</string>

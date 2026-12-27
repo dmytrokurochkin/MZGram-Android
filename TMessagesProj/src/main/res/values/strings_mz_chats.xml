@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZChatsStickerTime">Time on Stickers</string>
     <string name="MZChatsStickerTimeSide">On the Side</string>
@@ -144,8 +144,8 @@
     <string name="MZChatsTranslateInSheetInfo">Opens the native translation sheet with a provider switcher.</string>
     <string name="MZChatsInlineMath">Inline Math Results</string>
     <string name="MZChatsInlineMathInfo">Type an expression followed by “=”, press Space to insert.</string>
-    <string name="MZChatsInlineMathCurrency">Other Currencies via @calcmulabot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Common currencies are converted on this device with rates from Coinbase. Expressions with the rest, like “10 sek to isk =”, are sent to @calcmulabot.</string>
+    <string name="MZChatsInlineMathCurrency">Other Currencies via currency bot</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Common currencies are converted on this device with rates from Coinbase. Expressions with the rest, like “10 sek to isk =”, are sent to currency bot.</string>
     <string name="MZInlineRatesTitle">Exchange rates</string>
     <string name="MZInlineRatesText">To convert currencies, MZGram loads exchange rates from Coinbase (api.coinbase.com), at most once every 5 minutes. Coinbase sees your IP address; what you type is not sent there.</string>
     <string name="MZInlineRatesAllow">Allow</string>

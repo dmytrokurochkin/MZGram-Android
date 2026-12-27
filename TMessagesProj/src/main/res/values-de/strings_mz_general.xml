@@ -134,8 +134,8 @@
     <string name="MZUpdateDownloading">Update wird geladen</string>
     <string name="MZUpdateDownloadFailed">Update konnte nicht geladen werden</string>
     <string name="MZUpdateCheckFailed">Suche nach Updates fehlgeschlagen</string>
-    <string name="MZUserLookupTitle">\@usinfobot wird gestartet</string>
-    <string name="MZUserLookupStart">Um einen Nutzer per ID zu finden, braucht es **@usinfobot**. Er funktioniert erst nach dem Start, daher senden wir ihm /start. Ein Chat mit ihm erscheint in deiner Chatliste.</string>
+    <string name="MZUserLookupTitle">Der Bot zur Nutzersuche wird gestartet</string>
+    <string name="MZUserLookupStart">Um einen Nutzer per ID zu finden, braucht es einen Bot zur Nutzersuche. Er funktioniert erst nach dem Start, daher senden wir ihm /start. Ein Chat mit ihm erscheint in deiner Chatliste.</string>
     <string name="MZUserLookupStartButton">Starten</string>
     <string name="MZUserLookupNotFound">Nutzer %1$d nicht gefunden</string>
     <string name="MZUpdateTitle">Update verfügbar</string>

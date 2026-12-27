@@ -718,10 +718,6 @@ public class PlayerQueueView extends FrameLayout implements NotificationCenter.N
                 if (event.getActionMasked() == MotionEvent.ACTION_DOWN && canReorder()) {
                     RecyclerView.ViewHolder holder = list.findContainingViewHolder(this);
                     if (holder != null) {
-                        dragging = true;
-                        if (getParent() != null) {
-                            getParent().requestDisallowInterceptTouchEvent(true);
-                        }
                         if (PlayerQueueView.this.getParent() != null) {
                             PlayerQueueView.this.getParent().requestDisallowInterceptTouchEvent(true);
                         }

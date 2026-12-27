@@ -1571,6 +1571,13 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
         if (lyricsMode == value) {
             return;
         }
+        if (value && queueExpansion > 0f) {
+            if (animated) {
+                animateQueue(0f);
+            } else {
+                setQueueExpansion(0f);
+            }
+        }
         lyricsMode = value;
         lyricsButton.setActive(value, animated);
         applyActionRadii(animated);

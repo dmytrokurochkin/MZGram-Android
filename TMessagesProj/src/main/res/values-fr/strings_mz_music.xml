@@ -89,4 +89,22 @@
     <string name="MZMusicRecommended">Recommandé pour vous</string>
     <string name="MZMusicBasedOnListening">Selon vos écoutes</string>
     <string name="MZMusicRadio">Radio</string>
+    <string name="MZMusicRecapTitle">Récapitulatif musical</string>
+    <string name="MZMusicRecapDay">Jour</string>
+    <string name="MZMusicRecapWeek">Semaine</string>
+    <string name="MZMusicRecapMonth">Mois</string>
+    <string name="MZMusicRecapSeason">Saison</string>
+    <string name="MZMusicRecapYear">Année</string>
+    <string name="MZMusicRecapListened">Vous avez écouté de la musique</string>
+    <string name="MZMusicRecapTopSong">Titre favori</string>
+    <string name="MZMusicRecapTopSongs">Titres favoris</string>
+    <string name="MZMusicRecapTopArtists">Artistes favoris</string>
+    <string name="MZMusicRecapTopAlbums">Albums favoris</string>
+    <string name="MZMusicRecapTopGenres">Genres favoris</string>
+    <string name="MZMusicRecapSummary">Résumé</string>
+    <string name="MZMusicRecapArtistDays">Vous avez écouté %1$s pendant %2$d jours</string>
+    <string name="MZMusicRecapEmpty">Aucun historique d\'écoute pour cette période.</string>
+    <string name="MZMusicRecapSaved">Carte enregistrée dans Pictures/MZGram</string>
+    <string name="MZMusicRecapMinutes">min</string>
+    <string name="MZMusicRecapDays">Jours</string>
 </resources>

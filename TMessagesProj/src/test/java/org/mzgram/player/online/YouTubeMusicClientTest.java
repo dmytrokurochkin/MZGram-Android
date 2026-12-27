@@ -76,4 +76,21 @@ public class YouTubeMusicClientTest {
         assertEquals("ddddddddddd", result.get(2).id);
         assertEquals("eeeeeeeeeee", result.get(3).id);
     }
+
+    @Test
+    public void parsesTopResultSongCardShelf() throws Exception {
+        String json = "{"
+                + "\"contents\":{\"musicCardShelfRenderer\":{"
+                + "\"title\":{\"runs\":[{\"text\":\"Nettie\",\"navigationEndpoint\":{\"watchEndpoint\":{\"videoId\":\"abcdefghijk\"}}}]},"
+                + "\"subtitle\":{\"runs\":[{\"text\":\"Song\"},{\"text\":\" • \"},{\"text\":\"Type O Negative\",\"navigationEndpoint\":{\"browseEndpoint\":{\"browseId\":\"UC123456\"}}},{\"text\":\" • \"},{\"text\":\"4:46\"}]},"
+                + "\"onTap\":{\"watchEndpoint\":{\"videoId\":\"abcdefghijk\"}}"
+                + "}}}";
+        java.util.ArrayList<OnlineTrack> parsed = YouTubeMusicClient.parseSearchResponse(json, YouTubeMusicClient.FILTER_ALL, 10);
+        assertEquals(1, parsed.size());
+        assertTrue(parsed.get(0).isSong());
+        assertEquals("abcdefghijk", parsed.get(0).id);
+        assertEquals("Nettie", parsed.get(0).title);
+        assertEquals("Type O Negative", parsed.get(0).artist);
+        assertEquals(286, parsed.get(0).seconds);
+    }
 }

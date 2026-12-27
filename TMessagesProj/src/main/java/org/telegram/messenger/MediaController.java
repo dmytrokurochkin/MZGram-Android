@@ -4200,7 +4200,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 } else {
                     loadAudioInfo(messageObject, cacheFile);
                     String name = messageObject.getFileName();
-                    if (!TextUtils.isEmpty(name) && messageObject.getDuration() >= 10 * 60) {
+                    // MZGram: local music tracks always start from 0:00 instead of resuming podcast position.
+                    if (!TextUtils.isEmpty(name) && messageObject.getDuration() >= 10 * 60 && !org.mzgram.player.local.DeviceMusic.isLocal(messageObject)) {
                         SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("media_saved_pos", Activity.MODE_PRIVATE);
                         float pos = preferences.getFloat(name, -1);
                         if (pos > 0 && pos < 0.999f) {

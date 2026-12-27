@@ -185,7 +185,7 @@ public final class PlayerActions {
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType(finalFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4");
                     intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(app, ApplicationLoader.getApplicationId() + ".provider", finalFile));
-                    intent.putExtra(Intent.EXTRA_TITLE, track.artist.isEmpty() ? track.title : (track.artist + " - " + track.title));
+                    intent.putExtra(Intent.EXTRA_TITLE, track.title);
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     activity.startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.ShareFile)), 500);
                 } catch (Throwable e) {
@@ -234,12 +234,17 @@ public final class PlayerActions {
         args.putBoolean("canSelectTopics", true);
         DialogsActivity fragment = new DialogsActivity(args);
         fragment.setDelegate((fragment1, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
+            ArrayList<MessagesStorage.TopicKey> targetTopics = new ArrayList<>(dids);
             ArrayList<Long> targetDids = new ArrayList<>(dids.size());
             for (int a = 0; a < dids.size(); a++) {
                 targetDids.add(dids.get(a).dialogId);
             }
             CharSequence caption = message;
-            fragment1.finishFragment();
+            if (targetTopics.size() == 1) {
+                openChatAfterForward(activity, fragment1, targetTopics.get(0));
+            } else {
+                fragment1.finishFragment();
+            }
             org.telegram.messenger.Utilities.globalQueue.postRunnable(() -> {
                 File file = null;
                 try {
@@ -278,7 +283,7 @@ public final class PlayerActions {
                         }
                         SendMessagesHelper.getInstance(account).sendMessage(SendMessagesHelper.SendMessageParams.of(doc, null, finalFile.getAbsolutePath(), did, null, null, null, null, null, null, notify && silent(), scheduleDate, 0, 0, null, null, false, false));
                     }
-                    if (!targetDids.isEmpty()) {
+                    if (targetDids.size() > 1) {
                         showForwardBulletin(account, targetDids.get(0), targetDids.size());
                     }
                 });
@@ -286,6 +291,30 @@ public final class PlayerActions {
             return true;
         });
         activity.presentFragment(fragment);
+    }
+
+    private static void openChatAfterForward(LaunchActivity activity, BaseFragment pickerFragment, MessagesStorage.TopicKey topicKey) {
+        long did = topicKey.dialogId;
+        Bundle args1 = new Bundle();
+        args1.putBoolean("scrollToTopOnResume", true);
+        if (DialogObject.isEncryptedDialog(did)) {
+            args1.putInt("enc_id", DialogObject.getEncryptedChatId(did));
+        } else if (DialogObject.isUserDialog(did)) {
+            args1.putLong("user_id", did);
+        } else {
+            args1.putLong("chat_id", -did);
+        }
+        ChatActivity chatActivity = new ChatActivity(args1);
+        if (topicKey.topicId != 0) {
+            ForumUtilities.applyTopic(chatActivity, topicKey);
+        }
+        if (activity.presentFragment(chatActivity, true, false)) {
+            if (topicKey.topicId != 0) {
+                pickerFragment.removeSelfFromStack();
+            }
+        } else {
+            pickerFragment.finishFragment();
+        }
     }
 
     public static void saveToMusic(LaunchActivity activity, MessageObject messageObject, FrameLayout bulletinHost, Theme.ResourcesProvider resourcesProvider) {
@@ -378,8 +407,12 @@ public final class PlayerActions {
                         SendMessagesHelper.getInstance(account).sendMessage(SendMessagesHelper.SendMessageParams.of(document, null, messageObject.messageOwner.attachPath, did, null, null, null, null, null, null, notify && silent(), scheduleDate, 0, 0, MediaController.getInstance().currentSavedMusicList, null, false, false));
                     }
                 }
-                fragment1.finishFragment();
-                showForwardBulletin(account, dids.get(0).dialogId, dids.size());
+                if (dids.size() == 1) {
+                    openChatAfterForward(activity, fragment1, dids.get(0));
+                } else {
+                    fragment1.finishFragment();
+                    showForwardBulletin(account, dids.get(0).dialogId, dids.size());
+                }
             } else {
                 MessagesStorage.TopicKey topicKey = dids.get(0);
                 long did = topicKey.dialogId;

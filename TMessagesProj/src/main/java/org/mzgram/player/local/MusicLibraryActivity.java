@@ -219,6 +219,15 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         }
     }
 
+    public static boolean canOpenArtist(Context context, String artistName) {
+        if (context == null || artistName == null) return false;
+        String clean = artistName.replace(" - Topic", "").trim();
+        if (clean.isEmpty() || clean.equalsIgnoreCase("Unknown Artist")) return false;
+        String unknown = getString(R.string.MZMusicUnknownArtist);
+        if (clean.equalsIgnoreCase(unknown)) return false;
+        return new OnlineMusicPreferences(context).isYouTubeConsented();
+    }
+
     public static void openArtist(String artistName) {
         if (artistName == null) return;
         String clean = artistName.replace(" - Topic", "").trim();
@@ -234,6 +243,14 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             MusicLibraryActivity existing = activeInstance != null ? activeInstance.get() : null;
             if (existing != null && existing.fragmentView != null) {
                 AndroidUtilities.runOnUIThread(existing::consumePendingArtist);
+            } else {
+                // Retry once after tab view finishes attaching.
+                AndroidUtilities.runOnUIThread(() -> {
+                    MusicLibraryActivity attached = activeInstance != null ? activeInstance.get() : null;
+                    if (attached != null && attached.fragmentView != null) {
+                        attached.consumePendingArtist();
+                    }
+                }, 120);
             }
         } else if (fragment != null) {
             fragment.presentFragment(new MusicLibraryActivity(false));
@@ -283,16 +300,12 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
         Locale locale = Locale.getDefault();
         Utilities.globalQueue.postRunnable(() -> {
-            OnlineTrack artistHit = null;
-            try {
-                ArrayList<OnlineTrack> found = YouTubeMusicClient.search(clean, YouTubeMusicClient.FILTER_ARTISTS, locale, 5);
-                for (OnlineTrack t : found) {
-                    if (t.isArtist() && !t.browseId.isEmpty()) {
-                        artistHit = t;
-                        break;
-                    }
+            OnlineTrack artistHit = findOnlineArtistHit(clean, locale);
+            if (artistHit == null) {
+                String primary = extractPrimaryArtist(clean);
+                if (!primary.isEmpty() && !primary.equalsIgnoreCase(clean)) {
+                    artistHit = findOnlineArtistHit(primary, locale);
                 }
-            } catch (Throwable ignored) {
             }
             OnlineTrack finalHit = artistHit;
             AndroidUtilities.runOnUIThread(() -> {
@@ -308,6 +321,33 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 }
             });
         });
+    }
+
+    private static OnlineTrack findOnlineArtistHit(String query, Locale locale) {
+        if (query == null || query.trim().isEmpty()) return null;
+        try {
+            ArrayList<OnlineTrack> found = YouTubeMusicClient.search(query.trim(), YouTubeMusicClient.FILTER_ARTISTS, locale, 5);
+            for (OnlineTrack t : found) {
+                if (t.isArtist() && !t.browseId.isEmpty()) {
+                    return t;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static String extractPrimaryArtist(String raw) {
+        if (raw == null) return "";
+        String[] seps = new String[]{",", " feat.", " ft.", " & ", " x ", " / ", ";", " і "};
+        String s = raw.trim();
+        for (String sep : seps) {
+            int idx = s.toLowerCase(Locale.ROOT).indexOf(sep);
+            if (idx > 0) {
+                s = s.substring(0, idx).trim();
+            }
+        }
+        return s;
     }
 
     @Override
@@ -374,13 +414,19 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 if (id == -1) {
                     if (onBackPressed(true)) finishFragment();
                 } else if (id == MENU_STATS) {
-                    showStatsDialog();
+                    presentFragment(new MusicRecapActivity());
                 } else if (id == MENU_REFRESH) {
                     if (isOnlineTabActive()) {
                         RemoteArtwork.clear();
                         if (browsingOnline != null) {
                             openOnlineBrowseInternal(browsingOnline, false);
                         } else {
+                            if (onlinePrefs != null && onlineLastQuery.isEmpty()) {
+                                onlinePrefs.clearHomeCache();
+                                homeSeedSignature = "";
+                                onlineTracks.clear();
+                                onlineYoutube.clear();
+                            }
                             runOnlineSearch();
                         }
                     } else {
@@ -602,19 +648,11 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
         }
         load();
         preloadOnlineHomeInBackground();
-        if (isOnlineTabActive() && browsingOnline == null && onlineLastQuery.isEmpty()
-                && !homeSeedSignature.equals(computeHomeSeedSignature())) {
-            runOnlineSearch();
-        }
     }
 
     /** Silently pre-fetches personalized Online Home picks + tile covers while user is on Tracks tab. */
     private void preloadOnlineHomeInBackground() {
         if (homePreloading || onlinePrefs == null || !onlinePrefs.includesYouTube() || !onlinePrefs.isYouTubeConsented()) {
-            return;
-        }
-        String sig = computeHomeSeedSignature();
-        if (!onlineTracks.isEmpty() && sig.equals(homeSeedSignature)) {
             return;
         }
         // Immediately hydrate from disk cache if empty so switching to Online tab shows tiles in 0ms.
@@ -623,23 +661,29 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             if (!cached.isEmpty()) {
                 onlineYoutube = cached;
                 onlineTracks = cached;
-                RemoteArtwork.preloadThumbs(cached, 9);
+                RemoteArtwork.preloadThumbs(cached, 18);
             }
         }
+        // Keep home tiles stable while cache is fresh (6h) — only refresh on expiry or manual Refresh button.
+        if (!onlineTracks.isEmpty() && onlinePrefs.isHomeCacheFresh()) {
+            homeSeedSignature = computeHomeSeedSignature();
+            return;
+        }
+        String sig = computeHomeSeedSignature();
         homePreloading = true;
         List<String> recentIds = listeningStats == null ? Collections.emptyList() : listeningStats.recentYouTubeIds(3);
-        List<String> topArtists = listeningStats == null ? Collections.emptyList() : listeningStats.topArtistNames(3);
+        List<String> topArtists = listeningStats == null ? Collections.emptyList() : listeningStats.topArtistNames(4);
         ArrayList<String> localArtists = collectLocalArtistSeeds();
         Locale locale = Locale.getDefault();
         Utilities.globalQueue.postRunnable(() -> {
             ArrayList<OnlineTrack> fresh = new ArrayList<>();
             try {
-                fresh = YouTubeMusicClient.fetchPersonalizedHome(recentIds, topArtists, localArtists, locale, 18);
+                fresh = YouTubeMusicClient.fetchPersonalizedHome(recentIds, topArtists, localArtists, locale, 36);
             } catch (Throwable ignored) {
             }
             ArrayList<OnlineTrack> finalFresh = fresh;
             if (!finalFresh.isEmpty()) {
-                RemoteArtwork.preloadThumbs(finalFresh, 9);
+                RemoteArtwork.preloadThumbs(finalFresh, 18);
             }
             AndroidUtilities.runOnUIThread(() -> {
                 homePreloading = false;
@@ -998,17 +1042,16 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 bind();
                 return;
             }
-            String sig = computeHomeSeedSignature();
-            // Show cached tiles immediately (0ms!) while fresh personalized picks load silently.
+            // Show cached tiles immediately (0ms!) and keep them stable while cache is fresh (6h).
             if (onlineTracks.isEmpty()) {
                 ArrayList<OnlineTrack> cached = onlinePrefs.loadHomeCache();
                 if (!cached.isEmpty()) {
                     onlineYoutube = cached;
                     onlineTracks = cached;
-                    RemoteArtwork.preloadThumbs(cached, 9);
+                    RemoteArtwork.preloadThumbs(cached, 18);
                 }
             }
-            if (!onlineTracks.isEmpty() && sig.equals(homeSeedSignature) && !onlineError) {
+            if (!onlineTracks.isEmpty() && onlinePrefs.isHomeCacheFresh() && !onlineError) {
                 onlineLoading = false;
                 bind();
                 return;
@@ -1016,22 +1059,22 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             onlineLoading = onlineTracks.isEmpty();
             onlineTelegram.clear();
             bind();
-            homeSeedSignature = sig;
+            homeSeedSignature = computeHomeSeedSignature();
             List<String> recentIds = listeningStats == null ? Collections.emptyList() : listeningStats.recentYouTubeIds(3);
-            List<String> topArtists = listeningStats == null ? Collections.emptyList() : listeningStats.topArtistNames(3);
+            List<String> topArtists = listeningStats == null ? Collections.emptyList() : listeningStats.topArtistNames(4);
             ArrayList<String> localArtists = collectLocalArtistSeeds();
             Locale locale = Locale.getDefault();
             Utilities.globalQueue.postRunnable(() -> {
                 ArrayList<OnlineTrack> recs = new ArrayList<>();
                 boolean err = false;
                 try {
-                    recs = YouTubeMusicClient.fetchPersonalizedHome(recentIds, topArtists, localArtists, locale, 18);
+                    recs = YouTubeMusicClient.fetchPersonalizedHome(recentIds, topArtists, localArtists, locale, 36);
                 } catch (Throwable e) {
                     err = true;
                 }
                 ArrayList<OnlineTrack> finalRecs = recs;
                 if (!finalRecs.isEmpty()) {
-                    RemoteArtwork.preloadThumbs(finalRecs, 9);
+                    RemoteArtwork.preloadThumbs(finalRecs, 18);
                 }
                 boolean finalErr = err;
                 AndroidUtilities.runOnUIThread(() -> {
@@ -1173,7 +1216,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 startIndex = 0;
             }
             if (MediaController.getInstance().setPlaylist(tgQueue, tgQueue.get(startIndex), 0, false, null)) {
-                if (listeningStats != null) listeningStats.recordPlay(track.title, track.artist, track.seconds);
+                if (listeningStats != null) listeningStats.recordPlay(track.title, track.artist, track.album, "", track.seconds, track.coverUrl, null);
                 Md3Player.open(this, null);
             } else {
                 bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
@@ -1202,7 +1245,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
 
         if (MediaController.getInstance().setPlaylist(queue, msg, 0, false, null)) {
             if (listeningStats != null) {
-                listeningStats.recordPlay(track.title, track.artist, track.seconds, track.id);
+                listeningStats.recordPlay(track.title, track.artist, track.album, "", track.seconds, track.coverUrl, track.id);
             }
             // Open full-screen player IMMEDIATELY while ExoPlayer buffers the first chunk (~0.3-0.8s)!
             Md3Player.open(this, null);
@@ -1324,7 +1367,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType(finalFile.getName().endsWith(".webm") ? "audio/webm" : "audio/mp4");
                     intent.putExtra(Intent.EXTRA_STREAM, uri);
-                    intent.putExtra(Intent.EXTRA_TITLE, track.artist.isEmpty() ? track.title : (track.artist + " - " + track.title));
+                    intent.putExtra(Intent.EXTRA_TITLE, track.title);
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     getParentActivity().startActivity(Intent.createChooser(intent, track.title));
                 } catch (Throwable e) {
@@ -1901,8 +1944,10 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                     return;
                 }
                 MediaController controller = MediaController.getInstance();
-                if (controller.setPlaylist(messages, messages.get(finalIndex), 0, false, null)) {
-                    if (listeningStats != null) listeningStats.recordPlay(target.title, target.artist, target.seconds);
+                MessageObject startMsg = messages.get(finalIndex);
+                startMsg.resetPlayingProgress();
+                if (controller.setPlaylist(messages, startMsg, 0, false, null)) {
+                    if (listeningStats != null) listeningStats.recordPlay(target.title, target.artist, target.album, "", target.seconds, target.path, null);
                     Md3Player.open(this, null);
                 } else {
                     bulletin(R.drawable.msg_info, R.string.MZMusicMissing);
@@ -2019,7 +2064,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 int consent = needsYouTubeConsent() ? 1 : 0;
                 if (onlineTracks.isEmpty()) return header + consent + 1;
                 if (showQuickGrid()) {
-                    int gridCount = Math.min(9, onlineTracks.size());
+                    int gridCount = Math.min(27, onlineTracks.size());
                     int rest = Math.max(0, onlineTracks.size() - gridCount);
                     int extraSections = rest > 0 ? 2 : 1; // "Quick picks" + optional "Recommended for you"
                     return header + consent + extraSections + 1 + rest;
@@ -2162,7 +2207,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 ((OnlineQuickGridHolder) holder).bind();
             } else if (type == VIEW_ONLINE_TRACK) {
                 int offset = 1 + (needsYouTubeConsent() ? 1 : 0);
-                int idx = showQuickGrid() ? (Math.min(9, onlineTracks.size()) + (position - offset - 3)) : (position - offset);
+                int idx = showQuickGrid() ? (Math.min(27, onlineTracks.size()) + (position - offset - 3)) : (position - offset);
                 ((OnlineTrackHolder) holder).bind(onlineTracks.get(idx));
             } else if (type == VIEW_ONLINE_STATUS) {
                 ((OnlineStatusHolder) holder).bind();
@@ -2881,103 +2926,249 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     }
 
     private final class OnlineQuickGridHolder extends RecyclerView.ViewHolder {
-        final FrameLayout[] tiles = new FrameLayout[9];
-        final ShimmerBoxView[] shimmers = new ShimmerBoxView[9];
-        final ImageView[] images = new ImageView[9];
-        final TextView[] titles = new TextView[9];
+        private final RecyclerView pager;
+        private final LinearLayout dotsRow;
+        private final ArrayList<View> dots = new ArrayList<>();
+        private final QuickPagesAdapter pagesAdapter;
+        private int currentPage = 0;
 
         OnlineQuickGridHolder(Context context) {
             super(new LinearLayout(context));
             LinearLayout root = (LinearLayout) itemView;
             root.setOrientation(LinearLayout.VERTICAL);
             root.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
-            root.setPadding(dp(12), dp(4), dp(12), dp(12));
+            root.setPadding(0, dp(4), 0, dp(8));
 
-            int base = colors.surfaceContainer;
-            int hi = colors.dark
-                    ? ColorUtils.blendARGB(colors.surfaceContainer, 0xFFFFFFFF, 0.14f)
-                    : ColorUtils.blendARGB(colors.surfaceContainer, 0xFFFFFFFF, 0.55f);
-
-            for (int r = 0; r < 3; r++) {
-                LinearLayout row = new LinearLayout(context);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                for (int c = 0; c < 3; c++) {
-                    int idx = r * 3 + c;
-                    FrameLayout tile = new FrameLayout(context) {
-                        @Override
-                        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-                            super.onMeasure(widthMeasureSpec, widthMeasureSpec);
+            pager = new RecyclerView(context);
+            LinearLayoutManager lm = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);
+            pager.setLayoutManager(lm);
+            pager.setNestedScrollingEnabled(false);
+            pager.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            pagesAdapter = new QuickPagesAdapter();
+            pager.setAdapter(pagesAdapter);
+            new androidx.recyclerview.widget.PagerSnapHelper().attachToRecyclerView(pager);
+            pager.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(@NonNull RecyclerView rv, int newState) {
+                    if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                        int first = lm.findFirstCompletelyVisibleItemPosition();
+                        if (first < 0) first = lm.findFirstVisibleItemPosition();
+                        if (first >= 0 && first != currentPage) {
+                            currentPage = first;
+                            updateDots();
                         }
-                    };
-                    tile.setBackground(pillDrawable(colors.surfaceContainer, 14, 0, 0));
-                    clipRounded(tile, 14);
-
-                    ShimmerBoxView shimmer = new ShimmerBoxView(context, base, hi, dp(14));
-                    tile.addView(shimmer, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
-
-                    ImageView img = new ImageView(context);
-                    img.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                    tile.addView(img, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
-
-                    View scrim = new View(context);
-                    scrim.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                            new int[]{0x00000000, 0xCC000000}));
-                    tile.addView(scrim, LayoutHelper.createFrame(MATCH_PARENT, 52, Gravity.BOTTOM));
-
-                    TextView lbl = new TextView(context);
-                    lbl.setTextSize(12);
-                    lbl.setTypeface(AndroidUtilities.bold());
-                    lbl.setTextColor(0xFFFFFFFF);
-                    lbl.setSingleLine();
-                    lbl.setEllipsize(TextUtils.TruncateAt.END);
-                    lbl.setPadding(dp(8), 0, dp(8), dp(7));
-                    tile.addView(lbl, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM));
-
-                    tiles[idx] = tile;
-                    shimmers[idx] = shimmer;
-                    images[idx] = img;
-                    titles[idx] = lbl;
-                    row.addView(tile, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 4, 4, 4, 4));
+                    }
                 }
-                root.addView(row, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
-            }
+            });
+            root.addView(pager, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+
+            dotsRow = new LinearLayout(context);
+            dotsRow.setOrientation(LinearLayout.HORIZONTAL);
+            dotsRow.setGravity(Gravity.CENTER);
+            dotsRow.setPadding(0, dp(8), 0, dp(4));
+            root.addView(dotsRow, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
         }
 
         void bind() {
-            int count = Math.min(9, onlineTracks.size());
-            for (int i = 0; i < 9; i++) {
-                if (i >= count) {
-                    tiles[i].setVisibility(View.INVISIBLE);
-                    shimmers[i].setAnimating(false);
-                    continue;
-                }
-                tiles[i].setVisibility(View.VISIBLE);
-                OnlineTrack track = onlineTracks.get(i);
-                titles[i].setText(track.title);
-                final ImageView img = images[i];
-                final ShimmerBoxView shimmer = shimmers[i];
-                final boolean wasAlreadyCached = RemoteArtwork.getCached(track.coverUrl) != null;
-                RemoteArtwork.bind(img, track.coverUrl, () -> {
-                    img.animate().cancel();
-                    img.setImageDrawable(null);
-                    img.setAlpha(0f);
-                    shimmer.setVisibility(View.VISIBLE);
-                    shimmer.setAnimating(true);
-                }, bmp -> {
-                    img.setImageBitmap(bmp);
-                    shimmer.setAnimating(false);
-                    shimmer.setVisibility(View.GONE);
-                    if (wasAlreadyCached) {
-                        img.setAlpha(1f);
-                    } else {
-                        img.setAlpha(0f);
-                        img.animate().alpha(1f).setDuration(160).start();
+            int totalTiles = Math.min(27, onlineTracks.size());
+            int pageCount = Math.max(1, (totalTiles + 8) / 9);
+            if (currentPage >= pageCount) currentPage = 0;
+            pagesAdapter.pageCount = pageCount;
+            pagesAdapter.notifyDataSetChanged();
+            rebuildDots(pageCount);
+        }
+
+        private void rebuildDots(int count) {
+            dotsRow.removeAllViews();
+            dots.clear();
+            dotsRow.setVisibility(count > 1 ? View.VISIBLE : View.GONE);
+            if (count <= 1) return;
+            for (int i = 0; i < count; i++) {
+                View dot = new View(dotsRow.getContext());
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        i == currentPage ? dp(18) : dp(6), dp(6));
+                lp.setMargins(dp(3), 0, dp(3), 0);
+                dot.setLayoutParams(lp);
+                dot.setBackground(pillDrawable(i == currentPage ? colors.primary : colors.outlineVariant, 3, 0, 0));
+                dots.add(dot);
+                dotsRow.addView(dot);
+            }
+        }
+
+        private void updateDots() {
+            for (int i = 0; i < dots.size(); i++) {
+                View dot = dots.get(i);
+                boolean active = i == currentPage;
+                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) dot.getLayoutParams();
+                lp.width = active ? dp(18) : dp(6);
+                dot.setLayoutParams(lp);
+                dot.setBackground(pillDrawable(active ? colors.primary : colors.outlineVariant, 3, 0, 0));
+            }
+        }
+
+        private final class QuickPagesAdapter extends RecyclerView.Adapter<QuickPageHolder> {
+            int pageCount = 1;
+
+            @NonNull
+            @Override
+            public QuickPageHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+                return new QuickPageHolder(parent.getContext());
+            }
+
+            @Override
+            public void onBindViewHolder(@NonNull QuickPageHolder holder, int position) {
+                holder.bindPage(position);
+            }
+
+            @Override
+            public int getItemCount() {
+                return pageCount;
+            }
+        }
+
+        private final class QuickPageHolder extends RecyclerView.ViewHolder {
+            final FrameLayout[] tiles = new FrameLayout[9];
+            final ShimmerBoxView[] shimmers = new ShimmerBoxView[9];
+            final ImageView[] images = new ImageView[9];
+            final View[] scrims = new View[9];
+            final TextView[] badges = new TextView[9];
+            final TextView[] titles = new TextView[9];
+
+            QuickPageHolder(Context context) {
+                super(new LinearLayout(context));
+                LinearLayout root = (LinearLayout) itemView;
+                root.setOrientation(LinearLayout.VERTICAL);
+                root.setLayoutParams(new RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+                root.setPadding(dp(12), 0, dp(12), 0);
+
+                int base = colors.surfaceContainer;
+                int hi = colors.dark
+                        ? ColorUtils.blendARGB(colors.surfaceContainer, 0xFFFFFFFF, 0.14f)
+                        : ColorUtils.blendARGB(colors.surfaceContainer, 0xFFFFFFFF, 0.55f);
+
+                for (int r = 0; r < 3; r++) {
+                    LinearLayout row = new LinearLayout(context);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    for (int c = 0; c < 3; c++) {
+                        int idx = r * 3 + c;
+                        FrameLayout tile = new FrameLayout(context) {
+                            @Override
+                            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                                super.onMeasure(widthMeasureSpec, widthMeasureSpec);
+                            }
+                        };
+                        tile.setBackground(pillDrawable(colors.surfaceContainer, 14, 0, 0));
+                        clipRounded(tile, 14);
+
+                        ShimmerBoxView shimmer = new ShimmerBoxView(context, base, hi, dp(14));
+                        tile.addView(shimmer, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+
+                        ImageView img = new ImageView(context);
+                        img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                        tile.addView(img, LayoutHelper.createFrame(MATCH_PARENT, MATCH_PARENT));
+
+                        View scrim = new View(context);
+                        scrim.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                                new int[]{0x00000000, 0xCC000000}));
+                        tile.addView(scrim, LayoutHelper.createFrame(MATCH_PARENT, 54, Gravity.BOTTOM));
+
+                        TextView badge = new TextView(context);
+                        badge.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 10);
+                        badge.setTypeface(AndroidUtilities.bold());
+                        badge.setTextColor(0xFFFFFFFF);
+                        badge.setPadding(dp(6), dp(2), dp(6), dp(2));
+                        badge.setBackground(pillDrawable(0x99000000, 6, 0, 0));
+                        badge.setVisibility(View.GONE);
+                        tile.addView(badge, LayoutHelper.createFrame(WRAP_CONTENT, WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 6, 6, 6, 0));
+
+                        TextView lbl = new TextView(context);
+                        lbl.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 12);
+                        lbl.setTypeface(AndroidUtilities.bold());
+                        lbl.setTextColor(0xFFFFFFFF);
+                        lbl.setSingleLine();
+                        lbl.setEllipsize(TextUtils.TruncateAt.END);
+                        lbl.setPadding(dp(8), 0, dp(8), dp(7));
+                        tile.addView(lbl, LayoutHelper.createFrame(MATCH_PARENT, WRAP_CONTENT, Gravity.BOTTOM));
+
+                        tiles[idx] = tile;
+                        shimmers[idx] = shimmer;
+                        images[idx] = img;
+                        scrims[idx] = scrim;
+                        badges[idx] = badge;
+                        titles[idx] = lbl;
+                        row.addView(tile, LayoutHelper.createLinear(0, WRAP_CONTENT, 1f, 4, 4, 4, 4));
                     }
-                });
-                tiles[i].setOnClickListener(v -> {
-                    if (track.isSong()) playOnline(track);
-                    else openOnlineBrowse(track);
-                });
+                    root.addView(row, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
+                }
+            }
+
+            void bindPage(int pageIndex) {
+                int start = pageIndex * 9;
+                int total = Math.min(27, onlineTracks.size());
+                for (int i = 0; i < 9; i++) {
+                    int globalIdx = start + i;
+                    if (globalIdx >= total) {
+                        tiles[i].setVisibility(View.INVISIBLE);
+                        shimmers[i].setAnimating(false);
+                        continue;
+                    }
+                    tiles[i].setVisibility(View.VISIBLE);
+                    OnlineTrack track = onlineTracks.get(globalIdx);
+                    boolean isArtist = track.isArtist();
+                    boolean isAlbum = track.isAlbum();
+
+                    // Artists get a circular clip, songs & albums keep 14dp rounded corners
+                    if (isArtist) {
+                        tiles[i].setBackground(null);
+                        tiles[i].setOutlineProvider(new ViewOutlineProvider() {
+                            @Override
+                            public void getOutline(View view, Outline outline) {
+                                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                            }
+                        });
+                        tiles[i].setClipToOutline(true);
+                        titles[i].setGravity(Gravity.CENTER_HORIZONTAL);
+                        titles[i].setPadding(dp(10), 0, dp(10), dp(10));
+                        badges[i].setVisibility(View.GONE);
+                    } else {
+                        tiles[i].setBackground(pillDrawable(colors.surfaceContainer, 14, 0, 0));
+                        clipRounded(tiles[i], 14);
+                        titles[i].setGravity(Gravity.LEFT);
+                        titles[i].setPadding(dp(8), 0, dp(8), dp(7));
+                        if (isAlbum) {
+                            badges[i].setText(getString(R.string.MZMusicAlbums));
+                            badges[i].setVisibility(View.VISIBLE);
+                        } else {
+                            badges[i].setVisibility(View.GONE);
+                        }
+                    }
+
+                    titles[i].setText(track.title);
+                    final ImageView img = images[i];
+                    final ShimmerBoxView shimmer = shimmers[i];
+                    final boolean wasAlreadyCached = RemoteArtwork.getCached(track.coverUrl) != null;
+                    RemoteArtwork.bind(img, track.coverUrl, () -> {
+                        img.animate().cancel();
+                        img.setImageDrawable(null);
+                        img.setAlpha(0f);
+                        shimmer.setVisibility(View.VISIBLE);
+                        shimmer.setAnimating(true);
+                    }, bmp -> {
+                        img.setImageBitmap(bmp);
+                        shimmer.setAnimating(false);
+                        shimmer.setVisibility(View.GONE);
+                        if (wasAlreadyCached) {
+                            img.setAlpha(1f);
+                        } else {
+                            img.setAlpha(0f);
+                            img.animate().alpha(1f).setDuration(160).start();
+                        }
+                    });
+                    tiles[i].setOnClickListener(v -> {
+                        if (track.isSong()) playOnline(track);
+                        else openOnlineBrowse(track);
+                    });
+                }
             }
         }
     }

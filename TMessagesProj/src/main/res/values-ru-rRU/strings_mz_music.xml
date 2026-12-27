@@ -89,4 +89,22 @@
     <string name="MZMusicRecommended">Рекомендации для вас</string>
     <string name="MZMusicBasedOnListening">На основе прослушиваний</string>
     <string name="MZMusicRadio">Радио</string>
+    <string name="MZMusicRecapTitle">Музыкальный рекап</string>
+    <string name="MZMusicRecapDay">День</string>
+    <string name="MZMusicRecapWeek">Неделя</string>
+    <string name="MZMusicRecapMonth">Месяц</string>
+    <string name="MZMusicRecapSeason">Сезон</string>
+    <string name="MZMusicRecapYear">Год</string>
+    <string name="MZMusicRecapListened">Вы слушали музыку</string>
+    <string name="MZMusicRecapTopSong">Любимая песня</string>
+    <string name="MZMusicRecapTopSongs">Любимые песни</string>
+    <string name="MZMusicRecapTopArtists">Любимые исполнители</string>
+    <string name="MZMusicRecapTopAlbums">Любимые альбомы</string>
+    <string name="MZMusicRecapTopGenres">Любимые жанры</string>
+    <string name="MZMusicRecapSummary">Итог рекапа</string>
+    <string name="MZMusicRecapArtistDays">Вы слушали %1$s %2$d дн.</string>
+    <string name="MZMusicRecapEmpty">За этот период пока нет прослушиваний.</string>
+    <string name="MZMusicRecapSaved">Карточка рекапа сохранена в Pictures/MZGram</string>
+    <string name="MZMusicRecapMinutes">мин</string>
+    <string name="MZMusicRecapDays">Дней</string>
 </resources>

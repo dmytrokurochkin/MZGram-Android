@@ -142,7 +142,125 @@ final class LocalArtwork {
             } catch (Throwable ignored) {
             }
         }
+
+        // 5. Persistent on-device repaired cover cache (survives restarts even under Scoped Storage).
+        File diskCover = repairedCoverFile(context, track);
+        if (diskCover != null && diskCover.exists() && diskCover.length() > 128) {
+            try {
+                byte[] bytes = readFileBytes(diskCover);
+                Bitmap bmp = decodeSampledBytes(bytes, sizePx);
+                if (bmp != null) return bmp;
+            } catch (Throwable ignored) {
+            }
+        }
+
+        // 6. Online cover repair for tagless/bot-downloaded tracks (only if user already consented to online lookups).
+        if (canFetchOnlineCovers(context) && track.title != null && !track.title.trim().isEmpty()) {
+            byte[] fetched = fetchAndPersistOnlineCover(context, track, diskCover);
+            if (fetched != null) {
+                return decodeSampledBytes(fetched, sizePx);
+            }
+        }
         return null;
+    }
+
+    private static boolean canFetchOnlineCovers(Context context) {
+        try {
+            if (new org.mzgram.player.online.OnlineMusicPreferences(context).isYouTubeConsented()) {
+                return true;
+            }
+            return org.mzgram.appearance.AppearanceConfig.lrclibAllowed.Bool();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static File repairedCoverFile(Context context, MusicLibrary.Track track) {
+        if (context == null || track == null || track.path == null || track.path.isEmpty()) return null;
+        File dir = new File(context.getFilesDir(), "mzgram_local_covers");
+        if (!dir.exists()) dir.mkdirs();
+        String key = Integer.toHexString(track.path.hashCode()) + "_" + track.id;
+        return new File(dir, key + ".jpg");
+    }
+
+    private static byte[] fetchAndPersistOnlineCover(Context context, MusicLibrary.Track track, File diskCover) {
+        try {
+            String query = (track.artist != null && !track.artist.isEmpty() ? (track.artist + " " + track.title) : track.title).trim();
+            if (query.length() < 2) return null;
+            String coverUrl = lookupItunesCoverUrl(query);
+            if (coverUrl.isEmpty() && new org.mzgram.player.online.OnlineMusicPreferences(context).isYouTubeConsented()) {
+                java.util.ArrayList<org.mzgram.player.online.OnlineTrack> hits =
+                        org.mzgram.player.online.YouTubeMusicClient.search(query, org.mzgram.player.online.YouTubeMusicClient.FILTER_SONGS, java.util.Locale.getDefault(), 1);
+                if (!hits.isEmpty() && !hits.get(0).coverUrl.isEmpty()) {
+                    coverUrl = hits.get(0).coverUrl;
+                }
+            }
+            if (coverUrl.isEmpty()) return null;
+            byte[] bytes = org.mzgram.player.online.YouTubeMusicClient.downloadCoverBytes(coverUrl);
+            if (bytes == null || bytes.length < 128) return null;
+
+            // Persist to permanent local cache atomically
+            if (diskCover != null) {
+                File tmp = new File(diskCover.getParentFile(), "." + diskCover.getName() + ".tmp");
+                try (java.io.FileOutputStream fos = new java.io.FileOutputStream(tmp)) {
+                    fos.write(bytes);
+                }
+                if (!tmp.renameTo(diskCover)) {
+                    tmp.delete();
+                }
+            }
+            // Also embed directly into the audio file when writable so the file itself becomes clean & complete
+            File audioFile = new File(track.path);
+            if (audioFile.canWrite()) {
+                boolean embedded = AudioTagWriter.writeTags(audioFile, track.title, track.artist, track.album, bytes);
+                if (embedded) {
+                    android.media.MediaScannerConnection.scanFile(context, new String[]{audioFile.getAbsolutePath()}, null, null);
+                }
+            }
+            return bytes;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static String lookupItunesCoverUrl(String query) {
+        java.net.HttpURLConnection conn = null;
+        try {
+            String encoded = java.net.URLEncoder.encode(query, "UTF-8");
+            java.net.URL url = new java.net.URL("https://itunes.apple.com/search?media=music&entity=song&limit=1&term=" + encoded);
+            conn = (java.net.HttpURLConnection) url.openConnection();
+            conn.setConnectTimeout(6000);
+            conn.setReadTimeout(6000);
+            if (conn.getResponseCode() != 200) return "";
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            try (InputStream is = conn.getInputStream()) {
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = is.read(buf)) >= 0) out.write(buf, 0, n);
+            }
+            org.json.JSONObject root = new org.json.JSONObject(out.toString("UTF-8"));
+            org.json.JSONArray results = root.optJSONArray("results");
+            if (results != null && results.length() > 0) {
+                String art = results.getJSONObject(0).optString("artworkUrl100", "");
+                if (!art.isEmpty()) {
+                    return art.replace("100x100bb", "600x600bb");
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return "";
+    }
+
+    private static byte[] readFileBytes(File file) throws java.io.IOException {
+        try (java.io.FileInputStream fis = new java.io.FileInputStream(file);
+             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream((int) Math.min(file.length(), 2 * 1024 * 1024))) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = fis.read(buf)) >= 0) out.write(buf, 0, n);
+            return out.toByteArray();
+        }
     }
 
     private static Bitmap decodeViaRetriever(Context context, Uri contentUri, String path, int sizePx) {

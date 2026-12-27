@@ -89,4 +89,22 @@
     <string name="MZMusicRecommended">Сізге ұсынылған</string>
     <string name="MZMusicBasedOnListening">Тыңдау тарихына негізделген</string>
     <string name="MZMusicRadio">Радио</string>
+    <string name="MZMusicRecapTitle">Музыкалық қорытынды</string>
+    <string name="MZMusicRecapDay">Күн</string>
+    <string name="MZMusicRecapWeek">Апта</string>
+    <string name="MZMusicRecapMonth">Ай</string>
+    <string name="MZMusicRecapSeason">Маусым</string>
+    <string name="MZMusicRecapYear">Жыл</string>
+    <string name="MZMusicRecapListened">Сіз музыка тыңдадыңыз</string>
+    <string name="MZMusicRecapTopSong">Сүйікті ән</string>
+    <string name="MZMusicRecapTopSongs">Сүйікті әндер</string>
+    <string name="MZMusicRecapTopArtists">Сүйікті орындаушылар</string>
+    <string name="MZMusicRecapTopAlbums">Сүйікті альбомдар</string>
+    <string name="MZMusicRecapTopGenres">Сүйікті жанрлар</string>
+    <string name="MZMusicRecapSummary">Қорытынды</string>
+    <string name="MZMusicRecapArtistDays">%1$s орындаушысын %2$d күн тыңдадыңыз</string>
+    <string name="MZMusicRecapEmpty">Бұл кезеңде әзірге тыңдау тарихы жоқ.</string>
+    <string name="MZMusicRecapSaved">Қорытынды картасы Pictures/MZGram папкасына сақталды</string>
+    <string name="MZMusicRecapMinutes">мин</string>
+    <string name="MZMusicRecapDays">Күн</string>
 </resources>

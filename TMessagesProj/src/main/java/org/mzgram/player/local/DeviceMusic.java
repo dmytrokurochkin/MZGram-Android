@@ -29,7 +29,93 @@ public final class DeviceMusic {
     }
 
     private static String tag(String value) {
-        return value == null || MediaStore.UNKNOWN_STRING.equals(value) ? "" : value.trim();
+        if (value == null) return "";
+        String t = value.trim();
+        if (t.isEmpty() || "<unknown>".equalsIgnoreCase(t) || MediaStore.UNKNOWN_STRING.equalsIgnoreCase(t)
+                || "unknown".equalsIgnoreCase(t) || "unknown artist".equalsIgnoreCase(t)) {
+            return "";
+        }
+        return t;
+    }
+
+    /**
+     * Extracts [title, artist] when MediaStore lacks an artist tag (common for bot-downloaded tracks
+     * whose filename or title is "Artist - Title.mp3").
+     */
+    static String[] resolveTitleArtist(String rawTitle, String rawArtist, String displayName, String fileName) {
+        String title = tag(rawTitle);
+        String artist = tag(rawArtist);
+        if (!artist.isEmpty()) {
+            if (title.isEmpty()) title = stripExtension(firstNonEmpty(displayName, fileName));
+            return new String[]{title, artist};
+        }
+        String candidate = firstNonEmpty(title, stripExtension(displayName), stripExtension(fileName));
+        String[] split = splitArtistTitle(candidate);
+        if (split != null) {
+            return new String[]{split[1], split[0]};
+        }
+        String fileCandidate = stripExtension(firstNonEmpty(displayName, fileName));
+        if (!fileCandidate.equals(candidate)) {
+            split = splitArtistTitle(fileCandidate);
+            if (split != null) {
+                return new String[]{split[1], split[0]};
+            }
+        }
+        return new String[]{candidate, ""};
+    }
+
+    private static String[] splitArtistTitle(String text) {
+        if (text == null) return null;
+        String clean = text.trim().replaceFirst("^\\d{1,3}[\\.\\)\\s]+(?=[\\p{L}])", "");
+        String[] seps = new String[]{" - ", " – ", " — "};
+        for (String sep : seps) {
+            int idx = clean.indexOf(sep);
+            if (idx > 0 && idx + sep.length() < clean.length()) {
+                String left = clean.substring(0, idx).trim();
+                String right = clean.substring(idx + sep.length()).trim();
+                if (!left.isEmpty() && !right.isEmpty() && !left.matches("^\\d+$")) {
+                    return new String[]{left, right};
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String stripExtension(String name) {
+        if (name == null) return "";
+        String t = name.trim();
+        int dot = t.lastIndexOf('.');
+        if (dot > 0 && t.length() - dot <= 5) {
+            return t.substring(0, dot).trim();
+        }
+        return t;
+    }
+
+    private static String firstNonEmpty(String... values) {
+        for (String v : values) {
+            if (v != null && !v.trim().isEmpty()) return v.trim();
+        }
+        return "";
+    }
+
+    private static String readArtistFromFile(String path) {
+        if (path == null || path.isEmpty()) return "";
+        android.media.MediaMetadataRetriever mmr = new android.media.MediaMetadataRetriever();
+        try {
+            mmr.setDataSource(path);
+            String a = tag(mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST));
+            if (a.isEmpty()) {
+                a = tag(mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST));
+            }
+            return a;
+        } catch (Throwable ignored) {
+            return "";
+        } finally {
+            try {
+                mmr.release();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     // Only indexed music. Do not scan app storage or include voice messages, alarms and ringtones.
@@ -51,8 +137,13 @@ public final class DeviceMusic {
                 File parent = file.getParentFile();
                 String folderPath = parent == null ? "" : parent.getAbsolutePath();
                 String folderName = parent == null || parent.getName().isEmpty() ? folderPath : parent.getName();
-                String title = tag(cursor.getString(2));
-                if (title.isEmpty()) title = tag(cursor.getString(10));
+                String displayName = tag(cursor.getString(10));
+                String[] resolved = resolveTitleArtist(cursor.getString(2), cursor.getString(3), displayName, file.getName());
+                String title = resolved[0];
+                String artist = resolved[1];
+                if (artist.isEmpty() && tracks.size() < 400) {
+                    artist = readArtistFromFile(path);
+                }
                 if (title.isEmpty()) title = file.getName();
                 String mime = tag(cursor.getString(6));
                 int rawTrack = cursor.getInt(11);
@@ -62,7 +153,7 @@ public final class DeviceMusic {
                         cursor.getLong(5),
                         path,
                         title,
-                        tag(cursor.getString(3)),
+                        artist,
                         tag(cursor.getString(4)),
                         folderPath,
                         folderName,

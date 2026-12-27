@@ -471,6 +471,10 @@ public final class YouTubeMusicClient {
             if (card != null) {
                 String cardTitle = readRuns(card.optJSONObject("title"));
                 String cardSub = readRuns(card.optJSONObject("subtitle"));
+                String cardVideoId = findFirstVideoId(card.optJSONObject("onTap"));
+                if (cardVideoId == null || cardVideoId.length() != 11) {
+                    cardVideoId = findFirstVideoId(card.optJSONObject("title"));
+                }
                 String cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("onTap"), "UC");
                 if (cardBid.isEmpty()) cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("title"), "UC");
                 if (cardBid.isEmpty()) cardBid = findFirstBrowseIdWithPrefix(card.optJSONObject("onTap"), "MPRE");
@@ -478,7 +482,71 @@ public final class YouTubeMusicClient {
                 String cardCover = extractDeepThumbnail(card.optJSONObject("thumbnail"));
 
                 String nextInherited = inheritedArtist;
-                if (!cardTitle.isEmpty() && !cardBid.isEmpty()) {
+                if (!cardTitle.isEmpty() && cardVideoId != null && cardVideoId.length() == 11
+                        && (filter == FILTER_ALL || filter == FILTER_SONGS)) {
+                    // Top result is a song/video (e.g. searching "nettie" returns "Nettie" by Type O Negative).
+                    String cardArtist = "";
+                    String cardAlbum = "";
+                    int cardSeconds = 0;
+                    JSONObject subObj = card.optJSONObject("subtitle");
+                    JSONArray subRuns = subObj != null ? subObj.optJSONArray("runs") : null;
+                    ArrayList<String> artistParts = new ArrayList<>();
+                    ArrayList<String> fallbackLabels = new ArrayList<>();
+                    if (subRuns != null) {
+                        for (int i = 0; i < subRuns.length(); i++) {
+                            JSONObject run = subRuns.optJSONObject(i);
+                            if (run == null) continue;
+                            String p = run.optString("text", "").trim();
+                            if (p.isEmpty() || p.equals("•") || p.equals("·") || p.equals("&") || p.equals(",")) continue;
+                            if (DURATION_PATTERN.matcher(p).matches()) {
+                                cardSeconds = parseDuration(p);
+                                continue;
+                            }
+                            String runBid = "";
+                            JSONObject nav = run.optJSONObject("navigationEndpoint");
+                            if (nav != null) {
+                                JSONObject be = nav.optJSONObject("browseEndpoint");
+                                if (be != null) runBid = be.optString("browseId", "");
+                            }
+                            if (runBid.startsWith("UC")) {
+                                if (!artistParts.contains(p)) artistParts.add(p);
+                            } else if (runBid.startsWith("MPRE") || runBid.startsWith("OLAK")) {
+                                if (cardAlbum.isEmpty()) cardAlbum = p;
+                            } else if (!looksLikeCount(p) && !isMediaTypeLabel(p)) {
+                                fallbackLabels.add(p);
+                            }
+                        }
+                    }
+                    if (!artistParts.isEmpty()) {
+                        cardArtist = joinComma(artistParts);
+                    } else if (!fallbackLabels.isEmpty()) {
+                        cardArtist = fallbackLabels.get(0);
+                    }
+                    if (cardAlbum.isEmpty()) {
+                        for (String lbl : fallbackLabels) {
+                            if (!lbl.equals(cardArtist) && !artistParts.contains(lbl)) {
+                                cardAlbum = lbl;
+                                break;
+                            }
+                        }
+                    }
+                    OnlineTrack topSong = new OnlineTrack(
+                            OnlineTrack.SOURCE_YOUTUBE,
+                            OnlineTrack.KIND_SONG,
+                            cardVideoId,
+                            "",
+                            cardTitle,
+                            cardArtist,
+                            cardAlbum,
+                            cardSeconds,
+                            cardCover,
+                            null
+                    );
+                    if (!out.containsKey(topSong.key())) {
+                        out.put(topSong.key(), topSong);
+                        if (out.size() >= limit) return;
+                    }
+                } else if (!cardTitle.isEmpty() && !cardBid.isEmpty()) {
                     boolean cardIsArtist = cardBid.startsWith("UC");
                     if (cardIsArtist) {
                         nextInherited = cardTitle;
@@ -912,10 +980,11 @@ public final class YouTubeMusicClient {
     }
 
     /**
-     * Builds personalized home recommendations adapted to the user's real listening history:
-     * 1) Radio mixes seeded by recently played YouTube tracks (brings in same artist + similar bands/genres).
-     * 2) Fallback to top listened artists or local on-device library artists -> radio mix from their top track.
-     * 3) Fallback to general popular songs only when zero history and zero local artists exist.
+     * Builds a YouTube Music Speed-Dial style personalized home (up to 3 pages of 9 tiles = 27 tiles,
+     * plus extra recommended songs for the list below):
+     * - Songs from the user's top listened / local artists (balanced per artist, no random single-track drift)
+     * - Albums from those artists mixed into pages 2-3
+     * - Circular artist tiles at the very end of the 27-tile grid
      */
     public static ArrayList<OnlineTrack> fetchPersonalizedHome(
             List<String> recentVideoIds,
@@ -923,63 +992,133 @@ public final class YouTubeMusicClient {
             List<String> localArtists,
             Locale locale,
             int limit) throws IOException, JSONException {
-        ArrayList<OnlineTrack> combined = new ArrayList<>();
+        ArrayList<String> artistSeeds = new ArrayList<>();
+        addUniqueArtists(artistSeeds, topArtists, 4);
+        addUniqueArtists(artistSeeds, localArtists, 5);
 
-        if (recentVideoIds != null && !recentVideoIds.isEmpty()) {
+        ArrayList<OnlineTrack> songs = new ArrayList<>();
+        ArrayList<OnlineTrack> albums = new ArrayList<>();
+        ArrayList<OnlineTrack> artists = new ArrayList<>();
+
+        // 1. Gather top songs, albums, and artist cards from the user's top/local artists
+        int artistBudget = Math.min(4, artistSeeds.size());
+        for (int i = 0; i < artistBudget; i++) {
+            String seed = artistSeeds.get(i);
             try {
-                // Single fast HTTP call fetches 18+ personalized radio mix tracks in ~250-350ms.
-                ArrayList<OnlineTrack> mix1 = fetchRadioMix(recentVideoIds.get(0), locale, Math.max(18, limit));
-                combined.addAll(mix1);
+                ArrayList<OnlineTrack> allRes = search(seed, FILTER_ALL, locale, 12);
+                int addedSongs = 0;
+                int addedAlbums = 0;
+                for (OnlineTrack t : allRes) {
+                    if (t.isArtist() && !t.browseId.isEmpty() && !containsBrowseId(artists, t.browseId) && artists.size() < 4) {
+                        artists.add(t);
+                    } else if (t.isAlbum() && !t.browseId.isEmpty() && !containsBrowseId(albums, t.browseId) && addedAlbums < 2 && albums.size() < 5) {
+                        albums.add(t);
+                        addedAlbums++;
+                    } else if (t.isSong() && addedSongs < 4) {
+                        songs.add(t);
+                        addedSongs++;
+                    }
+                }
+                if (addedSongs < 3) {
+                    ArrayList<OnlineTrack> moreSongs = search(seed, FILTER_SONGS, locale, 5);
+                    for (OnlineTrack s : moreSongs) {
+                        if (s.isSong() && addedSongs < 4) {
+                            songs.add(s);
+                            addedSongs++;
+                        }
+                    }
+                }
+                if (albums.size() < 5 && addedAlbums == 0) {
+                    ArrayList<OnlineTrack> moreAlbums = search(seed, FILTER_ALBUMS, locale, 2);
+                    for (OnlineTrack al : moreAlbums) {
+                        if (al.isAlbum() && !al.browseId.isEmpty() && !containsBrowseId(albums, al.browseId) && albums.size() < 5) {
+                            albums.add(al);
+                            break;
+                        }
+                    }
+                }
             } catch (Throwable ignored) {
             }
-            if (combined.size() < 9 && recentVideoIds.size() > 1) {
-                try {
-                    combined.addAll(fetchRadioMix(recentVideoIds.get(1), locale, 12));
-                } catch (Throwable ignored) {
-                }
+        }
+
+        // 2. Supplement songs with radio mix from the most recent YouTube track (if we need more songs)
+        if (recentVideoIds != null && !recentVideoIds.isEmpty() && songs.size() < 24) {
+            try {
+                ArrayList<OnlineTrack> mix = fetchRadioMix(recentVideoIds.get(0), locale, 14);
+                songs.addAll(mix);
+            } catch (Throwable ignored) {
             }
         }
 
-        if (combined.size() < 9) {
-            ArrayList<String> artistSeeds = new ArrayList<>();
-            if (topArtists != null) {
-                for (String a : topArtists) {
-                    if (a != null && !a.trim().isEmpty() && !artistSeeds.contains(a.trim())) {
-                        artistSeeds.add(a.trim());
-                    }
-                }
-            }
-            if (artistSeeds.isEmpty() && localArtists != null) {
-                for (String a : localArtists) {
-                    if (a != null && !a.trim().isEmpty() && !artistSeeds.contains(a.trim())) {
-                        artistSeeds.add(a.trim());
-                        if (artistSeeds.size() >= 2) break;
-                    }
-                }
-            }
-            for (int i = 0; i < Math.min(2, artistSeeds.size()) && combined.size() < limit; i++) {
-                try {
-                    ArrayList<OnlineTrack> songs = search(artistSeeds.get(i), FILTER_SONGS, locale, 6);
-                    if (!songs.isEmpty()) {
-                        for (int k = 0; k < Math.min(3, songs.size()); k++) {
-                            combined.add(songs.get(k));
-                        }
-                        String vid = songs.get(0).id;
-                        if (vid.length() == 11) {
-                            combined.addAll(fetchRadioMix(vid, locale, 12));
-                        }
-                    }
-                } catch (Throwable ignored) {
-                }
+        // 3. Fallback when zero history & zero local artists exist
+        if (songs.isEmpty()) {
+            try {
+                songs.addAll(search("popular music", FILTER_SONGS, locale, 24));
+            } catch (Throwable ignored) {
             }
         }
 
-        if (combined.isEmpty()) {
-            combined.addAll(search("popular music", FILTER_SONGS, locale, limit));
+        ArrayList<OnlineTrack> dedupSongs = deduplicate(songs);
+
+        // 4. Assemble 27-tile Speed Dial:
+        //    - First 18..20 slots: songs + albums interleaved gently on pages 2-3
+        //    - Last 3..4 slots of the 27-tile grid: artists
+        //    - Remaining songs after slot 27: "Recommended for you" list below the grid
+        int artistCount = Math.min(4, artists.size());
+        int albumCount = Math.min(5, albums.size());
+        int gridCapacity = 27;
+        int songGridSlots = Math.max(0, gridCapacity - artistCount - albumCount);
+
+        ArrayList<OnlineTrack> grid = new ArrayList<>(gridCapacity);
+        int sIdx = 0;
+        int alIdx = 0;
+        // Page 1 (9 tiles): pure top songs (or 7 songs + 2 albums if fewer songs)
+        int page1Songs = Math.min(9, Math.min(songGridSlots, dedupSongs.size()));
+        for (int i = 0; i < page1Songs; i++) {
+            grid.add(dedupSongs.get(sIdx++));
+        }
+        // Pages 2-3: mix remaining grid songs and albums, reserving last slots for artists
+        while (grid.size() < gridCapacity - artistCount && (sIdx < Math.min(songGridSlots, dedupSongs.size()) || alIdx < albumCount)) {
+            for (int k = 0; k < 3 && sIdx < Math.min(songGridSlots, dedupSongs.size()) && grid.size() < gridCapacity - artistCount; k++) {
+                grid.add(dedupSongs.get(sIdx++));
+            }
+            if (alIdx < albumCount && grid.size() < gridCapacity - artistCount) {
+                grid.add(albums.get(alIdx++));
+            }
+        }
+        // Fill any leftover pre-artist slots with extra songs
+        while (grid.size() < gridCapacity - artistCount && sIdx < dedupSongs.size()) {
+            grid.add(dedupSongs.get(sIdx++));
+        }
+        // End of 27-tile grid: artist tiles
+        for (int i = 0; i < artistCount; i++) {
+            grid.add(artists.get(i));
         }
 
-        ArrayList<OnlineTrack> deduped = deduplicate(combined);
-        return deduped.size() > limit ? new ArrayList<>(deduped.subList(0, limit)) : deduped;
+        // Append remaining songs below the grid (up to limit)
+        ArrayList<OnlineTrack> result = new ArrayList<>(grid);
+        while (sIdx < dedupSongs.size() && result.size() < Math.max(limit, grid.size())) {
+            result.add(dedupSongs.get(sIdx++));
+        }
+        return result;
+    }
+
+    private static void addUniqueArtists(ArrayList<String> target, List<String> source, int maxTotal) {
+        if (source == null) return;
+        for (String raw : source) {
+            if (target.size() >= maxTotal) return;
+            if (raw == null) continue;
+            String clean = raw.replace(" - Topic", "").trim();
+            if (clean.isEmpty()) continue;
+            boolean exists = false;
+            for (String e : target) {
+                if (e.equalsIgnoreCase(clean)) {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists) target.add(clean);
+        }
     }
 
     /** Fetches quick-pick recommendations seeded by a recent artist or general popular music. */
@@ -1248,7 +1387,43 @@ public final class YouTubeMusicClient {
         File target = new File(dir, safeFileName(track, stream.extension()));
         if (target.exists() && target.length() > 4096) return target;
         downloadStreamToFile(stream, target);
+        embedOnlineTags(target, track);
         return target;
+    }
+
+    private static void embedOnlineTags(File target, OnlineTrack track) {
+        if (target == null || track == null || !target.getName().toLowerCase(Locale.ROOT).endsWith(".m4a")) return;
+        byte[] coverBytes = downloadCoverBytes(track.coverUrl);
+        org.mzgram.player.local.AudioTagWriter.writeTags(target, track.title, track.artist, track.album, coverBytes);
+    }
+
+    public static byte[] downloadCoverBytes(String coverUrl) {
+        if (coverUrl == null || coverUrl.trim().isEmpty()) return null;
+        HttpURLConnection conn = null;
+        try {
+            String url = upgradeThumbnailUrl(coverUrl.trim());
+            conn = (HttpURLConnection) new URL(url).openConnection();
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(8000);
+            conn.setRequestProperty("User-Agent", WEB_UA);
+            if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return null;
+            try (InputStream is = new BufferedInputStream(conn.getInputStream());
+                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[8192];
+                int n;
+                int total = 0;
+                while ((n = is.read(buf)) >= 0) {
+                    total += n;
+                    if (total > 2 * 1024 * 1024) return null; // safety cap 2MB
+                    out.write(buf, 0, n);
+                }
+                return out.size() > 128 ? out.toByteArray() : null;
+            }
+        } catch (Throwable ignored) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
     }
 
     public static File downloadToDevice(Context context, OnlineTrack track) throws IOException, JSONException {
@@ -1261,8 +1436,9 @@ public final class YouTubeMusicClient {
         String mime = ext.equals(".webm") ? "audio/webm" : "audio/mp4";
 
         File dir = cacheDir(context);
-        File temp = new File(dir, "dl_" + track.id + ".tmp");
+        File temp = new File(dir, "dl_" + track.id + ext);
         downloadStreamToFile(stream, temp);
+        embedOnlineTags(temp, track);
 
         if (Build.VERSION.SDK_INT >= 29) {
             ContentResolver cr = context.getContentResolver();

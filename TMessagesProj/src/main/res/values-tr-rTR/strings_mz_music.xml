@@ -89,4 +89,22 @@
     <string name="MZMusicRecommended">Senin için önerilenler</string>
     <string name="MZMusicBasedOnListening">Dinleme geçmişine göre</string>
     <string name="MZMusicRadio">Radyo</string>
+    <string name="MZMusicRecapTitle">Müzik Özeti</string>
+    <string name="MZMusicRecapDay">Gün</string>
+    <string name="MZMusicRecapWeek">Hafta</string>
+    <string name="MZMusicRecapMonth">Ay</string>
+    <string name="MZMusicRecapSeason">Sezon</string>
+    <string name="MZMusicRecapYear">Yıl</string>
+    <string name="MZMusicRecapListened">Müzik dinlediniz</string>
+    <string name="MZMusicRecapTopSong">En sevilen şarkı</string>
+    <string name="MZMusicRecapTopSongs">En sevilen şarkılar</string>
+    <string name="MZMusicRecapTopArtists">En sevilen sanatçılar</string>
+    <string name="MZMusicRecapTopAlbums">En sevilen albümler</string>
+    <string name="MZMusicRecapTopGenres">En sevilen türler</string>
+    <string name="MZMusicRecapSummary">Özet</string>
+    <string name="MZMusicRecapArtistDays">%1$s sanatçısını %2$d gün dinlediniz</string>
+    <string name="MZMusicRecapEmpty">Bu dönem için henüz dinleme geçmişi yok.</string>
+    <string name="MZMusicRecapSaved">Özet kartı Pictures/MZGram klasörüne kaydedildi</string>
+    <string name="MZMusicRecapMinutes">dk</string>
+    <string name="MZMusicRecapDays">Gün</string>
 </resources>

@@ -134,7 +134,7 @@
     <string name="MZUpdateDownloading">Güncelleme indiriliyor</string>
     <string name="MZUpdateDownloadFailed">Güncelleme indirilemedi</string>
     <string name="MZUpdateCheckFailed">Güncellemeler denetlenemedi</string>
-    <string name="MZUserLookupTitle">\user lookup bot başlatılıyor</string>
+    <string name="MZUserLookupTitle">User lookup bot başlatılıyor</string>
     <string name="MZUserLookupStart">Bir kullanıcıyı kimlikle bulmak için **user lookup bot** gerekir. Yalnızca başlatıldıktan sonra çalışır, bu yüzden ona /start göndereceğiz. Onunla bir sohbet listenizde görünecek.</string>
     <string name="MZUserLookupStartButton">Başlat</string>
     <string name="MZUserLookupNotFound">%1$d kullanıcısı bulunamadı</string>

@@ -619,11 +619,20 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 ThemeBind.selectorBackground(textView, Theme.createRadSelectorDrawable(getThemedColor(Theme.key_listSelector), dp(4), dp(4)), null, ThemeBind.of(Theme.key_listSelector), AudioPlayerAlert.this.resourcesProvider);
 
                 textView.setOnClickListener(view -> {
-                    int dialogsCount = MessagesController.getInstance(currentAccount).getTotalDialogsCount();
-                    if (dialogsCount <= 10 || TextUtils.isEmpty(textView.getText().toString())) {
+                    String query = textView.getText().toString().trim();
+                    if (TextUtils.isEmpty(query)) {
                         return;
                     }
-                    String query = textView.getText().toString();
+                    // MZGram: open artist page directly when tapping the performer name.
+                    if (org.mzgram.player.local.MusicLibraryActivity.canOpenArtist(context, query)) {
+                        dismiss();
+                        org.mzgram.player.local.MusicLibraryActivity.openArtist(query);
+                        return;
+                    }
+                    int dialogsCount = MessagesController.getInstance(currentAccount).getTotalDialogsCount();
+                    if (dialogsCount <= 10) {
+                        return;
+                    }
                     if (parentActivity.getActionBarLayout().getLastFragment() instanceof DialogsActivity) {
                         DialogsActivity dialogsActivity = (DialogsActivity) parentActivity.getActionBarLayout().getLastFragment();
                         if (!dialogsActivity.onlyDialogsAdapter()) {

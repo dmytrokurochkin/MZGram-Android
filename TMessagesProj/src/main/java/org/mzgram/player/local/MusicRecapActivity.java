@@ -214,7 +214,7 @@ public final class MusicRecapActivity extends BaseFragment {
         bottomBar.setGravity(Gravity.CENTER_VERTICAL);
         bottomBar.setPadding(dp(16), dp(10), dp(16), dp(16));
 
-        FrameLayout saveBtn = buildActionButton(context, R.drawable.msg_download, getString(R.string.MZMusicDownload), false);
+        FrameLayout saveBtn = buildActionButton(context, R.drawable.msg_download, getString(R.string.Save), false);
         saveBtn.setOnClickListener(v -> exportCurrentSlide(false));
         bottomBar.addView(saveBtn, LayoutHelper.createLinear(0, 48, 1f, 0, 0, 10, 0));
 
@@ -617,7 +617,10 @@ public final class MusicRecapActivity extends BaseFragment {
             hero.addView(bigNum, LayoutHelper.createLinear(MATCH_PARENT, WRAP_CONTENT));
 
             TextView unit = new TextView(ctx);
-            unit.setText(getString(R.string.MZMusicRecapMinutes) + " · " + ListeningStats.formatTotalTime(report.totalSeconds));
+            String unitText = mins >= 60
+                    ? (getString(R.string.MZMusicRecapMinutes) + " · " + ListeningStats.formatTotalTime(report.totalSeconds))
+                    : getString(R.string.MZMusicRecapMinutes);
+            unit.setText(unitText);
             unit.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
             unit.setTextColor(ColorUtils.setAlphaComponent(colors.onPrimaryContainer, 210));
             unit.setGravity(Gravity.CENTER);

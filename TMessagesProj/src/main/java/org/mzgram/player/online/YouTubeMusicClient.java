@@ -1014,7 +1014,7 @@ public final class YouTubeMusicClient {
                     } else if (t.isAlbum() && !t.browseId.isEmpty() && !containsBrowseId(albums, t.browseId) && addedAlbums < 2 && albums.size() < 5) {
                         albums.add(t);
                         addedAlbums++;
-                    } else if (t.isSong() && addedSongs < 4) {
+                    } else if (t.isSong() && addedSongs < 4 && !looksLikeFullAlbumVideo(t.title)) {
                         songs.add(t);
                         addedSongs++;
                     }
@@ -1022,7 +1022,7 @@ public final class YouTubeMusicClient {
                 if (addedSongs < 3) {
                     ArrayList<OnlineTrack> moreSongs = search(seed, FILTER_SONGS, locale, 5);
                     for (OnlineTrack s : moreSongs) {
-                        if (s.isSong() && addedSongs < 4) {
+                        if (s.isSong() && addedSongs < 4 && !looksLikeFullAlbumVideo(s.title)) {
                             songs.add(s);
                             addedSongs++;
                         }
@@ -1101,6 +1101,12 @@ public final class YouTubeMusicClient {
             result.add(dedupSongs.get(sIdx++));
         }
         return result;
+    }
+
+    private static boolean looksLikeFullAlbumVideo(String title) {
+        if (title == null) return false;
+        String lower = title.toLowerCase(Locale.ROOT);
+        return lower.contains("full album") || lower.contains("полный альбом") || lower.contains("повний альбом");
     }
 
     private static void addUniqueArtists(ArrayList<String> target, List<String> source, int maxTotal) {
@@ -1383,12 +1389,72 @@ public final class YouTubeMusicClient {
         if (downloaded != null) return downloaded;
         File dir = new File(context.getCacheDir(), "mzgram_online_share");
         if (!dir.exists()) dir.mkdirs();
-        ResolvedStream stream = resolveAudioStream(track.id, true);
-        File target = new File(dir, safeFileName(track, stream.extension()));
-        if (target.exists() && target.length() > 4096) return target;
-        downloadStreamToFile(stream, target);
+        for (String ext : new String[]{".m4a", ".webm"}) {
+            File existing = new File(dir, safeFileName(track, ext));
+            if (existing.exists() && existing.length() > 4096) return existing;
+        }
+        File target = downloadReliableAudio(context, track, dir, true);
         embedOnlineTags(target, track);
         return target;
+    }
+
+    /**
+     * Downloads audio reliably across client profiles (IOS -> VISIONOS -> cached playback fallback)
+     * so HTTP 403 from a single client profile never breaks Forward, Share, or Download.
+     */
+    private static File downloadReliableAudio(Context context, OnlineTrack track, File dir, boolean preferMp4)
+            throws IOException, JSONException {
+        String visitor = ensureVisitorData();
+        ClientProfile[] profiles = new ClientProfile[]{
+                new ClientProfile("IOS", "20.10.4", "5", "Apple", "iPhone16,2", "iPhone", "18.3.2.22D82", 0,
+                        "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"),
+                new ClientProfile("ANDROID_VR", "1.61.48", "28", "Oculus", "Quest 3", "Android", "12L", 32,
+                        "com.google.android.apps.youtube.vr.oculus/1.61.48 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip"),
+                new ClientProfile("VISIONOS", "0.1", "101", "Apple", "RealityDevice14,1", "visionOS", "1.3.21O771", 0, VISIONOS_UA)
+        };
+        IOException lastError = null;
+        for (ClientProfile p : profiles) {
+            try {
+                JSONObject client = new JSONObject()
+                        .put("clientName", p.name)
+                        .put("clientVersion", p.version)
+                        .put("deviceMake", p.make)
+                        .put("deviceModel", p.model)
+                        .put("osName", p.osName)
+                        .put("osVersion", p.osVersion)
+                        .put("hl", "en")
+                        .put("gl", "US");
+                if (p.sdk > 0) client.put("androidSdkVersion", p.sdk);
+                if (!visitor.isEmpty()) client.put("visitorData", visitor);
+                JSONObject payload = new JSONObject()
+                        .put("context", new JSONObject().put("client", client))
+                        .put("videoId", track.id)
+                        .put("contentCheckOk", true)
+                        .put("racyCheckOk", true);
+                String response = postJson(PLAYER_URL, payload.toString(), p.userAgent, null, p.clientId, p.version, visitor);
+                ResolvedStream stream = pickBestAudioFormat(response, p.userAgent, preferMp4);
+                if (stream == null) continue;
+                File target = new File(dir, safeFileName(track, stream.extension()));
+                downloadStreamToFile(stream, target);
+                return target;
+            } catch (IOException e) {
+                lastError = e;
+            }
+        }
+        // Fallback: reuse already-cached playback file if available
+        File cached = findCachedFile(context, track.id);
+        if (cached != null) {
+            String ext = cached.getName().endsWith(".webm") ? ".webm" : ".m4a";
+            File copy = new File(dir, safeFileName(track, ext));
+            try (InputStream is = new FileInputStream(cached); OutputStream os = new FileOutputStream(copy)) {
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = is.read(buf)) >= 0) os.write(buf, 0, n);
+            }
+            if (copy.length() > 4096) return copy;
+        }
+        if (lastError != null) throw lastError;
+        throw new IOException("No downloadable audio stream found");
     }
 
     private static void embedOnlineTags(File target, OnlineTrack track) {
@@ -1430,14 +1496,11 @@ public final class YouTubeMusicClient {
         File existing = findDownloadedFile(context, track);
         if (existing != null) return existing;
 
-        ResolvedStream stream = resolveAudioStream(track.id, true);
-        String ext = stream.extension();
+        File dir = cacheDir(context);
+        File temp = downloadReliableAudio(context, track, dir, true);
+        String ext = temp.getName().endsWith(".webm") ? ".webm" : ".m4a";
         String displayName = safeFileName(track, ext);
         String mime = ext.equals(".webm") ? "audio/webm" : "audio/mp4";
-
-        File dir = cacheDir(context);
-        File temp = new File(dir, "dl_" + track.id + ext);
-        downloadStreamToFile(stream, temp);
         embedOnlineTags(temp, track);
 
         if (Build.VERSION.SDK_INT >= 29) {

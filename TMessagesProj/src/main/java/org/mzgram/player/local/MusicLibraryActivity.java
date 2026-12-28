@@ -171,6 +171,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
     private String bufferingTrackKey = "";
     private int onlineSearchId;
     private int tgSearchReqId = -1;
+    private boolean showingHomeGrid;
 
     private int activeTab = TAB_TRACKS;
     private int detailMode = DETAIL_NONE;
@@ -661,6 +662,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             if (!cached.isEmpty()) {
                 onlineYoutube = cached;
                 onlineTracks = cached;
+                showingHomeGrid = true;
                 RemoteArtwork.preloadThumbs(cached, 18);
             }
         }
@@ -693,6 +695,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 if (browsingOnline == null && onlineLastQuery.isEmpty()) {
                     onlineYoutube = finalFresh;
                     onlineTracks = finalFresh;
+                    showingHomeGrid = true;
                     onlineLoading = false;
                     onlineError = false;
                     if (isOnlineTabActive()) bind();
@@ -1042,16 +1045,20 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                 bind();
                 return;
             }
-            // Show cached tiles immediately (0ms!) and keep them stable while cache is fresh (6h).
-            if (onlineTracks.isEmpty()) {
+            // Always restore home cache when returning from search so search results never leak into Quick picks.
+            if (!showingHomeGrid || onlineTracks.isEmpty()) {
                 ArrayList<OnlineTrack> cached = onlinePrefs.loadHomeCache();
                 if (!cached.isEmpty()) {
                     onlineYoutube = cached;
                     onlineTracks = cached;
+                    showingHomeGrid = true;
                     RemoteArtwork.preloadThumbs(cached, 18);
+                } else if (!showingHomeGrid) {
+                    onlineYoutube.clear();
+                    onlineTracks.clear();
                 }
             }
-            if (!onlineTracks.isEmpty() && onlinePrefs.isHomeCacheFresh() && !onlineError) {
+            if (showingHomeGrid && !onlineTracks.isEmpty() && onlinePrefs.isHomeCacheFresh() && !onlineError) {
                 onlineLoading = false;
                 bind();
                 return;
@@ -1083,6 +1090,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                     if (!finalRecs.isEmpty()) {
                         onlineYoutube = finalRecs;
                         onlineTracks = finalRecs;
+                        showingHomeGrid = true;
                         if (onlinePrefs != null) onlinePrefs.saveHomeCache(finalRecs);
                     }
                     onlineError = finalErr && onlineTracks.isEmpty();
@@ -1091,6 +1099,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             });
             return;
         }
+        showingHomeGrid = false;
 
         boolean wantYt = onlinePrefs != null && onlinePrefs.includesYouTube() && onlinePrefs.isYouTubeConsented();
         boolean wantTg = onlinePrefs != null && onlinePrefs.includesTelegram();
@@ -2448,7 +2457,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             more.setColorFilter(colors.onSurfaceVariant);
             more.setScaleType(ImageView.ScaleType.CENTER);
             more.setBackground(Theme.createSelectorDrawable(colors.ripple(), Theme.RIPPLE_MASK_CIRCLE_20DP));
-            container.addView(more, LayoutHelper.createLinear(42, 42));
+            container.addView(more, LayoutHelper.createLinear(48, 48));
         }
 
         void bind(Track song, int index) {
@@ -2563,7 +2572,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             more.setColorFilter(colors.onSurfaceVariant);
             more.setScaleType(ImageView.ScaleType.CENTER);
             more.setBackground(Theme.createSelectorDrawable(colors.ripple(), Theme.RIPPLE_MASK_CIRCLE_20DP));
-            container.addView(more, LayoutHelper.createLinear(42, 42));
+            container.addView(more, LayoutHelper.createLinear(48, 48));
         }
 
         void bindFavorites() {
@@ -3136,7 +3145,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
                         titles[i].setGravity(Gravity.LEFT);
                         titles[i].setPadding(dp(8), 0, dp(8), dp(7));
                         if (isAlbum) {
-                            badges[i].setText(getString(R.string.MZMusicAlbums));
+                            badges[i].setText(getString(R.string.MZMusicSortAlbum));
                             badges[i].setVisibility(View.VISIBLE);
                         } else {
                             badges[i].setVisibility(View.GONE);
@@ -3734,7 +3743,7 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             more.setColorFilter(colors.onSurfaceVariant);
             more.setScaleType(ImageView.ScaleType.CENTER);
             more.setBackground(Theme.createSelectorDrawable(colors.ripple(), Theme.RIPPLE_MASK_CIRCLE_20DP));
-            container.addView(more, LayoutHelper.createLinear(42, 42));
+            container.addView(more, LayoutHelper.createLinear(48, 48));
         }
 
         void bind(OnlineTrack track) {
@@ -3765,26 +3774,40 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             clipRounded(artWrap, artRadius);
 
             title.setText(track.title);
+            boolean showSourceBadge = browsingOnline == null
+                    && !onlineLastQuery.isEmpty()
+                    && onlinePrefs != null
+                    && onlinePrefs.getSource() == OnlineMusicPreferences.SOURCE_ALL;
             if (track.isArtist()) {
+                badge.setVisibility(View.VISIBLE);
                 badge.setText(getString(R.string.MZMusicArtist));
                 badge.setTextColor(colors.onSecondaryContainer);
                 badge.setBackground(pillDrawable(colors.secondaryContainer, 6, 0, 0));
             } else if (track.isAlbum()) {
+                badge.setVisibility(View.VISIBLE);
                 badge.setText(getString(R.string.MZMusicSortAlbum));
                 badge.setTextColor(colors.onPrimaryContainer);
                 badge.setBackground(pillDrawable(colors.primaryContainer, 6, 0, 0));
             } else if (track.isYouTube()) {
-                badge.setText(getString(R.string.MZMusicSourceYouTube));
-                int ytFg = colors.dark ? 0xFFFF8A80 : 0xFFC62828;
-                int ytBg = ColorUtils.setAlphaComponent(0xFFE53935, colors.dark ? 45 : 28);
-                badge.setTextColor(ytFg);
-                badge.setBackground(pillDrawable(ytBg, 6, 0, 0));
+                if (showSourceBadge) {
+                    badge.setVisibility(View.VISIBLE);
+                    badge.setText(getString(R.string.MZMusicSourceYouTube));
+                    badge.setTextColor(colors.onSurfaceVariant);
+                    badge.setBackground(pillDrawable(colors.surfaceContainer, 6, 0, 0));
+                } else {
+                    badge.setVisibility(View.GONE);
+                }
             } else {
-                badge.setText(getString(R.string.MZMusicSourceTelegram));
-                int tgFg = colors.primary;
-                int tgBg = ColorUtils.setAlphaComponent(colors.primary, colors.dark ? 45 : 28);
-                badge.setTextColor(tgFg);
-                badge.setBackground(pillDrawable(tgBg, 6, 0, 0));
+                if (showSourceBadge) {
+                    badge.setVisibility(View.VISIBLE);
+                    badge.setText(getString(R.string.MZMusicSourceTelegram));
+                    int tgFg = colors.primary;
+                    int tgBg = ColorUtils.setAlphaComponent(colors.primary, colors.dark ? 45 : 28);
+                    badge.setTextColor(tgFg);
+                    badge.setBackground(pillDrawable(tgBg, 6, 0, 0));
+                } else {
+                    badge.setVisibility(View.GONE);
+                }
             }
 
             String sub;

@@ -1,3 +1,14 @@
+#!/usr/bin/env python3
+"""Generate standalone UI icons and built-in Remix & Solar icon packs directly
+from the official upstream open-source repositories:
+
+  - Remix Icon:     https://github.com/Remix-Design/RemixIcon     (Apache-2.0)
+  - Solar Icon Set: https://github.com/480-Design/Solar-Icon-Set  (CC-BY-4.0)
+
+Reads declarative mappings from Tools/icon_packs_manifest.json and writes
+Android VectorDrawable XML files into TMessagesProj/src/main/res/drawable/.
+"""
+
 import argparse
 import json
 import os

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZChatsStickerTime">Время на стикерах</string>
     <string name="MZChatsStickerTimeSide">Сбоку</string>
@@ -142,8 +142,8 @@
     <string name="MZChatsTranslateInSheetInfo">Открывает шторку перевода с выбором сервиса.</string>
     <string name="MZChatsInlineMath">Калькулятор в поле ввода</string>
     <string name="MZChatsInlineMathInfo">Введите выражение и «=» — пробел вставит результат.</string>
-    <string name="MZChatsInlineMathCurrency">Другие валюты через currency bot</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Популярные валюты считаются на устройстве по курсам Coinbase. Выражения с остальными, например «10 sek to isk =», отправляются боту currency bot.</string>
+    <string name="MZChatsInlineMathCurrency">Другие валюты через @calcmulabot</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Популярные валюты считаются на устройстве по курсам Coinbase. Выражения с остальными, например «10 sek to isk =», отправляются боту @calcmulabot.</string>
     <string name="MZInlineRatesTitle">Курсы валют</string>
     <string name="MZInlineRatesText">Чтобы пересчитывать валюты, MZGram загружает курсы с Coinbase (api.coinbase.com), не чаще раза в 5 минут. Coinbase видит ваш IP-адрес; то, что вы пишете, туда не отправляется.</string>
     <string name="MZInlineRatesAllow">Разрешить</string>

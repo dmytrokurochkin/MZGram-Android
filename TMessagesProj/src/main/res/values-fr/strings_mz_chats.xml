@@ -142,8 +142,8 @@
     <string name="MZChatsTranslateInSheetInfo">Traduire ouvre la fenêtre de l’app officielle avec choix du service</string>
     <string name="MZChatsInlineMath">Calculs pendant la saisie</string>
     <string name="MZChatsInlineMathInfo">Tapez une expression et « = » pour voir le résultat, Espace l’insère.</string>
-    <string name="MZChatsInlineMathCurrency">Autres devises</string>
-    <string name="MZChatsInlineMathCurrencyInfo">Les devises courantes sont converties sur l’appareil avec les taux de Coinbase. Les expressions avec les autres, comme « 10 sek to isk = », sont envoyées au bot de devises.</string>
+    <string name="MZChatsInlineMathCurrency">Autres devises via @calcmulabot</string>
+    <string name="MZChatsInlineMathCurrencyInfo">Les devises courantes sont converties sur l’appareil avec les taux de Coinbase. Les expressions avec les autres, comme « 10 sek to isk = », sont envoyées à @calcmulabot.</string>
     <string name="MZInlineRatesTitle">Taux de change</string>
     <string name="MZInlineRatesText">Pour convertir les devises, MZGram charge les taux de change depuis Coinbase (api.coinbase.com), au plus une fois toutes les 5 minutes. Coinbase voit votre adresse IP ; ce que vous écrivez n’y est pas envoyé.</string>
     <string name="MZInlineRatesAllow">Autoriser</string>

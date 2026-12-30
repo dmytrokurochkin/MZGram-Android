@@ -134,8 +134,8 @@
     <string name="MZUpdateDownloading">Спампоўка абнаўлення</string>
     <string name="MZUpdateDownloadFailed">Не ўдалося спампаваць абнаўленне</string>
     <string name="MZUpdateCheckFailed">Не ўдалося праверыць абнаўленні</string>
-    <string name="MZUserLookupTitle">Запуск бота пошуку карыстальнікаў</string>
-    <string name="MZUserLookupStart">Каб знайсці карыстальніка па ID, патрэбны бот пошуку карыстальнікаў. Ён працуе толькі пасля запуску, таму мы адправім яму /start. Чат з ім з\'явіцца ў вашым спісе чатаў.</string>
+    <string name="MZUserLookupTitle">Запуск @usinfobot</string>
+    <string name="MZUserLookupStart">Каб знайсці карыстальніка па ID, патрэбны **@usinfobot**. Ён працуе толькі пасля запуску, таму мы адправім яму /start. Чат з ім з\'явіцца ў вашым спісе чатаў.</string>
     <string name="MZUserLookupStartButton">Запусціць</string>
     <string name="MZUserLookupNotFound">Карыстальнік %1$d не знойдзены</string>
     <string name="MZUpdateTitle">Даступнае абнаўленне</string>

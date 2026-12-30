@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGeneralTitle">通用</string>
     <string name="MZGeneralOtherTitle">其他</string>
@@ -95,8 +95,8 @@
     <string name="MZUpdateDownloading">正在下载更新</string>
     <string name="MZUpdateDownloadFailed">无法下载更新</string>
     <string name="MZUpdateCheckFailed">无法检查更新</string>
-    <string name="MZUserLookupTitle">启动 user lookup bot</string>
-    <string name="MZUserLookupStart">按 ID 查找用户需要使用 **user lookup bot**。它必须先启动才能使用，因此我们会向它发送 /start。聊天列表中会出现与它的对话。</string>
+    <string name="MZUserLookupTitle">启动 @usinfobot</string>
+    <string name="MZUserLookupStart">按 ID 查找用户需要使用 **@usinfobot**。它必须先启动才能使用，因此我们会向它发送 /start。聊天列表中会出现与它的对话。</string>
     <string name="MZUserLookupStartButton">启动</string>
     <string name="MZUserLookupNotFound">未找到用户 %1$d</string>
     <string name="MZUpdateTitle">有可用更新</string>

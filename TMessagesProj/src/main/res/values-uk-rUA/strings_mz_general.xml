@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="MZGeneralTitle">Загальні</string>
     <string name="MZGeneralOtherTitle">Інше</string>
@@ -134,8 +134,8 @@
     <string name="MZUpdateDownloading">Завантаження оновлення</string>
     <string name="MZUpdateDownloadFailed">Не вдалося завантажити оновлення</string>
     <string name="MZUpdateCheckFailed">Не вдалося перевірити оновлення</string>
-    <string name="MZUserLookupTitle">Запуск user lookup bot</string>
-    <string name="MZUserLookupStart">Щоб знайти користувача за ID, потрібен **user lookup bot**. Він працює лише після запуску, тож ми надішлемо йому /start. Чат із ним з\'явиться у вашому списку чатів.</string>
+    <string name="MZUserLookupTitle">Запуск @usinfobot</string>
+    <string name="MZUserLookupStart">Щоб знайти користувача за ID, потрібен **@usinfobot**. Він працює лише після запуску, тож ми надішлемо йому /start. Чат із ним з\'явиться у вашому списку чатів.</string>
     <string name="MZUserLookupStartButton">Запустити</string>
     <string name="MZUserLookupNotFound">Користувача %1$d не знайдено</string>
     <string name="MZUpdateTitle">Доступне оновлення</string>

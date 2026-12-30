@@ -6,6 +6,15 @@ import org.telegram.messenger.R;
 
 import org.mzgram.ext.ExtConfig;
 
+/**
+ *
+ * {@code Tools/icon_packs_manifest.json}:
+ * <ul>
+ *   <li>Solar Icon Set — 480 Design (CC BY 4.0, {@code github.com/480-Design/Solar-Icon-Set});</li>
+ *   <li>Remix Icon — Remix-Design (Apache 2.0, {@code github.com/Remix-Design/RemixIcon}).</li>
+ * </ul>
+ *
+ */
 public final class BaseIconPacks {
 
     public static final int BASE_DEFAULT = 0;

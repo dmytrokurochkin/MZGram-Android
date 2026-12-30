@@ -49,14 +49,21 @@ public final class ArcMediaSave {
         if (!canSave(message)) {
             return false;
         }
-        return message.isArcDeleted() || message.messageOwner.ttl > 0 || media(message).ttl_seconds != 0;
+        return needsSave(message.isArcDeleted(), message.messageOwner.ttl, media(message));
+    }
+
+    static boolean needsSave(boolean arcDeleted, int messageTtl, TLRPC.MessageMedia media) {
+        return canSaveMedia(media) && (arcDeleted || messageTtl > 0 || media.ttl_seconds != 0);
     }
 
     public static boolean canSave(MessageObject message) {
         if (message == null || message.messageOwner == null || message.isAnyKindOfSticker()) {
             return false;
         }
-        final TLRPC.MessageMedia media = media(message);
+        return canSaveMedia(media(message));
+    }
+
+    static boolean canSaveMedia(TLRPC.MessageMedia media) {
         if (media instanceof TLRPC.TL_messageMediaPhoto) {
             return media.photo != null && !(media.photo instanceof TLRPC.TL_photoEmpty);
         }

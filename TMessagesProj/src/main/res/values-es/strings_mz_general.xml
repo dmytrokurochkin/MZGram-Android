@@ -105,8 +105,8 @@
     <string name="MZUpdateDownloading">Descargando actualización</string>
     <string name="MZUpdateDownloadFailed">No se pudo descargar la actualización</string>
     <string name="MZUpdateCheckFailed">No se pudieron buscar actualizaciones</string>
-    <string name="MZUserLookupTitle">Iniciando el bot de búsqueda de usuarios</string>
-    <string name="MZUserLookupStart">Para buscar a un usuario por ID se necesita el bot de búsqueda de usuarios. Solo funciona después de iniciarlo, así que le enviaremos /start. Aparecerá un chat con él en tu lista de chats.</string>
+    <string name="MZUserLookupTitle">Iniciando @usinfobot</string>
+    <string name="MZUserLookupStart">Para buscar a un usuario por ID se necesita **@usinfobot**. Solo funciona después de iniciarlo, así que le enviaremos /start. Aparecerá un chat con él en tu lista de chats.</string>
     <string name="MZUserLookupStartButton">Iniciar</string>
     <string name="MZUserLookupNotFound">Usuario %1$d no encontrado</string>
     <string name="MZUpdateTitle">Actualización disponible</string>

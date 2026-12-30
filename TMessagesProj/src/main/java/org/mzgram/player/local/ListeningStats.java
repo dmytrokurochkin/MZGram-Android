@@ -225,7 +225,8 @@ public final class ListeningStats {
 
         long now = System.currentTimeMillis();
         String dayKey = formatDayKey(now);
-        appendEvent(new PlayEvent(now, dayKey, cleanTitle, cleanArtist, cleanAlbum, cleanGenre, safeSec, cleanCover, cleanYt));
+        final PlayEvent event = new PlayEvent(now, dayKey, cleanTitle, cleanArtist, cleanAlbum, cleanGenre, safeSec, cleanCover, cleanYt);
+        org.telegram.messenger.Utilities.globalQueue.postRunnable(() -> appendEvent(event));
     }
 
     private synchronized void appendEvent(PlayEvent ev) {

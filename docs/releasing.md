@@ -39,35 +39,29 @@ The workflow checks before publishing: signed with the MZGram key, package name,
 
 ## Notes
 
-`.github/release_notes/X.Y.Z.md` is required for a release. It holds a Ukrainian and an English block, each with `###` sections:
+`.github/release_notes/X.Y.Z.md` is required for a release. It holds an English block first and a Ukrainian block second, each with `###` sections:
 
 ```markdown
-## 🇺🇦 Українською
-
-### 🆕 Нове
-- ...
-
-### 🧩 Плагіни
-- ...
-
-### 🛠 Виправлено
-- ...
-
 ## 🇬🇧 English
 
 ### 🆕 New
 - ...
 
-### 🧩 Plugins
+### 🛠 Fixed
 - ...
 
-### 🛠 Fixed
+## 🇺🇦 Українською
+
+### 🆕 Нове
+- ...
+
+### 🛠 Виправлено
 - ...
 ```
 
 The workflow adds a bilingual `## Встановлення / Install` block with the APK name, the base Telegram version and the signing certificate.
 
-The channel bot (`dmytrokurochkin/mzgram-release-bot`) posts the APK and `SHA256SUMS` with the Ukrainian block as the caption, each section folded in an expandable quote, then a "🇬🇧 English changelog" link to a telegra.ph page with the English block, then the links row. The caption holds 1024 characters: keep the Ukrainian block short, about 15 short lines. The bot cuts what does not fit and tells the admin. No names of other apps, projects or people in the notes.
+The channel bot (`dmytrokurochkin/mzgram-release-bot`) posts the APK and `SHA256SUMS` in a single post with both languages in the caption: English first, then Ukrainian, followed by the links row. The caption holds 1024 characters: keep each language short (up to about 400 characters including headings) so both fit cleanly in one post. No names of other apps, projects or people in the notes.
 
 ## Steps
 

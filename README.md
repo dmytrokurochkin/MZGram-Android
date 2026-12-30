@@ -14,4 +14,8 @@ push to `w-ext` and signs it with the MZGram key. Locally: put `TELEGRAM_APP_ID`
 
 ## License
 
-GNU General Public License v3.0, see [LICENSE](LICENSE).
+GNU General Public License v3.0, see [LICENSE](LICENSE). The copyright notices in the
+source files are kept, as the license requires.
+
+Icon sets and fonts made by others are listed with their licenses in
+[THIRD-PARTY.md](THIRD-PARTY.md).

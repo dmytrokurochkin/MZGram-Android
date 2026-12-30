@@ -18,7 +18,6 @@ public class InlineResultsTest {
         USD.put("USD", 1d);
         USD.put("EUR", 1.1);
         USD.put("UAH", 0.025);
-        USD.put("RUB", 0.0125);
         USD.put("GBP", 1.25);
         USD.put("GRAM", 5d);
         USD.put("XTR", 0.013);
@@ -151,7 +150,8 @@ public class InlineResultsTest {
         assertEquals("110 $", run("100 euro to $ ="));
         assertEquals("110 $", run("100 евро в долларах ="));
         assertEquals("90.91 €", run("100 dollars to euros ="));
-        assertEquals("62.5 $", run("5k ₽ to $ ="));
+        assertEquals("125 $", run("5k ₴ to $ ="));
+        assertNull(run("5k ₽ to $ ="));
         assertEquals("10 GRAM", run("50$ to GRAM ="));
         assertEquals("125 $", run("100£ to $ ="));
         assertEquals("80 £", run("100 $ to pounds ="));

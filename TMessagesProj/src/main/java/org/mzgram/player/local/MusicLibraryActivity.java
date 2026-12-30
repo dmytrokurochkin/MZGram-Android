@@ -1233,47 +1233,52 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             return;
         }
 
-        if (!track.isYouTube()) return;
+        if (!track.isYouTube() || fragmentView == null) return;
         int request = ++playId;
         int account = currentAccount;
         Context appContext = fragmentView.getContext().getApplicationContext();
+        ArrayList<OnlineTrack> followUpCopy = followUp == null ? null : new ArrayList<>(followUp);
 
-        // Check offline Music/MZGram file first; otherwise stream progressively with zero wait!
-        File downloaded = YouTubeMusicClient.findDownloadedFile(appContext, track);
-        MessageObject msg = DeviceMusic.onlineStreamSong(account, track, downloaded);
-        ArrayList<MessageObject> queue = new ArrayList<>();
-        queue.add(msg);
-        if (followUp != null) {
-            for (OnlineTrack next : followUp) {
-                if (next != null && next.isYouTube() && !next.id.isEmpty()) {
-                    File nextDl = YouTubeMusicClient.findDownloadedFile(appContext, next);
-                    queue.add(DeviceMusic.onlineStreamSong(account, next, nextDl));
+        Utilities.globalQueue.postRunnable(() -> {
+            // Check offline Music/MZGram files off the main thread; otherwise stream progressively.
+            File downloaded = YouTubeMusicClient.findDownloadedFile(appContext, track);
+            MessageObject msg = DeviceMusic.onlineStreamSong(account, track, downloaded);
+            ArrayList<MessageObject> queue = new ArrayList<>();
+            queue.add(msg);
+            if (followUpCopy != null) {
+                for (OnlineTrack next : followUpCopy) {
+                    if (next != null && next.isYouTube() && !next.id.isEmpty()) {
+                        File nextDl = YouTubeMusicClient.findDownloadedFile(appContext, next);
+                        queue.add(DeviceMusic.onlineStreamSong(account, next, nextDl));
+                    }
                 }
             }
-        }
-
-        if (MediaController.getInstance().setPlaylist(queue, msg, 0, false, null)) {
-            if (listeningStats != null) {
-                listeningStats.recordPlay(track.title, track.artist, track.album, "", track.seconds, track.coverUrl, track.id);
-            }
-            // Open full-screen player IMMEDIATELY while ExoPlayer buffers the first chunk (~0.3-0.8s)!
-            Md3Player.open(this, null);
-            if (!track.coverUrl.isEmpty() && msg.audioCover == null) {
-                RemoteArtwork.loadFullAsync(track.coverUrl, bmp -> {
-                    if (bmp != null && !bmp.isRecycled()) {
-                        msg.audioCover = bmp;
-                        if (MediaController.getInstance().getPlayingMessageObject() == msg) {
-                            getNotificationCenter().postNotificationName(NotificationCenter.messagePlayingPlayStateChanged, msg.getId());
-                        }
+            AndroidUtilities.runOnUIThread(() -> {
+                if (request != playId || getParentActivity() == null) return;
+                if (MediaController.getInstance().setPlaylist(queue, msg, 0, false, null)) {
+                    if (listeningStats != null) {
+                        listeningStats.recordPlay(track.title, track.artist, track.album, "", track.seconds, track.coverUrl, track.id);
                     }
-                });
-            }
-            if (appendRadio) {
-                prefetchOnlineRadioMetadata(request, account, appContext, track);
-            }
-        } else {
-            bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
-        }
+                    // Open full-screen player IMMEDIATELY while ExoPlayer buffers the first chunk (~0.3-0.8s)!
+                    Md3Player.open(this, null);
+                    if (!track.coverUrl.isEmpty() && msg.audioCover == null) {
+                        RemoteArtwork.loadFullAsync(track.coverUrl, bmp -> {
+                            if (bmp != null && !bmp.isRecycled()) {
+                                msg.audioCover = bmp;
+                                if (MediaController.getInstance().getPlayingMessageObject() == msg) {
+                                    getNotificationCenter().postNotificationName(NotificationCenter.messagePlayingPlayStateChanged, msg.getId());
+                                }
+                            }
+                        });
+                    }
+                    if (appendRadio) {
+                        prefetchOnlineRadioMetadata(request, account, appContext, track);
+                    }
+                } else {
+                    bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
+                }
+            });
+        });
     }
 
     private void prefetchOnlineRadioMetadata(int sessionRequestId, int account, Context appContext, OnlineTrack seed) {
@@ -1312,16 +1317,22 @@ public final class MusicLibraryActivity extends BaseFragment implements MainTabs
             }
             return;
         }
-        if (!track.isYouTube()) return;
+        if (!track.isYouTube() || fragmentView == null) return;
+        int account = currentAccount;
         Context appContext = fragmentView.getContext().getApplicationContext();
-        File dl = YouTubeMusicClient.findDownloadedFile(appContext, track);
-        MessageObject msg = DeviceMusic.onlineStreamSong(currentAccount, track, dl);
-        if (MediaController.getInstance().enqueueTrack(msg, playNext)) {
-            bulletin(playNext ? R.drawable.ic_playinline : R.drawable.msg_list,
-                    playNext ? R.string.MZMusicQueuedNext : R.string.MZMusicQueuedEnd);
-        } else {
-            bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
-        }
+        Utilities.globalQueue.postRunnable(() -> {
+            File dl = YouTubeMusicClient.findDownloadedFile(appContext, track);
+            MessageObject msg = DeviceMusic.onlineStreamSong(account, track, dl);
+            AndroidUtilities.runOnUIThread(() -> {
+                if (getParentActivity() == null) return;
+                if (MediaController.getInstance().enqueueTrack(msg, playNext)) {
+                    bulletin(playNext ? R.drawable.ic_playinline : R.drawable.msg_list,
+                            playNext ? R.string.MZMusicQueuedNext : R.string.MZMusicQueuedEnd);
+                } else {
+                    bulletin(R.drawable.msg_info, R.string.MZMusicOnlineError);
+                }
+            });
+        });
     }
 
     private void downloadOnlineTrack(OnlineTrack track) {

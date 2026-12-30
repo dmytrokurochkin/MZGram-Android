@@ -6,8 +6,8 @@ name: MZGram release
 #   MZGram-Android-X.Y.Z-arm64-v8a.apk, MZGram-Android-X.Y.Z-rotation.lineage, SHA256SUMS
 # The APK name is the one the in-app updater of the installed MZGram (1.0.10 and older,
 # and this branch) looks for: MZGram-Android-X.Y.Z-<abi>.apk next to SHA256SUMS.
-# The notes come from .github/release_notes/X.Y.Z.md: a Ukrainian and an English block
-# (see docs/releasing.md); the channel bot posts the Ukrainian one and links the English one.
+# The notes come from .github/release_notes/X.Y.Z.md: an English and a Ukrainian block
+# (see docs/releasing.md); the channel bot posts both languages in one post.
 # The release is created as a draft and published only when every file is in it.
 # Run by hand (workflow_dispatch), or on a push to w-ext that changes this file, it builds
 # and checks a version as an artifact without a release (a dry run). The push takes the

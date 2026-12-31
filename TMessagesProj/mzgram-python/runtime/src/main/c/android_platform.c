@@ -6,10 +6,7 @@
 #include <pthread.h>
 #include <stdio.h>
 
-// Adapted from https://github.com/beeware/briefcase-android-gradle-template/blob/v0.3.11/%7B%7B%20cookiecutter.safe_formal_name%20%7D%7D/app/src/main/cpp/native-lib.cpp
-// by Asheesh Laroia.
-//
-// Inspired by https://codelab.wordpress.com/2014/11/03/how-to-use-standard-output-streams-for-logging-in-android-apps/
+// Android platform layer for MZGram's Python runtime (plugin support).
 
 typedef struct {
     FILE *file;

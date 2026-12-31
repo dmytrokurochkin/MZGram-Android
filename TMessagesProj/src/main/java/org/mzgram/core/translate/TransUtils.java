@@ -3,7 +3,7 @@ package org.mzgram.core.translate;
 import java.nio.charset.Charset;
 
 /**
- * @author Bin
+ * @author MZGram
  */
 public class TransUtils {
 

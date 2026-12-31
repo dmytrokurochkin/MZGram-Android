@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">Das kleine Symbol der MZGram-Benachrichtigungen in der Statusleiste: Telegrams Papierflieger oder das MZGram-Symbol.</string>
     <string name="MZInfo_MainTabsHideTitles">Die untere Tableiste zeigt nur Symbole ohne Namen und wird niedriger.</string>
     <string name="MZInfo_MainTabsHideContacts">Entfernt den Tab Kontakte aus der unteren Tableiste. Deine Kontakte bleiben unberührt.</string>
+    <string name="MZInfo_MainTabsHideMusic">Entfernt den Tab Musik aus der unteren Tableiste. Der Material-Design-Musikplayer funktioniert weiterhin.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Entfernt den Tab Anrufe aus der unteren Tableiste. Deine Anrufe bleiben unberührt.</string>
     <string name="MZInfo_MainTabsHideProfile">Entfernt den Tab Profil aus der unteren Tableiste.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram fügt sein Konto nicht zur Kontenliste des Telefons hinzu (Android-Einstellungen › Konten) und entfernt das früher hinzugefügte. Über dieses Konto zeigt die Kontakte-App des Telefons MZGram bei deinen Kontakten; ist dies an, nicht mehr.</string>

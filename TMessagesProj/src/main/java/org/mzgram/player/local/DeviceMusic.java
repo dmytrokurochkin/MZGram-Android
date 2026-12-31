@@ -18,7 +18,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class DeviceMusic {
+    private static volatile MusicLibrary cachedLibrary;
+
     private DeviceMusic() {}
+
+    static MusicLibrary getCached() {
+        return cachedLibrary;
+    }
+
+    static void invalidateCache() {
+        cachedLibrary = null;
+    }
 
     static String permission() {
         return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
@@ -141,9 +151,6 @@ public final class DeviceMusic {
                 String[] resolved = resolveTitleArtist(cursor.getString(2), cursor.getString(3), displayName, file.getName());
                 String title = resolved[0];
                 String artist = resolved[1];
-                if (artist.isEmpty() && tracks.size() < 400) {
-                    artist = readArtistFromFile(path);
-                }
                 if (title.isEmpty()) title = file.getName();
                 String mime = tag(cursor.getString(6));
                 int rawTrack = cursor.getInt(11);
@@ -165,7 +172,9 @@ public final class DeviceMusic {
                 ));
             }
         }
-        return new MusicLibrary(tracks);
+        MusicLibrary lib = new MusicLibrary(tracks);
+        cachedLibrary = lib;
+        return lib;
     }
 
     /** The player expects message objects. They stay in memory and have no server document. */
@@ -252,12 +261,17 @@ public final class DeviceMusic {
     }
 
     static MessageObject song(int account, MusicLibrary.Track track) {
+        if (track.isOnline()) {
+            return onlineStreamSong(account, track.toOnlineTrack(), null);
+        }
         return new LocalSong(account, track);
     }
 
     static ArrayList<MessageObject> queue(int account, List<MusicLibrary.Track> tracks) {
         ArrayList<MessageObject> result = new ArrayList<>(tracks.size());
-        for (MusicLibrary.Track track : tracks) result.add(new LocalSong(account, track));
+        for (MusicLibrary.Track track : tracks) {
+            result.add(song(account, track));
+        }
         return result;
     }
 

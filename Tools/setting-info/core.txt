@@ -330,6 +330,21 @@ be: Прыбірае ўкладку «Кантакты» з ніжняй пан�
 kk: Төменгі жолақтан «Контактілер» қойындысын алып тастайды. Контактілеріңізге тиіспейді.
 ar: يزيل تبويب جهات الاتصال من الشريط السفلي. لا تُمس جهات اتصالك.
 
+## MainTabsHideMusic
+scene: cap|cap(i=music,+x)
+en: Removes the Music tab from the bottom tab bar. The Material Design music player still works.
+uk: Прибирає вкладку «Музика» з нижньої панелі. Сам музичний плеєр у стилі Material Design продовжить працювати.
+es: Quita la pestaña Música de la barra inferior. El reproductor de música Material Design sigue funcionando.
+de: Entfernt den Tab Musik aus der unteren Tableiste. Der Material-Design-Musikplayer funktioniert weiterhin.
+fr: Retire l’onglet Musique de la barre du bas. Le lecteur de musique Material Design continue de fonctionner.
+pt: Remove a aba Música da barra inferior. O player de música Material Design continua funcionando.
+pl: Usuwa kartę Muzyka z dolnego paska. Odtwarzacz muzyki Material Design nadal działa.
+tr: Müzik sekmesini alt çubuktan kaldırır. Material Design müzik çalar çalışmaya devam eder.
+ru: Убирает вкладку «Музыка» с нижней панели. Сам музыкальный плеер в стиле Material Design продолжит работать.
+be: Прыбірае ўкладку «Музыка» з ніжняй панэлі. Сам музычны прайгравальнік у стылі Material Design працягне працаваць.
+kk: Төменгі жолақтан «Музыка» қойындысын алып тастайды. Material Design музыка ойнатқышы жұмысын жалғастырады.
+ar: يزيل تبويب الموسيقى من الشريط السفلي. يظل مشغل الموسيقى بتصميم Material Design يعمل.
+
 ## MainTabsHideCallsSettings
 scene: cap|cap(i=calls,+x)
 en: Removes the Calls tab from the bottom tab bar. Your calls are not touched.

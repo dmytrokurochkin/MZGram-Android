@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">Маленькі значок апавяшчэнняў MZGram у радку стану: папяровы самалёцік Telegram або значок MZGram.</string>
     <string name="MZInfo_MainTabsHideTitles">Ніжняя панэль укладак паказвае толькі значкі, без назваў, і становіцца ніжэйшай.</string>
     <string name="MZInfo_MainTabsHideContacts">Прыбірае ўкладку «Кантакты» з ніжняй панэлі. Вашы кантакты не закранаюцца.</string>
+    <string name="MZInfo_MainTabsHideMusic">Прыбірае ўкладку «Музыка» з ніжняй панэлі. Сам музычны прайгравальнік у стылі Material Design працягне працаваць.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Прыбірае ўкладку «Званкі» з ніжняй панэлі. Вашы званкі не закранаюцца.</string>
     <string name="MZInfo_MainTabsHideProfile">Прыбірае ўкладку «Профіль» з ніжняй панэлі.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram не дадае свой акаўнт у спіс акаўнтаў тэлефона (Налады Android › Акаўнты) і выдаляе дададзены раней. Праз гэты акаўнт праграма «Кантакты» тэлефона паказвае MZGram у вашых кантактаў; калі гэта ўключана — не.</string>

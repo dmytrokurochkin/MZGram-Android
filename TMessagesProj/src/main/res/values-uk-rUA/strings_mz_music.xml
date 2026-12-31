@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Картку рекапу збережено в Pictures/MZGram</string>
     <string name="MZMusicRecapMinutes">хв</string>
     <string name="MZMusicRecapDays">Днів</string>
+    <string name="MainTabsHideMusic">Сховати вкладку «Музика»</string>
 </resources>

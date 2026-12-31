@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Tarjeta guardada en Pictures/MZGram</string>
     <string name="MZMusicRecapMinutes">min</string>
     <string name="MZMusicRecapDays">Días</string>
+    <string name="MainTabsHideMusic">Ocultar la pestaña Música</string>
 </resources>

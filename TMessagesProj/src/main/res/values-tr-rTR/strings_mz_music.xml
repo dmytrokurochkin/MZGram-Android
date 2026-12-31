@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Özet kartı Pictures/MZGram klasörüne kaydedildi</string>
     <string name="MZMusicRecapMinutes">dk</string>
     <string name="MZMusicRecapDays">Gün</string>
+    <string name="MainTabsHideMusic">Müzik sekmesini gizle</string>
 </resources>

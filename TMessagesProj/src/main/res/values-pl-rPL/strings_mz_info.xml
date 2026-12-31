@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">Mała ikona powiadomień MZGram na pasku stanu: papierowy samolot Telegrama lub ikona MZGram.</string>
     <string name="MZInfo_MainTabsHideTitles">Dolny pasek kart pokazuje tylko ikony, bez nazw, i staje się niższy.</string>
     <string name="MZInfo_MainTabsHideContacts">Usuwa kartę Kontakty z dolnego paska. Twoje kontakty pozostają nietknięte.</string>
+    <string name="MZInfo_MainTabsHideMusic">Usuwa kartę Muzyka z dolnego paska. Odtwarzacz muzyki Material Design nadal działa.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Usuwa kartę Połączenia z dolnego paska. Twoje połączenia pozostają nietknięte.</string>
     <string name="MZInfo_MainTabsHideProfile">Usuwa kartę Profil z dolnego paska.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram nie dodaje swojego konta do listy kont telefonu (Ustawienia Androida › Konta) i usuwa to, które dodał wcześniej. Przez to konto aplikacja Kontakty telefonu pokazuje MZGram przy twoich kontaktach; gdy to włączone, nie pokazuje.</string>

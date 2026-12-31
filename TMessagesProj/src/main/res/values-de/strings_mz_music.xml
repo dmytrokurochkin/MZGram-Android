@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Karte in Pictures/MZGram gespeichert</string>
     <string name="MZMusicRecapMinutes">Min.</string>
     <string name="MZMusicRecapDays">Tage</string>
+    <string name="MainTabsHideMusic">Tab „Musik“ ausblenden</string>
 </resources>

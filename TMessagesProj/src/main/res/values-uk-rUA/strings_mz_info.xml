@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">Маленький значок сповіщень MZGram у рядку стану: паперовий літачок Telegram або значок MZGram.</string>
     <string name="MZInfo_MainTabsHideTitles">Нижня панель вкладок показує лише значки без назв і стає нижчою.</string>
     <string name="MZInfo_MainTabsHideContacts">Прибирає вкладку «Контакти» з нижньої панелі. Ваші контакти не зачіпаються.</string>
+    <string name="MZInfo_MainTabsHideMusic">Прибирає вкладку «Музика» з нижньої панелі. Сам музичний плеєр у стилі Material Design продовжить працювати.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Прибирає вкладку «Дзвінки» з нижньої панелі. Ваші дзвінки не зачіпаються.</string>
     <string name="MZInfo_MainTabsHideProfile">Прибирає вкладку «Профіль» з нижньої панелі.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram не додає свій акаунт до списку акаунтів телефона (Налаштування Android › Акаунти) і видаляє той, що додав раніше. Через цей акаунт застосунок «Контакти» показує MZGram у ваших контактах; коли це ввімкнено, не показує.</string>

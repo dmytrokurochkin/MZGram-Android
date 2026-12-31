@@ -55,6 +55,10 @@ public final class MainTabsHelper {
         return ExtConfig.INSTANCE.getMainTabsHideProfile().Bool();
     }
 
+    public static boolean isMusicTabHidden() {
+        return ExtConfig.INSTANCE.getMainTabsHideMusic().Bool();
+    }
+
     public static boolean isFeedTabShown() {
         return AppearanceConfig.showFeedTab();
     }
@@ -72,10 +76,16 @@ public final class MainTabsHelper {
     }
 
     public static int getCallsOrSettingsPosition() {
+        if (isMusicTabHidden()) {
+            return hasContactsOrFeedTab() ? 2 : 1;
+        }
         return getMusicPosition() + 1;
     }
 
     public static int getMusicPosition() {
+        if (isMusicTabHidden()) {
+            return -1;
+        }
         return hasContactsOrFeedTab() ? 2 : 1;
     }
 
@@ -89,6 +99,9 @@ public final class MainTabsHelper {
     public static int getFragmentsCount() {
         int count = MainTabsActivity.TABS_COUNT;
         if (!hasContactsOrFeedTab()) {
+            count--;
+        }
+        if (isMusicTabHidden()) {
             count--;
         }
         if (isProfileTabHidden()) {

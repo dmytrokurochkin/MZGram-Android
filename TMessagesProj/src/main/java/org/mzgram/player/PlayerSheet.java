@@ -1853,6 +1853,20 @@ public class PlayerSheet extends BottomSheet implements NotificationCenter.Notif
             dismissImmediately();
             org.mzgram.player.local.MusicLibraryActivity.open();
         });
+        if (local || onlineYt) {
+            boolean isFav = org.mzgram.player.local.MusicPlaylists.isFavoriteMessage(activity, mo);
+            o.add(R.drawable.msg_fave, getString(isFav ? R.string.MZMusicUnfavorite : R.string.MZMusicFavorite), () -> {
+                o.dismiss();
+                boolean nowFav = org.mzgram.player.local.MusicPlaylists.toggleFavoriteMessage(activity, mo);
+                BulletinFactory.of(root, rp).createSimpleBulletin(R.drawable.msg_fave,
+                        getString(nowFav ? R.string.MZMusicFavorited : R.string.MZMusicUnfavorited)).show();
+            });
+            o.add(R.drawable.msg_add, getString(R.string.MZMusicAdd), () -> {
+                o.dismiss();
+                org.mzgram.player.local.MusicPlaylists.showAddToPlaylistForMessage(activity, mo, rp, resId ->
+                        BulletinFactory.of(root, rp).createSimpleBulletin(R.drawable.msg_list, getString(resId)).show());
+            });
+        }
         if (onlineYt) {
             o.add(R.drawable.menu_download_round, getString(R.string.MZMusicDownload), () -> {
                 o.dismiss();

@@ -4,10 +4,14 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
+import org.mzgram.player.online.OnlineTrack;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Map;
 
 public class MusicLibraryTest {
 
@@ -70,6 +74,39 @@ public class MusicLibraryTest {
         assertTrue(found.stream().allMatch(t -> t.folderName.equals("Rock")));
         assertEquals("3:05", MusicLibrary.formatTrackTime(185));
         assertEquals("1:01:05", MusicLibrary.formatTrackTime(3665));
+    }
+
+    @Test
+    public void resolvesAndSearchesHybridLocalAndOnlinePlaylist() {
+        MusicLibrary lib = sampleLibrary();
+        OnlineTrack yt = new OnlineTrack(OnlineTrack.SOURCE_YOUTUBE, OnlineTrack.KIND_SONG,
+                "abc123", "", "Midnight City", "M83", "Hurry Up", 243, "https://example.com/art.jpg", null);
+        String ytKey = MusicPlaylists.onlineKey(yt);
+        assertEquals("yt:abc123", ytKey);
+        assertTrue(MusicPlaylists.isOnlineKey(ytKey));
+
+        Map<String, OnlineTrack> onlineMeta = new LinkedHashMap<>();
+        onlineMeta.put(ytKey, yt);
+
+        ArrayList<String> hybridPaths = new ArrayList<>(Arrays.asList(
+                "/storage/emulated/0/Music/Rock/a.mp3",
+                ytKey,
+                "/storage/emulated/0/Download/c.mp3"
+        ));
+
+        assertEquals(3, lib.count(hybridPaths, onlineMeta));
+        ArrayList<MusicLibrary.Track> resolved = lib.resolve(hybridPaths, onlineMeta);
+        assertEquals(Arrays.asList("Alpha", "Midnight City", "Gamma"), titles(resolved));
+        assertTrue(!resolved.get(0).isOnline());
+        assertTrue(resolved.get(1).isOnline());
+        assertEquals("abc123", resolved.get(1).onlineVideoId);
+
+        ArrayList<MusicLibrary.Track> searchOnline = lib.select(hybridPaths, "midnight", MusicLibrary.TITLE, Locale.US, onlineMeta);
+        assertEquals(Collections.singletonList("Midnight City"), titles(searchOnline));
+
+        // Works even with an empty local library (online-only playlists)
+        ArrayList<MusicLibrary.Track> onlineOnly = MusicLibrary.empty().resolve(hybridPaths, onlineMeta);
+        assertEquals(Collections.singletonList("Midnight City"), titles(onlineOnly));
     }
 
     private static ArrayList<String> titles(ArrayList<MusicLibrary.Track> tracks) {

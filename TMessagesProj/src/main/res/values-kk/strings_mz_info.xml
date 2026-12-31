@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">Күй жолағындағы MZGram хабарландыруларының кішкентай белгішесі: Telegram-ның қағаз ұшағы не MZGram белгішесі.</string>
     <string name="MZInfo_MainTabsHideTitles">Төменгі қойынды жолағы атауларсыз тек белгішелерді көрсетеді және аласарады.</string>
     <string name="MZInfo_MainTabsHideContacts">Төменгі жолақтан «Контактілер» қойындысын алып тастайды. Контактілеріңізге тиіспейді.</string>
+    <string name="MZInfo_MainTabsHideMusic">Төменгі жолақтан «Музыка» қойындысын алып тастайды. Material Design музыка ойнатқышы жұмысын жалғастырады.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Төменгі жолақтан «Қоңыраулар» қойындысын алып тастайды. Қоңырауларыңызға тиіспейді.</string>
     <string name="MZInfo_MainTabsHideProfile">Төменгі жолақтан «Профиль» қойындысын алып тастайды.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram өз тіркелгісін телефонның тіркелгілер тізіміне (Android баптаулары › Тіркелгілер) қоспайды және бұрын қосқанын жояды. Сол тіркелгі арқылы телефонның «Контактілер» қолданбасы контактілеріңізде MZGram-ды көрсетеді; бұл қосулы болса — көрсетпейді.</string>

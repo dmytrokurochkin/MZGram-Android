@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">الأيقونة الصغيرة لإشعارات MZGram في شريط الحالة: طائرة Telegram الورقية أو أيقونة MZGram.</string>
     <string name="MZInfo_MainTabsHideTitles">يعرض شريط التبويبات السفلي الأيقونات فقط دون أسمائها، ويصبح أقل ارتفاعًا.</string>
     <string name="MZInfo_MainTabsHideContacts">يزيل تبويب جهات الاتصال من الشريط السفلي. لا تُمس جهات اتصالك.</string>
+    <string name="MZInfo_MainTabsHideMusic">يزيل تبويب الموسيقى من الشريط السفلي. يظل مشغل الموسيقى بتصميم Material Design يعمل.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">يزيل تبويب المكالمات من الشريط السفلي. لا تُمس مكالماتك.</string>
     <string name="MZInfo_MainTabsHideProfile">يزيل تبويب الملف الشخصي من الشريط السفلي.</string>
     <string name="MZInfo_DisableSystemAccount">لا يضيف MZGram حسابه إلى قائمة حسابات الهاتف (إعدادات Android › الحسابات) ويزيل الحساب الذي أضافه سابقًا. عبر ذلك الحساب يعرض تطبيق جهات الاتصال في الهاتف MZGram لجهات اتصالك؛ ومع تفعيل هذا لا يعرضه.</string>

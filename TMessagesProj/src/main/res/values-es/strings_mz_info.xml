@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">El pequeño icono de las notificaciones de MZGram en la barra de estado: el avión de papel de Telegram o el icono de MZGram.</string>
     <string name="MZInfo_MainTabsHideTitles">La barra de pestañas inferior muestra solo iconos, sin sus nombres, y se vuelve más baja.</string>
     <string name="MZInfo_MainTabsHideContacts">Quita la pestaña Contactos de la barra inferior. Tus contactos no se tocan.</string>
+    <string name="MZInfo_MainTabsHideMusic">Quita la pestaña Música de la barra inferior. El reproductor de música Material Design sigue funcionando.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Quita la pestaña Llamadas de la barra inferior. Tus llamadas no se tocan.</string>
     <string name="MZInfo_MainTabsHideProfile">Quita la pestaña Perfil de la barra inferior.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram no añade su cuenta a la lista de cuentas del teléfono (Ajustes de Android › Cuentas) y quita la que añadió antes. Con esa cuenta la app Contactos del teléfono muestra MZGram para tus contactos; con esto activado, no.</string>

@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Қорытынды картасы Pictures/MZGram папкасына сақталды</string>
     <string name="MZMusicRecapMinutes">мин</string>
     <string name="MZMusicRecapDays">Күн</string>
+    <string name="MainTabsHideMusic">«Музыка» қойындысын жасыру</string>
 </resources>

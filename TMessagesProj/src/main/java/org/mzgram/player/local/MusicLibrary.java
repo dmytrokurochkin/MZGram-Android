@@ -1,8 +1,11 @@
 package org.mzgram.player.local;
 
+import org.mzgram.player.online.OnlineTrack;
+
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -10,7 +13,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Device data only. A playlist is an ordered set of paths, never a copy of the files. */
+/** Device data plus hybrid playlist resolution (local files + saved online tracks). */
 final class MusicLibrary {
     static final int TITLE = 0, ARTIST = 1, NEWEST = 2, ALBUM = 3, DURATION = 4;
 
@@ -18,14 +21,22 @@ final class MusicLibrary {
         final long id, albumId, added, size;
         final String path, title, artist, album, folderPath, folderName, mime;
         final int seconds, trackNumber;
+        final String onlineVideoId;
+        final String onlineCoverUrl;
 
         Track(long id, String path, String title, String artist, String album,
               String mime, int seconds, long added, long size) {
-            this(id, 0L, path, title, artist, album, "", "", mime, seconds, added, size, 0);
+            this(id, 0L, path, title, artist, album, "", "", mime, seconds, added, size, 0, "", "");
         }
 
         Track(long id, long albumId, String path, String title, String artist, String album,
               String folderPath, String folderName, String mime, int seconds, long added, long size, int trackNumber) {
+            this(id, albumId, path, title, artist, album, folderPath, folderName, mime, seconds, added, size, trackNumber, "", "");
+        }
+
+        Track(long id, long albumId, String path, String title, String artist, String album,
+              String folderPath, String folderName, String mime, int seconds, long added, long size, int trackNumber,
+              String onlineVideoId, String onlineCoverUrl) {
             this.id = id;
             this.albumId = albumId;
             this.path = path;
@@ -39,6 +50,48 @@ final class MusicLibrary {
             this.added = added;
             this.size = size;
             this.trackNumber = trackNumber;
+            this.onlineVideoId = onlineVideoId == null ? "" : onlineVideoId;
+            this.onlineCoverUrl = onlineCoverUrl == null ? "" : onlineCoverUrl;
+        }
+
+        boolean isOnline() {
+            return !onlineVideoId.isEmpty();
+        }
+
+        static Track fromOnline(OnlineTrack ot) {
+            String key = MusicPlaylists.onlineKey(ot);
+            return new Track(
+                    ot.id.hashCode() & 0x7fffffffL,
+                    0L,
+                    key,
+                    ot.title,
+                    ot.artist,
+                    ot.album,
+                    "",
+                    "",
+                    "audio/webm",
+                    ot.seconds,
+                    0L,
+                    0L,
+                    0,
+                    ot.id,
+                    ot.coverUrl
+            );
+        }
+
+        OnlineTrack toOnlineTrack() {
+            return new OnlineTrack(
+                    OnlineTrack.SOURCE_YOUTUBE,
+                    OnlineTrack.KIND_SONG,
+                    onlineVideoId,
+                    "",
+                    title,
+                    artist,
+                    album,
+                    seconds,
+                    onlineCoverUrl,
+                    null
+            );
         }
 
         boolean matches(String query, Locale locale) {
@@ -70,6 +123,10 @@ final class MusicLibrary {
 
     private final Map<String, Track> files = new HashMap<>();
 
+    static MusicLibrary empty() {
+        return new MusicLibrary(Collections.emptyList());
+    }
+
     MusicLibrary(List<Track> tracks) {
         for (Track track : tracks) {
             files.put(track.path, track);
@@ -81,28 +138,62 @@ final class MusicLibrary {
     }
 
     int count(Iterable<String> playlist) {
+        return count(playlist, (Map<String, OnlineTrack>) null);
+    }
+
+    int count(Iterable<String> playlist, MusicPlaylists playlists) {
+        return count(playlist, playlists == null ? null : playlists.onlineMeta);
+    }
+
+    int count(Iterable<String> playlist, Map<String, OnlineTrack> onlineMeta) {
         int n = 0;
         for (String path : playlist) {
-            if (files.containsKey(path)) n++;
+            if (resolveOne(path, onlineMeta) != null) n++;
         }
         return n;
     }
 
+    private Track resolveOne(String path, Map<String, OnlineTrack> onlineMeta) {
+        if (path == null || path.isEmpty()) return null;
+        if (MusicPlaylists.isOnlineKey(path)) {
+            if (onlineMeta == null) return null;
+            OnlineTrack ot = onlineMeta.get(path);
+            return ot != null ? Track.fromOnline(ot) : null;
+        }
+        return files.get(path);
+    }
+
     ArrayList<Track> resolve(Iterable<String> paths) {
+        return resolve(paths, (Map<String, OnlineTrack>) null);
+    }
+
+    ArrayList<Track> resolve(Iterable<String> paths, MusicPlaylists playlists) {
+        return resolve(paths, playlists == null ? null : playlists.onlineMeta);
+    }
+
+    ArrayList<Track> resolve(Iterable<String> paths, Map<String, OnlineTrack> onlineMeta) {
         ArrayList<Track> out = new ArrayList<>();
         for (String path : paths) {
-            Track track = files.get(path);
+            Track track = resolveOne(path, onlineMeta);
             if (track != null) out.add(track);
         }
         return out;
     }
 
     ArrayList<Track> select(Iterable<String> playlist, String query, int order, Locale locale) {
+        return select(playlist, query, order, locale, (Map<String, OnlineTrack>) null);
+    }
+
+    ArrayList<Track> select(Iterable<String> playlist, String query, int order, Locale locale, MusicPlaylists playlists) {
+        return select(playlist, query, order, locale, playlists == null ? null : playlists.onlineMeta);
+    }
+
+    ArrayList<Track> select(Iterable<String> playlist, String query, int order, Locale locale, Map<String, OnlineTrack> onlineMeta) {
         String needle = query == null ? "" : query.trim().toLowerCase(locale);
         ArrayList<Track> result = new ArrayList<>();
         if (playlist != null) {
             for (String path : playlist) {
-                Track track = files.get(path);
+                Track track = resolveOne(path, onlineMeta);
                 if (track != null && track.matches(needle, locale)) result.add(track);
             }
             return result;

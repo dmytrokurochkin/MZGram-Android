@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Kartę zapisano w Pictures/MZGram</string>
     <string name="MZMusicRecapMinutes">min</string>
     <string name="MZMusicRecapDays">Dni</string>
+    <string name="MainTabsHideMusic">Ukryj kartę Muzyka</string>
 </resources>

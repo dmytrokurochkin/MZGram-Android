@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">Durum çubuğundaki küçük MZGram bildirim simgesi: Telegram\'ın kâğıt uçağı veya MZGram simgesi.</string>
     <string name="MZInfo_MainTabsHideTitles">Alt sekme çubuğu adları olmadan yalnızca simgeleri gösterir ve alçalır.</string>
     <string name="MZInfo_MainTabsHideContacts">Kişiler sekmesini alt çubuktan kaldırır. Kişilerinize dokunulmaz.</string>
+    <string name="MZInfo_MainTabsHideMusic">Müzik sekmesini alt çubuktan kaldırır. Material Design müzik çalar çalışmaya devam eder.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Aramalar sekmesini alt çubuktan kaldırır. Aramalarınıza dokunulmaz.</string>
     <string name="MZInfo_MainTabsHideProfile">Profil sekmesini alt çubuktan kaldırır.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram, hesabını telefonun hesap listesine (Android Ayarları › Hesaplar) eklemez ve daha önce eklediğini kaldırır. O hesap üzerinden telefonun Kişiler uygulaması kişileriniz için MZGram\'ı gösterir; bu açıkken göstermez.</string>

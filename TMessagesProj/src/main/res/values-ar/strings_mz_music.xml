@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">تم حفظ بطاقة الملخص في Pictures/MZGram</string>
     <string name="MZMusicRecapMinutes">د</string>
     <string name="MZMusicRecapDays">أيام</string>
+    <string name="MainTabsHideMusic">إخفاء تبويب الموسيقى</string>
 </resources>

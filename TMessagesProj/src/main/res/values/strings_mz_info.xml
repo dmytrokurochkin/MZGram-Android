@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">The small icon of MZGram notifications in the status bar: Telegram\'s paper plane or the MZGram icon.</string>
     <string name="MZInfo_MainTabsHideTitles">The bottom tab bar shows only icons, without their names, and becomes lower.</string>
     <string name="MZInfo_MainTabsHideContacts">Removes the Contacts tab from the bottom tab bar. Your contacts are not touched.</string>
+    <string name="MZInfo_MainTabsHideMusic">Removes the Music tab from the bottom tab bar. The Material Design music player still works.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Removes the Calls tab from the bottom tab bar. Your calls are not touched.</string>
     <string name="MZInfo_MainTabsHideProfile">Removes the Profile tab from the bottom tab bar.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram does not add its account to the phone\'s list of accounts (Android Settings › Accounts) and removes the one it added before. Through that account the phone\'s Contacts app shows MZGram for your contacts; with this on, it does not.</string>

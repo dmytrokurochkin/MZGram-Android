@@ -178,6 +178,7 @@ public class SettingsHelper {
         MZGRAM_ROWS.put("DisableStories", "appearance");
         MZGRAM_ROWS.put("MainTabsHideTitles", "navigation");
         MZGRAM_ROWS.put("MainTabsHideContacts", "navigation");
+        MZGRAM_ROWS.put("MainTabsHideMusic", "navigation");
         MZGRAM_ROWS.put("MainTabsHideCallsSettings", "navigation");
         MZGRAM_ROWS.put("MainTabsHideProfile", "navigation");
         MZGRAM_ROWS.put("AlwaysShowDownloadIcon", "navigation");
@@ -748,6 +749,7 @@ public class SettingsHelper {
         addNavSearchItem(items, callback, 39003, R.string.MZBottomNavigationBarMode, e_title, navTitle, "bottomNavigationBar");
         addNavSearchItem(items, callback, 39004, R.string.MainTabsHideTitles, e_title, navTitle, "MainTabsHideTitles");
         addNavSearchItem(items, callback, 39005, R.string.MainTabsHideContacts, e_title, navTitle, "MainTabsHideContacts");
+        addNavSearchItem(items, callback, 39014, R.string.MainTabsHideMusic, e_title, navTitle, "MainTabsHideMusic");
         addNavSearchItem(items, callback, 39006, R.string.MainTabsHideCallsSettings, e_title, navTitle, "MainTabsHideCallsSettings");
         addNavSearchItem(items, callback, 39007, R.string.MainTabsHideProfile, e_title, navTitle, "MainTabsHideProfile");
         addNavSearchItem(items, callback, 39008, R.string.MZNavigationDrawer, e_title, navTitle, "navigationDrawer");

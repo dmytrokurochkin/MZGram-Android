@@ -204,6 +204,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private BlurredBackgroundDrawable tabsViewBackground;
     private View fadeView;
     private boolean lastHideContacts = ExtConfig.INSTANCE.getMainTabsHideContacts().Bool();
+    private boolean lastHideMusic = MainTabsHelper.isMusicTabHidden();
     private boolean lastHideCalls = MainTabsHelper.isCallsTabHidden();
     private boolean lastHideProfile = MainTabsHelper.isProfileTabHidden();
 
@@ -1054,7 +1055,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             args.putBoolean("needFinishFragment", false);
             args.putBoolean("hasMainTabs", true);
             return prepareTabFragment(new ContactsActivity(args));
-        } else if (position == MainTabsHelper.getMusicPosition()) {
+        } else if (!MainTabsHelper.isMusicTabHidden() && position == MainTabsHelper.getMusicPosition()) {
             return prepareTabFragment(new org.mzgram.player.local.MusicLibraryActivity(true));
         } else if (position == getPositionCallsOrSettings()) {
             if (MainTabsHelper.isCallsTabShown(currentAccount)) {
@@ -1085,11 +1086,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     // MZGram: open the same library from the drawer or the player.
     public void openDeviceMusic() {
-        if (MainTabsLayout.isBottomNavigationHidden() || viewPager == null || tabsView == null || !tabsView.isShown()) {
+        if (MainTabsHelper.isMusicTabHidden() || MainTabsLayout.isBottomNavigationHidden() || viewPager == null || tabsView == null || !tabsView.isShown()) {
             presentFragment(new org.mzgram.player.local.MusicLibraryActivity(false));
             return;
         }
         int position = MainTabsHelper.getMusicPosition();
+        if (position < 0) {
+            presentFragment(new org.mzgram.player.local.MusicLibraryActivity(false));
+            return;
+        }
         selectTab(position, true);
         viewPager.scrollToPosition(position);
     }
@@ -1107,9 +1112,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     @Override
     public void clearViews() {
         final boolean hideContacts = MainTabsHelper.isContactsTabHidden();
+        final boolean hideMusic = MainTabsHelper.isMusicTabHidden();
         final boolean hideCalls = MainTabsHelper.isCallsTabHidden();
         final boolean hideProfile = MainTabsHelper.isProfileTabHidden();
-        if (hideContacts != lastHideContacts || hideCalls != lastHideCalls
+        if (hideContacts != lastHideContacts || hideMusic != lastHideMusic || hideCalls != lastHideCalls
                 || hideProfile != lastHideProfile) {
             if (viewPager != null) {
                 // Ensure ViewPagerFixed is not left with an out-of-range position on rebuild.
@@ -1123,6 +1129,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
             dropCallsFragmentAfterPageScroll = false;
             lastHideContacts = hideContacts;
+            lastHideMusic = hideMusic;
             lastHideCalls = hideCalls;
             lastHideProfile = hideProfile;
         }
@@ -1529,6 +1536,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
     private void checkUi_callTabVisible(boolean callTabsVisible, boolean animated) {
         if (tabsView != null) {
+            tabsView.setViewVisible(tabs[INDEX_MUSIC], !MainTabsHelper.isMusicTabHidden(), animated);
             tabsView.setViewVisible(tabs[INDEX_SETTINGS], !callTabsVisible, animated);
             tabsView.setViewVisible(tabs[INDEX_CALLS], callTabsVisible, animated);
             tabsView.setViewVisible(tabs[INDEX_PROFILE], !MainTabsHelper.isProfileTabHidden(), animated);
@@ -1808,6 +1816,18 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         }
         if (index == INDEX_CALLS) {
             return openCallsSelector(button);
+        }
+        if (index == INDEX_MUSIC) {
+            ItemOptions o = ItemOptions.makeOptions(this, button);
+            o.add(R.drawable.msg_archive_hide, getString(R.string.MainTabsHideMusic), () -> {
+                ExtConfig.INSTANCE.getMainTabsHideMusic().setConfigBool(true);
+                if (getParentLayout() != null) {
+                    getParentLayout().rebuildFragments(0);
+                }
+            });
+            setupPopupMenuStyle(o);
+            o.show();
+            return true;
         }
         if (index == INDEX_SETTINGS) {
             ItemOptions o = ItemOptions.makeOptions(this, button);

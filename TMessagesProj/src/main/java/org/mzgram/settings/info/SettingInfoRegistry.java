@@ -284,6 +284,7 @@ final class SettingInfoRegistry {
         m.put("NotificationIcon", new SettingInfo(R.string.MZInfo_NotificationIcon, "cap|cap(i=bell)"));
         m.put("MainTabsHideTitles", new SettingInfo(R.string.MZInfo_MainTabsHideTitles, "list|hdr|search|row|row|row|nav(+nolbl)"));
         m.put("MainTabsHideContacts", new SettingInfo(R.string.MZInfo_MainTabsHideContacts, "cap|cap(i=contacts,+x)"));
+        m.put("MainTabsHideMusic", new SettingInfo(R.string.MZInfo_MainTabsHideMusic, "cap|cap(i=music,+x)"));
         m.put("MainTabsHideCallsSettings", new SettingInfo(R.string.MZInfo_MainTabsHideCallsSettings, "cap|cap(i=calls,+x)"));
         m.put("MainTabsHideProfile", new SettingInfo(R.string.MZInfo_MainTabsHideProfile, "cap|cap(i=settings,+x)"));
         m.put("DisableSystemAccount", new SettingInfo(R.string.MZInfo_DisableSystemAccount, "cap|cap(i=contacts,+x)"));

@@ -301,6 +301,7 @@
     <string name="MZInfo_NotificationIcon">La petite icône des notifications MZGram dans la barre d’état : l’avion en papier de Telegram ou l’icône MZGram.</string>
     <string name="MZInfo_MainTabsHideTitles">La barre d’onglets du bas n’affiche que des icônes, sans leurs noms, et devient moins haute.</string>
     <string name="MZInfo_MainTabsHideContacts">Retire l’onglet Contacts de la barre du bas. Vos contacts ne sont pas touchés.</string>
+    <string name="MZInfo_MainTabsHideMusic">Retire l’onglet Musique de la barre du bas. Le lecteur de musique Material Design continue de fonctionner.</string>
     <string name="MZInfo_MainTabsHideCallsSettings">Retire l’onglet Appels de la barre du bas. Vos appels ne sont pas touchés.</string>
     <string name="MZInfo_MainTabsHideProfile">Retire l’onglet Profil de la barre du bas.</string>
     <string name="MZInfo_DisableSystemAccount">MZGram n’ajoute pas son compte à la liste des comptes du téléphone (Paramètres Android › Comptes) et retire celui ajouté avant. Par ce compte, l’app Contacts du téléphone affiche MZGram pour vos contacts ; avec ceci activé, non.</string>

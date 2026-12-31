@@ -107,4 +107,5 @@
     <string name="MZMusicRecapSaved">Recap card saved to Pictures/MZGram</string>
     <string name="MZMusicRecapMinutes">min</string>
     <string name="MZMusicRecapDays">Days</string>
+    <string name="MainTabsHideMusic">Hide Music tab</string>
 </resources>

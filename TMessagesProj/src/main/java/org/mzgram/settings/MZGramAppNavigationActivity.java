@@ -55,6 +55,7 @@ public class MZGramAppNavigationActivity extends BaseFragment {
     private static final int ID_IMMERSIVE = -105;
     private static final int ID_HIDE_TAB_TITLES = -107;
     private static final int ID_HIDE_CONTACTS_TAB = -108;
+    private static final int ID_HIDE_MUSIC_TAB = -117;
     private static final int ID_HIDE_CALLS_TAB = -109;
     private static final int ID_HIDE_PROFILE_TAB = -110;
     private static final int ID_ALWAYS_DOWNLOADS = -111;
@@ -149,6 +150,8 @@ public class MZGramAppNavigationActivity extends BaseFragment {
                     .setChecked(ExtConfig.INSTANCE.getMainTabsHideTitles().Bool()));
             items.add(UItem.asCheck(ID_HIDE_CONTACTS_TAB, getString(R.string.MainTabsHideContacts))
                     .setChecked(ExtConfig.INSTANCE.getMainTabsHideContacts().Bool()));
+            items.add(UItem.asCheck(ID_HIDE_MUSIC_TAB, getString(R.string.MainTabsHideMusic))
+                    .setChecked(ExtConfig.INSTANCE.getMainTabsHideMusic().Bool()));
             items.add(UItem.asCheck(ID_HIDE_CALLS_TAB, getString(R.string.MainTabsHideCallsSettings))
                     .setChecked(ExtConfig.INSTANCE.getMainTabsHideCallsSettings().Bool()));
             items.add(UItem.asCheck(ID_HIDE_PROFILE_TAB, getString(R.string.MainTabsHideProfile))
@@ -252,13 +255,13 @@ public class MZGramAppNavigationActivity extends BaseFragment {
 
     private static final int[] LINK_IDS = {
             ID_TABLET_MODE, ID_BACK_ANIMATION, ID_PREDICTIVE_INTENSITY, ID_BOTTOM_NAVIGATION_BAR,
-            ID_HIDE_TAB_TITLES, ID_HIDE_CONTACTS_TAB, ID_HIDE_CALLS_TAB, ID_HIDE_PROFILE_TAB,
+            ID_HIDE_TAB_TITLES, ID_HIDE_CONTACTS_TAB, ID_HIDE_MUSIC_TAB, ID_HIDE_CALLS_TAB, ID_HIDE_PROFILE_TAB,
             ID_DRAWER, ID_IMMERSIVE, ID_ALWAYS_DOWNLOADS, ID_ACCOUNTS_MENU,
             ID_FEED_TAB, ID_FEED_SOURCE, ID_NEWS_HIDE_ADS
     };
     private static final String[] LINK_KEYS = {
             "tabletMode", "backAnimation", "predictiveBackIntensity", "bottomNavigationBar",
-            "MainTabsHideTitles", "MainTabsHideContacts", "MainTabsHideCallsSettings", "MainTabsHideProfile",
+            "MainTabsHideTitles", "MainTabsHideContacts", "MainTabsHideMusic", "MainTabsHideCallsSettings", "MainTabsHideProfile",
             "navigationDrawer", "immersiveDrawerAnimation", "AlwaysShowDownloadIcon", "AccountsInMenu",
             "showFeedTab", "feedSource", "hideNewsAds"
     };
@@ -359,6 +362,7 @@ public class MZGramAppNavigationActivity extends BaseFragment {
             return;
         }
         if (id == ID_HIDE_TAB_TITLES || id == ID_HIDE_CONTACTS_TAB
+                || id == ID_HIDE_MUSIC_TAB
                 || id == ID_HIDE_CALLS_TAB || id == ID_HIDE_PROFILE_TAB) {
             toggleMainTab(mainTabConfig(id));
             return;
@@ -511,6 +515,8 @@ public class MZGramAppNavigationActivity extends BaseFragment {
             return ExtConfig.INSTANCE.getMainTabsHideTitles();
         } else if (id == ID_HIDE_CONTACTS_TAB) {
             return ExtConfig.INSTANCE.getMainTabsHideContacts();
+        } else if (id == ID_HIDE_MUSIC_TAB) {
+            return ExtConfig.INSTANCE.getMainTabsHideMusic();
         } else if (id == ID_HIDE_CALLS_TAB) {
             return ExtConfig.INSTANCE.getMainTabsHideCallsSettings();
         }

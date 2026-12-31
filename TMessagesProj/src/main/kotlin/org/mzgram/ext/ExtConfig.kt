@@ -1621,6 +1621,12 @@ object ExtConfig {
             ConfigItem.configTypeBool,
             false
         )
+    val mainTabsHideMusic =
+        addConfig(
+            "MainTabsHideMusic",
+            ConfigItem.configTypeBool,
+            false
+        )
     val showNotificationPreviewWhenLocked =
         addConfig(
             "ShowNotificationPreviewWhenLocked",

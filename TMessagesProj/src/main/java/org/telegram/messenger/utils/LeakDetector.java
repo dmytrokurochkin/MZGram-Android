@@ -1,5 +1,5 @@
 /*
- * LeakDetector — singleton memory leak detector based on ReferenceMap/ReferenceList from X-Core.
+ * LeakDetector — singleton memory leak detector based on MZGram's ReferenceMap/ReferenceList.
  *
  * Usage:
  *   1. Start the detector (e.g. in Application.onCreate()):
